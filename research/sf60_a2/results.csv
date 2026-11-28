@@ -1,0 +1,13 @@
+span,arm,delta_k
+history 2023-07..2024-12,a2 raw,-2598.0408858214264
+history 2023-07..2024-12,a2 sd-matched,-2637.1545793228333
+history 2023-07..2024-12,blend 50/50,156.7070264191802
+history 2023-07..2024-12,blend 50/50 raw,306.03595129278693
+live(logged Ŝ) expanding,a2 raw,-39.57770064430725
+live(logged Ŝ) expanding,a2 sd-matched,-6.6816271104911
+live(logged Ŝ) expanding,blend 50/50,148.9915631499123
+live(logged Ŝ) expanding,blend 50/50 raw,59.27739791137564
+live(logged Ŝ) hist-only,a2 raw,-104.3911930710497
+live(logged Ŝ) hist-only,a2 sd-matched,-76.0471757741748
+live(logged Ŝ) hist-only,blend 50/50,88.78786573683541
+live(logged Ŝ) hist-only,blend 50/50 raw,60.17901977676155
