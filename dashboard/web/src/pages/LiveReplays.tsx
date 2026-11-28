@@ -63,6 +63,7 @@ export function LiveReplays({ end, span, onShow }: {
   onShow: (bots: MarketBot[]) => void;
 }) {
   const [status, setStatus] = useState<ReplayStatus>();
+  const [pinnedJob, setPinnedJob] = useState<string>();
   const [error, setError] = useState<string>();
   const [pending, setPending] = useState(false);
   const [settings, setSettings] = useState<ReplaySettings>();
@@ -133,6 +134,7 @@ export function LiveReplays({ end, span, onShow }: {
         }));
         const scoped = await readWindow(abort.signal);
         if (scoped?.job === result.job) {
+          setPinnedJob(result.job);
           setStatus(scoped);
           return;
         }
@@ -152,12 +154,24 @@ export function LiveReplays({ end, span, onShow }: {
     async function refresh() {
       try {
         const response = await fetch(windowUrl, { signal: abort.signal });
-        const data = response.status === 404 ? undefined : await readJson<ReplayStatus>(response);
-        if (!abort.signal.aborted) setStatus(data);
+        let data = response.status === 404 ? undefined : await readJson<ReplayStatus>(response);
+        if (data) {
+          if (!abort.signal.aborted) {
+            if (pinnedJob && data.job !== pinnedJob && status?.state !== "running") setPinnedJob(undefined);
+            setStatus(data);
+          }
+        } else if (pinnedJob) {
+          // Keep showing the user's running/recent job if live auto-advance moved to a brand-new day.
+          const pinnedResp = await fetch(`api/market/replay/${pinnedJob}`, { signal: abort.signal });
+          data = pinnedResp.status === 404 ? undefined : await readJson<ReplayStatus>(pinnedResp);
+          if (!abort.signal.aborted) setStatus(data);
+        } else if (!abort.signal.aborted) {
+          setStatus(undefined);
+        }
       } catch (error) {
         if (!abort.signal.aborted) setError((error as Error).message);
       } finally {
-        if (!abort.signal.aborted) timer = window.setTimeout(refresh, 4000);
+        if (!abort.signal.aborted) timer = window.setTimeout(refresh, 2500);
       }
     }
     refresh();
@@ -165,7 +179,7 @@ export function LiveReplays({ end, span, onShow }: {
       abort.abort();
       window.clearTimeout(timer);
     };
-  }, [windowUrl]);
+  }, [windowUrl, pinnedJob]);
 
   const running = pending || status?.state === "running";
   const results = [...(status?.results ?? [])].sort((a, b) => b.total - a.total);

@@ -79,7 +79,7 @@ class ReplayJobs:
     def __init__(self):
         self.lock = Lock()
         self.process = None
-        self.remote_job = None
+        self.remote_jobs: set[str] = set()
         self.latest = None
 
     def _settings(self, directory):
@@ -128,14 +128,18 @@ class ReplayJobs:
         data = _hub_json(f"{hub}/api/jobs/{job}", timeout=2.0)
         return bool(data and data.get("status") in ("queued", "running"))
 
+    def _local_busy(self) -> bool:
+        return self.process is not None and self.process.poll() is None
+
+    def _prune_remote_jobs(self) -> None:
+        done = {jid for jid in self.remote_jobs if not self._remote_active(jid)}
+        self.remote_jobs.difference_update(done)
+
     def _busy(self):
-        if self.process is not None and self.process.poll() is None:
+        if self._local_busy():
             return True
-        if self.remote_job is not None:
-            if self._remote_active(self.remote_job):
-                return True
-            self.remote_job = None
-        return False
+        self._prune_remote_jobs()
+        return bool(self.remote_jobs)
 
     def _start_remote(self, directory: Path, history: Path, database: Path, end: str, days: int, settings: dict, job: str) -> bool:
         hub = _eval_hub_url()
@@ -164,7 +168,7 @@ class ReplayJobs:
         )
         if not resp or resp.get("job_id") != job:
             return False
-        self.remote_job = job
+        self.remote_jobs.add(job)
         return True
 
     def _start(self, directory, history, database, end, days, settings, runner=None):
@@ -175,6 +179,8 @@ class ReplayJobs:
             if not self._start_remote(directory, history, database, end, days, settings, job):
                 raise RuntimeError("Vzdálený MetaCentrum worker není online.")
         elif target == "local" or not self._start_remote(directory, history, database, end, days, settings, job):
+            if self._local_busy():
+                return self.latest, False
             self.process = subprocess.Popen(
                 [sys.executable, "-m", "dashboard.replay_worker", end, str(days), str(history), str(database),
                  str(directory), job, *settings["selected"]],
@@ -188,16 +194,17 @@ class ReplayJobs:
         stage = pointer.with_suffix(".tmp")
         stage.write_text(job, encoding="ascii")
         stage.replace(pointer)
-        return job
+        return job, True
 
     def start(self, directory: Path, history: Path, database: Path, end: str, days: int, runner: str | None = None):
         if runner is not None and runner not in RUNNERS:
             raise ValueError("Unknown runner")
         with self.lock:
-            if self._busy():
-                return self.latest, False
             settings = self._settings(directory)
-            return self._start(directory, history, database, end, days, settings, runner=runner), True
+            target = runner if runner in RUNNERS else settings.get("runner", "auto")
+            if target == "local" and self._local_busy():
+                return self.latest, False
+            return self._start(directory, history, database, end, days, settings, runner=runner)
 
     def status(self, directory: Path, job: str):
         with self.lock:
@@ -208,7 +215,7 @@ class ReplayJobs:
                     return None
             if not re.fullmatch(r"[0-9a-f]{32}", job):
                 return None
-            running = job == self.latest and self._busy()
+            running = (job == self.latest and self._local_busy()) or (job in self.remote_jobs and self._remote_active(job))
             try:
                 status = json.loads((directory / f"{job}.json").read_text())
             except FileNotFoundError:
