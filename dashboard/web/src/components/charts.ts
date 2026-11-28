@@ -4,7 +4,7 @@ import { tooltipBase } from "./EChart";
 import { num, pct } from "@/lib/format";
 import type { MarketBot } from "@/lib/market-bots";
 import type { RegimeStat } from "@/lib/metrics";
-import type { MarketDay } from "@/lib/types";
+import type { AnalysisHour, MarketDay } from "@/lib/types";
 
 const FONT = "IBM Plex Sans Variable, sans-serif";
 
@@ -127,6 +127,30 @@ export function spreadProfileOption(p: Palette, profile: { mean: number | null; 
         value: mean,
         itemStyle: { color: (mean ?? 0) < 0 ? p.bad : p.good },
       })),
+    }],
+  };
+}
+
+export function dayPnlOption(p: Palette, rows: AnalysisHour[]): ChartOption {
+  const pnl = new Map(rows.map((row) => [row.delivery_utc.slice(11, 16), row.pnl_eur]));
+  return {
+    animation: false,
+    grid: { left: 72, right: 16, top: 12, bottom: 25 },
+    xAxis: {
+      ...axisCommon(p), type: "category", data: utcHours,
+      axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
+    },
+    yAxis: {
+      ...axisCommon(p), type: "value", splitNumber: 4,
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (value: number) => num(value, 0) },
+    },
+    tooltip: { ...tooltipBase(p), valueFormatter: (value: number | null) => `${num(value, 2, true)} EUR` },
+    series: [{
+      name: "PnL týmu", type: "bar", barMaxWidth: 20,
+      data: utcHours.map((hour) => {
+        const value = pnl.get(hour);
+        return value == null ? null : { value, itemStyle: { color: value < 0 ? p.bad : p.good } };
+      }),
     }],
   };
 }

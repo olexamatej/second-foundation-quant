@@ -29,3 +29,12 @@ Open hypotheses = `HYPOTHESIS` slugs with no decision entry yet: `grep -E '^### 
 ### [20:45] PROMOTE struct-all-v2 @20 MW (`bot/_v2_backtest.py` vs v0)
 - **Got:** gate @20 MW: v2 bez feeds 30 d 27,1k / 90 d 449k / Sharpe 6,7 vs v0 21,9k / 113k / 3,6; v2 s feeds 54,0k / 559k / 8,4. Live od 20:33 CET: +95,6k za 9 sim. dní (2 ztrátové), rank 2/21. Detail: research/strategies.md.
 - **Why / next:** gate z 20:25 splněn (beats v0 i na 90 d). Další: feeds patch run.py (c90498d0), gate 60/180 MW se žebříčkem a v3 kalendářem (fanout:1), REALISED_K ze živého testu, rollback pravidlo (research/live_monitor.md).
+
+### [20:39] HYPOTHESIS live-provider-bias-regimes · metju
+- **Expected:** Better forecast calibration in weak/strong generation regimes by estimating provider errors from fully released D−2 and earlier outcomes. Effect size to measure on live dev.
+
+### [20:39] HYPOTHESIS live-disagreement-sizing · metju
+- **Expected:** Smaller losses in high-disagreement or steep-ramp hours by adjusting size using opening hourly outlook. Effect size to measure on live dev.
+
+### [20:39] HYPOTHESIS live-residual-lag-by-side · metju
+- **Expected:** A release-safe lag of the unexplained spread could improve side calibration across MW limit changes. Test buy and sell hours separately on live dev.

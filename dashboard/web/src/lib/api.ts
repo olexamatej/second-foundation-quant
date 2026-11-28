@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { MarketRange, MarketSource, RunDetail, RunRow } from "./types";
+import type { LiveDayAnalysis, MarketRange, MarketSource, RunDetail, RunRow } from "./types";
 
 type State<T> = { data?: T; error?: string };
 const POLL_MS = 5000;
@@ -95,4 +95,8 @@ export function useMarketDays() {
 export function useMarketRange(source: MarketSource, end: string, days: number) {
   const params = new URLSearchParams({ source, end, days: String(days) });
   return useJson<MarketRange>(`api/market/range?${params}`, source === "live");
+}
+
+export function useDayAnalysis(day?: string) {
+  return useJson<LiveDayAnalysis>(`api/market/analysis${day ? `?day=${encodeURIComponent(day)}` : ""}`, true);
 }

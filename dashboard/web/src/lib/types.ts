@@ -137,3 +137,24 @@ export interface MarketRange {
   days: MarketDay[];
   oracle_summary?: OracleWindowSummary;
 }
+
+export type SpreadComponent = "wind" | "solar" | "load" | "thermal" | "residual";
+
+export interface AnalysisHour extends Omit<MarketHour, "team_result" | "oracle_result"> {
+  realised_available: boolean;
+  pnl_eur: number | null;
+  net_energy_mwh: number | null;
+  pnl_from_spread_eur: number | null;
+  spread_components_eur_mwh: Record<SpreadComponent, number> | null;
+}
+
+export interface LiveDayAnalysis {
+  day: string;
+  round_id: string;
+  strategy: string | null;
+  complete: boolean;
+  first_seen_utc: string;
+  gate_utc: string | null;
+  order_constraints: { max_buy_mw_per_product: number; max_sell_mw_per_product: number } | null;
+  rows: AnalysisHour[];
+}

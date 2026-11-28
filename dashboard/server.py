@@ -14,7 +14,7 @@ import json
 import mimetypes
 import os
 import sys
-from datetime import timedelta
+from datetime import date, timedelta
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -22,9 +22,11 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 REPO = Path(__file__).resolve().parents[1]
 if __package__:
+    from .day_analysis import live_day_analysis
     from .market import delivery_date, indexed_market, market_days, market_range
 else:
     sys.path.insert(0, str(REPO))
+    from day_analysis import live_day_analysis
     from market import delivery_date, indexed_market, market_days, market_range
 
 DIST = Path(__file__).resolve().parent / "web" / "dist"
@@ -150,6 +152,19 @@ class Handler(BaseHTTPRequestHandler):
                     "live_days": live_days,
                     "live_strategies": {day: strategy for day, strategy in live if strategy},
                 })
+            if parts == ["api", "market", "analysis"]:
+                try:
+                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=1)
+                    [value] = params["day"] if params else [None]
+                    day = delivery_date(value) if value is not None else None
+                    if day == date.max:
+                        raise ValueError
+                except (KeyError, ValueError):
+                    return self.send_json({"error": "Expected day=YYYY-MM-DD"}, HTTPStatus.BAD_REQUEST)
+                analysis = live_day_analysis(self.market_db, day)
+                if analysis is None:
+                    return self.send_json({"error": "Pro tento den nejsou dostupná živá data."}, HTTPStatus.NOT_FOUND)
+                return self.send_json(analysis)
             if parts == ["api", "market", "range"]:
                 try:
                     params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)

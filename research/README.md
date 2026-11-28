@@ -4,6 +4,9 @@ Stav k 28. 11. 2026, 20:45 CET. Data: zero-team historie `data/history/bf318d54�
 Podrobnosti: [discovery.md](discovery.md) (jak trh funguje, signály), [impact.md](impact.md) (náš vliv na cenu, sizing),
 [pitfalls.md](pitfalls.md) (pasti v provozu a v číslech). Rozhodnutí o strategiích: [../FINDINGS.md](../FINDINGS.md).
 
+Inventúra archívu, najnovšieho exportu z VM a použiteľných live features je v
+[dataset analysis](dataset_analysis.md).
+
 Úrovně jistoty: **jisté** = reprodukováno přesně (R² ≈ 1 nebo 100 % shoda); **odhad** = walk-forward s t-statistikou;
 **hypotéza** = odvozené, z historie neověřitelné.
 
