@@ -1,8 +1,9 @@
-"""Unified CLI: `sf-harness {discover,eval,ablate,waterfall,diagnose,stress,leaderboard,perturb,freeze,ledger,selfcheck}`."""
+"""Unified CLI: `sf-harness {discover,eval,ablate,waterfall,diagnose,stress,leaderboard,perturb,freeze,ledger,selfcheck,live}`."""
 
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import sys
 import traceback
@@ -129,6 +130,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_frz.add_argument("--runs-dir", type=Path, default=None)
     p_frz.add_argument("--final-dir", type=Path, default=None)
     p_frz.add_argument("--unlock-holdout", action="store_true", help="Refit the submission on holdout rows too")
+
+    # live
+    p_live = sub.add_parser("live", help="Bid every market day; fallback when the strategy fails or runs late")
+    p_live.add_argument("--problem", required=True, choices=list_problems())
+    p_live.add_argument("--strategy", required=True, help="Built-in or `module.path:ClassName`")
+    p_live.add_argument("--params", default=None, help="JSON dict of strategy params")
+    p_live.add_argument("--fallback", default="naive", help="Strategy used when the main one fails (default naive)")
+    p_live.add_argument("--exchange", default="replay", help="`replay` (dry run on dev days) or `module.path:ClassName`")
+    p_live.add_argument("--deadline", type=int, default=40, help="Seconds the strategy gets per day before fallback")
+    p_live.add_argument("--days", type=int, default=None, help="Replay only: number of days")
 
     # ledger
     p_led = sub.add_parser("ledger", help="Show recent run ledger (including crashes & timeouts)")
@@ -336,6 +347,21 @@ def main(argv: list[str] | None = None) -> int:
             elif final["submission"]:
                 print(f"Submission: predicts the run's own {final['zone']} split, NOT the organisers' test file "
                       "(the adapter has no load_submission_split)")
+            return 0
+
+        if args.command == "live":
+            from sf_harness.live import ReplayExchange, run_live
+
+            prob = get_problem(args.problem)
+            if args.exchange == "replay":
+                exchange = ReplayExchange(prob, days=args.days)
+            else:
+                mod_path, cls_name = args.exchange.split(":", 1)
+                exchange = getattr(importlib.import_module(mod_path), cls_name)(prob)
+            run_live(exchange, get_strategy(args.strategy), _parse_params(args.params),
+                     get_strategy(args.fallback), deadline_s=args.deadline)
+            if isinstance(exchange, ReplayExchange):
+                print(f"replay cum_pnl={exchange.cum_pnl:.2f}")
             return 0
 
         if args.command == "ledger":

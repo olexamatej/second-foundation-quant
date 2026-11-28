@@ -5,6 +5,7 @@ __pycache__/
 data/
 runs/artifacts/
 runs/discovery/
+runs/live/
 runs/ledger.jsonl
 final/
 *.png
