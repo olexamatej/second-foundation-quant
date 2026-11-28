@@ -4,7 +4,7 @@ import { tooltipBase } from "./EChart";
 import { num, pct } from "@/lib/format";
 import type { MarketBot } from "@/lib/market-bots";
 import type { RegimeStat } from "@/lib/metrics";
-import type { AnalysisHour, MarketDay } from "@/lib/types";
+import type { AnalysisHour, MarketDay, TeamsCumulativeSeries, TeamsDailyRow, TeamsDayHourRow } from "@/lib/types";
 
 const FONT = "IBM Plex Sans Variable, sans-serif";
 
@@ -334,6 +334,196 @@ export function regimeOption(p: Palette, stats: RegimeStat[], valueLabel: string
         })),
         label: { show: true, color: p.fg, fontSize: 11, fontFamily: FONT, formatter: (it: { value: number }) => num(it.value, 2, true) },
         markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: p.axis, type: "solid", opacity: 0.6 }, data: [{ xAxis: 0 }] },
+      },
+    ],
+  };
+}
+
+/** Cumulative PnL curve: Us vs top rivals in the selected window (+ optional full-sell benchmark). */
+export function teamsCumulativeOption(
+  p: Palette,
+  seriesData: TeamsCumulativeSeries,
+  showBenchmarks: boolean,
+): ChartOption {
+  const rivalColors = [p.good, "#f59e0b", "#a855f7", "#06b6d4"];
+  const series: object[] = [
+    {
+      name: `${seriesData.us.team_name} (my)`,
+      type: "line",
+      data: seriesData.us.cumulative,
+      showSymbol: seriesData.days.length <= 14,
+      symbolSize: 5,
+      lineStyle: { width: 3, color: p.accent },
+      itemStyle: { color: p.accent },
+      z: 5,
+    },
+    ...seriesData.rivals.map((rival, index) => ({
+      name: `#${rival.window_rank} ${rival.team_name}`,
+      type: "line",
+      data: rival.cumulative,
+      showSymbol: seriesData.days.length <= 14,
+      symbolSize: 4,
+      lineStyle: { width: 1.8, color: rivalColors[index % rivalColors.length] },
+      itemStyle: { color: rivalColors[index % rivalColors.length] },
+    })),
+  ];
+  if (showBenchmarks && seriesData.full_sell_cumulative) {
+    series.push({
+      name: "Plný prodej (benchmark)",
+      type: "line",
+      data: seriesData.full_sell_cumulative,
+      showSymbol: false,
+      lineStyle: { width: 1.3, type: "dashed", color: p.muted },
+      itemStyle: { color: p.muted },
+    });
+  }
+  return {
+    animation: false,
+    grid: { left: 72, right: 20, top: 38, bottom: 32 },
+    legend: {
+      type: "scroll",
+      top: 4,
+      left: 0,
+      right: 0,
+      textStyle: { color: p.muted, fontSize: 11, fontFamily: FONT },
+      pageTextStyle: { color: p.muted },
+      pageIconColor: p.muted,
+    },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      data: seriesData.days,
+      axisLabel: {
+        ...axisCommon(p).axisLabel,
+        hideOverlap: true,
+        formatter: (value: string) => value.slice(5),
+      },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      splitNumber: 4,
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      valueFormatter: (value: number | null) => `${num(value, 0, true)} EUR`,
+    },
+    series,
+  };
+}
+
+/** Daily bar comparison: Our PnL vs Best team PnL on each day of the window. */
+export function teamsDailyCompareOption(p: Palette, daily: TeamsDailyRow[]): ChartOption {
+  const days = daily.map((d) => d.day);
+  return {
+    animation: false,
+    grid: { left: 72, right: 20, top: 34, bottom: 30 },
+    legend: {
+      top: 2,
+      left: 0,
+      textStyle: { color: p.muted, fontSize: 11, fontFamily: FONT },
+    },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      data: days,
+      axisLabel: {
+        ...axisCommon(p).axisLabel,
+        hideOverlap: true,
+        formatter: (value: string) => value.slice(5),
+      },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      splitNumber: 4,
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number; seriesName: string; value: number }[]) => {
+        const i = items[0]?.dataIndex ?? 0;
+        const row = daily[i];
+        if (!row) return "";
+        return (
+          `<div style="font-weight:600;margin-bottom:4px">${row.day} · pořadí #${row.our_day_rank}</div>` +
+          `<div>My: <b>${num(row.our_pnl_eur, 0, true)} EUR</b></div>` +
+          `<div>Vítěz dne (${row.best_team_name}): <b>${num(row.best_pnl_eur, 0, true)} EUR</b></div>` +
+          `<div>Ztráta na 1. místo: <b>${num(row.best_gap_eur, 0, true)} EUR</b></div>` +
+          `<div style="color:${p.muted};margin-top:3px">${row.best_style} · porazilo nás ${row.beating_us_count} týmů</div>`
+        );
+      },
+    },
+    series: [
+      {
+        name: "Naše PnL",
+        type: "bar",
+        barMaxWidth: 16,
+        itemStyle: { color: p.accent },
+        data: daily.map((d) => ({
+          value: Math.round(d.our_pnl_eur),
+          itemStyle: { color: d.our_pnl_eur < 0 ? p.bad : p.accent },
+        })),
+      },
+      {
+        name: "Nejlepší tým dne",
+        type: "bar",
+        barMaxWidth: 16,
+        itemStyle: { color: alpha(p.good, 0.72) },
+        data: daily.map((d) => Math.round(d.best_pnl_eur)),
+      },
+    ],
+  };
+}
+
+/** Per-day hourly comparison: Our PnL vs Winner proxy PnL across 24 UTC hours. */
+export function teamsDayHourlyOption(p: Palette, hours: TeamsDayHourRow[], proxyLabel: string): ChartOption {
+  const byHour = new Map(hours.map((row) => [row.delivery_utc.slice(11, 16), row]));
+  return {
+    animation: false,
+    grid: { left: 72, right: 16, top: 34, bottom: 26 },
+    legend: {
+      top: 2,
+      left: 0,
+      textStyle: { color: p.muted, fontSize: 11, fontFamily: FONT },
+    },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      data: utcHours,
+      axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      splitNumber: 4,
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      valueFormatter: (value: number | null) => `${num(value, 0, true)} EUR`,
+    },
+    series: [
+      {
+        name: "Naše PnL",
+        type: "bar",
+        barMaxWidth: 14,
+        itemStyle: { color: p.accent },
+        data: utcHours.map((h) => {
+          const v = byHour.get(h)?.our_pnl_eur;
+          return v == null ? null : { value: Math.round(v), itemStyle: { color: v < 0 ? p.bad : p.accent } };
+        }),
+      },
+      {
+        name: proxyLabel,
+        type: "bar",
+        barMaxWidth: 14,
+        itemStyle: { color: alpha(p.good, 0.58) },
+        data: utcHours.map((h) => {
+          const v = byHour.get(h)?.winner_proxy_pnl_eur;
+          return v == null ? null : Math.round(v);
+        }),
       },
     ],
   };

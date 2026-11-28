@@ -172,6 +172,210 @@ export interface LiveDayAnalysis {
   rows: AnalysisHour[];
 }
 
+export type TeamsSpan = "1" | "7" | "14" | "30" | "all";
+export type TeamsRegime = "one_sided_sell" | "one_sided_buy" | "mixed" | "unknown";
+export type TeamsTone = "bad" | "warn" | "good" | "info";
+
+export interface TeamsInsight {
+  title: string;
+  detail: string;
+  tone: TeamsTone;
+  impact_eur?: number;
+}
+
+export interface TeamsStandingRow {
+  team_id: string;
+  team_name: string;
+  is_us: boolean;
+  overall_rank: number;
+  overall_pnl_eur: number;
+  window_rank: number;
+  window_pnl_eur: number;
+  gap_vs_us_eur: number;
+  active_days: number;
+  positive_days: number;
+  beat_us_days: number;
+  exact_match_us_days: number;
+  corr_with_us: number | null;
+  corr_with_full_buy: number | null;
+  full_buy_days: number;
+  full_sell_days: number;
+  near_oracle_days: number;
+  oracle_capture_pct: number | null;
+  pnl_on_trend_days_eur: number;
+  pnl_on_mixed_days_eur: number;
+  style_tag: string;
+}
+
+export interface TeamsDailyRow {
+  day: string;
+  round_number: number | null;
+  settled_hours: number;
+  cap_mw: number;
+  strategy: string | null;
+  our_pnl_eur: number;
+  our_net_mwh: number | null;
+  our_gross_mwh: number | null;
+  our_fill_pct: number | null;
+  our_day_rank: number;
+  best_team_id: string;
+  best_team_name: string;
+  best_pnl_eur: number;
+  best_gap_eur: number;
+  best_cluster_size: number;
+  best_style: string;
+  best_match: string | null;
+  beating_us_count: number;
+  beating_us_avg_pnl_eur: number | null;
+  median_pnl_eur: number;
+  full_buy_eur: number | null;
+  full_sell_eur: number | null;
+  hourly_bias_eur: number | null;
+  oracle_eur: number | null;
+  regime: TeamsRegime;
+  dominant_driver: SpreadComponent | null;
+  diff_summary: string;
+}
+
+export interface TeamsCumulativeSeries {
+  days: string[];
+  us: { team_id: string; team_name: string; daily: number[]; cumulative: number[] };
+  rivals: { team_id: string; team_name: string; window_rank: number; daily: number[]; cumulative: number[] }[];
+  full_sell_cumulative: number[] | null;
+  full_buy_cumulative: number[] | null;
+}
+
+export interface TeamsOverview {
+  fetched_at_utc: string;
+  source_url: string;
+  stale: boolean;
+  warning: string | null;
+  has_live_index: boolean;
+  our_team: {
+    team_id: string;
+    team_name: string;
+    overall_rank: number;
+    overall_pnl_eur: number;
+    detected_by: string;
+  };
+  available_days: string[];
+  window: {
+    start: string;
+    end: string;
+    days_count: number;
+    span: TeamsSpan;
+    span_label: string;
+  };
+  summary: {
+    our_pnl_eur: number;
+    our_window_rank: number;
+    total_teams: number;
+    best_team_name: string;
+    best_team_pnl_eur: number;
+    best_gap_eur: number;
+    leader_overall_name: string;
+    leader_overall_pnl_eur: number;
+    median_team_pnl_eur: number;
+    beating_us_teams_count: number;
+    days_we_won: number;
+    days_beaten_by_any: number;
+    days_positive_us: number;
+    benchmarks: {
+      full_buy_eur: number;
+      full_sell_eur: number;
+      hourly_bias_eur: number;
+      oracle_eur: number;
+    } | null;
+    insights: TeamsInsight[];
+  };
+  teams: TeamsStandingRow[];
+  daily: TeamsDailyRow[];
+  cumulative_series: TeamsCumulativeSeries;
+}
+
+export interface TeamsDayTeamRow {
+  team_id: string;
+  team_name: string;
+  is_us: boolean;
+  day_rank: number;
+  overall_rank: number;
+  pnl_eur: number;
+  gap_vs_us_eur: number;
+  oracle_capture_pct: number | null;
+  inferred_style: string;
+  matches_benchmark: string | null;
+  cluster_size: number;
+  implied_avg_mw: number | null;
+}
+
+export interface TeamsDayHourRow {
+  delivery_utc: string;
+  hour_utc: number;
+  day_ahead_price_eur_mwh: number | null;
+  realised_price_eur_mwh: number | null;
+  spread_eur_mwh: number | null;
+  our_net_mwh: number | null;
+  our_pnl_eur: number | null;
+  full_buy_pnl_eur: number | null;
+  full_sell_pnl_eur: number | null;
+  oracle_pnl_eur: number | null;
+  winner_proxy_pnl_eur: number | null;
+  missed_vs_oracle_eur: number | null;
+  missed_vs_winner_proxy_eur: number | null;
+  status: "hit_full" | "hit_partial" | "flat" | "wrong_side" | "pending";
+  dominant_driver: SpreadComponent | null;
+  spread_components_eur_mwh: Record<SpreadComponent, number> | null;
+}
+
+export interface TeamsDayDetail {
+  fetched_at_utc: string;
+  stale: boolean;
+  warning: string | null;
+  day: string;
+  round_number: number | null;
+  available_days: string[];
+  strategy: string | null;
+  complete: boolean;
+  settled_hours: number;
+  cap_mw: number;
+  regime: TeamsRegime;
+  regime_label: string;
+  winner_proxy: "full_sell" | "full_buy" | "oracle";
+  winner_proxy_label: string;
+  our_team: {
+    team_id: string;
+    team_name: string;
+    detected_by: string;
+    pnl_eur: number;
+    day_rank: number;
+    overall_rank: number;
+    net_mwh: number | null;
+    gross_mwh: number | null;
+    buy_hours: number;
+    sell_hours: number;
+    flat_hours: number;
+    max_possible_mwh: number | null;
+    fill_pct: number | null;
+  };
+  benchmarks: {
+    full_buy_eur: number | null;
+    full_sell_eur: number | null;
+    hourly_bias_eur: number | null;
+    oracle_eur: number | null;
+    mean_spread_eur_mwh: number | null;
+    positive_spread_hours: number;
+    negative_spread_hours: number;
+    best_team_name: string;
+    best_team_pnl_eur: number;
+    beating_us_count: number;
+    beating_us_avg_pnl_eur: number | null;
+  };
+  diagnosis: TeamsInsight[];
+  clusters: { pnl_eur: number; count: number; teams: string[]; style: string }[];
+  teams: TeamsDayTeamRow[];
+  hours: TeamsDayHourRow[];
+}
+
 // ---- Oracle Per-Parts Diagnostics (`/api/oracle/parts`)
 
 export interface OracleLackItem {

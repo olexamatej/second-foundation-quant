@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
-import type { EvalBotMeta, LiveDayAnalysis, MarketRange, MarketSource, OraclePartsResponse, RunDetail, RunRow } from "./types";
+import type {
+  EvalBotMeta,
+  LiveDayAnalysis,
+  MarketRange,
+  MarketSource,
+  OraclePartsResponse,
+  RunDetail,
+  RunRow,
+  TeamsDayDetail,
+  TeamsOverview,
+  TeamsSpan,
+} from "./types";
 
 type State<T> = { data?: T; error?: string };
 const POLL_MS = 5000;
@@ -105,6 +116,16 @@ export function useMarketRange(source: MarketSource, end: string, days: number) 
 
 export function useDayAnalysis(day?: string) {
   return useJson<LiveDayAnalysis>(`api/market/analysis${day ? `?day=${encodeURIComponent(day)}` : ""}`, true);
+}
+
+export function useTeamsOverview(days: TeamsSpan, end?: string) {
+  const params = new URLSearchParams({ days });
+  if (end) params.set("end", end);
+  return useJson<TeamsOverview>(`api/teams/overview?${params}`, true);
+}
+
+export function useTeamsDay(day?: string) {
+  return useJson<TeamsDayDetail>(`api/teams/day${day ? `?day=${encodeURIComponent(day)}` : ""}`, true);
 }
 
 export function useOracleParts() {

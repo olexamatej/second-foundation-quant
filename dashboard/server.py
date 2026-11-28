@@ -27,12 +27,14 @@ if __package__:
     from .market import delivery_date, find_history, indexed_market, market_days, market_range
     from .oracle_parts import oracle_parts_payload
     from .replay import ReplayJobs
+    from .teams_analysis import teams_day_detail, teams_overview
 else:
     sys.path.insert(0, str(REPO))
     from day_analysis import live_day_analysis
     from market import delivery_date, find_history, indexed_market, market_days, market_range
     from oracle_parts import oracle_parts_payload
     from replay import ReplayJobs
+    from teams_analysis import teams_day_detail, teams_overview
 
 DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
@@ -227,6 +229,15 @@ class Handler(BaseHTTPRequestHandler):
         parts = [unquote(p) for p in url.path.split("/") if p]
         try:
             if parts[:1] != ["api"]:
+                if parts[:1] == ["teams"]:
+                    day_suffix = f"/{parts[1]}" if len(parts) >= 2 else ""
+                    prefix = "../" * (len(parts) - (0 if url.path.endswith("/") else 1))
+                    location = f"{prefix or './'}#/teams{day_suffix}"
+                    self.send_response(HTTPStatus.FOUND)
+                    self.send_header("Location", location)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return None
                 return self.send_static(url.path)
             if parts == ["api", "runs"]:
                 return self.send_json({"runs": list_runs(self.runs_dir)})
@@ -240,6 +251,36 @@ class Handler(BaseHTTPRequestHandler):
                 if status is None:
                     return self.send_json({"error": "Výpočet nebyl nalezen."}, HTTPStatus.NOT_FOUND)
                 return self.send_json(status)
+            if parts == ["api", "teams", "overview"]:
+                try:
+                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
+                    span = (params.get("days") or ["7"])[0]
+                    if span not in ("1", "7", "14", "30", "all"):
+                        raise ValueError("days must be 1, 7, 14, 30, or all")
+                    end_raw = (params.get("end") or [""])[0].strip()
+                    end_day = str(delivery_date(end_raw)) if end_raw else None
+                except ValueError:
+                    return self.send_json(
+                        {"error": "Expected days=1|7|14|30|all and optional end=YYYY-MM-DD"},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                try:
+                    return self.send_json(teams_overview(self.market_db, span=span, end_day=end_day))
+                except RuntimeError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_GATEWAY)
+            if parts == ["api", "teams", "day"]:
+                try:
+                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=1)
+                    day_raw = (params.get("day") or [""])[0].strip()
+                    day_str = str(delivery_date(day_raw)) if day_raw else None
+                except ValueError:
+                    return self.send_json({"error": "Expected optional day=YYYY-MM-DD"}, HTTPStatus.BAD_REQUEST)
+                try:
+                    return self.send_json(teams_day_detail(self.market_db, day=day_str))
+                except KeyError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
+                except RuntimeError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_GATEWAY)
             if parts == ["api", "oracle", "parts"]:
                 return self.send_json(oracle_parts_payload(self.runs_dir, self.market_db))
             if parts == ["api", "market", "days"]:
