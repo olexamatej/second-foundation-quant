@@ -28,7 +28,7 @@ One line per term. AGENTS.md, the skills and the CLI output use each word in exa
 
 ## Lines of work
 Lines are hats, not people. Anyone, person or agent, takes one and can hand it on.
-- **Eval**: adapter, scorer parity, the one machine that runs select and holdout, submissions, the blend.
+- **Eval**: adapter, scorer parity, select and holdout, submissions, the blend.
 - **Data**: `sf-discover`, then hypotheses and `sf-debug` probes for both research lines.
 - **Exploit**: flags on the current best strategy.
 - **Explore**: a different model family as a clean core, gated against Exploit's clean core.
