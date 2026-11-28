@@ -73,7 +73,7 @@ def catalog() -> dict:
             },
             "market_range": {
                 "path": "api/market/range",
-                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..30"},
+                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..1500"},
                 "description": "Hourly market prices, volume, spread, team results, impact-aware Oracle and pre-evaluated bots.",
             },
             "market_day": {

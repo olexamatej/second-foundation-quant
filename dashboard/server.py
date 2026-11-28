@@ -10,6 +10,7 @@ Zone rule, enforced here so the data never reaches the browser:
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import math
 import mimetypes
@@ -50,6 +51,9 @@ DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
 # Per-period fields that must not leave the server for non-dev runs.
 PERIOD_FIELDS = ("period_ids", "period_scores")
+MAX_MARKET_RANGE_DAYS = 1500
+# Whole-history market ranges run to megabytes; compress anything bigger than a small payload.
+GZIP_MIN_BYTES = 64 * 1024
 
 
 def json_finite(value):
@@ -190,9 +194,15 @@ class Handler(BaseHTTPRequestHandler):
             body = json.dumps(payload, separators=(",", ":"), allow_nan=False).encode()
         except ValueError:
             body = json.dumps(json_finite(payload), separators=(",", ":"), allow_nan=False).encode()
+        compress = len(body) >= GZIP_MIN_BYTES and "gzip" in self.headers.get("Accept-Encoding", "")
+        if compress:
+            body = gzip.compress(body, compresslevel=5)
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-cache")
+        self.send_header("Vary", "Accept-Encoding")
+        if compress:
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -403,17 +413,18 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
                     [source], [end], [days] = (params[key] for key in ("source", "end", "days"))
-                    if source not in ("live", "archive") or not days.isascii() or not days.isdecimal() or len(days) > 2:
+                    if source not in ("live", "archive") or not days.isascii() or not days.isdecimal() or len(days) > 4:
                         raise ValueError
                     count = int(days)
-                    if not 1 <= count <= 30:
+                    # Large enough for the whole archive, so the page can show every day at once.
+                    if not 1 <= count <= MAX_MARKET_RANGE_DAYS:
                         raise ValueError
                     end_date = delivery_date(end)
                     start = end_date - timedelta(days=count - 1)
                     stop = end_date + timedelta(days=1)
                 except (KeyError, ValueError, OverflowError):
                     return self.send_json(
-                        {"error": "Expected source=live|archive, end=YYYY-MM-DD and days=1..30"},
+                        {"error": f"Expected source=live|archive, end=YYYY-MM-DD and days=1..{MAX_MARKET_RANGE_DAYS}"},
                         HTTPStatus.BAD_REQUEST,
                     )
                 payload = market_range(self.market_db, self.history_dirs, source, start, stop)

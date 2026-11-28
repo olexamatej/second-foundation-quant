@@ -15,7 +15,17 @@ import { LiveReplays } from "./LiveReplays";
 import { BotPeriodSummary, MarketBots, OracleBreakdownPanel, pnlClass } from "./MarketBots";
 
 const sourceLabels = { live: "Živá data", archive: "Archiv bez týmů" };
-const spans = [{ days: 1, label: "1 den" }, { days: 7, label: "7 dní" }, { days: 14, label: "14 dní" }, { days: 30, label: "30 dní" }];
+const spans = [
+  { days: 1, label: "1 den" },
+  { days: 7, label: "7 dní" },
+  { days: 14, label: "14 dní" },
+  { days: 30, label: "30 dní" },
+  { days: "all", label: "Celá historie" },
+] as const;
+type Span = (typeof spans)[number]["days"];
+// Replays are capped server-side, so longer windows only show stored results.
+const MAX_REPLAY_DAYS = 30;
+const DAY_MS = 86_400_000;
 
 export function MarketHistory() {
   const { data, error } = useMarketDays();
@@ -101,12 +111,14 @@ function MarketPeriod({
   selectedVersions: string[]; selectedEvalIds: string[]; deploymentEnd?: string; onDeployments: () => void;
   onReplayShow: (bots: MarketBot[]) => void;
 }) {
-  const [span, setSpan] = useState(source === "live" ? 1 : 7);
+  const [span, setSpan] = useState<Span>(source === "live" ? 1 : 7);
   const [selectedEnd, setEnd] = useState("");
   const latest = latestSettled ?? availableDays.at(-1)!;
   const pinnedEnd = availableDays.includes(selectedEnd) ? selectedEnd : "";
   const end = pinnedEnd || latest;
   const index = availableDays.indexOf(end);
+  // "all" covers every calendar day from the first available one up to the selected end.
+  const days = span === "all" ? (Date.parse(end) - Date.parse(availableDays[0])) / DAY_MS + 1 : span;
   const followLive = () => {
     setEnd("");
     setSpan(1);
@@ -149,7 +161,7 @@ function MarketPeriod({
         </div>
       </div>
       {botControls}
-      <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots}
+      <MarketWindow key={`${days}/${end}`} source={source} end={end} span={days} bots={bots}
         onReplayShow={onReplayShow} onFollowLive={followLive} latest={latest}
         showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} selectedEvalIds={selectedEvalIds} />
     </>
@@ -213,7 +225,7 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
   return (
     <>
       {error && <Message tone="bad">{error}</Message>}
-      {source === "live" && <LiveReplays end={end} span={span} onShow={onReplayShow} />}
+      {source === "live" && span <= MAX_REPLAY_DAYS && <LiveReplays end={end} span={span} onShow={onReplayShow} />}
       <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
         <MarketMetric label="Období UTC" value={`${first} – ${end}`} />
         <MarketMetric label="Hodiny s oběma cenami" value={`${spread.length} / ${span * 24}`} />
