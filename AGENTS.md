@@ -25,3 +25,8 @@ Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
 - **Stall trigger.** If 2–3 oracle-backed hypotheses in a row on Exploit come back `NOISE`, stop patching and move that hat to Explore.
 - **Blend** (Eval). Once Explore has a dev best, before Robustness, gate a 50/50 blend against each; if it beats both at t ≥ req, it is the new best. Correlation doesn't predict it (at 0.945, a blend still won at t=2.29).
 - ~80% of Experiment time goes to structural changes, not flags.
+
+## Team (one machine per person)
+- Each person runs agents only on their own machine.
+- Sync through git. After every decision, and at least every ~30 minutes, commit your strategy file, `runs/summary/` and FINDINGS, then run `git pull --rebase && git push`. `data/` is not in git, so everyone uses the same files from the shared drive.
+- The adapter is locked once Setup ends. Only Eval changes it and tells the others, who pull. Everyone then re-runs the baselines they gate against, because a change to the data, split or scorer makes old runs incomparable.
