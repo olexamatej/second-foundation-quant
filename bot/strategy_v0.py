@@ -15,6 +15,7 @@ import pandas as pd
 LOOKBACK_DAYS = 60
 T_MIN = 3.0  # |t| needed to trade an hour (≈ Bonferroni over 24 hours; 2.0 trades noise)
 VOLUME_SHARE = 1.0  # share of the per-product side limit
+MAX_MW = 20.0  # price-taker size cap: v0 is only a fallback, never take 60/180 MW at cap/floor price
 
 
 def hourly_signal(spreads: pd.DataFrame, tz: str, lookback_days: int = LOOKBACK_DAYS) -> pd.DataFrame:
@@ -43,7 +44,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         cap = lim.get(f"max_{side}_mw_per_product") or 0.0
         # Price taker: buy at the cap, sell at the floor, so the order always clears at the DA price.
         price = lim["price_cap_eur_mwh"] if side == "buy" else lim["price_floor_eur_mwh"]
-        vol = round(VOLUME_SHARE * float(cap), 3)
+        vol = round(min(VOLUME_SHARE * float(cap), MAX_MW), 3)
         if vol > 0:
             orders.append({"delivery_utc": product, "side": side, "price_eur_mwh": price, "volume_mw": vol})
     return orders

@@ -107,6 +107,21 @@ def fetch_feeds(client: GameClient, day: date | str) -> tuple[list, list]:
     return list(fc), list(nt)
 
 
+def warm_model() -> None:
+    """Fit v2 before the first round. A cold fit takes 5-13 s under load, and the round's SIGALRM can abort it in a
+    20 s round; lru_cache then stays empty and every following round aborts again (empty books)."""
+    t = time.monotonic()
+    try:
+        from bot import _v2_core as core, strategy_v2
+
+        t_end = int(core.training_arrays()["t"].max()) + 1  # live days: cutoff = min(gate, t_end) = t_end
+        for extras in (True, False):  # with feeds and without (feeds failure)
+            core.fitted(t_end, extras, strategy_v2.LAM)
+        print(f"model warm in {time.monotonic() - t:.1f}s")
+    except Exception as exc:  # the round loop still works cold
+        print(f"warm-up failed, first round fits cold: {type(exc).__name__}: {exc}")
+
+
 def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spreads: pd.DataFrame,
          dry: bool) -> tuple[pd.DataFrame, dict[str, Any]]:
     global strategy
@@ -182,6 +197,7 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="Compute books, never submit")
     args = ap.parse_args()
     spreads = load_history(args.history)
+    warm_model()
     LOG.parent.mkdir(parents=True, exist_ok=True)
     last = None
     with GameClient(URL, os.environ["SF_HACKATHON_API_KEY"], timeout=2.0, max_retries=1,
