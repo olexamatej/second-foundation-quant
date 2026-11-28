@@ -1,0 +1,13 @@
+hist train rows 17532 live rows finite 6624 live max 2025-10-03 23:00:00+00:00
+base(no extras) vs logged live Ŝ_v2r: corr 0.833, n 4680
+days 276 2025-01-01 2025-10-03  base total k€ 2610
+w1  all          n 276  Δ     +257 k€  t +1.23  ex-top5      -27
+w1  Jan-Jun      n 181  Δ      -20 k€  t -0.18  ex-top5     -147
+w1  Jul-Sep+     n  95  Δ     +277 k€  t +1.57  ex-top5       +4
+w1  60MW 07-31+  n  65  Δ     +252 k€  t +1.52  ex-top5      -21
+  months: 01:+25 02:-31 03:-23 04:+11 05:-45 06:+44 07:+22 08:+159 09:+73 10:+23
+w3  all          n 276  Δ     +133 k€  t +0.41  ex-top5     -256
+w3  Jan-Jun      n 181  Δ      -80 k€  t -0.39  ex-top5     -299
+w3  Jul-Sep+     n  95  Δ     +213 k€  t +0.84  ex-top5     -144
+w3  60MW 07-31+  n  65  Δ     +144 k€  t +0.68  ex-top5     -165
+  months: 01:+36 02:-64 03:-43 04:-31 05:-48 06:+70 07:+71 08:+112 09:-0 10:+30
