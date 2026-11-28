@@ -1,0 +1,90 @@
+"""Strategy v2rd: v2r (bot/strategy_v2r.py) with the D̂ bias removed from the limit prices.
+
+Live, v2's DA ridge (D̂) runs ~+25 EUR/MWh high, so sell limits sit above DA and most sells do not fill. v2rd
+prices v2r's ladder off D̂ + bias, bias = mean(DA − D̂) over hours t with gate − 7 d ≤ t and t + 1 h ≤ gate
+(the products ended by the gate: those are the only hours whose DA is in `spreads`, so nothing after the gate
+is read even if the caller passes more). Ŝ, side and size are v2r's, unchanged.
+
+D̂ of a past hour is the value this module computed when it decided that hour's day (same model, same cutoff,
+same inputs as the live book), kept in `_DHAT`. bot/run.py reloads only bot.strategy, so the cache lives as
+long as the process; after a restart the bias rebuilds from the next round's released hours.
+
+Requires a `da` column in `spreads` (runs/rehearsal/fix_da_run.diff). Fallbacks:
+  * no `da` column, or fewer than MIN_HOURS cached hours with DA → exactly strategy_v2r.decide;
+  * any exception → strategy_v2.decide.
+Research: research/lag1 (variant v2r_dadj); verification: research/lag1/bt_v2rd.py, live_replay_v2rd.py.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from bot import strategy_v2 as v2
+from bot import strategy_v2r as v2r
+
+WINDOW = pd.Timedelta(days=7)
+MIN_HOURS = 12
+MAX_ABS_BIAS = 100.0  # EUR/MWh; a larger estimate means bad inputs, so trade v2r instead
+_DHAT: dict[pd.Timestamp, float] = {}  # delivery_utc -> D̂ used for that hour's book
+
+
+def warm() -> None:
+    v2r.warm()
+
+
+def remember(pred: pd.DataFrame) -> None:
+    """Cache the day's D̂ and drop entries older than the bias window needs."""
+    t = pd.to_datetime(pred["delivery_utc"], utc=True)
+    _DHAT.update(zip(t, pred["d_hat"].astype(float)))
+    old = t.min() - WINDOW - pd.Timedelta(days=2)
+    for k in [k for k in _DHAT if k < old]:
+        del _DHAT[k]
+
+
+def bias(spreads: pd.DataFrame, gate: pd.Timestamp, dhat: dict) -> tuple[float, int]:
+    """(mean DA − D̂, n hours) over cached hours in [gate − WINDOW, gate) whose product ended by the gate."""
+    if "da" not in spreads.columns or not dhat:
+        return float("nan"), 0
+    s = spreads[["delivery_utc", "da"]].dropna()
+    t = pd.to_datetime(s["delivery_utc"], utc=True)
+    keep = (t >= gate - WINDOW) & (t + pd.Timedelta(hours=1) <= gate)
+    s = s[keep.to_numpy()].assign(t=t[keep]).drop_duplicates("t", keep="last")
+    d = s["t"].map(dhat)
+    ok = d.notna().to_numpy()
+    if ok.sum() == 0:
+        return float("nan"), 0
+    return float(np.mean(s["da"].to_numpy(float)[ok] - d.to_numpy(float)[ok])), int(ok.sum())
+
+
+def book(brief: dict[str, Any], pred: pd.DataFrame, shift: float) -> list[dict[str, Any]]:
+    """strategy_v2r.decide's book with every limit priced off D̂ + shift."""
+    lim = brief["order_constraints"]
+    lo, hi = lim["price_floor_eur_mwh"], lim["price_cap_eur_mwh"]
+    n = int(lim.get("max_orders_per_side_per_product") or 1)
+    orders = []
+    for product, r in zip(brief["products"], pred.itertuples(index=False)):
+        side = "buy" if r.s_hat > 0 else "sell"
+        cap = float(lim.get(f"max_{side}_mw_per_product") or 0.0)
+        for sd, price, vol in v2.ladder(r.s_hat, r.d_hat + shift, cap, n, lo, hi):
+            orders.append({"delivery_utc": product, "side": sd, "price_eur_mwh": price, "volume_mw": vol})
+    return orders
+
+
+def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
+    try:
+        pred = v2r.predict(brief, spreads)
+        if pred is None:
+            p2 = v2.predict(brief, spreads)  # v2r falls back to v2; same D̂, keep it for later days
+            if p2 is not None:
+                remember(p2)
+            return v2r.decide(brief, spreads)
+        b, n = bias(spreads, v2._gate(brief), _DHAT)
+        remember(pred)
+        if n < MIN_HOURS or not np.isfinite(b) or abs(b) > MAX_ABS_BIAS:
+            return v2r.decide(brief, spreads)
+        return book(brief, pred, b)
+    except Exception:
+        return v2.decide(brief, spreads)
