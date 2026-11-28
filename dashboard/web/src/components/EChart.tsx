@@ -24,6 +24,7 @@ export function palette() {
     accent: v("--accent-line"),
     good: v("--good"),
     bad: v("--bad"),
+    warn: v("--warn"),
   };
 }
 export type Palette = ReturnType<typeof palette>;

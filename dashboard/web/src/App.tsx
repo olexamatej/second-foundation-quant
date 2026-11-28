@@ -11,6 +11,7 @@ import { OraclePartsPage } from "@/pages/OracleParts";
 import { Overview } from "@/pages/Overview";
 import { RunDetailPage } from "@/pages/RunDetail";
 import { TeamsPage } from "@/pages/Teams";
+import { WeatherPage } from "@/pages/Weather";
 
 export default function App() {
   const [theme, toggleTheme] = useThemeState();
@@ -32,7 +33,8 @@ export default function App() {
               <NavLink to={href.day()} active={route.page === "day"}>Analýza dne</NavLink>
               <NavLink to={href.teams()} active={route.page === "teams"}>Týmy</NavLink>
               <NavLink to={href.oracle()} active={route.page === "oracle"}>Oracle</NavLink>
-              <NavLink to={href.overview()} active={route.page !== "market" && route.page !== "day" && route.page !== "teams" && route.page !== "oracle"}>Testy strategií</NavLink>
+              <NavLink to={href.weather()} active={route.page === "weather"}>Weather</NavLink>
+              <NavLink to={href.overview()} active={route.page !== "market" && route.page !== "day" && route.page !== "teams" && route.page !== "oracle" && route.page !== "weather"}>Testy strategií</NavLink>
             </nav>
             <Button className="ml-auto" variant="ghost" size="icon" onClick={toggleTheme} aria-label="Přepnout motiv">
               {theme === "dark" ? <Sun /> : <Moon />}
@@ -43,7 +45,8 @@ export default function App() {
           {route.page === "market" ? <MarketHistory /> : route.page === "day" ?
             <DayAnalysisPage key={route.day ?? ""} day={route.day} /> : route.page === "teams" ?
             <TeamsPage day={route.day} /> : route.page === "oracle" ?
-            <OraclePartsPage /> : <RunsPage route={route} />}
+            <OraclePartsPage /> : route.page === "weather" ?
+            <WeatherPage /> : <RunsPage route={route} />}
         </main>
       </div>
     </ThemeContext.Provider>

@@ -4,7 +4,7 @@ import { tooltipBase } from "./EChart";
 import { num, pct } from "@/lib/format";
 import type { MarketBot } from "@/lib/market-bots";
 import type { RegimeStat } from "@/lib/metrics";
-import type { AnalysisHour, MarketDay, TeamsCumulativeSeries, TeamsDailyRow, TeamsDayHourRow } from "@/lib/types";
+import type { AnalysisHour, MarketDay, TeamsCumulativeSeries, TeamsDailyRow, TeamsDayHourRow, WeatherComponent, WeatherDaily, WeatherHour, WeatherPrediction, WeatherTech } from "@/lib/types";
 
 const FONT = "IBM Plex Sans Variable, sans-serif";
 
@@ -524,6 +524,493 @@ export function teamsDayHourlyOption(p: Palette, hours: TeamsDayHourRow[], proxy
           const v = byHour.get(h)?.winner_proxy_pnl_eur;
           return v == null ? null : Math.round(v);
         }),
+      },
+    ],
+  };
+}
+
+function zeroMarkLine(p: Palette) {
+  return {
+    silent: true,
+    symbol: "none",
+    label: { show: false },
+    lineStyle: { color: p.axis, type: "solid", width: 1, opacity: 0.55 },
+    data: [{ yAxis: 0 }],
+  };
+}
+
+const PROVIDER_NAMES = ["F1", "F2", "F3", "F4"] as const;
+
+export function weatherTechOption(p: Palette, hours: WeatherHour[], tech: WeatherTech): ChartOption {
+  const multiDay = new Set(hours.map((h) => h.day)).size > 1;
+  const labels = hours.map((h) => h.delivery_utc.slice(0, 16).replace("T", " "));
+  const providerColor = alpha(p.axis, 0.5);
+
+  const providerSeries = PROVIDER_NAMES.map((name, idx) => ({
+    name,
+    type: "line",
+    showSymbol: false,
+    lineStyle: { width: 1, color: providerColor },
+    itemStyle: { color: providerColor },
+    emphasis: { lineStyle: { width: 1.5, color: p.muted } },
+    z: 1,
+    data: hours.map((h) => h[tech].forecasters[idx]),
+  }));
+
+  return {
+    animation: false,
+    grid: { left: 58, right: 16, top: 18, bottom: multiDay ? 54 : 28 },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      boundaryGap: false,
+      data: labels,
+      splitLine: { show: false },
+      axisLabel: {
+        ...axisCommon(p).axisLabel,
+        hideOverlap: true,
+        formatter: (label: string) => (multiDay ? label.slice(5) : label.slice(11)),
+      },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      scale: tech === "load",
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number }[]) => {
+        const idx = items[0]?.dataIndex;
+        if (idx == null) return "";
+        const h = hours[idx];
+        const cell = h[tech];
+        const row = (label: string, val: string, bold = false) =>
+          `<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:${bold ? p.fg : p.muted}">${label}</span><span style="font-variant-numeric:tabular-nums;${bold ? "font-weight:600" : ""}">${val}</span></div>`;
+        const fRows = PROVIDER_NAMES.map((name, i) => row(name, `${num(cell.forecasters[i], 0)} MW`)).join("");
+        return [
+          `<div style="font-weight:600;margin-bottom:4px">${labels[idx]} UTC</div>`,
+          row("Realised", `${num(cell.realised, 0)} MW`, true),
+          row("DA view", `${num(cell.da_view, 0)} MW`, true),
+          row("Error", `${num(cell.error_mw, 0, true)} MW (${num(cell.implied_eur, 2, true)} EUR/MWh)`),
+          `<div style="margin-top:4px;padding-top:4px;border-top:1px solid ${p.border}">${fRows}</div>`,
+        ].join("");
+      },
+    },
+    dataZoom: [
+      { type: "inside", zoomOnMouseWheel: "ctrl", moveOnMouseWheel: false },
+      ...(multiDay
+        ? [{
+            type: "slider",
+            height: 18,
+            bottom: 8,
+            showDataShadow: false,
+            borderColor: "transparent",
+            backgroundColor: alpha(p.axis, 0.08),
+            fillerColor: alpha(p.accent, 0.14),
+            textStyle: { color: p.muted, fontSize: 10 },
+          }]
+        : []),
+    ],
+    series: [
+      ...providerSeries,
+      {
+        name: "DA view",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 2, color: p.accent },
+        itemStyle: { color: p.accent },
+        z: 3,
+        data: hours.map((h) => h[tech].da_view),
+      },
+      {
+        name: "Realised",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 2.2, color: p.good },
+        itemStyle: { color: p.good },
+        z: 4,
+        data: hours.map((h) => h[tech].realised),
+      },
+    ],
+  };
+}
+
+export function weatherThermalOption(p: Palette, hours: WeatherHour[]): ChartOption {
+  const multiDay = new Set(hours.map((h) => h.day)).size > 1;
+  const labels = hours.map((h) => h.delivery_utc.slice(0, 16).replace("T", " "));
+
+  return {
+    animation: false,
+    grid: { left: 58, right: 16, top: 18, bottom: multiDay ? 54 : 28 },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      boundaryGap: false,
+      data: labels,
+      splitLine: { show: false },
+      axisLabel: {
+        ...axisCommon(p).axisLabel,
+        hideOverlap: true,
+        formatter: (label: string) => (multiDay ? label.slice(5) : label.slice(11)),
+      },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      scale: true,
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number }[]) => {
+        const idx = items[0]?.dataIndex;
+        if (idx == null) return "";
+        const cell = hours[idx].thermal;
+        const row = (label: string, val: string, bold = false) =>
+          `<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:${bold ? p.fg : p.muted}">${label}</span><span style="font-variant-numeric:tabular-nums;${bold ? "font-weight:600" : ""}">${val}</span></div>`;
+        return [
+          `<div style="font-weight:600;margin-bottom:4px">${labels[idx]} UTC</div>`,
+          row("Available", `${num(cell.available, 0)} MW`, true),
+          row("Announced", `${num(cell.announced, 0)} MW`, true),
+          row("Error", `${num(cell.error_mw, 0, true)} MW (${num(cell.implied_eur, 2, true)} EUR/MWh)`),
+        ].join("");
+      },
+    },
+    dataZoom: [
+      { type: "inside", zoomOnMouseWheel: "ctrl", moveOnMouseWheel: false },
+      ...(multiDay
+        ? [{
+            type: "slider",
+            height: 18,
+            bottom: 8,
+            showDataShadow: false,
+            borderColor: "transparent",
+            backgroundColor: alpha(p.axis, 0.08),
+            fillerColor: alpha(p.accent, 0.14),
+            textStyle: { color: p.muted, fontSize: 10 },
+          }]
+        : []),
+    ],
+    series: [
+      {
+        name: "Announced",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 2, color: p.accent },
+        itemStyle: { color: p.accent },
+        z: 3,
+        data: hours.map((h) => h.thermal.announced),
+      },
+      {
+        name: "Available",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 2.2, color: p.good },
+        itemStyle: { color: p.good },
+        z: 4,
+        data: hours.map((h) => h.thermal.available),
+      },
+    ],
+  };
+}
+
+export function weatherDailyErrorOption(p: Palette, daily: WeatherDaily[], comp: WeatherComponent): ChartOption {
+  return {
+    animation: false,
+    grid: { left: 56, right: 14, top: 14, bottom: 26 },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      data: daily.map((d) => d.day.slice(5)),
+      splitLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number }[]) => {
+        const idx = items[0]?.dataIndex;
+        if (idx == null) return "";
+        const d = daily[idx];
+        const mw = d.mean_error_mw[comp];
+        const eur = d.implied_eur[comp];
+        return [
+          `<div style="font-weight:600;margin-bottom:3px">${d.day}</div>`,
+          `<div>Error: <b style="font-variant-numeric:tabular-nums">${num(mw, 0, true)} MW</b></div>`,
+          `<div>Implied spread: <b style="font-variant-numeric:tabular-nums">${num(eur, 2, true)} EUR/MWh</b></div>`,
+          `<div style="color:${p.muted}">Realised hours: ${d.realised_hours} / 24</div>`,
+        ].join("");
+      },
+    },
+    series: [
+      {
+        name: comp,
+        type: "bar",
+        barMaxWidth: 22,
+        markLine: zeroMarkLine(p),
+        data: daily.map((d) => {
+          const val = d.mean_error_mw[comp];
+          return val == null
+            ? null
+            : { value: val, itemStyle: { color: val >= 0 ? p.good : p.bad, borderRadius: val >= 0 ? [3, 3, 0, 0] : [0, 0, 3, 3] } };
+        }),
+      },
+    ],
+  };
+}
+
+export function weatherRollingEurOption(p: Palette, daily: WeatherDaily[]): ChartOption {
+  const days = daily.map((d) => d.day.slice(5));
+  return {
+    animation: false,
+    grid: { left: 56, right: 18, top: 36, bottom: 28 },
+    legend: {
+      top: 2,
+      right: 12,
+      itemWidth: 14,
+      itemHeight: 8,
+      textStyle: { color: p.muted, fontSize: 11, fontFamily: FONT },
+    },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      data: days,
+      splitLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number }[]) => {
+        const idx = items[0]?.dataIndex;
+        if (idx == null) return "";
+        const d = daily[idx];
+        const r = d.rolling_7d_implied_eur;
+        const row = (label: string, val: number | null, bold = false) =>
+          `<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:${bold ? p.fg : p.muted}">${label}</span><span style="font-variant-numeric:tabular-nums;${bold ? "font-weight:600" : ""}">${num(val, 2, true)} EUR/MWh</span></div>`;
+        return [
+          `<div style="font-weight:600;margin-bottom:4px">${d.day}</div>`,
+          row("Daily implied total", d.implied_eur.total, true),
+          ...(d.mean_spread_eur_mwh != null ? [row("Realised spread", d.mean_spread_eur_mwh)] : []),
+          `<div style="margin-top:4px;padding-top:4px;border-top:1px solid ${p.border}">`,
+          row("7d total", r.total, true),
+          row("7d wind", r.wind),
+          row("7d solar", r.solar),
+          row("7d load", r.load),
+          row("7d thermal", r.thermal),
+          `</div>`,
+        ].join("");
+      },
+    },
+    series: [
+      {
+        name: "Daily total",
+        type: "bar",
+        barMaxWidth: 16,
+        z: 1,
+        data: daily.map((d) => {
+          const val = d.implied_eur.total;
+          return val == null
+            ? null
+            : { value: val, itemStyle: { color: alpha(val >= 0 ? p.good : p.bad, 0.24) } };
+        }),
+      },
+      {
+        name: "Total (7d)",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 2.4, color: p.fg },
+        itemStyle: { color: p.fg },
+        markLine: zeroMarkLine(p),
+        z: 5,
+        data: daily.map((d) => d.rolling_7d_implied_eur.total),
+      },
+      {
+        name: "Wind (7d)",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 1.8, color: p.accent },
+        itemStyle: { color: p.accent },
+        z: 4,
+        data: daily.map((d) => d.rolling_7d_implied_eur.wind),
+      },
+      {
+        name: "Solar (7d)",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 1.5, color: p.warn },
+        itemStyle: { color: p.warn },
+        z: 3,
+        data: daily.map((d) => d.rolling_7d_implied_eur.solar),
+      },
+      {
+        name: "Load (7d)",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 1.5, color: p.good },
+        itemStyle: { color: p.good },
+        z: 3,
+        data: daily.map((d) => d.rolling_7d_implied_eur.load),
+      },
+      {
+        name: "Thermal (7d)",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 1.4, color: p.muted, type: "dashed" },
+        itemStyle: { color: p.muted },
+        z: 2,
+        data: daily.map((d) => d.rolling_7d_implied_eur.thermal),
+      },
+    ],
+  };
+}
+
+export function weatherPredictionTiltOption(p: Palette, prediction: WeatherPrediction): ChartOption {
+  const byHour = new Map(prediction.hours.map((h) => [h.hour, h]));
+  return {
+    animation: false,
+    grid: { left: 54, right: 14, top: 14, bottom: 26 },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      data: utcHours,
+      splitLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number }[]) => {
+        const idx = items[0]?.dataIndex;
+        if (idx == null) return "";
+        const h = byHour.get(idx);
+        if (!h) return "";
+        const row = (label: string, eur: number | null, mw: number | null, bold = false) =>
+          `<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:${bold ? p.fg : p.muted}">${label}</span><span style="font-variant-numeric:tabular-nums;${bold ? "font-weight:600" : ""}">${num(eur, 2, true)} EUR/MWh${mw != null ? ` (${num(mw, 0, true)} MW)` : ""}</span></div>`;
+        return [
+          `<div style="font-weight:600;margin-bottom:4px">${prediction.day} ${utcHours[idx]} UTC (estimate)</div>`,
+          row("Implied tilt", h.implied_total_eur, null, true),
+          row("Wind", h.wind.implied_eur, h.wind.bias_mw),
+          row("Solar", h.solar.implied_eur, h.solar.bias_mw),
+          row("Load", h.load.implied_eur, h.load.bias_mw),
+          row("Thermal", h.thermal.implied_eur, h.thermal.bias_mw),
+        ].join("");
+      },
+    },
+    series: [
+      {
+        name: "Estimated spread tilt",
+        type: "bar",
+        barMaxWidth: 20,
+        markLine: zeroMarkLine(p),
+        data: utcHours.map((_, idx) => {
+          const val = byHour.get(idx)?.implied_total_eur ?? null;
+          return val == null
+            ? null
+            : { value: val, itemStyle: { color: val >= 0 ? p.good : p.bad, borderRadius: val >= 0 ? [3, 3, 0, 0] : [0, 0, 3, 3] } };
+        }),
+      },
+    ],
+  };
+}
+
+export function weatherPredictionTechOption(
+  p: Palette,
+  prediction: WeatherPrediction,
+  comp: WeatherComponent,
+): ChartOption {
+  const byHour = new Map(prediction.hours.map((h) => [h.hour, h]));
+  const baseLabel = comp === "thermal" ? "Announced" : "DA view";
+
+  const baseVal = (idx: number) => {
+    const h = byHour.get(idx);
+    if (!h) return null;
+    return comp === "thermal" ? h.thermal.announced : h[comp].da_view;
+  };
+  const estVal = (idx: number) => {
+    const h = byHour.get(idx);
+    if (!h) return null;
+    return h[comp].estimate_mw;
+  };
+
+  return {
+    animation: false,
+    grid: { left: 58, right: 14, top: 14, bottom: 26 },
+    xAxis: {
+      ...axisCommon(p),
+      type: "category",
+      boundaryGap: false,
+      data: utcHours,
+      splitLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
+    },
+    yAxis: {
+      ...axisCommon(p),
+      type: "value",
+      scale: comp === "load" || comp === "thermal",
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number }[]) => {
+        const idx = items[0]?.dataIndex;
+        if (idx == null) return "";
+        const h = byHour.get(idx);
+        if (!h) return "";
+        const cell = h[comp];
+        const base = comp === "thermal" ? h.thermal.announced : h[comp].da_view;
+        const row = (label: string, val: string, bold = false) =>
+          `<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:${bold ? p.fg : p.muted}">${label}</span><span style="font-variant-numeric:tabular-nums;${bold ? "font-weight:600" : ""}">${val}</span></div>`;
+        return [
+          `<div style="font-weight:600;margin-bottom:4px">${prediction.day} ${utcHours[idx]} UTC (estimate)</div>`,
+          row(baseLabel, `${num(base, 0)} MW`),
+          row("Bias-corrected est.", `${num(cell.estimate_mw, 0)} MW`, true),
+          row("7d bias", `${num(cell.bias_mw, 0, true)} MW`),
+          row("Implied tilt", `${num(cell.implied_eur, 2, true)} EUR/MWh`),
+        ].join("");
+      },
+    },
+    series: [
+      {
+        name: baseLabel,
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 2, color: p.accent },
+        itemStyle: { color: p.accent },
+        data: utcHours.map((_, idx) => baseVal(idx)),
+      },
+      {
+        name: "Bias-corrected estimate",
+        type: "line",
+        showSymbol: false,
+        lineStyle: { width: 2.2, color: p.warn, type: "dashed" },
+        itemStyle: { color: p.warn },
+        data: utcHours.map((_, idx) => estVal(idx)),
       },
     ],
   };
