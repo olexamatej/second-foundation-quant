@@ -101,6 +101,7 @@ class EvaluationOutput:
     timestamps: list[str] | None = None
     regimes: list[str] | None = None
     extra_metrics: dict[str, float] = field(default_factory=dict)
+    hourly_results: dict[str, list[float]] | None = None
 
 
 class Strategy(Protocol):

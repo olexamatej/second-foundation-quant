@@ -38,3 +38,7 @@ Open hypotheses = `HYPOTHESIS` slugs with no decision entry yet: `grep -E '^### 
 
 ### [20:39] HYPOTHESIS live-residual-lag-by-side · metju
 - **Expected:** A release-safe lag of the unexplained spread could improve side calibration across MW limit changes. Test buy and sell hours separately on live dev.
+
+### HYPOTHESIS `live-dashboard-replay`
+
+One-click offline replay can compare the existing bot versions over the same settled live delivery days. Gate briefs and already published spreads feed each bot, and the fixed-price scorer isolates order selection from auction price impact. Verify that the blind fill fixture matches and each version produces a dev summary on the same snapshot. This is a tooling check, with no claimed strategy improvement.

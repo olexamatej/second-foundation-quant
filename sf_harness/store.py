@@ -76,6 +76,8 @@ def save_run(
         artifact_payload["y_pred"] = np.asarray(eval_output.y_pred, dtype=float).tolist()
     if eval_output.timestamps is not None:
         artifact_payload["timestamps"] = eval_output.timestamps
+    if eval_output.hourly_results is not None:
+        artifact_payload["hourly_results"] = eval_output.hourly_results
 
     artifact_path = artifact_dir / f"{summary.run_id}.json"
     artifact_path.write_text(json.dumps(artifact_payload), encoding="utf-8")

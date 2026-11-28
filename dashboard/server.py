@@ -1,6 +1,6 @@
-"""Strategy Lab: read-only dashboard over market history and sf-harness runs.
+"""Strategy Lab: market history, harness runs, and offline live replays.
 
-Serves web/dist and /api on one localhost port and never writes anything.
+Serves web/dist and /api on one localhost port.
 Zone rule, enforced here so the data never reaches the browser:
   dev     -> summary + per-period detail
   select  -> summary row only (no period scores)
@@ -23,11 +23,13 @@ from urllib.parse import parse_qs, unquote, urlparse
 REPO = Path(__file__).resolve().parents[1]
 if __package__:
     from .day_analysis import live_day_analysis
-    from .market import delivery_date, indexed_market, market_days, market_range
+    from .market import delivery_date, find_history, indexed_market, market_days, market_range
+    from .replay import ReplayJobs
 else:
     sys.path.insert(0, str(REPO))
     from day_analysis import live_day_analysis
-    from market import delivery_date, indexed_market, market_days, market_range
+    from market import delivery_date, find_history, indexed_market, market_days, market_range
+    from replay import ReplayJobs
 
 DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
@@ -101,7 +103,12 @@ class Handler(BaseHTTPRequestHandler):
     runs_dir: Path
     history_dirs: tuple[Path, ...]
     market_db: Path
+    replays = ReplayJobs()
     server_version = "strategy-lab/1"
+
+    @property
+    def replay_dir(self):
+        return self.runs_dir / "live" / "dashboard-replays"
 
     def log_message(self, fmt, *args):
         pass
@@ -131,6 +138,35 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self):
+        if urlparse(self.path).path != "/api/market/replay":
+            return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
+        if self.headers.get_content_type() != "application/json":
+            return self.send_json({"error": "Expected JSON"}, HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 1 <= size <= 1024:
+                raise ValueError
+            body = json.loads(self.rfile.read(size))
+            count = body["days"]
+            end = delivery_date(body["end"])
+            if type(count) is not int or not 1 <= count <= 30:
+                raise ValueError
+            end - timedelta(days=count - 1)
+            end + timedelta(days=1)
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return self.send_json({"error": "Expected a UTC end date and 1–30 days"}, HTTPStatus.BAD_REQUEST)
+        try:
+            history = find_history(self.history_dirs)
+            if history is None or not self.market_db.is_file():
+                return self.send_json({"error": "Chybí živý index nebo historický archiv."}, HTTPStatus.CONFLICT)
+            # Bot models load their training data from the repository's history mount.
+            job, started = self.replays.start(self.replay_dir, history, self.market_db, str(end), count)
+        except (OSError, ValueError) as error:
+            print(f"Could not start replay: {error}", file=sys.stderr)
+            return self.send_json({"error": "Výpočet se nepodařilo spustit."}, HTTPStatus.INTERNAL_SERVER_ERROR)
+        return self.send_json({"job": job, "started": started}, HTTPStatus.ACCEPTED)
+
     def do_GET(self):
         url = urlparse(self.path)
         parts = [unquote(p) for p in url.path.split("/") if p]
@@ -142,6 +178,11 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) == 3 and parts[1] == "runs":
                 status, payload = run_detail(self.runs_dir, parts[2])
                 return self.send_json(payload, status)
+            if len(parts) == 4 and parts[:3] == ["api", "market", "replay"]:
+                status = self.replays.status(self.replay_dir, parts[3])
+                if status is None:
+                    return self.send_json({"error": "Výpočet nebyl nalezen."}, HTTPStatus.NOT_FOUND)
+                return self.send_json(status)
             if parts == ["api", "market", "days"]:
                 archived = market_days(self.history_dirs)
                 live = indexed_market(self.market_db)

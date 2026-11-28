@@ -65,7 +65,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--params", default=None, help="JSON dict of strategy params/flags")
     p_eval.add_argument("--baseline", default=None, help="Baseline run_id for Promote Gate")
     p_eval.add_argument("--unlock-holdout", action="store_true")
-    p_eval.add_argument("--no-causality-check", action="store_true")
+    causality = p_eval.add_mutually_exclusive_group()
+    causality.add_argument("--no-causality-check", dest="check_causality", action="store_false")
+    causality.add_argument("--causality-check", dest="check_causality", action="store_true")
+    p_eval.set_defaults(check_causality=None)
     p_eval.add_argument("--timeout", type=int, default=600, help="Wall-clock timeout in seconds")
     p_eval.add_argument("--json", dest="as_json", action="store_true", help="Single-line JSON output")
     p_eval.add_argument("--note", default="")
@@ -175,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
                 params=_parse_params(args.params),
                 baseline_run_id=args.baseline,
                 unlock_holdout=args.unlock_holdout,
-                check_causality=False if args.no_causality_check else None,
+                check_causality=args.check_causality,
                 timeout_s=args.timeout,
                 note=args.note,
                 runs_dir=args.runs_dir,

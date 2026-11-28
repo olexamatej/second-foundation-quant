@@ -11,6 +11,7 @@ import { deployedBot, deployedBotVersions } from "@/lib/bot-versions";
 import { num } from "@/lib/format";
 import { ORACLE_BOT_ID, TEAM_BOT_ID, dailyBotPnl, hourKey, oracleBot, teamBot, type MarketBot } from "@/lib/market-bots";
 import type { MarketDay, MarketHour, MarketSource } from "@/lib/types";
+import { LiveReplays } from "./LiveReplays";
 import { BotPeriodSummary, MarketBots, OracleBreakdownPanel, pnlClass } from "./MarketBots";
 
 const sourceLabels = { live: "Živá data", archive: "Archiv bez týmů" };
@@ -76,6 +77,7 @@ export function MarketHistory() {
           bots={selected} showTeam={source === "live" && checked.has(TEAM_BOT_ID)}
           showOracle={checked.has(ORACLE_BOT_ID)}
           deploymentEnd={deploymentEnd} onDeployments={selectDeployments}
+          onReplayShow={importBots}
           selectedVersions={selectedVersions}
           botControls={<MarketBots source={source} deployed={deployments} imports={imports}
             checked={checked} onToggle={toggleBot} onImport={importBots} />} />
@@ -89,10 +91,11 @@ export function MarketHistory() {
 }
 
 function MarketPeriod({
-  source, availableDays, bots, showTeam, showOracle, botControls, selectedVersions, deploymentEnd, onDeployments,
+  source, availableDays, bots, showTeam, showOracle, botControls, selectedVersions, deploymentEnd, onDeployments, onReplayShow,
 }: {
   source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; showOracle: boolean; botControls: ReactNode;
   selectedVersions: string[]; deploymentEnd?: string; onDeployments: () => void;
+  onReplayShow: (bots: MarketBot[]) => void;
 }) {
   const [span, setSpan] = useState(7);
   const [selectedEnd, setEnd] = useState("");
@@ -133,6 +136,7 @@ function MarketPeriod({
         </div>
       </div>
       {botControls}
+      {source === "live" && <LiveReplays end={end} span={span} onShow={onReplayShow} />}
       <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots}
         showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} />
     </>
