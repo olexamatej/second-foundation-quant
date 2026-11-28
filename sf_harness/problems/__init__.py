@@ -7,10 +7,11 @@ from sf_harness.problems.auction_sim import AuctionSimProblem
 
 
 MARKET_CAPS = {"market_archive": 180.0, "market_archive_20": 20.0, "market_live": None}
+SOLAR_PANELS = ("solar_archive", "solar_archive_year", "solar_live")
 
 
 def list_problems() -> list[str]:
-    return sorted(("auction_sim", *MARKET_CAPS))
+    return sorted(("auction_sim", *MARKET_CAPS, *SOLAR_PANELS))
 
 
 def get_problem(name: str) -> Problem:
@@ -20,4 +21,8 @@ def get_problem(name: str) -> Problem:
         from sf_harness.problems.market import MarketProblem
 
         return MarketProblem(name, MARKET_CAPS[name])
+    if name in SOLAR_PANELS:
+        from sf_harness.problems.solar import SolarProblem
+
+        return SolarProblem(name)
     raise KeyError(f"Unknown problem '{name}'. Available: {', '.join(list_problems())}")
