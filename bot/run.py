@@ -47,16 +47,17 @@ def _alarm(_s: int, _f: Any) -> None:
 
 
 def load_history(root: Path) -> pd.DataFrame:
-    """Spreads from the historical prices_hourly parquet files (newest archive under `root`)."""
+    """Spreads (+ DA as `da`) from the historical prices_hourly parquet files (newest archive under `root`)."""
     files = sorted(root.glob("*/prices_hourly/*.parquet"))
     if not files:
         print(f"no history under {root}; starting from live data only")
-        return pd.DataFrame(columns=["delivery_utc", "spread"])
+        return pd.DataFrame(columns=["delivery_utc", "spread", "da"])
     newest = max({f.parents[1] for f in files}, key=lambda p: p.stat().st_mtime)
     df = pd.concat([pd.read_parquet(f) for f in sorted(newest.glob("prices_hourly/*.parquet"))])
     out = pd.DataFrame({
         "delivery_utc": pd.to_datetime(df["delivery_utc"], utc=True),
         "spread": df["realised_price_eur_mwh"] - df["day_ahead_price_eur_mwh"],
+        "da": df["day_ahead_price_eur_mwh"],
     })
     print(f"history: {len(out)} hourly rows from {newest.name[:12]}, last {out['delivery_utc'].max()}")
     return out
@@ -75,7 +76,7 @@ def merge_pnl_log(spreads: pd.DataFrame, path: Path = ROOT / "runs" / "live" / "
             for x in r.get("hours", []):
                 if x.get("realised") is not None and x.get("da") is not None:
                     rows.append({"delivery_utc": pd.Timestamp(f"{r['day']} {x['hour']}:00", tz="UTC"),
-                                 "spread": x["realised"] - x["da"]})
+                                 "spread": x["realised"] - x["da"], "da": x["da"]})
     except Exception as exc:  # the bot still runs on history + round data
         print(f"pnl log not merged: {type(exc).__name__}: {exc}")
         return spreads
@@ -88,10 +89,11 @@ def merge_pnl_log(spreads: pd.DataFrame, path: Path = ROOT / "runs" / "live" / "
 
 
 def merge_live(spreads: pd.DataFrame, data: dict[str, Any]) -> pd.DataFrame:
-    """Add released live market rows (settlement - DA) to the spread table, newest value wins."""
+    """Add released live market rows (settlement - DA, and DA) to the spread table, newest value wins."""
     rows = [
         {"delivery_utc": pd.Timestamp(r["delivery_start"]).tz_convert("UTC"),
-         "spread": r["settlement_price_eur_mwh"] - r["day_ahead_price_eur_mwh"]}
+         "spread": r["settlement_price_eur_mwh"] - r["day_ahead_price_eur_mwh"],
+         "da": r["day_ahead_price_eur_mwh"]}
         for r in data.get("market", [])
         if r.get("realised_available") and r.get("settlement_price_eur_mwh") is not None
         and r.get("day_ahead_price_eur_mwh") is not None
@@ -143,6 +145,11 @@ def warm_model() -> None:
         for extras in (True, False):  # with feeds and without (feeds failure)
             core.fitted(t_end, extras, strategy_v2.LAM)
         print(f"model warm in {time.monotonic() - t:.1f}s")
+        from bot import strategy as active
+        if hasattr(active, "warm"):
+            t2 = time.monotonic()
+            name = active.warm()
+            print(f"strategy {name} warm in {time.monotonic() - t2:.1f}s")
     except Exception as exc:  # the round loop still works cold
         print(f"warm-up failed, first round fits cold: {type(exc).__name__}: {exc}")
 

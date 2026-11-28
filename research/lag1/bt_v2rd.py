@@ -34,6 +34,8 @@ def main() -> None:
     ap.add_argument("--end", default="2100-01-01")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
+    import os, tempfile  # noqa: E401
+    os.environ["SF_V2RD_DHAT"] = tempfile.mkstemp(suffix="_v2rd_dhat.jsonl")[1]  # never runs/live
     from bot import strategy_v2, strategy_v2r, strategy_v2rd
     archive = bk.newest_archive(bk.DEFAULT_HISTORY)
     tz = json.loads((archive / "manifest.json").read_text()).get("market_tz", "UTC")

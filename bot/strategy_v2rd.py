@@ -6,8 +6,11 @@ prices v2r's ladder off D̂ + bias, bias = mean(DA − D̂) over hours t with ga
 is read even if the caller passes more). Ŝ, side and size are v2r's, unchanged.
 
 D̂ of a past hour is the value this module computed when it decided that hour's day (same model, same cutoff,
-same inputs as the live book), kept in `_DHAT`. bot/run.py reloads only bot.strategy, so the cache lives as
-long as the process; after a restart the bias rebuilds from the next round's released hours.
+same inputs as the live book), kept in `_DHAT` and appended to dhat_file() (one row per product: delivery_utc,
+d_hat, gate, written_utc). warm() / the first decide load it (last row per delivery_utc wins, corrupt rows
+skipped), so a restart keeps the bias. A failed write never affects the book. The file is env SF_V2RD_DHAT, else
+runs/live/v2rd_dhat.jsonl only inside the live bot (main script bot/run.py); backtests and other importers get no
+file, so they neither read nor pollute the live cache.
 
 Requires a `da` column in `spreads` (runs/rehearsal/fix_da_run.diff). Fallbacks:
   * no `da` column, or fewer than MIN_HOURS cached hours with DA → exactly strategy_v2r.decide;
@@ -17,6 +20,11 @@ Research: research/lag1 (variant v2r_dadj); verification: research/lag1/bt_v2rd.
 
 from __future__ import annotations
 
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -29,16 +37,68 @@ WINDOW = pd.Timedelta(days=7)
 MIN_HOURS = 12
 MAX_ABS_BIAS = 100.0  # EUR/MWh; a larger estimate means bad inputs, so trade v2r instead
 _DHAT: dict[pd.Timestamp, float] = {}  # delivery_utc -> D̂ used for that hour's book
+_loaded = False
+
+
+def dhat_file() -> Path | None:
+    if os.environ.get("SF_V2RD_DHAT"):
+        return Path(os.environ["SF_V2RD_DHAT"])
+    main = Path(getattr(sys.modules.get("__main__"), "__file__", "") or "x").resolve()
+    root = Path(__file__).resolve().parents[1]
+    return root / "runs/live/v2rd_dhat.jsonl" if main == root / "bot" / "run.py" else None
+
+
+def load(path: Path | None = None) -> int:
+    """Merge the persisted D̂ rows into _DHAT (file order: the last row per delivery_utc wins). Returns rows used."""
+    global _loaded
+    _loaded = True
+    n = 0
+    path = path or dhat_file()
+    if path is None:
+        return 0
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return 0
+    for line in lines:
+        try:
+            r = json.loads(line)
+            t, v = pd.Timestamp(r["delivery_utc"]).tz_convert("UTC"), float(r["d_hat"])
+            if np.isfinite(v):
+                _DHAT[t] = v
+                n += 1
+        except Exception:  # corrupt / partial row
+            continue
+    return n
 
 
 def warm() -> None:
     v2r.warm()
+    if not _loaded:
+        load()
 
 
-def remember(pred: pd.DataFrame) -> None:
-    """Cache the day's D̂ and drop entries older than the bias window needs."""
+def persist(t: pd.Series, d: np.ndarray, gate: pd.Timestamp) -> None:
+    path = dhat_file()
+    if path is None:
+        return
+    try:
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        rows = "".join(json.dumps({"delivery_utc": x.isoformat(), "d_hat": float(v), "gate": gate.isoformat(),
+                                   "written_utc": now}) + "\n" for x, v in zip(t, d))
+        with path.open("a") as f:
+            f.write(rows)
+    except Exception:
+        pass
+
+
+def remember(pred: pd.DataFrame, gate: pd.Timestamp | None = None) -> None:
+    """Cache (and persist, when gate is given) the day's D̂; drop entries older than the bias window needs."""
     t = pd.to_datetime(pred["delivery_utc"], utc=True)
-    _DHAT.update(zip(t, pred["d_hat"].astype(float)))
+    d = pred["d_hat"].astype(float).to_numpy()
+    _DHAT.update(zip(t, d))
+    if gate is not None:
+        persist(t, d, gate)
     old = t.min() - WINDOW - pd.Timedelta(days=2)
     for k in [k for k in _DHAT if k < old]:
         del _DHAT[k]
@@ -75,14 +135,17 @@ def book(brief: dict[str, Any], pred: pd.DataFrame, shift: float) -> list[dict[s
 
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     try:
+        if not _loaded:
+            load()
+        gate = v2._gate(brief)
         pred = v2r.predict(brief, spreads)
         if pred is None:
             p2 = v2.predict(brief, spreads)  # v2r falls back to v2; same D̂, keep it for later days
             if p2 is not None:
-                remember(p2)
+                remember(p2, gate)
             return v2r.decide(brief, spreads)
-        b, n = bias(spreads, v2._gate(brief), _DHAT)
-        remember(pred)
+        b, n = bias(spreads, gate, _DHAT)
+        remember(pred, gate)
         if n < MIN_HOURS or not np.isfinite(b) or abs(b) > MAX_ABS_BIAS:
             return v2r.decide(brief, spreads)
         return book(brief, pred, b)

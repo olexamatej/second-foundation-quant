@@ -1,12 +1,15 @@
 """Parity, fallback, timing and smoke checks for runs/rehearsal/fix_da_run.diff + bot/strategy_v2rd.py. Read-only.
 
-  nice -n 19 .venv/bin/python runs/rehearsal/test_v2rd.py /tmp/v2rd/run.py [--warm-first]
+  nice -n 19 .venv/bin/python runs/rehearsal/test_v2rd.py PATCHED_run.py UNPATCHED_run.py [--warm-first]
+(UNPATCHED defaults to bot/run.py; pass a pre-patch copy once bot/run.py itself carries the patch.)
 """
 from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -14,16 +17,33 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+TMP = Path(tempfile.mkdtemp(prefix="v2rd_test_"))
+os.environ["SF_V2RD_DHAT"] = str(TMP / "dhat.jsonl")  # never runs/live
 sys.path[:0] = [str(ROOT / "kit"), str(ROOT), str(ROOT / "research" / "lag1")]
 
 from bot import backtest as bk  # noqa: E402
-from bot import run as run_old  # noqa: E402
 from bot import strategy_v0, strategy_v1, strategy_v2, strategy_v2r  # noqa: E402
 from bot import strategy_v2rd as v2rd  # noqa: E402
+
+_append = v2rd.persist
+WRITES: set = set()
+
+
+def _spy(*a, **k):  # record every file v2rd appends to during this test
+    WRITES.add(str(v2rd.dhat_file()))
+    return _append(*a, **k)
+
+
+v2rd.persist = _spy
 
 spec = importlib.util.spec_from_file_location("run_patched", sys.argv[1])
 run_new = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_new)
+args = [a for a in sys.argv[2:] if not a.startswith("--")]
+spec = importlib.util.spec_from_file_location("run_unpatched", args[0] if args else ROOT / "bot" / "run.py")
+run_old = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(run_old)
+assert "da" not in run_old.load_history(Path("/nonexistent")).columns, "UNPATCHED run.py already has da"
 WARM_FIRST = "--warm-first" in sys.argv
 HIST = ROOT / "data" / "history"
 DIAG = ROOT / "runs" / "live" / "diag"
@@ -102,6 +122,7 @@ def hist_day(ds):
 
 v2rd._DHAT.clear()
 b1, g1 = hist_day("2024-06-10")
+assert str(v2rd.dhat_file()).startswith(str(TMP)), v2rd.dhat_file()
 check("no da column -> exactly v2r", v2rd.decide(b1, at_gate(H_old, g1)) == strategy_v2r.decide(b1, at_gate(H_old, g1)))
 v2rd._DHAT.clear()
 check("da but empty cache -> exactly v2r", v2rd.decide(b1, at_gate(H_new, g1)) == strategy_v2r.decide(b1, at_gate(H_new, g1)))
@@ -138,6 +159,52 @@ strategy_v2r.predict = lambda *a: (_ for _ in ()).throw(RuntimeError("boom"))
 check("exception -> exactly v2", v2rd.decide(b2, s2) == strategy_v2.decide(b2, s2))
 strategy_v2r.predict = orig
 
+# ---------- persistence: restart keeps the bias; no file -> v2r; corrupt rows; write failure ----------
+v2rd._DHAT.clear(); v2rd._loaded = False
+f = TMP / "restart.jsonl"
+os.environ["SF_V2RD_DHAT"] = str(f)
+seq = ["2024-06-10", "2024-06-11", "2024-06-12", "2024-06-13"]
+for ds in seq[:3]:
+    b_, g_ = hist_day(ds)
+    v2rd.decide(b_, at_gate(H_new, g_))
+b4, g4 = hist_day(seq[3]); s4 = at_gate(H_new, g4)
+before, book_before = v2rd.bias(s4, g4, v2rd._DHAT), v2rd.book(b4, strategy_v2r.predict(b4, s4), v2rd.bias(s4, g4, v2rd._DHAT)[0])
+check(f"file written: {len(f.read_text().splitlines())} rows (3 days x 24)", len(f.read_text().splitlines()) == 72)
+v2rd._DHAT.clear(); v2rd._loaded = False  # simulated restart
+t = time.perf_counter(); n_loaded = v2rd.load(); t_load = time.perf_counter() - t
+after = v2rd.bias(s4, g4, v2rd._DHAT)
+check(f"restart: bias identical {before} == {after} ({n_loaded} rows loaded in {t_load * 1000:.1f} ms)", before == after)
+v2rd._DHAT.clear(); v2rd._loaded = False
+check("restart: decide after restart == decide without restart", v2rd.decide(b4, s4) == book_before)
+lines = f.read_text().splitlines()
+f.write_text("\n".join(lines[:5] + ["{not json", '{"delivery_utc": "x", "d_hat": 1}', '{"d_hat": 3}', lines[5][:20]]
+                       + lines[5:]) + "\n")
+v2rd._DHAT.clear(); v2rd._loaded = False
+check("corrupt/partial rows skipped, bias unchanged", v2rd.load() == len(lines) and v2rd.bias(s4, g4, v2rd._DHAT) == before)
+big = TMP / "big.jsonl"  # timing: a whole game's worth of rows (2000 rounds x 24)
+big.write_text("".join(lines[i % len(lines)] + "\n" for i in range(48000)))
+v2rd._DHAT.clear()
+t = time.perf_counter(); v2rd.load(big); print(f"TIME load 48k rows {time.perf_counter() - t:.2f}s")
+os.environ["SF_V2RD_DHAT"] = str(TMP / "none.jsonl")
+v2rd._DHAT.clear(); v2rd._loaded = False
+check("no file -> exactly v2r", v2rd.decide(b4, s4) == strategy_v2r.decide(b4, s4))
+os.environ["SF_V2RD_DHAT"] = str(TMP / "no_such_dir" / "x.jsonl")  # append fails
+v2rd._DHAT.clear(); v2rd._loaded = False
+check("write error -> book unaffected (== v2r on empty cache)", v2rd.decide(b4, s4) == strategy_v2r.decide(b4, s4))
+os.environ["SF_V2RD_DHAT"] = str(f)
+t = time.perf_counter(); v2rd.decide(b4, s4); print(f"TIME decide incl. append {time.perf_counter() - t:.3f}s")
+os.environ["SF_V2RD_DHAT"] = str(TMP / "smoke.jsonl")
+check(f"all D̂ appends went to tmp ({len(WRITES)} files)", all(w.startswith(str(TMP)) for w in WRITES))
+
+saved_env = os.environ.pop("SF_V2RD_DHAT")
+check("no env + not the live bot -> no file (backtests never touch runs/live)", v2rd.dhat_file() is None)
+import __main__  # noqa: E402
+real_main = __main__.__file__
+__main__.__file__ = str(ROOT / "bot" / "run.py")
+check("no env inside bot/run.py -> runs/live/v2rd_dhat.jsonl", v2rd.dhat_file() == ROOT / "runs/live/v2rd_dhat.jsonl")
+__main__.__file__ = real_main
+os.environ["SF_V2RD_DHAT"] = saved_env
+
 # ---------- smoke: brief_r0 and the saved live chain 01-24 -> 01-25 -> 01-26 ----------
 lim = brief0["order_constraints"]
 cl = run_new.clip(smoke, lim, set(brief0["products"]))
@@ -162,4 +229,5 @@ for ds in ("2025-01-24", "2025-01-25", "2025-01-26"):
           f"mean sell limit v2rd {np.mean([x.price_eur_mwh for x in sells]) if sells else float('nan'):.1f} vs v2r "
           f"{np.mean([x.price_eur_mwh for x in r if x.side == 'sell']) if sells else float('nan'):.1f}; "
           f"live DA mean {np.mean([h['da'] for h in rounds[ds]['hours']]):.1f}")
+check("all D̂ appends went to tmp (end)", all(w.startswith(str(TMP)) for w in WRITES) and len(WRITES) > 0)
 print(f"\n{sum(ok)}/{len(ok)} checks passed")
