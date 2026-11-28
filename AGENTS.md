@@ -22,6 +22,10 @@ Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
 
 Live market (a bid every tick): start with `sf-live`, which runs a fast subset of Setup until the bot bids, then these phases in full while it runs.
 
+## Hackathon infrastructure
+
+For VM access, live-service deployment, dashboard hosting, or VPN troubleshooting, read [the infrastructure runbook](docs/INFRASTRUCTURE.md). Use the `<user>.tar.gz` bundle your operator received privately. Extract it outside the checkout, import `hackathon.conf` into WireGuard, and use `id_ed25519` and `known_hosts` together for SSH as that user. If the bundle is missing, ask the operator where it was extracted. Keep credentials out of Git and tool output.
+
 ## Exploit trap
 - Explore is gated against Exploit's clean core (no overlays), in a fixed slot agreed up front (≈ 20% of T).
 - **Stall trigger.** If 2–3 oracle-backed hypotheses in a row on Exploit come back `NOISE`, stop patching and move that hat to Explore.

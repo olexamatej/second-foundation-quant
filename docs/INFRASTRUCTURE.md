@@ -1,0 +1,134 @@
+# Hackathon infrastructure
+
+## Connect to the VM
+
+Each team member receives one private bundle from the operator. Bundles are named `lufy.tar.gz`, `ramsay.tar.gz`, `metju.tar.gz`, and `padi.tar.gz`. Use the account named by your bundle.
+
+| File | Purpose |
+| --- | --- |
+| `hackathon.conf` | WireGuard client profile for `hackathon-vpn.lufy.cz:51820`. It contains a private key. |
+| `id_ed25519` | Private SSH key for the matching VM account. |
+| `known_hosts` | Pinned VM SSH host key for `10.77.42.1`. |
+| `CONNECT.md` | Per-account connection instructions. |
+
+On Linux or macOS, extract the bundle from the folder where you received it. Set `member` to your own account.
+
+```sh
+member=lufy
+access_dir="${XDG_DATA_HOME:-$HOME/.local/share}/second-foundation-access/$member"
+umask 077
+mkdir -p "$access_dir"
+chmod 700 "$access_dir"
+tar -xzf "${member}.tar.gz" -C "$access_dir"
+chmod 600 "$access_dir/hackathon.conf" "$access_dir/id_ed25519"
+```
+
+Import `hackathon.conf` in your WireGuard client and activate it. On Linux with `wg-quick` installed, run `sudo wg-quick up "$access_dir/hackathon.conf"`. Check the tunnel and log in using the pinned host key.
+
+```sh
+curl -fsS --max-time 5 http://10.77.42.1/
+ssh -i "$access_dir/id_ed25519" -o IdentitiesOnly=yes \
+    -o "UserKnownHostsFile=$access_dir/known_hosts" \
+    -o StrictHostKeyChecking=yes "$member@10.77.42.1"
+```
+
+The health page should say `Hackathon VM is online`. If the SSH host key changes, verify the replacement with the infrastructure operator before updating the pin. Where WireGuard runs on the operator's desktop, use the operating system's WireGuard client to bring up the tunnel before asking an agent to connect. Keep both private files and the archive outside the checkout. Application secrets and private registry credentials are distributed privately as needed for each service.
+
+The four accounts have private home directories and passwordless sudo inside the guest. Use `/srv/hackathon/apps` for shared workloads and `sudo` for Docker and systemd administration. Each team member runs agents on their own workstation and uses SSH to operate services on the VM.
+
+## Deploy a container
+
+Create `/srv/hackathon/apps/<stack>/compose.yaml`. Choose a lowercase stack name made up of letters, digits, hyphens, or underscores, starting with a letter or digit. Use a registry image and publish its application port on loopback for Caddy to reach it. Pick a free host port per app.
+
+```yaml
+services:
+  web:
+    image: ghcr.io/your-org/your-app:production
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+```
+
+GitHub-hosted Actions can build and publish to GHCR. Grant the publishing job `contents: read` and `packages: write`, authenticate with `GITHUB_TOKEN`, and publish the `production` tag from the release branch. For a private image, pass the operator-provided package read credential through standard input to `sudo docker login ghcr.io --username <registry-user> --password-stdin` on the VM. The deploy service uses root's Docker credential store.
+
+```sh
+stack=your-app
+sudo systemctl start "hackathon-deploy@$stack.service"
+sudo journalctl -u "hackathon-deploy@$stack.service" -n 50 --no-pager
+sudo systemctl enable --now "hackathon-deploy@$stack.timer"
+```
+
+The service pulls the image and runs Compose with the stack name as the project name. The timer repeats the deployment about every two minutes. Verify the first run by checking the service log and the app's HTTP response. For a rollback, set the image to a known-good digest in `compose.yaml` and start the deploy service again. To take a stack offline, stop automatic deployment first.
+
+```sh
+sudo systemctl disable --now "hackathon-deploy@$stack.timer"
+sudo systemctl stop "hackathon-deploy@$stack.service"
+sudo docker compose --project-name "$stack" \
+    --file "/srv/hackathon/apps/$stack/compose.yaml" down
+```
+
+## Serve a dashboard
+
+For team-only access, add a route to the VPN site in `/etc/caddy/Caddyfile`. This example serves an app that supports `/dashboard/` as its base path. If the app expects `/` on its upstream, use `handle_path` to strip the prefix and check that the app's links and redirects still work under `/dashboard/`.
+
+```caddy
+http://10.77.42.1 {
+    bind 10.77.42.1
+    handle /dashboard/* {
+        reverse_proxy 127.0.0.1:8080
+    }
+    handle {
+        respond "Hackathon VM is online" 200
+    }
+}
+```
+
+```sh
+sudo caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+```
+
+Verify the route from a WireGuard client at `http://10.77.42.1/dashboard/`.
+
+Public HTTPS is optional and currently inactive. For an app intended for visitors outside the VPN, configure these two pieces.
+
+1. In Nginx Proxy Manager, add a Proxy Host for `hackathon.lufy.cz` using HTTP to `192.168.1.9:18080`. Enable a Let's Encrypt certificate and Force SSL. Proxmox accepts this backend connection from the proxy at `192.168.1.106`.
+2. In the VM, replace the health response in `/etc/caddy/apps/public.caddy` with the app's loopback upstream. Validate and reload Caddy as above, then verify `https://hackathon.lufy.cz` from outside the VPN.
+
+```caddy
+http://hackathon.lufy.cz {
+    bind 172.30.217.2
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Forwarded-Proto https
+    }
+}
+```
+
+## Diagnose access and infrastructure
+
+| Component | Address or configuration |
+| --- | --- |
+| MikroTik router | `192.168.1.1`. The existing WAN IPv4 rule forwards UDP `51820` to `192.168.1.9:51820`. |
+| Proxmox | `192.168.1.9`. The owner can use the workstation's `proxmox` SSH alias or the Proxmox console. Team bundles grant guest access. |
+| VM | `107`, `sf-hackathon`. Debian 13, 8 vCPUs, 16 GiB RAM, 200 GiB virtual disk on `ssd_4tb`. |
+| Isolated bridge | `vmbrhack` with gateway `172.30.217.1/30`. The guest is `172.30.217.2/30`. |
+| WireGuard | `wg0` inside the guest. Server `10.77.42.1`, peers `10.77.42.2` through `10.77.42.5` for `lufy`, `ramsay`, `metju`, `padi` in that order. |
+
+External UDP probes from two networks reached VM 107 through the MikroTik and Proxmox forwarding rules. The `lufy` profile opened the health page through the public endpoint from inside the LAN, which also verified NAT loopback. If the public endpoint fails from the local LAN, test the same profile with `192.168.1.9:51820` as its endpoint. If the public endpoint fails off-LAN, check DNS, the MikroTik NAT counter, and then the Proxmox counters. Keep only a single router rule for the mapping. In RouterOS the relevant fields are `chain=dstnat protocol=udp dst-port=51820 action=dst-nat to-addresses=192.168.1.9 to-ports=51820`.
+
+On Proxmox, `sf-hackathon-network.service` creates the bridge and loads `/etc/hackathon-vm/edge.nft`. The firewall blocks new guest connections to LAN, Proxmox management, Tailscale and IPv6. It also blocks the site's public IPv4 to prevent hairpin access to local services. `sf-hackathon-wan.timer` refreshes that public address block. The optional HTTP backend uses `sf-hackathon-proxy.socket`.
+
+```sh
+# On Proxmox as the infrastructure operator
+qm status 107
+qm agent 107 ping
+nft list table inet sf_hackathon
+systemctl status sf-hackathon-network.service sf-hackathon-wan.timer
+
+# Inside the VM
+sudo wg show wg0
+sudo systemctl status wg-quick@wg0 ssh docker caddy sf-guest-firewall
+sudo journalctl -u wg-quick@wg0 -u ssh -u caddy -n 50 --no-pager
+```
+
+To revoke an access profile, remove its public key from the running WireGuard interface with `sudo wg set wg0 peer <public-key> remove`, remove the matching `[Peer]` block from `/etc/wireguard/wg0.conf`, and remove the corresponding SSH public key from that user's `~/.ssh/authorized_keys`. Verify that the peer is absent from `sudo wg show wg0 peers`. If a profile needs to be reissued, create a new peer key and SSH key and distribute the replacement bundle privately.
