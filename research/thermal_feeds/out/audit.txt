@@ -1,0 +1,13 @@
+1) history equivalence over 22 days ( 17 with returning_outage>0 ); max |live-path - gate_frame|:
+   solar_rev              0.000000
+   wind_rev               0.000000
+   load_rev               0.000000
+   returning_outage_mw    0.000000
+2) cached live feeds runs/diag_d
+   2025-01-24: rows fc=3456 nt=14 extras=True solar_rev=50 wind_rev=369 load_rev=99 returning_outage_mw=1496 | Ŝ feeds-nofeeds mean|Δ|=5.50 €/MWh, sign flips 10/24
+   2025-01-25: rows fc=3456 nt=14 extras=True solar_rev=59 wind_rev=309 load_rev=91 returning_outage_mw=1855 | Ŝ feeds-nofeeds mean|Δ|=8.99 €/MWh, sign flips 3/24
+   2025-01-26: rows fc=3456 nt=11 extras=True solar_rev=73 wind_rev=626 load_rev=61 returning_outage_mw=435 | Ŝ feeds-nofeeds mean|Δ|=6.02 €/MWh, sign flips 9/24
+3) failure modes on 2025-01-24
+   notices=[]       extras=True solar_rev=50 wind_rev=369 load_rev=99 returning_outage_mw=0
+   l9 run missing   extras=True solar_rev=72 wind_rev=380 load_rev=166 returning_outage_mw=1496
+   forecasts=[]     extras=False 
