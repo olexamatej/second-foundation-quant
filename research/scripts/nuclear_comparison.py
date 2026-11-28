@@ -144,11 +144,16 @@ def main():
     with upstream_bot():
         from bot import _v2_core as v2, _v2r_core as v2r, thermal_merit
         from sf_harness import cli, problems
+        from research.scripts.nuclear_boundary_eval import PANEL as BOUNDARY_PANEL, NuclearBoundaryProblem
+        from research.scripts.nuclear_buy_veto import ARCHIVE, LIVE, ArchiveVetoMarket, LiveVetoMarket
         from research.scripts.nuclear_comparison import NuclearComparisonProblem
         from research.scripts.nuclear_fill_eval import FILL_PANEL, NuclearFillMarket
 
         fallback = cli.get_problem
-        panels = {PANEL: NuclearComparisonProblem, FILL_PANEL: NuclearFillMarket}
+        panels = {
+            PANEL: NuclearComparisonProblem, FILL_PANEL: NuclearFillMarket,
+            ARCHIVE: ArchiveVetoMarket, LIVE: LiveVetoMarket, BOUNDARY_PANEL: NuclearBoundaryProblem,
+        }
         problems.MARKET_CAPS.update(dict.fromkeys(panels, 20.0))
         cli.get_problem = lambda name: panels[name](name) if name in panels else fallback(name)
         with (
