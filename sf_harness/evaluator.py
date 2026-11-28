@@ -100,6 +100,26 @@ def _is_reference(
     )
 
 
+def check_period_alignment(split: DatasetSplit) -> None:
+    """Every block of `rows_per_period` test rows must fall on one calendar date.
+
+    Bootstrap blocks, the causality probe and period scores all slice the test set by this fixed
+    stride, so a 23- or 25-row DST day, a gap or a start off a period boundary shifts every later
+    period silently. Fail loudly instead.
+    """
+    p = int(split.rows_per_period)
+    dates = pd.to_datetime(split.test_df[split.time_col]).dt.date.to_numpy()
+    starts = dates[(np.arange(len(dates)) // p) * p]
+    bad = np.flatnonzero(dates != starts)
+    if bad.size:
+        i = int(bad[0])
+        raise ValueError(
+            f"Test row {i} ({dates[i]}) falls in the period that starts at row {i // p * p} "
+            f"({starts[i]}): rows_per_period={p} does not match the data (DST day, gap, or a start "
+            f"off a period boundary). Fix the adapter, e.g. index by UTC or pad/drop to {p} rows per period."
+        )
+
+
 def verify_causality(
     strategy: Strategy,
     split: DatasetSplit,
@@ -218,6 +238,7 @@ def run_evaluation(
     t0 = time.monotonic()
     try:
         split = problem.load_split(zone)
+        check_period_alignment(split)
         with _wall_timeout(timeout_s):
             y_pred = np.asarray(strategy.fit_predict(split, effective_params), dtype=float)
             if do_causality:
