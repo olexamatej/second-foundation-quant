@@ -143,10 +143,12 @@ def main():
         from bot import _v2_core as v2, _v2r_core as v2r, thermal_merit
         from sf_harness import cli, problems
         from research.scripts.nuclear_comparison import NuclearComparisonProblem
+        from research.scripts.nuclear_fill_eval import FILL_PANEL, NuclearFillMarket
 
         fallback = cli.get_problem
-        problems.MARKET_CAPS[PANEL] = 20.0
-        cli.get_problem = lambda name: NuclearComparisonProblem(name) if name == PANEL else fallback(name)
+        panels = {PANEL: NuclearComparisonProblem, FILL_PANEL: NuclearFillMarket}
+        problems.MARKET_CAPS.update(dict.fromkeys(panels, 20.0))
+        cli.get_problem = lambda name: panels[name](name) if name in panels else fallback(name)
         with (
             patch.object(v2, "fitted", cache(v2.fitted.__wrapped__)),
             patch.object(v2r, "fitted", cache(v2r.fitted.__wrapped__)),
