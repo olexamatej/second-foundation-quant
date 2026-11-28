@@ -70,7 +70,7 @@ def run_ablation(
             f"({'synergy' if all_row.gate['raw_delta'] > single else 'overlap/conflict'})"
         )
     if drop:
-        lines.append("  t < -1 = flag carries weight, keep it; t > -1 = removing it does not hurt, drop it.")
+        lines.append("  t <= -1.5 = flag carries weight, keep it; t > -1.5 = removing it does not hurt enough, drop it.")
     else:
         lines.append("  t < 1.65 = noise; shrink_Δ <= 0 = could be winner's curse at this trial count.")
     return "\n".join(lines)
