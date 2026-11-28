@@ -16,7 +16,7 @@ Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
 
 | Phase | Work | Ends when |
 |---|---|---|
-| Setup | `sf-discover` ∥ `sf-setup` | cent parity, blind scorer and as-of checks agree, valid submit, ceiling, 3+ open hypotheses |
+| Setup | `sf-discover` ∥ `sf-setup` | every `SETUP_DECISIONS.md` item decided, cent parity, blind scorer and as-of checks agree, valid submit, ceiling, 3+ open hypotheses |
 | Experiment | Exploit ∥ Explore, `sf-experiment` loop | the last ~25% of T starts (spend ≤ 3 select queries before then) |
 | Robustness | `sf-robustness` | freeze parity, select PASS, holdout 1× (if there is one) |
 

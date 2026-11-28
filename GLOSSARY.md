@@ -10,7 +10,7 @@ One line per term. AGENTS.md, the skills and the CLI output use each word in exa
 - **free baseline**: a built-in strategy (`zero`, `naive`) at defaults without `--baseline`; costs no budget. The first baseline on select, the baseline on holdout.
 
 ## Gate output (`eval --baseline`)
-- **gate**: 4 checks: trimmed Δ > 0, block-bootstrap p5 > 0, `mean − 0.5·sd` not worse, Newey-West t ≥ req. `GATE` on select is binding; `GATE[dev]` / `GATE[holdout]` informs.
+- **gate**: 4 checks: trimmed Δ > 0, block-bootstrap p5 > 0, `mean − k·sd` not worse, Newey-West t ≥ req. k, the t level and which checks bind are adapter knobs (`SETUP_DECISIONS.md` G1–G3); defaults k = 0.5, α = 0.05, all four. `GATE` on select is binding; `GATE[dev]` / `GATE[holdout]` informs.
 - **VERDICT:** the line `t vs req | shrink_Δ (tried #N) | MDE`, tagged `NOISE`, `WORSE` or `LIKELY WINNER'S CURSE` when one applies.
 - **req**: the t to clear; fixed on dev, Bonferroni over every select query spent on select (failed runs included).
 - **tried #N**: distinct gated configs on (problem, zone), summed over all strategies and workers.

@@ -1,0 +1,107 @@
+# SETUP_DECISIONS.md
+
+The harness bakes in assumptions that the real problem may break. Decide each item in the first hour
+of Setup, from the organisers' rules and `sf-discover`, and write the answer, who and when on its
+`Decision:` line. Defaults are what the harness does today. Changing a decision after Setup makes
+old runs incomparable: re-run the baselines (AGENTS.md *Team*).
+
+## Data and metric
+
+### D1. One period = `rows_per_period` consecutive rows on one calendar date
+Probe, bootstrap blocks, period scores and level shifts all slice the test set by this stride.
+- Default: 24 rows per day, one row per hour, sorted by time; `check_period_alignment` fails on DST days or gaps.
+- Panel data (several products or zones per hour) works only sorted by time with `rows_per_period` = rows per day.
+- 15-min data: 96. Irregular days: pad or drop to a fixed count, or index by UTC.
+- Where: adapter `load_split(..., rows_per_period=...)`.
+
+Decision:
+
+### D2. The official metric is the mean of per-period scores
+The gate compares mean per-period `score()`. A non-additive metric (Sharpe, RMSE over the whole set,
+rank, a capped total) can rank two strategies differently from that mean.
+- Check: compute the official metric for `naive` and one other run; it must order them like the mean does.
+- If not: `score()` returns per-period contributions that sum to the official metric, or we accept the gap knowingly.
+
+Decision:
+
+### D3. As-of: `feature_cols` known one period ahead, everything else only up to the current period
+The probe noises the target and every non-`feature_cols` numeric column from the start of the cutoff
+period and checks predictions in that period too.
+- Day-ahead auction (bids for all of tomorrow at one gate closure): default is right.
+- Intraday (decide hour h knowing hour h-1): the default flags the h-1 target as a leak. The harness has
+  no sub-period as-of today; `rows_per_period=1` is the workaround (a period = one row, stats per row). Needs code if we want both.
+- Features published later than gate closure must stay out of `feature_cols`, or a real leak hides.
+
+Decision:
+
+## Gate
+
+### G1. Risk penalty `risk_penalty` (default 0.5)
+Check `risk_adj_not_worse` requires `mean - k*sd` not worse than the baseline's. If the organisers
+score plain PnL, this rejects higher-PnL strategies for being more volatile.
+- Plain PnL or a forecast error: `risk_penalty = 0` (the check then equals "mean not worse").
+- Risk-adjusted scoring or a drawdown rule: keep 0.5 or match their formula.
+- Where: adapter class attribute; printed as `mean-<k>sd` on every run.
+
+Decision:
+
+### G2. Significance level `gate_alpha` (default 0.05)
+One-sided level of `t_clears_required`, Bonferroni-split over select queries spent. On auction_sim
+(72 periods) req is 1.70 / 2.05 / 2.46 / 2.76 at query 1 / 2 / 5 / 10. A modest real gain on short
+data fails select and we submit an older champion.
+- 0.10 lowers req (≈1.30 at query 1) at the cost of more false promotions.
+- Spending fewer select queries keeps req low regardless.
+
+Decision:
+
+### G3. Binding checks `gate_checks` (default all four)
+`trimmed_gain_positive`, `block_bootstrap_p5_positive`, `risk_adj_not_worse`, `t_clears_required`.
+PASS needs every binding one; the rest print as `not binding` info. The bootstrap p5 and the t check
+test nearly the same thing twice.
+- Strict: all four (default). Lighter: `("trimmed_gain_positive", "t_clears_required")`.
+- Applies on every zone, so dev KEEP and select PROMOTE stay consistent.
+
+Decision:
+
+### G4. Rare-event edges (open for Olexa)
+A gain that lives in a few rare events (spikes, tail days) is underpowered under a block t-test and
+reads as NOISE. Alternative: a per-event scorecard (hit rate, PnL per event, count) as its own rule.
+Not implemented.
+
+Decision:
+
+### G5. Champion chain
+Only a select PASS against the current champion takes over `*` (GLOSSARY.md). With G2 req rising,
+a third PASS in a row is hard; the alternative is "best select mean among runs that PASS against the
+free baseline", which re-opens winner's curse on select. Not implemented.
+
+Decision:
+
+## Budget and holdout
+
+### B1. Select budget (10 per problem) and spend schedule (≤ 3 before the last 25% of T)
+Self-imposed overfitting control, not an organisers' limit. `SELECT_BUDGET` in `sf_harness/evaluator.py`.
+Budget counts `runs/summary/` in the checkout; teammates share it only after `git pull`.
+
+Decision:
+
+### H1. Do we have a holdout? (optional)
+A holdout costs the newest labelled rows for every dev and select decision. With little data
+(roughly < 3 × the select length), skip it: `load_split("holdout")` raises `ValueError`, select is the last check.
+
+Decision:
+
+### H2. Final submission includes the holdout rows
+With a holdout, `freeze` without `--unlock-holdout` refits without the newest rows and prints a NOTE.
+Plan: after the holdout query (or the decision to skip it), re-freeze the champion with
+`--unlock-holdout` (explicit user approval) so the submission trains on every labelled row.
+
+Decision:
+
+## Process
+
+### P1. Eval timeout (600 s) and one flag per mechanic
+`--timeout` raises the limit per eval. Structural changes (new model family) go in as a new strategy
+file gated against the clean core, not as a flag.
+
+Decision:
