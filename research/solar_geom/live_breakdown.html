@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live PnL Rozbor</title>
+<style>
+  :root {
+    color-scheme: light;
+    --plane:          #f9f9f9;
+    --surface-1:      #ffffff;
+    --text-primary:   #191919;
+    --text-secondary: #666666;
+    --grid:           #e7e7e7;
+    --baseline:       #c2c2c2;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #257de0;
+    --series-2:       #f47230;
+    --series-3:       #8f4ed6;
+    --neg:            #ec4647;
+    --good:           #006c10;
+    --seq-1:          #84b9f3;
+    --seq-2:          #519ced;
+    --seq-3:          #2370cd;
+    --seq-4:          #0f4a96;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --plane:          #0b0b0b;
+      --surface-1:      #191919;
+      --text-primary:   #efefef;
+      --text-secondary: #9c9c9c;
+      --grid:           #303030;
+      --baseline:       #474747;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #338ced;
+      --series-2:       #e76624;
+      --series-3:       #a46ee0;
+      --neg:            #eb6263;
+      --good:           #53c556;
+      --seq-1:          #1757ac;
+      --seq-2:          #2370cd;
+      --seq-3:          #338ced;
+      --seq-4:          #84b9f3;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --plane:          #0b0b0b;
+    --surface-1:      #191919;
+    --text-primary:   #efefef;
+    --text-secondary: #9c9c9c;
+    --grid:           #303030;
+    --baseline:       #474747;
+    --border:         rgba(255,255,255,0.10);
+    --series-1:       #338ced;
+    --series-2:       #e76624;
+    --series-3:       #a46ee0;
+    --neg:            #eb6263;
+    --good:           #53c556;
+    --seq-1:          #1757ac;
+    --seq-2:          #2370cd;
+    --seq-3:          #338ced;
+    --seq-4:          #84b9f3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 16px 40px;
+    background: var(--plane); color: var(--text-primary);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 21px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--text-secondary); margin: 0 0 22px; font-size: 13px; }
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 18px 14px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 15px; margin: 0 0 2px; }
+  .card p.note { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 14px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .tile {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; flex: 1 1 116px; min-width: 112px;
+  }
+  .tile .v { font-size: 19px; font-weight: 650; letter-spacing: -0.02em; }
+  .tile .k { color: var(--text-secondary); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 10px; font-size: 12.5px; color: var(--text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--text-secondary); }
+  text.val { font-size: 10.5px; fill: var(--text-primary); font-variant-numeric: tabular-nums; }
+  text.strong { fill: var(--text-primary); font-weight: 600; }
+  .gl { stroke: var(--grid); stroke-width: 1; }
+  .bl { stroke: var(--baseline); stroke-width: 1; }
+  .ref { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; }
+  .hit { fill: transparent; cursor: pointer; }
+  .tip {
+    position: fixed; pointer-events: none; opacity: 0; transition: opacity .08s;
+    background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+    z-index: 9; white-space: nowrap;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Jsme první — a není to sluncem</h1>
+  <p class="sub">129 vypořádaných kol, herní dny 2025-01-01 až 2025-05-09, data <code>runs/live/pnl.jsonl</code> z VM. „Správná strana" = znaménko naší čisté pozice souhlasí se znaménkem realizovaného spreadu.</p>
+
+  <div class="tiles" id="tiles"></div>
+
+
+  <div class="card">
+    <h2>Jak jsme se dostali na první místo</h2>
+    <p class="note">Mezi herními dny 2025-05-01 a 2025-05-06 jsme přidali <strong>+23 757 €</strong>, ale Mixstars <strong>ztratili −40 997 €</strong>. Předběhli jsme je hlavně proto, že spadli, ne proto, že bychom zrychlili.</p>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--series-1)"></i>bahnaci.cz (my)</span>
+      <span><i class="sw" style="background:var(--series-2)"></i>Mixstars</span>
+      <span><i class="sw" style="background:var(--series-3)"></i>Els Quantre Fantàstics</span>
+    </div>
+    <div id="c_lb"></div>
+  </div>
+
+  <div class="card">
+    <h2>Solární člen: prvních 11 kol</h2>
+    <p class="note">Deploy fyzikální solární předpovědi běží od herního dne 2025-04-29. Zatím je solární okno 09–15 UTC <strong>horší</strong>, ne lepší. Rozdíl průměru na kolo je −1 705 € při směrodatné odchylce 8 268 €, takže t ≈ −0,7 — statisticky to nic neznamená ani v jednom směru.</p>
+    <div id="t_phase"></div>
+  </div>
+
+  <div class="card">
+    <h2>Kumulativní PnL po kolech</h2>
+    <p class="note">Březen je plochý úsek v prostředku — tam se zastavil růst. Duben se vrátil do normálu.</p>
+    <div id="c_cum"></div>
+  </div>
+
+  <div class="card">
+    <h2>PnL podle hodiny dne (UTC)</h2>
+    <p class="note">Solární okno 09–15 UTC je naše <strong>nejvýdělečnější</strong> část dne, ne slabina. Hodiny 10–13 UTC nesou 161 tis. € z 624 tis., noční hodiny 00–05 UTC skoro nic.</p>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--series-1)"></i>09–15 UTC (solární okno)</span>
+      <span><i class="sw" style="background:var(--series-2)"></i>ostatní hodiny</span>
+    </div>
+    <div id="c_hours"></div>
+  </div>
+
+  <div class="card">
+    <h2>Správná strana podle hodiny</h2>
+    <p class="note">Čárkovaná linka = 0,50, tedy hod mincí. Nejpřesnější je 13 UTC (0,699), nejhorší 02 UTC (0,526).</p>
+    <div id="c_right"></div>
+  </div>
+
+  <div class="card">
+    <h2>Po měsících herního dne</h2>
+    <p class="note">Březen není jen slabší — je skoro na hodu mincí. Leden a duben nesou skoro všechno.</p>
+    <div id="c_months"></div>
+  </div>
+
+  <div class="card">
+    <h2>Edge podle velikosti spreadu</h2>
+    <p class="note">Kvartily |realizovaný spread|. Celý výdělek je ve velkých spreadech. Spodní kvartil = 546 obchodovaných hodin za 10 tis. €. Horní kvartil = stejný počet hodin za 421 tis. €.</p>
+    <div id="c_quart"></div>
+  </div>
+
+  <div class="card">
+    <h2>Strana knihy × solární okno</h2>
+    <p class="note">Sell je přesnější a výdělečnější strana, ale fillujeme jí výrazně menší podíl objemu než buy.</p>
+    <div id="t_sides"></div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const DATA = {"hours": [{"h": 0, "pnl": 18830, "n": 95, "per_h": 198.2, "fill": 0.763, "right": 0.6}, {"h": 1, "pnl": 11937, "n": 90, "per_h": 132.6, "fill": 0.715, "right": 0.6}, {"h": 2, "pnl": 13092, "n": 97, "per_h": 135.0, "fill": 0.775, "right": 0.526}, {"h": 3, "pnl": 20681, "n": 98, "per_h": 211.0, "fill": 0.788, "right": 0.582}, {"h": 4, "pnl": 23266, "n": 85, "per_h": 273.7, "fill": 0.679, "right": 0.6}, {"h": 5, "pnl": 17403, "n": 89, "per_h": 195.5, "fill": 0.718, "right": 0.618}, {"h": 6, "pnl": 24513, "n": 97, "per_h": 252.7, "fill": 0.754, "right": 0.567}, {"h": 7, "pnl": 28858, "n": 103, "per_h": 280.2, "fill": 0.802, "right": 0.612}, {"h": 8, "pnl": 20639, "n": 97, "per_h": 212.8, "fill": 0.772, "right": 0.598}, {"h": 9, "pnl": 35033, "n": 102, "per_h": 343.5, "fill": 0.812, "right": 0.637}, {"h": 10, "pnl": 41039, "n": 106, "per_h": 387.2, "fill": 0.848, "right": 0.594}, {"h": 11, "pnl": 42153, "n": 104, "per_h": 405.3, "fill": 0.837, "right": 0.596}, {"h": 12, "pnl": 39749, "n": 103, "per_h": 385.9, "fill": 0.827, "right": 0.621}, {"h": 13, "pnl": 38584, "n": 103, "per_h": 374.6, "fill": 0.828, "right": 0.699}, {"h": 14, "pnl": 35719, "n": 102, "per_h": 350.2, "fill": 0.825, "right": 0.676}, {"h": 15, "pnl": 29192, "n": 95, "per_h": 307.3, "fill": 0.767, "right": 0.621}, {"h": 16, "pnl": 33528, "n": 91, "per_h": 368.4, "fill": 0.736, "right": 0.615}, {"h": 17, "pnl": 14927, "n": 82, "per_h": 182.0, "fill": 0.653, "right": 0.585}, {"h": 18, "pnl": 15657, "n": 67, "per_h": 233.7, "fill": 0.532, "right": 0.552}, {"h": 19, "pnl": 29000, "n": 68, "per_h": 426.5, "fill": 0.54, "right": 0.676}, {"h": 20, "pnl": 24677, "n": 68, "per_h": 362.9, "fill": 0.541, "right": 0.691}, {"h": 21, "pnl": 22085, "n": 75, "per_h": 294.5, "fill": 0.607, "right": 0.627}, {"h": 22, "pnl": 20694, "n": 82, "per_h": 252.4, "fill": 0.658, "right": 0.634}, {"h": 23, "pnl": 22957, "n": 85, "per_h": 270.1, "fill": 0.682, "right": 0.647}], "months": [{"m": "Jan", "pnl": 207357, "n": 488, "per_h": 424.9, "fill": 0.747, "right": 0.67}, {"m": "Feb", "pnl": 128521, "n": 398, "per_h": 322.9, "fill": 0.595, "right": 0.618}, {"m": "Mar", "pnl": 76740, "n": 562, "per_h": 136.5, "fill": 0.756, "right": 0.541}, {"m": "Apr", "pnl": 197310, "n": 589, "per_h": 335.0, "fill": 0.82, "right": 0.657}, {"m": "May", "pnl": 14287, "n": 147, "per_h": 97.2, "fill": 0.675, "right": 0.537}], "quart": [{"lo": -0.0, "hi": 19.0, "pnl": 10170, "n": 546, "per_h": 18.6, "fill": 0.998, "right": 0.551}, {"lo": 19.0, "hi": 37.0, "pnl": 48508, "n": 546, "per_h": 88.8, "fill": 0.998, "right": 0.571}, {"lo": 37.0, "hi": 61.0, "pnl": 144500, "n": 546, "per_h": 264.7, "fill": 0.999, "right": 0.636}, {"lo": 61.0, "hi": 202.0, "pnl": 421036, "n": 546, "per_h": 771.1, "fill": 1.0, "right": 0.701}], "sides": [{"side": "buy 09-15", "pnl": 134117, "n": 361, "per_h": 371.5, "fill": 0.904, "right": 0.643}, {"side": "buy rest", "pnl": 149627, "n": 764, "per_h": 195.8, "fill": 0.898, "right": 0.572}, {"side": "sell 09-15", "pnl": 127353, "n": 354, "per_h": 359.8, "fill": 0.749, "right": 0.627}, {"side": "sell rest", "pnl": 213117, "n": 705, "per_h": 302.3, "fill": 0.552, "right": 0.641}], "cum": [{"d": "2025-01-01", "pnl": -2076, "cum": -2076, "solar": false}, {"d": "2025-01-02", "pnl": 1098, "cum": -978, "solar": false}, {"d": "2025-01-03", "pnl": 2385, "cum": 1407, "solar": false}, {"d": "2025-01-04", "pnl": 441, "cum": 1848, "solar": false}, {"d": "2025-01-05", "pnl": 10972, "cum": 12820, "solar": false}, {"d": "2025-01-06", "pnl": 2691, "cum": 15511, "solar": false}, {"d": "2025-01-07", "pnl": 25150, "cum": 40662, "solar": false}, {"d": "2025-01-08", "pnl": 19284, "cum": 59945, "solar": false}, {"d": "2025-01-09", "pnl": 16972, "cum": 76917, "solar": false}, {"d": "2025-01-10", "pnl": -2689, "cum": 74228, "solar": false}, {"d": "2025-01-11", "pnl": -8831, "cum": 65397, "solar": false}, {"d": "2025-01-12", "pnl": 16077, "cum": 81474, "solar": false}, {"d": "2025-01-13", "pnl": 15939, "cum": 97412, "solar": false}, {"d": "2025-01-14", "pnl": 36393, "cum": 133805, "solar": false}, {"d": "2025-01-15", "pnl": 9386, "cum": 143191, "solar": false}, {"d": "2025-01-16", "pnl": 9252, "cum": 152443, "solar": false}, {"d": "2025-01-17", "pnl": 28954, "cum": 181396, "solar": false}, {"d": "2025-01-18", "pnl": 1643, "cum": 183039, "solar": false}, {"d": "2025-01-19", "pnl": 495, "cum": 183534, "solar": false}, {"d": "2025-01-20", "pnl": 7959, "cum": 191493, "solar": false}, {"d": "2025-01-21", "pnl": 13317, "cum": 204810, "solar": false}, {"d": "2025-01-22", "pnl": 21647, "cum": 226457, "solar": false}, {"d": "2025-01-23", "pnl": 12382, "cum": 238839, "solar": false}, {"d": "2025-01-24", "pnl": -72, "cum": 238767, "solar": false}, {"d": "2025-01-25", "pnl": -13271, "cum": 225496, "solar": false}, {"d": "2025-01-26", "pnl": -7997, "cum": 217499, "solar": false}, {"d": "2025-01-27", "pnl": 2529, "cum": 220028, "solar": false}, {"d": "2025-01-28", "pnl": -14089, "cum": 205939, "solar": false}, {"d": "2025-01-29", "pnl": 759, "cum": 206698, "solar": false}, {"d": "2025-01-30", "pnl": 100, "cum": 206798, "solar": false}, {"d": "2025-01-31", "pnl": 559, "cum": 207357, "solar": false}, {"d": "2025-02-01", "pnl": 37206, "cum": 244563, "solar": false}, {"d": "2025-02-02", "pnl": 13118, "cum": 257680, "solar": false}, {"d": "2025-02-03", "pnl": 9053, "cum": 266733, "solar": false}, {"d": "2025-02-04", "pnl": 7728, "cum": 274461, "solar": false}, {"d": "2025-02-05", "pnl": -1460, "cum": 273001, "solar": false}, {"d": "2025-02-06", "pnl": 8867, "cum": 281868, "solar": false}, {"d": "2025-02-07", "pnl": 1437, "cum": 283305, "solar": false}, {"d": "2025-02-08", "pnl": -1382, "cum": 281923, "solar": false}, {"d": "2025-02-09", "pnl": 14713, "cum": 296636, "solar": false}, {"d": "2025-02-10", "pnl": 10366, "cum": 307003, "solar": false}, {"d": "2025-02-11", "pnl": -8468, "cum": 298535, "solar": false}, {"d": "2025-02-12", "pnl": -1230, "cum": 297305, "solar": false}, {"d": "2025-02-13", "pnl": 8747, "cum": 306051, "solar": false}, {"d": "2025-02-14", "pnl": -1960, "cum": 304091, "solar": false}, {"d": "2025-02-15", "pnl": -8555, "cum": 295536, "solar": false}, {"d": "2025-02-16", "pnl": -2347, "cum": 293190, "solar": false}, {"d": "2025-02-17", "pnl": -5186, "cum": 288003, "solar": false}, {"d": "2025-02-18", "pnl": 9909, "cum": 297912, "solar": false}, {"d": "2025-02-19", "pnl": 9806, "cum": 307718, "solar": false}, {"d": "2025-02-20", "pnl": 13427, "cum": 321145, "solar": false}, {"d": "2025-02-21", "pnl": 9503, "cum": 330648, "solar": false}, {"d": "2025-02-22", "pnl": 5266, "cum": 335914, "solar": false}, {"d": "2025-02-23", "pnl": -4282, "cum": 331632, "solar": false}, {"d": "2025-02-24", "pnl": 452, "cum": 332084, "solar": false}, {"d": "2025-02-25", "pnl": 6513, "cum": 338597, "solar": false}, {"d": "2025-02-26", "pnl": 4380, "cum": 342977, "solar": false}, {"d": "2025-02-27", "pnl": 5780, "cum": 348757, "solar": false}, {"d": "2025-02-28", "pnl": -12880, "cum": 335878, "solar": false}, {"d": "2025-03-01", "pnl": -4774, "cum": 331104, "solar": false}, {"d": "2025-03-02", "pnl": 5343, "cum": 336447, "solar": false}, {"d": "2025-03-03", "pnl": 4895, "cum": 341343, "solar": false}, {"d": "2025-03-04", "pnl": 12452, "cum": 353794, "solar": false}, {"d": "2025-03-05", "pnl": -21994, "cum": 331801, "solar": false}, {"d": "2025-03-06", "pnl": 19218, "cum": 351019, "solar": false}, {"d": "2025-03-07", "pnl": -4549, "cum": 346470, "solar": false}, {"d": "2025-03-08", "pnl": -4350, "cum": 342120, "solar": false}, {"d": "2025-03-09", "pnl": -1512, "cum": 340608, "solar": false}, {"d": "2025-03-10", "pnl": -9263, "cum": 331345, "solar": false}, {"d": "2025-03-11", "pnl": 9457, "cum": 340802, "solar": false}, {"d": "2025-03-12", "pnl": 1551, "cum": 342352, "solar": false}, {"d": "2025-03-13", "pnl": 22605, "cum": 364957, "solar": false}, {"d": "2025-03-14", "pnl": 522, "cum": 365478, "solar": false}, {"d": "2025-03-15", "pnl": -16097, "cum": 349381, "solar": false}, {"d": "2025-03-16", "pnl": -25782, "cum": 323599, "solar": false}, {"d": "2025-03-17", "pnl": 6618, "cum": 330217, "solar": false}, {"d": "2025-03-18", "pnl": -1586, "cum": 328631, "solar": false}, {"d": "2025-03-19", "pnl": -23232, "cum": 305399, "solar": false}, {"d": "2025-03-20", "pnl": 4543, "cum": 309942, "solar": false}, {"d": "2025-03-21", "pnl": 1077, "cum": 311019, "solar": false}, {"d": "2025-03-22", "pnl": 28066, "cum": 339085, "solar": false}, {"d": "2025-03-23", "pnl": 26003, "cum": 365088, "solar": false}, {"d": "2025-03-24", "pnl": 9149, "cum": 374237, "solar": false}, {"d": "2025-03-25", "pnl": 1564, "cum": 375801, "solar": false}, {"d": "2025-03-26", "pnl": -27029, "cum": 348772, "solar": false}, {"d": "2025-03-27", "pnl": -1060, "cum": 347712, "solar": false}, {"d": "2025-03-28", "pnl": 3158, "cum": 350870, "solar": false}, {"d": "2025-03-29", "pnl": 27195, "cum": 378065, "solar": false}, {"d": "2025-03-30", "pnl": -661, "cum": 377405, "solar": false}, {"d": "2025-03-31", "pnl": 35213, "cum": 412618, "solar": false}, {"d": "2025-04-01", "pnl": 28717, "cum": 441335, "solar": false}, {"d": "2025-04-02", "pnl": 6648, "cum": 447983, "solar": false}, {"d": "2025-04-03", "pnl": 21000, "cum": 468983, "solar": false}, {"d": "2025-04-04", "pnl": 16716, "cum": 485700, "solar": false}, {"d": "2025-04-05", "pnl": 501, "cum": 486200, "solar": false}, {"d": "2025-04-06", "pnl": 17026, "cum": 503226, "solar": false}, {"d": "2025-04-07", "pnl": 13919, "cum": 517145, "solar": false}, {"d": "2025-04-08", "pnl": 38971, "cum": 556116, "solar": false}, {"d": "2025-04-09", "pnl": 15546, "cum": 571663, "solar": false}, {"d": "2025-04-10", "pnl": -1145, "cum": 570517, "solar": false}, {"d": "2025-04-11", "pnl": -350, "cum": 570167, "solar": false}, {"d": "2025-04-12", "pnl": 4775, "cum": 574942, "solar": false}, {"d": "2025-04-13", "pnl": 2373, "cum": 577315, "solar": false}, {"d": "2025-04-14", "pnl": 873, "cum": 578188, "solar": false}, {"d": "2025-04-15", "pnl": 3774, "cum": 581962, "solar": false}, {"d": "2025-04-16", "pnl": 3147, "cum": 585108, "solar": false}, {"d": "2025-04-17", "pnl": -4691, "cum": 580418, "solar": false}, {"d": "2025-04-18", "pnl": 5970, "cum": 586388, "solar": false}, {"d": "2025-04-19", "pnl": -451, "cum": 585937, "solar": false}, {"d": "2025-04-20", "pnl": -13906, "cum": 572031, "solar": false}, {"d": "2025-04-21", "pnl": 853, "cum": 572884, "solar": false}, {"d": "2025-04-22", "pnl": 2134, "cum": 575018, "solar": false}, {"d": "2025-04-23", "pnl": 7801, "cum": 582820, "solar": false}, {"d": "2025-04-24", "pnl": -3066, "cum": 579753, "solar": false}, {"d": "2025-04-25", "pnl": -1293, "cum": 578460, "solar": false}, {"d": "2025-04-26", "pnl": 10044, "cum": 588504, "solar": false}, {"d": "2025-04-27", "pnl": 6727, "cum": 595231, "solar": false}, {"d": "2025-04-28", "pnl": -7087, "cum": 588144, "solar": false}, {"d": "2025-04-29", "pnl": 14780, "cum": 602924, "solar": true}, {"d": "2025-04-30", "pnl": 7004, "cum": 609927, "solar": true}, {"d": "2025-05-01", "pnl": -4013, "cum": 605914, "solar": true}, {"d": "2025-05-02", "pnl": 6694, "cum": 612608, "solar": true}, {"d": "2025-05-03", "pnl": 7141, "cum": 619749, "solar": true}, {"d": "2025-05-04", "pnl": 7683, "cum": 627432, "solar": true}, {"d": "2025-05-05", "pnl": 6380, "cum": 633813, "solar": true}, {"d": "2025-05-06", "pnl": -6344, "cum": 627468, "solar": true}, {"d": "2025-05-07", "pnl": -14402, "cum": 613066, "solar": true}, {"d": "2025-05-08", "pnl": 3035, "cum": 616101, "solar": true}, {"d": "2025-05-09", "pnl": 8113, "cum": 624214, "solar": true}], "phase": [{"lab": "p\u0159ed sol\u00e1rem", "n": 118, "mean": 4984, "sd": 12374, "mid_right": 0.643, "mid_per_h": 386.4, "rest_right": 0.606, "rest_per_h": 250.3}, {"lab": "se sol\u00e1rem", "n": 11, "mean": 3279, "sd": 8268, "mid_right": 0.556, "mid_per_h": 151.5, "rest_right": 0.595, "rest_per_h": 210.5}], "lb": [{"d": "2025-01-07", "rank": 4, "us": 22971, "mix": null, "els": null}, {"d": "2025-01-09", "rank": 3, "us": 59765, "mix": 39250, "els": null}, {"d": "2025-01-12", "rank": 2, "us": 75311, "mix": 47548, "els": null}, {"d": "2025-01-14", "rank": 1, "us": 117355, "mix": 80351, "els": null}, {"d": "2025-01-16", "rank": 1, "us": 147978, "mix": 105747, "els": null}, {"d": "2025-01-19", "rank": 1, "us": 182833, "mix": 133653, "els": null}, {"d": "2025-01-21", "rank": 1, "us": 203129, "mix": 132063, "els": null}, {"d": "2025-01-23", "rank": 1, "us": 229543, "mix": 165737, "els": null}, {"d": "2025-01-26", "rank": 1, "us": 221268, "mix": 160266, "els": null}, {"d": "2025-01-28", "rank": 1, "us": 210368, "mix": 185173, "els": null}, {"d": "2025-01-30", "rank": 1, "us": 201266, "mix": 190340, "els": null}, {"d": "2025-02-02", "rank": 1, "us": 249713, "mix": 199952, "els": null}, {"d": "2025-02-04", "rank": 1, "us": 267572, "mix": 221910, "els": null}, {"d": "2025-02-06", "rank": 1, "us": 279852, "mix": 253148, "els": null}, {"d": "2025-02-09", "rank": 1, "us": 287577, "mix": 272669, "els": null}, {"d": "2025-02-11", "rank": 1, "us": 306164, "mix": 296281, "els": null}, {"d": "2025-02-13", "rank": 1, "us": 303724, "mix": 291662, "els": null}, {"d": "2025-02-16", "rank": 2, "us": 292421, "mix": 306441, "els": null}, {"d": "2025-02-18", "rank": 3, "us": 292149, "mix": 333294, "els": null}, {"d": "2025-02-20", "rank": 3, "us": 315551, "mix": 336602, "els": null}, {"d": "2025-02-23", "rank": 3, "us": 334920, "mix": 374433, "els": null}, {"d": "2025-02-25", "rank": 3, "us": 333064, "mix": 402978, "els": 248675}, {"d": "2025-02-27", "rank": 3, "us": 354555, "mix": 411525, "els": null}, {"d": "2025-03-02", "rank": 3, "us": 333043, "mix": 391008, "els": null}, {"d": "2025-03-04", "rank": 3, "us": 345553, "mix": 399338, "els": 236421}, {"d": "2025-03-06", "rank": 3, "us": 341447, "mix": 385948, "els": null}, {"d": "2025-03-09", "rank": 3, "us": 344847, "mix": 394150, "els": null}, {"d": "2025-03-11", "rank": 3, "us": 333637, "mix": 394770, "els": null}, {"d": "2025-03-13", "rank": 3, "us": 349135, "mix": 395281, "els": null}, {"d": "2025-03-16", "rank": 3, "us": 333951, "mix": 389598, "els": 223785}, {"d": "2025-03-18", "rank": 3, "us": 324763, "mix": 367547, "els": null}, {"d": "2025-03-20", "rank": 3, "us": 307910, "mix": 372408, "els": null}, {"d": "2025-03-23", "rank": 3, "us": 357514, "mix": 399229, "els": 318762}, {"d": "2025-03-25", "rank": 3, "us": 373182, "mix": 419373, "els": 343687}, {"d": "2025-03-27", "rank": 3, "us": 347257, "mix": 387051, "els": 313159}, {"d": "2025-03-28", "rank": 3, "us": 346825, "mix": 385028, "els": 316758}, {"d": "2025-03-31", "rank": 3, "us": 386280, "mix": 430470, "els": 366480}, {"d": "2025-04-02", "rank": 2, "us": 444532, "mix": 493278, "els": 429288}, {"d": "2025-04-04", "rank": 2, "us": 470467, "mix": 523212, "els": 456279}, {"d": "2025-04-07", "rank": 2, "us": 507293, "mix": 559006, "els": 496546}, {"d": "2025-04-09", "rank": 2, "us": 573317, "mix": 625029, "els": 562569}, {"d": "2025-04-11", "rank": 2, "us": 569393, "mix": 618533, "els": 558212}, {"d": "2025-04-14", "rank": 2, "us": 578488, "mix": 633296, "els": 576708}, {"d": "2025-04-15", "rank": 2, "us": 580582, "mix": 633817, "els": 577725}, {"d": "2025-04-17", "rank": 3, "us": 581236, "mix": 634773, "els": 584346}, {"d": "2025-04-19", "rank": 3, "us": 588153, "mix": 641681, "els": 590904}, {"d": "2025-04-22", "rank": 2, "us": 577634, "mix": 618619, "els": 552549}, {"d": "2025-04-24", "rank": 2, "us": 579394, "mix": 635255, "els": 576131}, {"d": "2025-04-26", "rank": 3, "us": 585594, "mix": 651358, "els": 595479}, {"d": "2025-04-29", "rank": 3, "us": 594174, "mix": 654740, "els": 599528}, {"d": "2025-05-01", "rank": 3, "us": 605397, "mix": 667920, "els": 620056}, {"d": "2025-05-03", "rank": 2, "us": 610263, "mix": 651774, "els": 607016}, {"d": "2025-05-06", "rank": 1, "us": 629154, "mix": 626923, "els": 597881}, {"d": "2025-05-08", "rank": 1, "us": 617357, "mix": 605196, "els": 590429}], "tot": {"cum": 624214, "n": 129, "mean": 4839, "sd": 12063, "neg": 41, "right": 0.615, "filled_h": 2184, "rank": 1, "lead": 12161}};
+const tip = document.getElementById('tip');
+const fmt = n => (n<0?'−':'') + Math.abs(Math.round(n)).toLocaleString('cs-CZ');
+const fmtK = n => (n<0?'−':'') + (Math.abs(n)>=1000 ? (Math.abs(n)/1000).toFixed(0)+' tis.' : Math.abs(Math.round(n)));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(t, a = {}) { const e = document.createElementNS(SVGNS, t); for (const k in a) e.setAttribute(k, a[k]); return e; }
+function svg(host, w, h) {
+  const s = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img' });
+  document.getElementById(host).appendChild(s); return s;
+}
+function hover(s, x, y, w, h, html) {
+  const r = el('rect', { x, y, width: Math.max(w, 1), height: Math.max(h, 1), class: 'hit' });
+  r.addEventListener('mousemove', e => { tip.innerHTML = html; tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX + 12, innerWidth - 200) + 'px'; tip.style.top = (e.clientY - 38) + 'px'; });
+  r.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  s.appendChild(r); return r;
+}
+/* rounded-top bar anchored to the baseline */
+function bar(s, x, y, w, h, fill, r = 4) {
+  if (h <= 0.4) h = 0.8;
+  const rr = Math.min(r, w / 2, h);
+  const p = `M${x} ${y + h} L${x} ${y + rr} Q${x} ${y} ${x + rr} ${y} L${x + w - rr} ${y} Q${x + w} ${y} ${x + w} ${y + rr} L${x + w} ${y + h} Z`;
+  s.appendChild(el('path', { d: p, fill }));
+}
+
+/* ---------- tiles ---------- */
+(function () {
+  const t = DATA.tot;
+  const items = [
+    ['Kumulativně', fmt(t.cum) + ' €', null],
+    ['Průměr na kolo', fmt(t.mean) + ' €', 'sd ' + fmt(t.sd)],
+    ['Ztrátová kola', t.neg + ' / ' + t.n, (100 * t.neg / t.n).toFixed(0) + ' %'],
+    ['Správná strana', t.right.toFixed(3).replace('.', ','), 'na ' + t.filled_h.toLocaleString('cs-CZ') + ' obchod. hodin'],
+    ['Místo', String(t.rank) + '.', 'vedeme o ' + fmt(t.lead) + ' €'],
+  ];
+  document.getElementById('tiles').innerHTML = items.map(([k, v, s]) =>
+    `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="k" style="text-transform:none;letter-spacing:0">${s}</div>` : ''}</div>`).join('');
+})();
+
+
+/* ---------- leaderboard ---------- */
+(function () {
+  const d = DATA.lb, W = 940, H = 250, L = 62, R = 118, T = 16, B = 32;
+  const s = svg('c_lb', W, H);
+  const iw = W - L - R, ih = H - T - B;
+  const vals = d.flatMap(p => [p.us, p.mix, p.els]).filter(v => v != null);
+  const max = Math.max(...vals), min = 0;
+  const X = i => L + iw * i / (d.length - 1), Y = v => T + ih - ih * (v - min) / (max - min);
+  for (let k = 0; k <= 4; k++) {
+    const v = min + (max - min) * k / 4, y = Y(v);
+    s.appendChild(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: k === 0 ? 'bl' : 'gl' }));
+    const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end' }); tx.textContent = fmtK(v); s.appendChild(tx);
+  }
+  const series = [['us', 'var(--series-1)', 'bahnaci.cz'], ['mix', 'var(--series-2)', 'Mixstars'], ['els', 'var(--series-3)', 'Els Quantre']];
+  const ends = [];
+  series.forEach(([k, c, name]) => {
+    let path = '', last = -1;
+    d.forEach((p, i) => { if (p[k] == null) return; path += (path ? 'L' : 'M') + X(i) + ' ' + Y(p[k]); last = i; });
+    s.appendChild(el('path', { d: path, fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    if (last >= 0) ends.push({ k, c, name, i: last, y: Y(d[last][k]), v: d[last][k] });
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let j = 1; j < ends.length; j++) if (ends[j].y - ends[j - 1].y < 15) ends[j].y = ends[j - 1].y + 15;
+  ends.forEach(e => {
+    const cy = Y(e.v);
+    s.appendChild(el('path', { d: `M${X(e.i) + 5} ${cy} L${X(e.i) + 11} ${e.y}`, fill: 'none', stroke: e.c, 'stroke-width': 1, opacity: .6 }));
+    const tx = el('text', { x: X(e.i) + 13, y: e.y + 4, class: 'val strong' });
+    tx.textContent = e.name + '  ' + fmtK(e.v); tx.setAttribute('fill', e.c); s.appendChild(tx);
+    s.appendChild(el('circle', { cx: X(e.i), cy, r: 4, fill: e.c, stroke: 'var(--surface-1)', 'stroke-width': 2 }));
+  });
+  /* overtake marker */
+  const oi = d.findIndex(p => p.d === '2025-05-06');
+  if (oi > 0) {
+    s.appendChild(el('line', { x1: X(oi), x2: X(oi), y1: T, y2: T + ih, class: 'ref' }));
+    const tx = el('text', { x: X(oi) - 6, y: T + 12, 'text-anchor': 'end', class: 'strong' });
+    tx.textContent = 'zpět na 1. →'; s.appendChild(tx);
+  }
+  [0, Math.floor(d.length / 3), Math.floor(2 * d.length / 3), d.length - 1].forEach(i => {
+    const tx = el('text', { x: X(i), y: H - 10, 'text-anchor': i === 0 ? 'start' : 'middle' });
+    tx.textContent = d[i].d.slice(5); s.appendChild(tx);
+  });
+  d.forEach((p, i) => hover(s, X(i) - iw / (d.length * 2), T, iw / d.length, ih,
+    `<b>herní den ${p.d}</b> &middot; naše místo ${p.rank}<br>my ${fmt(p.us)} €` +
+    (p.mix != null ? `<br>Mixstars ${fmt(p.mix)} €` : '') + (p.els != null ? `<br>Els Quantre ${fmt(p.els)} €` : '')));
+})();
+
+/* ---------- phase table ---------- */
+(function () {
+  const d = DATA.phase;
+  document.getElementById('t_phase').innerHTML =
+    '<table><thead><tr><th>fáze</th><th>kol</th><th>průměr / kolo</th><th>09–15 správná strana</th><th>09–15 € / hod.</th><th>ostatní správná strana</th><th>ostatní € / hod.</th></tr></thead><tbody>' +
+    d.map(p => `<tr><td><strong>${p.lab}</strong></td><td>${p.n}</td>
+      <td>${fmt(p.mean)} €</td>
+      <td>${p.mid_right.toFixed(3).replace('.', ',')}</td>
+      <td>${fmt(p.mid_per_h)} €</td>
+      <td>${p.rest_right.toFixed(3).replace('.', ',')}</td>
+      <td>${fmt(p.rest_per_h)} €</td></tr>`).join('') +
+    '</tbody></table>';
+})();
+
+/* ---------- cumulative ---------- */
+(function () {
+  const d = DATA.cum, W = 940, H = 230, L = 58, R = 16, T = 14, B = 30;
+  const s = svg('c_cum', W, H);
+  const iw = W - L - R, ih = H - T - B;
+  const max = Math.max(...d.map(p => p.cum)), min = Math.min(0, ...d.map(p => p.cum));
+  const X = i => L + iw * i / (d.length - 1), Y = v => T + ih - ih * (v - min) / (max - min);
+  for (let k = 0; k <= 4; k++) {
+    const v = min + (max - min) * k / 4, y = Y(v);
+    s.appendChild(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: k === 0 ? 'bl' : 'gl' }));
+    const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end' }); tx.textContent = fmtK(v); s.appendChild(tx);
+  }
+  /* March band */
+  const mi = d.findIndex(p => p.d >= '2025-03-01'), me = d.findIndex(p => p.d >= '2025-04-01');
+  if (mi >= 0 && me > mi) {
+    s.appendChild(el('rect', { x: X(mi), y: T, width: X(me) - X(mi), height: ih, fill: 'var(--neg)', opacity: 0.07 }));
+    const lb = el('text', { x: (X(mi) + X(me)) / 2, y: T + 13, 'text-anchor': 'middle', class: 'strong' });
+    lb.textContent = 'březen'; s.appendChild(lb);
+  }
+  s.appendChild(el('path', { d: d.map((p, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(p.cum)).join(' '),
+    fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  /* solar deploy marker */
+  const si = d.findIndex(p => p.solar);
+  if (si > 0) {
+    s.appendChild(el('line', { x1: X(si), x2: X(si), y1: T, y2: T + ih, class: 'ref' }));
+    const lb = el('text', { x: X(si) - 6, y: T + 26, 'text-anchor': 'end', class: 'strong' });
+    lb.textContent = '← solár live'; s.appendChild(lb);
+  }
+  const end = el('text', { x: X(d.length - 1) - 4, y: Y(d[d.length - 1].cum) - 9, 'text-anchor': 'end', class: 'val strong' });
+  end.textContent = fmt(d[d.length - 1].cum) + ' €'; s.appendChild(end);
+  [0, Math.floor(d.length / 4), Math.floor(d.length / 2), Math.floor(3 * d.length / 4), d.length - 1].forEach(i => {
+    const tx = el('text', { x: X(i), y: H - 10, 'text-anchor': i === 0 ? 'start' : i === d.length - 1 ? 'end' : 'middle' });
+    tx.textContent = d[i].d.slice(5); s.appendChild(tx);
+  });
+  d.forEach((p, i) => hover(s, X(i) - iw / (d.length * 2), T, iw / d.length, ih,
+    `<b>${p.d}</b><br>kolo ${fmt(p.pnl)} €<br>kumulativně ${fmt(p.cum)} €${p.solar ? '<br><b>se solárem</b>' : ''}`));
+})();
+
+/* ---------- hours ---------- */
+(function () {
+  const d = DATA.hours, W = 940, H = 240, L = 58, R = 16, T = 18, B = 32;
+  const s = svg('c_hours', W, H);
+  const iw = W - L - R, ih = H - T - B, max = Math.max(...d.map(p => p.pnl));
+  const bw = iw / d.length, gap = 2;
+  const Y = v => T + ih - ih * v / max;
+  for (let k = 0; k <= 4; k++) {
+    const v = max * k / 4, y = Y(v);
+    s.appendChild(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: k === 0 ? 'bl' : 'gl' }));
+    const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end' }); tx.textContent = fmtK(v); s.appendChild(tx);
+  }
+  d.forEach((p, i) => {
+    const mid = p.h >= 9 && p.h <= 15, x = L + i * bw + gap / 2, w = bw - gap;
+    bar(s, x, Y(p.pnl), w, T + ih - Y(p.pnl), mid ? 'var(--series-1)' : 'var(--series-2)');
+    const tx = el('text', { x: x + w / 2, y: H - 11, 'text-anchor': 'middle' });
+    tx.textContent = String(p.h).padStart(2, '0'); s.appendChild(tx);
+    if (p.pnl === max) { const v = el('text', { x: x + w / 2, y: Y(p.pnl) - 6, 'text-anchor': 'middle', class: 'val strong' });
+      v.textContent = fmtK(p.pnl); s.appendChild(v); }
+    hover(s, x, T, w, ih, `<b>${String(p.h).padStart(2, '0')}:00 UTC</b><br>PnL ${fmt(p.pnl)} €<br>${fmt(p.per_h)} € / obchod. hod.<br>správná strana ${p.right.toFixed(3).replace('.', ',')}<br>fill ${(p.fill * 100).toFixed(0)} %`);
+  });
+})();
+
+/* ---------- right side by hour ---------- */
+(function () {
+  const d = DATA.hours, W = 940, H = 150, L = 58, R = 16, T = 12, B = 30;
+  const s = svg('c_right', W, H);
+  const iw = W - L - R, ih = H - T - B, lo = 0.45, hi = 0.78;
+  const bw = iw / d.length, Y = v => T + ih - ih * (v - lo) / (hi - lo);
+  [0.5, 0.6, 0.7].forEach(v => {
+    s.appendChild(el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: v === 0.5 ? 'ref' : 'gl' }));
+    const tx = el('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' });
+    tx.textContent = v.toFixed(2).replace('.', ','); s.appendChild(tx);
+  });
+  d.forEach((p, i) => {
+    const mid = p.h >= 9 && p.h <= 15, cx = L + i * bw + bw / 2;
+    s.appendChild(el('line', { x1: cx, x2: cx, y1: Y(0.5), y2: Y(p.right), stroke: mid ? 'var(--series-1)' : 'var(--series-2)', 'stroke-width': 2 }));
+    s.appendChild(el('circle', { cx, cy: Y(p.right), r: 4.5, fill: mid ? 'var(--series-1)' : 'var(--series-2)',
+      stroke: 'var(--surface-1)', 'stroke-width': 2 }));
+    const tx = el('text', { x: cx, y: H - 10, 'text-anchor': 'middle' });
+    tx.textContent = String(p.h).padStart(2, '0'); s.appendChild(tx);
+    hover(s, L + i * bw, T, bw, ih, `<b>${String(p.h).padStart(2, '0')}:00 UTC</b><br>správná strana ${p.right.toFixed(3).replace('.', ',')}`);
+  });
+})();
+
+/* ---------- months ---------- */
+(function () {
+  const d = DATA.months, W = 940, H = 220, L = 58, R = 90, T = 16, B = 34;
+  const s = svg('c_months', W, H);
+  const iw = W - L - R, ih = H - T - B;
+  const max = Math.max(...d.map(p => p.pnl)), min = Math.min(0, ...d.map(p => p.pnl));
+  const Y = v => T + ih - ih * (v - min) / (max - min), bw = iw / d.length, gap = 26;
+  for (let k = 0; k <= 4; k++) {
+    const v = min + (max - min) * k / 4, y = Y(v);
+    s.appendChild(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'gl' }));
+    const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end' }); tx.textContent = fmtK(v); s.appendChild(tx);
+  }
+  const y0 = Y(0);
+  s.appendChild(el('line', { x1: L, x2: W - R, y1: y0, y2: y0, class: 'bl' }));
+  d.forEach((p, i) => {
+    const x = L + i * bw + gap / 2, w = bw - gap, pos = p.pnl >= 0;
+    const top = pos ? Y(p.pnl) : y0, hh = Math.abs(Y(p.pnl) - y0);
+    if (pos) bar(s, x, top, w, hh, 'var(--series-1)');
+    else { const rr = Math.min(4, w / 2, hh);
+      s.appendChild(el('path', { d: `M${x} ${y0} L${x + w} ${y0} L${x + w} ${y0 + hh - rr} Q${x + w} ${y0 + hh} ${x + w - rr} ${y0 + hh} L${x + rr} ${y0 + hh} Q${x} ${y0 + hh} ${x} ${y0 + hh - rr} Z`, fill: 'var(--neg)' })); }
+    const v = el('text', { x: x + w / 2, y: pos ? top - 20 : y0 + hh + 16, 'text-anchor': 'middle', class: 'val strong' });
+    v.textContent = fmtK(p.pnl) + ' €'; s.appendChild(v);
+    const r = el('text', { x: x + w / 2, y: pos ? top - 7 : y0 + hh + 29, 'text-anchor': 'middle' });
+    r.textContent = 'správně ' + p.right.toFixed(3).replace('.', ','); s.appendChild(r);
+    const tx = el('text', { x: x + w / 2, y: H - 10, 'text-anchor': 'middle', class: 'strong' });
+    tx.textContent = p.m; s.appendChild(tx);
+    hover(s, x, T, w, ih, `<b>${p.m}</b><br>PnL ${fmt(p.pnl)} €<br>${fmt(p.per_h)} € / obchod. hod.<br>správná strana ${p.right.toFixed(3).replace('.', ',')}<br>${p.n} obchod. hodin`);
+  });
+})();
+
+/* ---------- quartiles ---------- */
+(function () {
+  const d = DATA.quart, W = 940, H = 210, L = 58, R = 110, T = 16, B = 40;
+  const s = svg('c_quart', W, H);
+  const iw = W - L - R, ih = H - T - B, max = Math.max(...d.map(p => p.pnl));
+  const Y = v => T + ih - ih * v / max, bw = iw / d.length, gap = 34;
+  const cols = ['var(--seq-1)', 'var(--seq-2)', 'var(--seq-3)', 'var(--seq-4)'];
+  for (let k = 0; k <= 4; k++) {
+    const v = max * k / 4, y = Y(v);
+    s.appendChild(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: k === 0 ? 'bl' : 'gl' }));
+    const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end' }); tx.textContent = fmtK(v); s.appendChild(tx);
+  }
+  d.forEach((p, i) => {
+    const x = L + i * bw + gap / 2, w = bw - gap;
+    bar(s, x, Y(p.pnl), w, T + ih - Y(p.pnl), cols[i]);
+    const v = el('text', { x: x + w / 2, y: Y(p.pnl) - 20, 'text-anchor': 'middle', class: 'val strong' });
+    v.textContent = fmtK(p.pnl) + ' €'; s.appendChild(v);
+    const r = el('text', { x: x + w / 2, y: Y(p.pnl) - 7, 'text-anchor': 'middle' });
+    r.textContent = 'správně ' + p.right.toFixed(3).replace('.', ','); s.appendChild(r);
+    const tx = el('text', { x: x + w / 2, y: H - 20, 'text-anchor': 'middle', class: 'strong' });
+    tx.textContent = '|spread| ' + p.lo.toFixed(0) + '–' + p.hi.toFixed(0); s.appendChild(tx);
+    const t2 = el('text', { x: x + w / 2, y: H - 7, 'text-anchor': 'middle' });
+    t2.textContent = p.n + ' hodin'; s.appendChild(t2);
+    hover(s, x, T, w, ih, `<b>|spread| ${p.lo}–${p.hi} €/MWh</b><br>PnL ${fmt(p.pnl)} €<br>správná strana ${p.right.toFixed(3).replace('.', ',')}<br>${p.n} obchod. hodin`);
+  });
+})();
+
+/* ---------- sides table ---------- */
+(function () {
+  const d = DATA.sides.slice().sort((a, b) => b.pnl - a.pnl);
+  const max = Math.max(...d.map(p => p.pnl));
+  document.getElementById('t_sides').innerHTML =
+    '<table><thead><tr><th>blok</th><th>PnL</th><th>správná strana</th><th>fill</th><th style="width:220px"></th></tr></thead><tbody>' +
+    d.map(p => `<tr><td><strong>${p.side}</strong></td><td>${fmt(p.pnl)} €</td>
+      <td>${p.right.toFixed(3).replace('.', ',')}</td>
+      <td style="color:${p.fill < 0.6 ? 'var(--neg)' : 'inherit'}">${(p.fill * 100).toFixed(0)} %</td>
+      <td><span style="display:inline-block;height:9px;border-radius:3px;background:var(--series-1);width:${(100 * p.pnl / max).toFixed(1)}%"></span></td></tr>`).join('') +
+    '</tbody></table>';
+})();
+</script>
+</body>
+</html>
