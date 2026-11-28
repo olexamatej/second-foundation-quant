@@ -161,7 +161,7 @@ function MarketPeriod({
         </div>
       </div>
       {botControls}
-      <MarketWindow key={`${days}/${end}`} source={source} end={end} span={days} bots={bots}
+      <MarketWindow source={source} end={end} span={days} bots={bots}
         onReplayShow={onReplayShow} onFollowLive={followLive} latest={latest}
         showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} selectedEvalIds={selectedEvalIds} />
     </>
@@ -173,9 +173,13 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
   selectedVersions: string[]; selectedEvalIds: string[];
   onReplayShow: (bots: MarketBot[]) => void; onFollowLive: () => void; latest: string;
 }) {
-  const { data, error } = useMarketRange(source, end, span);
-  const [detail, setDetail] = useState<string>();
+  // While a moved window (a newly settled day, another span) loads, the previous one stays on screen, dimmed.
+  const { data, error, stale } = useMarketRange(source, end, span);
+  // An opened day belongs to the window it was opened in; moving the window closes it.
+  const windowKey = `${span}/${end}`;
+  const [detail, setDetail] = useState<{ window: string; day: string }>();
   if (!data) return error ? <Message tone="bad">{error}</Message> : <Message>Načítám data období…</Message>;
+  const frame = `space-y-5 transition-opacity ${stale ? "opacity-60" : ""}`;
 
   const evalSet = new Set(selectedEvalIds);
   const evaluated = (data.eval_bots ?? [])
@@ -188,11 +192,13 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
     ...(showOracle ? [oracleBot(data.days)] : []),
   ];
   const activeBots = [...builtins, ...bots];
-  const selected = data.days.find(({ day }) => day === detail);
-  if (selected || span === 1) {
+  const selected = detail?.window === windowKey ? data.days.find(({ day }) => day === detail.day) : undefined;
+  // Read the shape from the data, not the props, so a stale window renders as what it is.
+  const singleDay = data.days.length === 1;
+  if (selected || singleDay) {
     const day = selected ?? data.days[0];
     return (
-      <>
+      <div className={frame} aria-busy={stale}>
         {error && <Message tone="bad">{error}</Message>}
         {selected && <Button variant="outline" onClick={() => setDetail(undefined)}><ChevronLeft /> Zpět na období</Button>}
         {source === "live" && day.rows.length > 0 && (
@@ -208,9 +214,9 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
         )}
         {source === "live" && <LiveReplays key={day.day} end={day.day} span={1} onShow={onReplayShow} />}
         {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={[day]} />}
-        {showOracle && span === 1 && <OracleBreakdownPanel summary={data.oracle_summary} />}
+        {showOracle && singleDay && <OracleBreakdownPanel summary={data.oracle_summary} />}
         <DeliveryDay day={day} source={source} bots={activeBots} />
-      </>
+      </div>
     );
   }
 
@@ -222,13 +228,14 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
     return { mean: average(observed), count: observed.length };
   });
   const first = data.days[0].day;
+  const last = data.days.at(-1)!.day;
   return (
-    <>
+    <div className={frame} aria-busy={stale}>
       {error && <Message tone="bad">{error}</Message>}
       {source === "live" && span <= MAX_REPLAY_DAYS && <LiveReplays end={end} span={span} onShow={onReplayShow} />}
       <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
-        <MarketMetric label="Období UTC" value={`${first} – ${end}`} />
-        <MarketMetric label="Hodiny s oběma cenami" value={`${spread.length} / ${span * 24}`} />
+        <MarketMetric label="Období UTC" value={`${first} – ${last}`} />
+        <MarketMetric label="Hodiny s oběma cenami" value={`${spread.length} / ${data.days.length * 24}`} />
         <MarketMetric label="Průměrný rozdíl cen (EUR/MWh)" value={num(average(spread), 2, true)} />
         <MarketMetric label="Průměrná velikost rozdílu (EUR/MWh)" value={num(average(spread.map(Math.abs)))} />
       </div>
@@ -238,11 +245,11 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
         <EChart build={(p) => spreadProfileOption(p, profile)} height={220} deps={[data]} />
       </Panel>
       <DailySummary days={data.days} bots={activeBots} onOpen={(day) => {
-        setDetail(day);
+        setDetail({ window: windowKey, day });
         document.getElementById("market-timeline")?.scrollIntoView({ block: "start" });
       }} />
       {showOracle && <OracleBreakdownPanel summary={data.oracle_summary} />}
-    </>
+    </div>
   );
 }
 

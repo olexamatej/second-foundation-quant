@@ -17,10 +17,17 @@ import type {
 } from "./types";
 
 type State<T> = { data?: T; error?: string };
+/** The last response, tagged with the URL it answered. */
+type Snapshot<T> = State<T> & { url: string };
 const POLL_MS = 5000;
 
-function useJson<T>(url: string | null, poll = false): State<T> {
-  const [state, setState] = useState<State<T>>({});
+/**
+ * Fetches `url` as JSON, optionally re-polling while the tab is visible; state only changes when the payload does.
+ * With `keepPrevious`, the previous URL's data stays visible (`stale: true`) until the new URL answers,
+ * so views that move their window (a newly settled day) don't blank out while it loads.
+ */
+function useJson<T>(url: string | null, poll = false, keepPrevious = false): State<T> & { stale: boolean } {
+  const [state, setState] = useState<Snapshot<T>>();
   useEffect(() => {
     if (!url) return;
     const controller = new AbortController();
@@ -28,7 +35,6 @@ function useJson<T>(url: string | null, poll = false): State<T> {
     let loading = false;
     let lastBody: string | undefined;
     let lastData: T | undefined;
-    setState({});
     const load = async () => {
       window.clearTimeout(timer);
       if (loading || (poll && document.hidden)) return;
@@ -43,11 +49,13 @@ function useJson<T>(url: string | null, poll = false): State<T> {
           lastBody = body;
         }
         const data = lastData;
-        setState((previous) => previous.data === data && !previous.error ? previous : { data });
+        setState((previous) => previous?.url === url && previous.data === data && !previous.error ? previous : { url, data });
       } catch (error) {
         if (!controller.signal.aborted) {
           const message = (error as Error).message;
-          setState((previous) => previous.error === message ? previous : { ...previous, error: message });
+          setState((previous) => previous?.url === url
+            ? previous.error === message ? previous : { ...previous, error: message }
+            : { url, error: message, data: keepPrevious ? previous?.data : undefined });
         }
       } finally {
         loading = false;
@@ -63,8 +71,10 @@ function useJson<T>(url: string | null, poll = false): State<T> {
       window.clearTimeout(timer);
       if (poll) document.removeEventListener("visibilitychange", load);
     };
-  }, [url, poll]);
-  return state;
+  }, [url, poll, keepPrevious]);
+  if (url && state?.url === url) return { data: state.data, error: state.error, stale: false };
+  const data = url && keepPrevious ? state?.data : undefined;
+  return { data, stale: data !== undefined };
 }
 
 /** Run list, re-polled while the tab is visible; state only changes when the payload does. */
@@ -115,7 +125,7 @@ export function useMarketDays() {
 
 export function useMarketRange(source: MarketSource, end: string, days: number) {
   const params = new URLSearchParams({ source, end, days: String(days) });
-  return useJson<MarketRange>(`api/market/range?${params}`, source === "live");
+  return useJson<MarketRange>(`api/market/range?${params}`, source === "live", true);
 }
 
 export function useDayAnalysis(day?: string) {
