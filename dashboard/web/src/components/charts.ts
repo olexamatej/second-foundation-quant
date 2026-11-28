@@ -3,7 +3,7 @@ import type { ChartOption, Palette } from "./EChart";
 import { tooltipBase } from "./EChart";
 import { num, pct } from "@/lib/format";
 import type { RegimeStat } from "@/lib/metrics";
-import type { MarketHour } from "@/lib/types";
+import type { MarketDay } from "@/lib/types";
 
 const FONT = "IBM Plex Sans Variable, sans-serif";
 
@@ -23,9 +23,12 @@ export const marketSeries = [
   { key: "day_ahead_volume_mw", label: "Objem aukce", axis: 2, unit: "MW" },
 ] as const;
 
-export function marketOption(p: Palette, rows: MarketHour[]): ChartOption {
-  const hours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`);
-  const byHour = new Map(rows.map((row) => [row.delivery_utc.slice(11, 16), row]));
+const utcHours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`);
+
+export function marketOption(p: Palette, days: MarketDay[]): ChartOption {
+  const multiDay = days.length > 1;
+  const timestamps = days.flatMap(({ day }) => utcHours.map((hour) => `${day} ${hour}`));
+  const byHour = new Map(days.flatMap(({ rows }) => rows.map((row) => [row.delivery_utc.slice(0, 16).replace("T", " "), row] as const)));
   const colors = [p.accent, p.good, p.bad, p.muted];
   const axes = [0, 1, 2];
   return {
@@ -40,8 +43,13 @@ export function marketOption(p: Palette, rows: MarketHour[]): ChartOption {
       ...axisCommon(p),
       type: "category",
       gridIndex,
-      data: hours,
-      axisLabel: { ...axisCommon(p).axisLabel, show: gridIndex === 2, hideOverlap: true },
+      data: timestamps,
+      axisLabel: {
+        ...axisCommon(p).axisLabel,
+        show: gridIndex === 2,
+        hideOverlap: true,
+        formatter: (label: string) => multiDay ? label.slice(5) : label.slice(11),
+      },
     })),
     yAxis: ["Cena", "Rozdíl", "Objem"].map((name, gridIndex) => ({
       ...axisCommon(p),
@@ -55,16 +63,48 @@ export function marketOption(p: Palette, rows: MarketHour[]): ChartOption {
     })),
     axisPointer: { link: [{ xAxisIndex: axes }] },
     tooltip: { ...tooltipBase(p), valueFormatter: (value: number | null) => num(value) },
-    dataZoom: [{ type: "inside", xAxisIndex: axes }],
+    dataZoom: [
+      { type: "inside", xAxisIndex: axes, zoomOnMouseWheel: "ctrl", moveOnMouseWheel: false },
+      ...(multiDay ? [{
+        type: "slider", xAxisIndex: axes, bottom: 12, height: 22, showDataShadow: false,
+        textStyle: { color: p.muted },
+      }] : []),
+    ],
     series: marketSeries.map(({ key, label, axis }) => ({
       name: label,
       type: axis === 0 ? "line" : "bar",
       xAxisIndex: axis,
       yAxisIndex: axis,
-      data: hours.map((hour) => byHour.get(hour)?.[key] ?? null),
-      symbolSize: 5,
+      data: timestamps.map((time) => byHour.get(time)?.[key] ?? null),
+      symbolSize: multiDay ? 2.5 : 5,
       barMaxWidth: 16,
     })),
+  };
+}
+
+export function spreadProfileOption(p: Palette, profile: { mean: number | null; count: number }[]): ChartOption {
+  return {
+    animation: false,
+    grid: { left: 54, right: 18, top: 18, bottom: 28 },
+    xAxis: {
+      ...axisCommon(p), type: "category", data: utcHours,
+      axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
+    },
+    yAxis: { ...axisCommon(p), type: "value", splitNumber: 3 },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: ([point]: { dataIndex: number }[]) => {
+        const { mean, count } = profile[point.dataIndex];
+        return `${utcHours[point.dataIndex]} UTC · ${num(mean, 2, true)} EUR/MWh<br/>Počet pozorování: ${count}`;
+      },
+    },
+    series: [{
+      type: "bar", barMaxWidth: 22,
+      data: profile.map(({ mean }) => ({
+        value: mean,
+        itemStyle: { color: (mean ?? 0) < 0 ? p.bad : p.good },
+      })),
+    }],
   };
 }
 

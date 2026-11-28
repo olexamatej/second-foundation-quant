@@ -42,7 +42,12 @@ export function tooltipBase(p: Palette) {
 }
 
 /** Renders an option built from the current palette; rebuilds on theme change. */
-export function EChart({ build, height, deps }: { build: (p: Palette) => ChartOption; height: number; deps: unknown[] }) {
+export function EChart({ build, height, deps, preserveZoom = false }: {
+  build: (p: Palette) => ChartOption;
+  height: number;
+  deps: unknown[];
+  preserveZoom?: boolean;
+}) {
   const el = useRef<HTMLDivElement>(null);
   const chart = useRef<echarts.ECharts | null>(null);
   const theme = useTheme();
@@ -62,12 +67,12 @@ export function EChart({ build, height, deps }: { build: (p: Palette) => ChartOp
 
   useEffect(() => {
     try {
-      chart.current?.setOption(build(palette()), { notMerge: true });
+      chart.current?.setOption(build(palette()), { notMerge: !preserveZoom });
     } catch (e) {
       console.error("chart render failed", e); // keep the rest of the page alive
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, ...deps]);
+  }, [theme, preserveZoom, ...deps]);
 
   return <div ref={el} style={{ height }} className="w-full" />;
 }

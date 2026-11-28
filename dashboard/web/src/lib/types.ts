@@ -70,5 +70,11 @@ export interface MarketHour {
 export interface MarketDay {
   day: string;
   rows: MarketHour[];
-  source: "live" | "archive";
+}
+
+export type MarketSource = "live" | "archive";
+
+export interface MarketRange {
+  source: MarketSource;
+  days: MarketDay[];
 }

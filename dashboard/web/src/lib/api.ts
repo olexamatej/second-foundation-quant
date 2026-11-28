@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { MarketDay, RunDetail, RunRow } from "./types";
+import type { MarketRange, MarketSource, RunDetail, RunRow } from "./types";
 
 type State<T> = { data?: T; error?: string };
 const POLL_MS = 5000;
@@ -89,9 +89,10 @@ export function useRunDetail(runId: string | null): State<RunDetail> {
 }
 
 export function useMarketDays() {
-  return useJson<{ days: string[]; live_days: string[] }>("api/market/days", true);
+  return useJson<{ archive_days: string[]; live_days: string[] }>("api/market/days", true);
 }
 
-export function useMarketDay(day: string) {
-  return useJson<MarketDay>(`api/market/days/${encodeURIComponent(day)}`, true);
+export function useMarketRange(source: MarketSource, end: string, days: number) {
+  const params = new URLSearchParams({ source, end, days: String(days) });
+  return useJson<MarketRange>(`api/market/range?${params}`, source === "live");
 }

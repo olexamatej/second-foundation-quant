@@ -17,8 +17,15 @@ MARKET_COLUMNS = (
 ARCHIVE_HASH = re.compile(r"[0-9a-f]{64}")
 
 
-def indexed_market(path: Path, day: str | None = None) -> list:
-    """List indexed delivery dates, or return the current hourly release for one date."""
+def delivery_date(value: str) -> date:
+    day = date.fromisoformat(value)
+    if day.isoformat() != value:
+        raise ValueError("Expected a UTC date in YYYY-MM-DD format")
+    return day
+
+
+def indexed_market(path: Path, bounds: tuple[date, date] | None = None) -> list:
+    """List indexed dates, or read hourly releases for a half-open UTC range."""
     if not path.exists():
         return []
 
@@ -30,7 +37,7 @@ def indexed_market(path: Path, day: str | None = None) -> list:
         game = db.execute("SELECT game_id FROM releases ORDER BY id DESC LIMIT 1").fetchone()
         if game is None:
             return []
-        if day is None:
+        if bounds is None:
             return [
                 row[0]
                 for row in db.execute(
@@ -43,13 +50,6 @@ def indexed_market(path: Path, day: str | None = None) -> list:
                     (game[0],),
                 )
             ]
-        try:
-            start = date.fromisoformat(day)
-            end = start + timedelta(days=1)
-        except (ValueError, OverflowError):
-            return []
-        if start.isoformat() != day:
-            return []
         return [
             {
                 "delivery_utc": row["delivery_utc"],
@@ -57,8 +57,20 @@ def indexed_market(path: Path, day: str | None = None) -> list:
                 "realised_price_eur_mwh": row["realised_price_eur_mwh"] if row["realised_available"] else None,
                 "spread_eur_mwh": row["spread_eur_mwh"] if row["realised_available"] else None,
             }
-            for row in latest_market(db, game[0], start, end)
+            for row in latest_market(db, game[0], *bounds)
         ]
+
+
+def market_range(path: Path, history_dirs: tuple[Path, ...], source: str, start: date, stop: date) -> dict:
+    """Return the selected UTC calendar days, including days without a release."""
+    if source == "live":
+        by_day: dict[str, list[dict]] = {}
+        for row in indexed_market(path, (start, stop)):
+            by_day.setdefault(row["delivery_utc"][:10], []).append(row)
+    else:
+        by_day = market_days(history_dirs)
+    dates = [(start + timedelta(days=i)).isoformat() for i in range((stop - start).days)]
+    return {"source": source, "days": [{"day": day, "rows": by_day.get(day, [])} for day in dates]}
 
 
 def find_history(search_dirs: tuple[Path, ...]) -> Path | None:
