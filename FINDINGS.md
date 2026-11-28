@@ -42,3 +42,7 @@ Open hypotheses = `HYPOTHESIS` slugs with no decision entry yet: `grep -E '^### 
 ### HYPOTHESIS `live-dashboard-replay`
 
 One-click offline replay can compare the existing bot versions over the same settled live delivery days. Gate briefs and already published spreads feed each bot, and the fixed-price scorer isolates order selection from auction price impact. Verify that the blind fill fixture matches and each version produces a dev summary on the same snapshot. This is a tooling check, with no claimed strategy improvement.
+
+### HOLD `live-dashboard-replay` (strategy selection)
+
+The blind fill fixture and offline VM replay passed. All bot summaries used the same live snapshot, the automatic causality probe ran for each bot, and the saved hourly results matched the summary totals. The daily scheduler reused the saved selection and skipped an already scheduled day. Fixed-price replay is a diagnostic view; keep strategy promotion on the gated evaluation path.
