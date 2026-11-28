@@ -16,7 +16,7 @@ from bot import _v2_core as v2
 from bot._v1_backtest import load_curves
 from bot._v2_backtest import clear_book
 from bot.backtest import settle
-from bot.features import OUTCOME_COLS, PROVIDERS, TECHS
+from bot.features import OUTCOME_COLS, PROVIDERS, RUN_LEADS_H, TECHS
 from bot.impact import REALISED_K_IMBALANCE
 from sf_harness.core import DatasetSplit, EvaluationOutput, compute_data_fingerprint, harness_home
 from sf_harness.market_index import connect, latest_market
@@ -29,6 +29,7 @@ LIMITS = ("max_buy_mw_per_product", "max_sell_mw_per_product", "max_orders_per_s
 MAX_ORDERS_PER_SIDE = 16
 OUTLOOK = (*(f"{tech}_{provider}" for tech in TECHS for provider in PROVIDERS),
            "solar_installed_mw", "wind_installed_mw", "thermal_announced_mw")
+GATE_FEEDS = (*v2.EXTRA_COLS, *(f"wind_{provider}_l{lead}" for lead in RUN_LEADS_H for provider in PROVIDERS))
 
 
 @cache
@@ -88,6 +89,10 @@ def live_frame() -> pd.DataFrame:
         raise ValueError("The live snapshot has no complete settled days with gate briefs")
     frame = pd.concat(days.values()).sort_index()
     frame.index.name = TIME
+    if payload.get("gate_features"):
+        gate = pd.DataFrame(payload["gate_features"])[[TIME, *GATE_FEEDS]]
+        gate[TIME] = pd.to_datetime(gate[TIME], utc=True, format="ISO8601")
+        frame = frame.join(gate.set_index(TIME), validate="one_to_one")
     # Match the archive's gate-known DA blend used by the common v2 feature design.
     return v2.with_da_view(frame).reset_index()
 

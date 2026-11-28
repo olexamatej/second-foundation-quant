@@ -279,9 +279,21 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Why:** All intended sells, priced as if filled, carried +€3.92/MWh in the early window and +€16.78/MWh later. The marginal sells admitted by the fuel-aware limit were less profitable than the broader set early and more profitable later. The main difference was realised spread on added sells, along with the reversal in the value of dropped buys. The later gain included €603.38/day at forecast solar ≥35% of installed capacity and €1,408.73/day with effectively zero forecast solar. These are retrospective execution effects, with no observed gas dispatch or established gate-time rule for identifying the favourable window.
 - **Reproduce:** Evaluate `sf_harness.strategies.fuel_bids:FuelBidAttribution` with `fuel_attribution_live` or `fuel_attribution_live_fresh` and the matching prior `SF_SWARM_LIVE` snapshots.
 
+### [21:39] HYPOTHESIS v2rs-wind-front-revisions · Eval
+- **Expected:** Provider-specific revision momentum and an estimate of whether wind ramps move earlier or later recover at least one dev MDE when providers are consistently moving a feature across hours.
+- **Protocol:** Hold the solar-enabled v2rs forecast and execution fixed. Fit a residual on two genuine wind revisions per provider and a local projection of the revisions onto the curve's time derivative, which separates time shifts from broad level changes. Archive fits use settled pre-gate wind only. Reconstruct a live feed-enriched panel, filter by each historical gate, and compare against the same feed-enriched v2rs baseline. Use the prior perfect-wind diagnostic for headroom.
+
+### [21:40] HYPOTHESIS wind-headroom-level-vs-shape · Eval
+- **Expected:** Most perfect-wind headroom is in within-day shape if flow shifts and ramps dominate. Test the daily mean residual and the zero-mean hourly residual separately through the same execution.
+- **Protocol:** Run archive-only aspect oracles for those two wind components on the same solar-enabled v2rs baseline. Realised target information is used only by the explicitly marked oracle.
+
 ### HYPOTHESIS thermal-stack-fuel-trailing-edge · Eval
 - **Expected:** Gate-time tracking of the fuel anchor's recent incremental fill PnL by side can protect against the early live loss while retaining some of the later sell gain. A full walk-forward archive tests whether the original fuel anchor or this correction adds net PnL across more market regimes.
 - **Protocol:** Enable the fuel-aware limit for a side only if its incremental shadow PnL over the preceding 28 UTC days is positive, using at least seven days and only complete days settled by the gate. Do not tune the window on these panels. Use the full existing historical engine's July 2023 start and exclude incomplete delivery days. Replay one-order 20 MW limits on historical auction curves with modelled impact and on the pinned live shadow panels. Compare the unchanged v2, the frozen unconditional anchor, and this correction.
+
+### [21:43] HYPOTHESIS v2rs-wind-gate-state · Eval
+- **Expected:** The most recent completed wind hours inform the following day's mean wind error when the provider outlook shows a persistent wind regime. This can recover part of the daily-level oracle headroom.
+- **Protocol:** Use only the prior day's 06–11 UTC generation and gate forecasts. Fit their mean error and trend, conditioned on similarity to the next day's wind outlook, to the native wind component's daily residual. Train on complete archive days available before each gate. Compare with feed-enriched v2rs on the later live panel. This is distinct from the older trailing two-week bias correction.
 
 ### HOLD thermal-stack-fuel-trailing-edge · Live shadow and full historical walk-forward
 - **Rule:** Apply the fuel-aware anchor separately for buys and sells when its incremental shadow PnL was positive over the preceding 28 calendar days. Require seven complete days settled by the gate. Build both books with the original forecasts and order sizes. A fixture checked the day-count requirement and excluded the partially settled previous day. Flag-off was IDENTICAL (`20261128T214128Z_dev_fuel_trailing_edge_d42f09`). The daily side oracle offered €2,864.53/day of live headroom with advance knowledge of settlement (`20261128T214202Z_dev_fuel_side_oracle_b89fa9`).
@@ -290,3 +302,29 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Pooled live:** The correction gained €1,257.21/day vs v2 (t 2.16 vs 1.66, PASS, `20261128T214321Z_dev_fuel_trailing_edge_fd8505`). Removing its five strongest days leaves +€676.01/day. Its gain vs the unconditional anchor was only €306.60/day (t 0.74, NOISE), and its pooled downside CVaR worsened.
 - **Full history:** Walk-forward dev from 2023-07-01 through 2024-12-30 over 549 complete UTC days, with the first half of 2023 as initial training and a one-order 20 MW cap. The scorer re-clears archived auction curves and includes modelled settlement impact. V2 scored €4,720.90/day (`20261128T214046Z_dev_market_v2_91c363`). The unconditional fuel anchor scored €4,524.05/day, or −€196.85/day (t −1.04, NOISE, `20261128T214203Z_dev_fuel_bid_v2_e6dfa3`). The correction scored €4,652.48/day, or −€68.42/day (t −0.65, NOISE, `20261128T214214Z_dev_fuel_trailing_edge_1cda58`). The correction gained €128.43/day relative to the unconditional anchor (t 1.02, NOISE). All full-history runs passed causality.
 - **Decision:** Hold as a live research candidate. The rule improved on the plain v2 live replay but showed no reliable advantage over the unconditional fuel rule and neither cleared the archive gate. Keep the order writer on its existing settings. Reproduce using `sf_harness.strategies.fuel_trailing_edge:FuelTrailingEdge` with `{"trailing_edge":true}`, the prior pinned live panels, and `fuel_market_archive_full`.
+
+### HYPOTHESIS calendar-seven-day · Eval
+- **Expected:** The seven UTC days have distinct spread profiles within six-hour blocks. A final-spread ridge with within-weekday and within-weekend contrasts could recover one dev MDE of replay PnL.
+- **Protocol:** Compare a solar-enabled v2rs replay with the calendar flag off and on. Hold the day-ahead anchor, drift state, one-order 20 MW limits and scoring fixed. Fit the added features to archive rows before each gate. Score 2024 and the settled 2025 live panel separately.
+
+### HYPOTHESIS calendar-country-holidays · Data
+- **Expected:** If market prices reflect a particular national calendar, scheduled public holidays should show consistent signed effects on clearing prices or spreads after controlling for weekday and year-month in both panels. An association confined to one panel is insufficient.
+- **Protocol:** Join every available country/territory public calendar on the UTC delivery date. Report all effects and sample sizes, group identical date patterns, and adjust for multiple comparisons. Keep this retrospective screen separate from feature selection.
+
+### HYPOTHESIS calendar-world-holiday-load · Eval
+- **Expected:** Aggregate public-holiday prevalence across countries could explain a spread component beyond the existing weekend flag and outlook inputs. A one-MDE PnL gain is the practical criterion.
+- **Protocol:** Test an unweighted public-holiday prevalence feature, with a separate coefficient per six-hour UTC block in the same final-spread ridge. Freeze the country set before evaluation and ablate against the same v2rs replay.
+
+### [21:45] HOLD wind-headroom-level-vs-shape (`20261128T214130Z_dev_v2rb_solar_geometry_eed179` and `20261128T214142Z_dev_v2rb_solar_geometry_336b1d`)
+- **Got:** The perfect daily wind level added €3,563.08/day (t 5.42) and perfect hourly deviations around the mean added €3,644.54/day (t 8.02) against the same solar-enabled archive control at 20 MW. These are separate counterfactuals, and their PnL deltas cannot be added because trades and fills change.
+- **Why / next:** The theory that most headroom comes from shape alone is unsupported. Prioritizing one mechanism needs a gate-known predictor capable of reproducing that component.
+
+### [21:45] KILL v2rs-wind-front-revisions (`20261128T214022Z_dev_v2rs_wind_revision_e62977` and `20261128T214415Z_dev_v2rs_wind_revision_0842aa`)
+- **Forecast:** Archive hourly MAE worsened by 3.27 MW. The feed-enriched March–April forecast improved by 0.91 MW (t 0.11). Both dev gates failed with NOISE.
+- **Trading:** Archive −€213.64/day and feed-matched live replay −€178.51/day (t −0.65 vs 1.68). Both dev gates failed with NOISE. With incomplete wind runs the flag returned the exact original orders. All gated candidate runs passed causality.
+- **As-of:** The independent audit checked the nominal 17/9/1-hour lead cadence and quarter-hour pooling. Capture required genuine, distinct wind cells for every provider and lead, compared the latest runs with opening briefs, clamped forecasts and outage notice revisions at the historical gate, and preserved existing v2 feed-derived features in both books. Neighbors stay within the same gate-known delivery day.
+
+### [21:45] KILL v2rs-wind-gate-state (`20261128T214415Z_dev_v2rs_wind_gate_state_76f463`)
+- **Forecast:** The regime-conditioned morning state reduced archive hourly MAE by 18.84 MW (PASS with LIKELY WINNER'S CURSE) and increased live MAE by 6.54 MW (NOISE). It lost €401.94/day (t −1.07 vs 1.68) on the matched trading replay, NOISE and gate FAIL. Flag off was IDENTICAL. Mutation of labels after noon did not change features that should already be visible.
+- **Why / next:** The forecast gain from the settled-wind calibration did not transfer from archive to the later live sample. Preserve the current live forecast.
+- **Replay inputs:** `data/market_index/wind-revision-r0-through-2025-04-23.json` (SHA-256 `552b2dfe8eef079230de11d3ed94fa8c2423adba0f3f0b71effeb49df4db4589`) and `wind-revision-truth-through-2025-04-23.json` (SHA-256 `e71b8f55a94a826cf4a07e34dfd8e2abff48c940e95c5658bdfd47f16ae70159`). These reproduce the previously examined 52 settled March–April dates with proper feed coverage. February dates after the 16th also have feeds and warm the trading replay. Score direct wind and trading from March 3.

@@ -57,6 +57,7 @@ class V2RBReplay:
         )
         observed[TIME] = pd.to_datetime(observed[TIME], utc=True)
         observed = observed.sort_values(TIME)
+        frame[TIME] = pd.to_datetime(frame[TIME], utc=True)
         days = frame[TIME].dt.floor("D")
         recent = _recent(observed.rename(columns={"spread": SPREAD}), days)
         morning = v2r.lag1_features(observed, days)
