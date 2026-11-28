@@ -305,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
                 score_s = f"mean={r['mean_score']:.4f}" if "mean_score" in r else r.get("error", "")
                 print(
                     f"{r['timestamp_utc']} | {r['status']:14s} | {r['problem']:13s} "
-                    f"[{r['zone']:7s}] | {r['strategy']:12s} | {r.get('wall_seconds', 0):.2f}s | {score_s}"
+                    f"[{r['zone']:7s}] | {r['strategy']:12s} | {r.get('wall_seconds', 0):.2f}s | {score_s} {r.get('note', '')}"
                 )
             return 0
 

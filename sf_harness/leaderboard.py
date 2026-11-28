@@ -72,7 +72,7 @@ def format_leaderboard(
                 lines.append(
                     f"  {star} {r['run_id']:{w_id}s} {r['strategy']:{w_st}s} "
                     f"{r['mean_score']:9.4f} {r['cvar_10']:9.4f} {r.get('risk_adj', float('nan')):9.4f} {gate_str:>6s} "
-                    f"{r['git_sha'][:8]:>8s}"
+                    f"{r['git_sha'][:8]:>8s}  {r.get('note', '')}"
                 )
 
     return "\n".join(lines)

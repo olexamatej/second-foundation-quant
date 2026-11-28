@@ -393,6 +393,7 @@ def run_evaluation(
                 "gate_passed": None if gate_dict is None else gate_dict["passed"],
                 "git_sha": git_sha,
                 "strategy_sha256": strat_sha,
+                "note": note,
             },
             runs_dir=runs_dir,
         )

@@ -11,7 +11,7 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
    Exit: the `HYPOTHESIS` entry is in FINDINGS.
 2. **One flag.** The mechanic goes behind one boolean in `DEFAULTS` whose default reproduces the base. All flags off must print `[IDENTICAL]`.
    Exit: `[IDENTICAL]` seen once for this strategy file.
-3. **Run.** For one flag, run `eval --zone dev --baseline <baseline>`. For several flags, run one `ablate`, never N hand evals. An `ablate` row is only a screen (no trimmed_Δ or risk_adj_Δ); confirm its winner with one `eval --baseline` before KEEP.
+3. **Run.** For one flag, run `eval --zone dev --baseline <baseline> --note <slug>`; `leaderboard` and `ledger` show the slug next to the run. `<baseline>` is the run id of your line's latest `KEEP` in FINDINGS, not the top of `leaderboard`, which sorts by mean and includes ungated runs. For several flags, run one `ablate`, never N hand evals. An `ablate` row is only a screen (no trimmed_Δ or risk_adj_Δ); confirm its winner with one `eval --baseline` before KEEP.
    Exit: `GATE[dev]:` + `VERDICT:` lines from an `eval` exist for the flag.
 4. **Read** `GATE[dev]: PASS|FAIL … trimmed_Δ … boot_p5 … risk_adj_Δ` and `VERDICT: t=… vs req=… | shrink_Δ=… (tried #N) | MDE=…`; top row that matches wins:
 
