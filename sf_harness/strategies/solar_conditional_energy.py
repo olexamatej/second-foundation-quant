@@ -39,12 +39,14 @@ def normalized(features, center, scale):
 
 
 @lru_cache(maxsize=2)
-def frozen_settings():
-    cutoff = int(v2.training_arrays()["t"].max()) + 1
-    dates, features, residual, potential = training(cutoff, False)
+def frozen_settings(cutoff, extras):
+    dates, features, residual, potential = training(cutoff, extras)
+    first_validation = 60
+    if len(dates) <= first_validation:
+        return None
+
     regime = features[:, REGIME_COLS]
     # Standardize on days settled before the first tuning fold.
-    first_validation = 60
     first_gate = dates[first_validation] - 12 * HOUR
     initial = regime[dates + DAY <= first_gate]
     center = initial.mean(axis=0)
@@ -60,13 +62,19 @@ def frozen_settings():
     return center, scale, HALF_LIVES[int(np.argmin(errors))]
 
 
-def live_forecast(split, original, truth):
+def calibrated_forecast(split, original, truth):
     rows = split.test_df
     dates, features, potential, actual, observed_at, gates = [], [], [], [], [], []
     fit_end = int(v2.training_arrays()["t"].max()) + 1
+    settings = None
     for delivery, day in rows.groupby(rows[TIME].dt.floor("D"), sort=False):
         gate = day["gate_utc"].iloc[0].value
         cutoff = min(gate, fit_end)
+        if not dates:
+            extras = all(col in split.feature_cols and day[col].notna().all() for col in v2.EXTRA_COLS)
+            settings = frozen_settings(cutoff, extras)
+            if settings is None:
+                return original.copy()
         geometry = solar.fit_geometry(min(cutoff, solar.GEOMETRY_TRAIN_END))
         design, envelope = predictors(day, original[day.index], geometry)
         settled = truth[day.index]
@@ -78,7 +86,7 @@ def live_forecast(split, original, truth):
         observed_at.append(day["end_utc"].max().value)
         gates.append(gate)
 
-    center, scale, half_life = frozen_settings()
+    center, scale, half_life = settings
     design = normalized(np.asarray(features), center, scale)
     daily_error = predict_error(design, np.asarray(actual), np.asarray(observed_at), gates, half_life)
     error_mwh = pd.Series(daily_error * np.asarray(potential), index=dates)
@@ -97,7 +105,7 @@ class SolarConditionalEnergyForecast(SolarForecast):
         original = super().fit_predict(split, {"solar_geometry": True})
         if not params["solar_conditional_energy"]:
             return original
-        return live_forecast(split, original, split.test_df["solar_mw"].to_numpy())
+        return calibrated_forecast(split, original, split.test_df["solar_mw"].to_numpy())
 
 
 class V2RSSolarConditionalEnergy(SolarV2RS):
@@ -108,9 +116,13 @@ class V2RSSolarConditionalEnergy(SolarV2RS):
         self._correction = None
         if params["solar_conditional_energy"]:
             rows = split.test_df
-            truth = SolarProblem("solar_live").live_truth().set_index(TIME, verify_integrity=True)["solar_mw"]
+            if "solar_mw" in rows:
+                truth = rows["solar_mw"].to_numpy()
+            else:
+                released = SolarProblem("solar_live").live_truth().set_index(TIME, verify_integrity=True)
+                truth = released["solar_mw"].reindex(rows[TIME]).to_numpy()
             original = SolarForecast().fit_predict(split, {"solar_geometry": True})
-            updated = live_forecast(split, original, truth.reindex(rows[TIME]).to_numpy())
+            updated = calibrated_forecast(split, original, truth)
             self._correction = pd.Series(updated - original, index=rows[TIME])
         return super().fit_predict(split, params)
 

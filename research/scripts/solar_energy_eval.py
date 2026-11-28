@@ -14,8 +14,9 @@ from sf_harness.problems.market import TIME, MarketProblem
 from sf_harness.problems.solar import SolarProblem
 
 ENERGY = "solar_daily_energy_live"
+ARCHIVE_ENERGY = "solar_daily_energy_archive"
 FRESH = "market_live_solar_june"
-START = pd.Timestamp(os.environ.get("SF_SOLAR_SCORE_FROM", "2025-01-01"), tz="UTC")
+START = pd.Timestamp(os.environ.get("SF_SOLAR_SCORE_FROM", "1900-01-01"), tz="UTC")
 
 
 def window(split, prediction):
@@ -63,7 +64,11 @@ class FreshMarket(MarketProblem):
 
 if __name__ == "__main__":
     default_problem = cli.get_problem
-    custom = {ENERGY: EnergyProblem(ENERGY), FRESH: FreshMarket(FRESH, None)}
-    problems.MARKET_CAPS.update({ENERGY: None, FRESH: None})
+    custom = {
+        ENERGY: EnergyProblem(ENERGY),
+        ARCHIVE_ENERGY: EnergyProblem(ARCHIVE_ENERGY),
+        FRESH: FreshMarket(FRESH, None),
+    }
+    problems.MARKET_CAPS.update(dict.fromkeys(custom))
     cli.get_problem = lambda name: custom[name] if name in custom else default_problem(name)
     raise SystemExit(cli.main(["eval", "--zone", "dev", *sys.argv[1:]]))
