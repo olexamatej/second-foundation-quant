@@ -25,6 +25,13 @@ type ReplayStatus = {
   error?: string;
 };
 
+type ReplaySettings = {
+  bots: string[];
+  selected: string[];
+  auto: boolean;
+  latest?: string;
+};
+
 async function readJson<T>(response: Response): Promise<T> {
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.error || "Výpočet je nedostupný.");
@@ -40,6 +47,46 @@ export function LiveReplays({ end, span, onShow }: {
   const [status, setStatus] = useState<ReplayStatus>();
   const [error, setError] = useState<string>();
   const [pending, setPending] = useState(false);
+  const [settings, setSettings] = useState<ReplaySettings>();
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    const abort = new AbortController();
+    let first = true;
+    async function refreshSettings() {
+      try {
+        const data = await readJson<ReplaySettings>(await fetch("api/market/replay/settings", { signal: abort.signal }));
+        if (abort.signal.aborted) return;
+        if (first) setSettings(data);
+        if (data.latest) setJob(data.latest);
+        first = false;
+      } catch (error) {
+        if (first && !abort.signal.aborted) setError((error as Error).message);
+      }
+    }
+    refreshSettings();
+    const timer = window.setInterval(refreshSettings, 5000);
+    return () => {
+      abort.abort();
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  async function configure(auto: boolean, selected: string[]) {
+    setSaving(true);
+    setError(undefined);
+    try {
+      setSettings(await readJson<ReplaySettings>(await fetch("api/market/replay/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ auto, selected }),
+      })));
+    } catch (error) {
+      setError((error as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function run() {
     setPending(true);
@@ -87,15 +134,38 @@ export function LiveReplays({ end, span, onShow }: {
   const results = [...(status?.results ?? [])].sort((a, b) => b.total - a.total);
   return (
     <Panel title="Test botů na živých datech"
-      subtitle="Všechny verze používají stejné vypořádané dny ve zvoleném období. Výpočet simuluje nákupy a prodeje za zaznamenané ceny a neodesílá objednávky."
-      action={<Button size="sm" onClick={run} disabled={running}>
+      subtitle="Vybrané verze obchodují ve stejných vypořádaných dnech za zaznamenané ceny. Výsledky jsou ze simulace."
+      action={<Button size="sm" onClick={run} disabled={running || saving || !settings?.selected.length}>
         <RotateCw className={running ? "animate-spin" : ""} /> Přepočítat
       </Button>}>
+      {settings && (
+        <fieldset className="space-y-2 px-2 py-3" disabled={saving}>
+          <legend className="sr-only">Verze a automatický výpočet</legend>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {settings.bots.map((bot) => {
+              const checked = settings.selected.includes(bot);
+              return (
+                <label key={bot} className="inline-flex items-center gap-1.5">
+                  <input type="checkbox" checked={checked} disabled={checked && settings.selected.length === 1}
+                    onChange={() => configure(settings.auto, checked
+                      ? settings.selected.filter((value) => value !== bot)
+                      : [...settings.selected, bot])} />
+                  {bot === "oracle" ? "Oracle" : bot}
+                </label>
+              );
+            })}
+          </div>
+          <label className="inline-flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={settings.auto} onChange={() => configure(!settings.auto, settings.selected)} />
+            Přepočítat automaticky po vypořádání každého dalšího dne
+          </label>
+        </fieldset>
+      )}
       {running && <p role="status" className="px-2 py-2 text-sm text-muted-foreground">
         {status?.bots.length ? `Hotovo ${results.length + Object.keys(status.failures).length} / ${status.bots.length}` : "Připravuji výpočet…"}
       </p>}
       {(error || status?.error) && <p role="alert" className="px-2 py-2 text-sm text-bad">{error || status?.error}</p>}
-      {status?.start && status.end !== end && (
+      {status?.start && (
         <p className="px-2 py-2 text-sm text-muted-foreground">Výpočet pro {status.start} až {status.end} UTC.</p>
       )}
       {results.length > 0 && (

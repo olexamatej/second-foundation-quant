@@ -20,6 +20,11 @@ services:
         bind:
           create_host_path: false
       - type: bind
+        source: /srv/hackathon/apps/second-foundation-quant/runs/live/dashboard-replays
+        target: /runs/live/dashboard-replays
+        bind:
+          create_host_path: false
+      - type: bind
         source: /srv/hackathon/apps/second-foundation-quant/data/history
         target: /history
         read_only: true

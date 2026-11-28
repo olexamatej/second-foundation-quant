@@ -22,7 +22,9 @@ def write_status(path: Path, status: dict) -> None:
 
 
 def main():
-    end, count, history, database, results_dir, job = sys.argv[1:]
+    end, count, history, database, results_dir, job, *versions = sys.argv[1:]
+    if not versions or any(v not in STRATEGIES for v in versions):
+        raise ValueError("Unknown bot version")
     stop = date.fromisoformat(end) + timedelta(days=1)
     start = stop - timedelta(days=int(count))
     runs = Path(results_dir)
@@ -32,7 +34,7 @@ def main():
         SF_LIVE_REPLAY_START=start.isoformat(), SF_LIVE_REPLAY_STOP=stop.isoformat(),
     )
     status = {"job": job, "start": str(start), "end": end, "state": "running",
-              "bots": list(STRATEGIES), "results": [], "failures": {}}
+              "bots": versions, "results": [], "failures": {}}
     write_status(status_path, status)
     from sf_harness.problems import get_problem
 
@@ -43,7 +45,7 @@ def main():
         status.update(state="failed", error="V období nejsou vypořádaná kola s uloženými vstupy nebo chybí archiv.")
         write_status(status_path, status)
         return
-    for version in STRATEGIES:
+    for version in versions:
         captured = io.StringIO()
         try:
             with contextlib.redirect_stdout(captured):

@@ -5,18 +5,22 @@ on:
     paths:
       - "dashboard/**"
       - "deploy/dashboard.*"
-      - "sf_harness/__init__.py"
-      - "sf_harness/market_index.py"
-      - "sf_harness/oracle_core.py"
+      - "sf_harness/**"
+      - "bot/**"
+      - "kit/sf_hackathon_client/**"
+      - "pyproject.toml"
+      - "uv.lock"
       - ".github/workflows/dashboard.yml"
   push:
     branches: [master]
     paths:
       - "dashboard/**"
       - "deploy/dashboard.*"
-      - "sf_harness/__init__.py"
-      - "sf_harness/market_index.py"
-      - "sf_harness/oracle_core.py"
+      - "sf_harness/**"
+      - "bot/**"
+      - "kit/sf_hackathon_client/**"
+      - "pyproject.toml"
+      - "uv.lock"
       - ".github/workflows/dashboard.yml"
   workflow_dispatch:
 

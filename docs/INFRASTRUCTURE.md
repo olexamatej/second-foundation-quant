@@ -11,7 +11,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | --- | --- | --- | --- |
 | VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
 | Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
-| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard, including [daily analysis](http://10.77.42.1/dashboard/#/day) | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl) and [GitHub deployment](#github-deployment) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard, including [daily analysis](http://10.77.42.1/dashboard/#/day) | Compose project `strategy-lab` runs as `metju` with read-only market data. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
@@ -279,6 +279,34 @@ curl -fsS "$dashboard/api/market/analysis" \
 In **Analýza dne**, select a gain or a loss on a day with published team
 results and confirm the position and spread in the hour detail. An open day
 can show an auction outlook with pending settlement and missing team PnL.
+
+#### Offline replays
+
+In **Trh → Živá data → Test botů na živých datech**, select bot versions and
+click **Přepočítat** to replay the chosen dates. The shared selection is saved on
+the VM and reused when each new delivery day settles. Turn off the automatic
+checkbox to keep manual replays only.
+
+The container runs `sf-harness eval --problem live_market --zone dev` for each
+selected version and saves the run IDs, summaries and hourly artifacts in
+`runs/live/dashboard-replays`. All bots use the same SQLite read snapshot. A
+day needs a complete published price series and the brief for its active round.
+The strategy sees the captured brief and prices available by the simulated
+gate and observed by the watcher before that brief. Separate forecast and
+outage feeds are unavailable in the brief index. Stateful bots warm up on
+earlier captured rounds.
+
+The simulator fills eligible limit orders at recorded day-ahead prices.
+It assumes the price and available liquidity stay fixed when a different bot
+trades. The replay Oracle knows final prices and applies the same fill model.
+
+Before deploying the Compose file with replays, prepare the writable submount
+as `metju`. The surrounding `/runs` mount stays read-only.
+
+```sh
+install -d -m 0750 /srv/hackathon/apps/second-foundation-quant/runs/live/dashboard-replays
+curl -fsS http://10.77.42.1/dashboard/api/market/replay/settings
+```
 
 #### GitHub deployment
 

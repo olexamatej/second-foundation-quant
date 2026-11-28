@@ -6,11 +6,15 @@ COPY dashboard/web/ ./
 RUN npm run build
 
 FROM python:3.13-slim-bookworm
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
-RUN pip install --no-cache-dir --only-binary=:all: pyarrow==26.0.1
+COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /bin/uv
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PATH="/app/.venv/bin:${PATH}"
 WORKDIR /app
-COPY dashboard/day_analysis.py dashboard/market.py dashboard/server.py dashboard/
-COPY sf_harness/__init__.py sf_harness/market_index.py sf_harness/oracle_core.py sf_harness/
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project && mkdir data && ln -s /history data/history
+COPY dashboard/*.py dashboard/
+COPY sf_harness/ sf_harness/
+COPY bot/ bot/
+COPY kit/sf_hackathon_client/ kit/sf_hackathon_client/
 COPY --from=frontend /web/dist/ dashboard/web/dist/
 USER 65534:65534
 ENTRYPOINT ["python", "dashboard/server.py", "--host", "0.0.0.0"]

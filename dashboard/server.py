@@ -18,6 +18,7 @@ from datetime import date, timedelta
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from urllib.parse import parse_qs, unquote, urlparse
 
 REPO = Path(__file__).resolve().parents[1]
@@ -139,7 +140,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if urlparse(self.path).path != "/api/market/replay":
+        path = urlparse(self.path).path
+        if path not in ("/api/market/replay", "/api/market/replay/settings"):
             return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
         if self.headers.get_content_type() != "application/json":
             return self.send_json({"error": "Expected JSON"}, HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
@@ -148,6 +150,8 @@ class Handler(BaseHTTPRequestHandler):
             if not 1 <= size <= 1024:
                 raise ValueError
             body = json.loads(self.rfile.read(size))
+            if path.endswith("/settings"):
+                return self.send_json(self.replays.configure(self.replay_dir, body["auto"], body["selected"]))
             count = body["days"]
             end = delivery_date(body["end"])
             if type(count) is not int or not 1 <= count <= 30:
@@ -155,7 +159,10 @@ class Handler(BaseHTTPRequestHandler):
             end - timedelta(days=count - 1)
             end + timedelta(days=1)
         except (KeyError, TypeError, ValueError, OverflowError):
-            return self.send_json({"error": "Expected a UTC end date and 1–30 days"}, HTTPStatus.BAD_REQUEST)
+            return self.send_json({"error": "Neplatný výběr botů nebo období."}, HTTPStatus.BAD_REQUEST)
+        except OSError as error:
+            print(f"Could not save replay settings: {error}", file=sys.stderr)
+            return self.send_json({"error": "Nastavení se nepodařilo uložit."}, HTTPStatus.INTERNAL_SERVER_ERROR)
         try:
             history = find_history(self.history_dirs)
             if history is None or not self.market_db.is_file():
@@ -178,6 +185,8 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) == 3 and parts[1] == "runs":
                 status, payload = run_detail(self.runs_dir, parts[2])
                 return self.send_json(payload, status)
+            if parts == ["api", "market", "replay", "settings"]:
+                return self.send_json(self.replays.settings(self.replay_dir))
             if len(parts) == 4 and parts[:3] == ["api", "market", "replay"]:
                 status = self.replays.status(self.replay_dir, parts[3])
                 if status is None:
@@ -266,6 +275,11 @@ def main() -> int:
         if args.history_dir is not None
         else (REPO / "data" / "history", REPO / "data", REPO / "history", REPO / "kit" / "history")
     )
+    Thread(
+        target=Handler.replays.schedule,
+        args=(Handler.runs_dir / "live" / "dashboard-replays", Handler.history_dirs, Handler.market_db),
+        daemon=True,
+    ).start()
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"Strategy Lab on http://{args.host}:{args.port}  (runs: {Handler.runs_dir})")
     try:
