@@ -1,4 +1,4 @@
-# ANALYSIS_AND_INTERFACE_TEMPLATE.md — How to Run Great Analysis & What to Build Into the Interface
+# ANALYSIS_TEMPLATE.md — How to Run Great Analysis & What to Build Into the Interface
 
 > **Purpose:** Drop-in blueprint for both **humans and coding agents** in any quant hackathon:
 > 1. **Part A:** Exactly *how* to analyze any new dataset & strategy run (zero guesswork, dual-output for both LLMs and humans).
@@ -97,4 +97,4 @@ When starting cold on a brand-new 12h hackathon repo without an existing React a
 When upgrading an existing web dashboard (like `qminers-templated/dashboard/`):
 - Precompute artifacts via CLI (`build_forensics` + cached `diagnostics.py`) so every Flask `/api/*` endpoint responds in `< 200 ms` with `< 1.5 MB` JSON.
 - Keep `microscope.py` strictly bounded (`t1 - t0 <= 15s`, `<= 20k` rows) reading an indexed `.npz`/`.parquet` file.
-- See `/home/metju/my-quant/second-foundation/05-frontend-upgrade-plan.md` for the complete React/Flask file layout, API endpoints, and 4-phase implementation checklist.
+- See `$KB/second-foundation/05-frontend-upgrade-plan.md` (KB: see `README.md`) for the complete React/Flask file layout, API endpoints, and 4-phase implementation checklist.

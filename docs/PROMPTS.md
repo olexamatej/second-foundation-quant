@@ -1,4 +1,4 @@
-# ANALYSIS_PROMPTS.md — Copy-Paste Agent Prompts
+# PROMPTS.md — Copy-Paste Agent Prompts
 
 Use these prompts directly with coding/research agents to run thorough raw-data analysis, build the analysis UI, rank bottlenecks via aspect oracles, and break agent anchoring or conservatism.
 
@@ -10,9 +10,9 @@ Use these prompts directly with coding/research agents to run thorough raw-data 
 
 ```text
 You are the [ROLE: e.g. dynamics_regimes | microstructure_flow | cross_asset_structure | anomalies_audit] forensics specialist.
-Read `AGENTS.md`, `ANALYSIS_AND_INTERFACE_TEMPLATE.md`, and `NOTES.md` first. Strictly NO strategy coding yet.
+Read `AGENTS.md`, `docs/ANALYSIS_TEMPLATE.md`, and `FINDINGS.md` first. Strictly NO strategy coding yet.
 
-Goal: Execute the applicable modules of `ANALYSIS_AND_INTERFACE_TEMPLATE.md` (Part A) inside `research/forensics/[YOUR_FOLDER]/`, write `AGENT_REPORT.md` + chart-ready JSON/CSV tables, and append every verified finding (exact numbers, sample sizes, p-values/t-stats) to `NOTES.md` using `cat >> NOTES.md`.
+Goal: Execute the applicable modules of `docs/ANALYSIS_TEMPLATE.md` (Part A) inside `research/forensics/[YOUR_FOLDER]/`, write `AGENT_REPORT.md` + chart-ready JSON/CSV tables (exact numbers, sample sizes, p-values/t-stats), and turn every finding with a trading implication into a `HYPOTHESIS` entry appended to `FINDINGS.md`.
 
 Mandatory checks:
 1. Inspect raw data at finest available resolution (do NOT start by aggregating to coarse bars).
@@ -29,11 +29,11 @@ Mandatory checks:
 ## Prompt 2 — Build the Analysis Interface (MVP HTML or Full Dashboard)
 
 ```text
-Read `ANALYSIS_AND_INTERFACE_TEMPLATE.md` (Parts A, B, and C) and `NOTES.md`.
+Read `docs/ANALYSIS_TEMPLATE.md` (Parts A, B, and C) and `FINDINGS.md`.
 
 Build a fast, read-only local analysis interface over our dataset(s) and backtest logs:
 - Follow the exact Dual-Output contract: precompute cached JSON/NPZ/Parquet artifacts + compact `AGENT_REPORT.md` so both humans and agents inspect identical numbers.
-- Implement every applicable view from Part B of `ANALYSIS_AND_INTERFACE_TEMPLATE.md`:
+- Implement every applicable view from Part B of `docs/ANALYSIS_TEMPLATE.md`:
   1. Overview & Auto-Anomaly Badges (with Branch Gate verdict)
   2. Synced "Manhattan" Market Timeline (Price + Rolling-σ + Spread/Depth + Activity + Regimes/Jumps)
   3. Horizon & Dynamics (Vol Signature, Variance Ratio, Multi-scale ACF, Impact Decay G(τ), Latency Decay)
@@ -43,7 +43,7 @@ Build a fast, read-only local analysis interface over our dataset(s) and backtes
   7. Regime Scorecard & Click-to-Microscope (bounded raw event replay around any jump or worst-losing window with `+latency` action arrows!)
   8. Oracle Headroom Waterfall, Pareto Frontier & Leave-One-Out Ablation
   9. Dataset / Run Diff
-- [Choose: "Build Option 1 (fast self-contained Plotly HTML scripts `tools/forensics_report.py` + `tools/run_report.py`)" OR "Upgrade our React + ECharts + Flask dashboard per `/home/metju/my-quant/second-foundation/05-frontend-upgrade-plan.md`"].
+- [Choose: "Build Option 1 (fast self-contained Plotly HTML scripts `tools/forensics_report.py` + `tools/run_report.py`)" OR "Upgrade our React + ECharts + Flask dashboard per `$KB/second-foundation/05-frontend-upgrade-plan.md` (KB: see `README.md`)"].
 - Verify exact PnL accounting identity (`spread_capture + carry - fees - penalty + terminal == final_pnl`) and benchmark build runtime.
 ```
 
@@ -52,11 +52,11 @@ Build a fast, read-only local analysis interface over our dataset(s) and backtes
 ## Prompt 3 — PnL Decomposition & Aspect-by-Aspect Oracle Headroom
 
 ```text
-Read `AGENTS.md`, `NOTES.md`, and `/home/metju/my-quant/kb.py` (`read wiki/analyses/oracle-headroom-methodology.md`).
+Read `AGENTS.md`, `FINDINGS.md`, `.agents/skills/sf-setup/SKILL.md` (step 2, Ceiling), and the KB page `wiki/analyses/oracle-headroom-methodology.md` (`python3 "$KB/kb.py" read ...`, see `README.md`).
 
-Take our current best causal baseline (`[BASELINE_FILE]`) and build an isolated diagnostic script under `research/oracles/` (NEVER put look-ahead code inside submission files!).
+Take our current best causal baseline (`[BASELINE_RUN_ID]`). Every number comes from `sf-harness eval --zone dev --baseline <baseline_run_id>`: `oracle` and `oracle_signal` give the truth signal; any other aspect is a dev-only flag in a copy of the baseline under `sf_harness/strategies/`, never in the submission strategy.
 
-Deliver two tables in `research/oracles/HEADROOM.md` and summarize in `NOTES.md`:
+Deliver two tables in `research/oracles/HEADROOM.md` (with the run ids) and append the top-ranked aspects as `HYPOTHESIS` entries to `FINDINGS.md`:
 1. **Exact PnL Decomposition:** `Net = Entry/Spread + Holding Carry - Fees - Penalties + Terminal`, split by natural regimes, action/send-site, maker/taker, plus the top 5 worst losing windows/events.
 2. **Single-Aspect Oracle Table:** Swap ONE input at a time on the baseline with offline truth (keeping execution, latency, and costs realistic):
    - True current level / fair value
@@ -75,26 +75,26 @@ Rank by `+Δ` and explicitly mark components with `<5%` headroom so we BAN furth
 
 ### Variant A — Domain Specialist
 ```text
-Read `AGENTS.md`, `NOTES.md`, `AGENT_IDEA_MENU.md`, and `research/oracles/HEADROOM.md`.
+Read `AGENTS.md`, `FINDINGS.md`, `docs/IDEA_MENU.md`, and `research/oracles/HEADROOM.md`.
 You own ONLY the `[SCOPE: e.g. state_estimator | tail_events_and_sizing | volatile_regime | calm_queue | cross_asset | target_engineering | execution_costs]` lane.
 
 Rules:
-1. Do NOT propose ±10% tweaks to existing thresholds. Pick high-leverage structural ideas from `AGENT_IDEA_MENU.md` matched to our biggest measured headroom.
+1. Do NOT propose ±10% tweaks to existing thresholds. Pick high-leverage structural ideas from `docs/IDEA_MENU.md` matched to our biggest measured headroom.
 2. If a mechanism is an irreducible coupled package (e.g., armed condition + confirmation + sizing + fast dedicated exit), design and test the COMPLETE package together.
-3. Implement behind toggleable `PARAMS` flags (`off` must reproduce baseline bit-for-bit), append to `results.jsonl`, and report regime-split PnL, worst event, reversal/placebo check, and ±30% parameter plateau stability.
+3. Implement behind one flag per mechanic in `DEFAULTS` (all off prints `[IDENTICAL]`), run each through `sf-experiment`, and report regime-split PnL (`diagnose`), worst event, reversal/placebo check, and `perturb` stability.
 ```
 
 ### Variant B — Clean-Slate Wildcard (ZERO Incumbent Code!)
 ```text
-You are our Clean-Slate Wildcard architect. Do NOT read our existing strategy code (`strategies/*`).
+You are our Clean-Slate Wildcard architect. Do NOT read our existing strategy code (`sf_harness/strategies/*`).
 Read ONLY:
 1. `AGENTS.md` (rules, costs, constraints, objective)
-2. `NOTES.md` and `research/forensics/*/README.md` (verified data facts)
+2. `FINDINGS.md` and `research/forensics/*/README.md` (verified data facts)
 3. `research/oracles/HEADROOM.md` (measured headroom)
-4. `AGENT_IDEA_MENU.md`
+4. `docs/IDEA_MENU.md`
 
 If we started from scratch right now with zero legacy code, what is the cleanest, structurally strongest strategy architecture for this exact market and objective?
-Prototype a standalone candidate under `research/clean_slate/`, benchmark it on the same evaluator as our incumbent, and report where it beats or complements the incumbent.
+Prototype it as a new file `sf_harness/strategies/<idea>.py`, gate it with `sf-harness eval --zone dev --baseline <incumbent_run_id>`, and report where it beats or complements the incumbent.
 ```
 
 ---
@@ -104,7 +104,7 @@ Prototype a standalone candidate under `research/clean_slate/`, benchmark it on 
 ```text
 Stop tuning existing parameters. Red-team our current strategy (`[FILE]`) ruthlessly:
 
-1. **Structural mismatch:** Compare our code against `NOTES.md` and `AGENT_IDEA_MENU.md`. What signal or constraint are we distorting by averaging, ignoring, or reacting to too late?
+1. **Structural mismatch:** Compare our code against `FINDINGS.md` and `docs/IDEA_MENU.md`. What signal or constraint are we distorting by averaging, ignoring, or reacting to too late?
 2. **Payoff & constraint math:** Re-read exact fee, penalty, headroom, and scoring code. Are we treating a soft penalty as a hard wall, leaving headroom unused, or trading a negative-EV regime? Compute exact break-even EV (`gross_edge - penalty - exit_slippage`) numerically — do NOT reject bold ideas qualitatively!
 3. **Worst-loss microscope:** Inspect the 5 worst losing windows/trades at finest resolution. What exact mechanical sequence caused each loss?
 4. Prototype 2 structurally distinct fixes (not threshold nudges) and test the highest-EV one with a clean `off` control.

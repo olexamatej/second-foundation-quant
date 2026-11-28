@@ -7,6 +7,7 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 - `sf_harness/`: generic core (`eval`, `ablate`, `diagnose`, `stress`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck --problem <p>`).
 - `sf_harness/problems/`: thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for a new problem).
 - `sf_harness/strategies/`: baselines (`zero`, `naive`, `oracle` = ceiling, dev only), `template.py` (signal/act + flags), `robust.py` (`walk_forward`, `causal_fill`). Put your strategies here (`sf_harness.strategies.mine:MyStrategy`), because `uv run` does not add the cwd to `sys.path` and `freeze` snapshots `sf_harness/`.
+- `docs/`: reference the skills point to: `IDEA_MENU.md` (techniques by archetype), `PROMPTS.md` (forensics, oracle headroom, clean-slate and red-team prompts), `ANALYSIS_TEMPLATE.md` (analysis modules and dashboard spec).
 - `.agents/skills/`: `<name>/SKILL.md` skills (`sf-discover`, `sf-setup`, `sf-experiment`, `sf-debug`, `sf-swarm`, `sf-robustness`). `.claude/skills` and `CLAUDE.md` are symlinks to `.agents/skills` and `AGENTS.md`.
 - `runs/`, `data/`: anchored to the main git checkout, so every `git worktree` shares one ledger and one budget (`SF_HARNESS_HOME` overrides).
 - `runs/summary/`: compact (~3 KB) per-run JSON summaries (conflict-free in git, portable baselines across machines).
@@ -16,7 +17,6 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 ## Quickstart
 
 ```bash
-cd sf-harness
 uv sync
 S=sf_harness.strategies.mine:MyStrategy   # cp sf_harness/strategies/template.py sf_harness/strategies/mine.py
 
@@ -61,3 +61,12 @@ uv run sf-harness freeze <champion_run_id>
 - **Causality probe.** On every run, the future after the middle period is shifted by 1e4 and predictions up to it must not move. Columns in `split.feature_cols` count as known one period ahead (day-ahead); every other numeric column (target, clearing/scoring columns) is unknown from the current period. An adapter must list every column known at gate closure in `feature_cols`. `--no-causality-check` works on dev only.
 - **Budgets.** Select has 10 queries and holdout has 2 per problem, counted from `runs/summary/` in `SF_HARNESS_HOME` (not `--runs-dir`). Only a registry built-in (`zero`, `naive`) at defaults without `--baseline` is a free baseline; your own strategy always costs a query.
 - **Oracle runs** (`oracle`, `oracle_signal: true`). Dev only, no causality probe, and excluded from the leaderboard and `tried #N`.
+
+## Knowledge base (optional)
+
+Curated quant concepts and past post-mortems live in `github.com/olexamatej/my-quant`. Clone it anywhere, set `KB=<path>`, and query it read-only:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" search "TOPIC" --scope wiki --limit 6
+PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" read wiki/analyses/hackathon-archetypes-and-blindspots.md
+```

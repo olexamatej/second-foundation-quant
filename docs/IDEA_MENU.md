@@ -1,4 +1,4 @@
-# AGENT_IDEA_MENU.md — Comprehensive TL;DR Catalog of Quant Techniques
+# IDEA_MENU.md — Comprehensive TL;DR Catalog of Quant Techniques
 
 > **What this is:** A dense, no-BS catalog of **12 quant archetypes and 100+ high-leverage techniques** — especially the ones AI agents almost never try unless explicitly told.
 > **How to use:** Identify which archetype(s) match your competition, run your forensics + aspect-oracle headroom check, then pull concrete structural ideas from the matching sections below.
