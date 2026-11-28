@@ -18,6 +18,15 @@ BOT_VERSIONS = tuple(
     file.stem.removeprefix("strategy_") for file in sorted(BOT_DIR.glob("strategy_v*.py"))
     if re.fullmatch(r"strategy_v[0-9]+[a-z]*", file.stem)
 )
+# Test-only candidate strategies are labeled T3, T4, ... in UI / replay outputs.
+BOT_DISPLAY_NAMES = {
+    "v3": "T3",
+    "v4": "T4",
+}
+
+
+def bot_label(version: str) -> str:
+    return BOT_DISPLAY_NAMES.get(version, version)
 
 
 class BotOrders:

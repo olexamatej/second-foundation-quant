@@ -80,6 +80,52 @@ def list_runs(runs_dir: Path) -> list[dict]:
     return rows
 
 
+def market_bots_dir(runs_dir: Path) -> Path:
+    return runs_dir / "market_bots"
+
+
+def list_market_bots(runs_dir: Path) -> list[dict]:
+    """List pre-evaluated bots saved under runs/market_bots/*.json."""
+    bots_dir = market_bots_dir(runs_dir)
+    if not bots_dir.is_dir():
+        return []
+    items: list[dict] = []
+    for path in sorted(bots_dir.glob("*.json")):
+        payload = read_json(path)
+        if not payload:
+            continue
+        name = payload.get("name")
+        hours = payload.get("hours")
+        if not isinstance(name, str) or not name.strip() or not isinstance(hours, list) or not hours:
+            continue
+        items.append({"id": path.stem, "name": name.strip(), "hours_count": len(hours)})
+    return items
+
+
+def read_market_bot_range(runs_dir: Path, start: str, stop: str) -> list[dict]:
+    """Return pre-evaluated bots filtered to delivery_utc in [start, stop)."""
+    bots_dir = market_bots_dir(runs_dir)
+    if not bots_dir.is_dir():
+        return []
+    items: list[dict] = []
+    for path in sorted(bots_dir.glob("*.json")):
+        payload = read_json(path)
+        if not payload:
+            continue
+        name = payload.get("name")
+        hours = payload.get("hours")
+        if not isinstance(name, str) or not name.strip() or not isinstance(hours, list):
+            continue
+        window = [
+            row for row in hours
+            if isinstance(row, dict)
+            and isinstance(row.get("delivery_utc"), str)
+            and start <= row["delivery_utc"][:10] < stop
+        ]
+        items.append({"id": path.stem, "name": name.strip(), "hours": window})
+    return items
+
+
 def run_detail(runs_dir: Path, run_id: str) -> tuple[HTTPStatus, dict]:
     """Per-period detail for a dev run only."""
     if "/" in run_id or ".." in run_id:
@@ -201,6 +247,7 @@ class Handler(BaseHTTPRequestHandler):
                     "archive_days": list(archived),
                     "live_days": live_days,
                     "live_strategies": {day: strategy for day, strategy in live if strategy},
+                    "eval_bots": list_market_bots(self.runs_dir),
                 })
             if parts == ["api", "market", "analysis"]:
                 try:
@@ -232,7 +279,9 @@ class Handler(BaseHTTPRequestHandler):
                         {"error": "Expected source=live|archive, end=YYYY-MM-DD and days=1..30"},
                         HTTPStatus.BAD_REQUEST,
                     )
-                return self.send_json(market_range(self.market_db, self.history_dirs, source, start, stop))
+                payload = market_range(self.market_db, self.history_dirs, source, start, stop)
+                payload["eval_bots"] = read_market_bot_range(self.runs_dir, start.isoformat(), stop.isoformat())
+                return self.send_json(payload)
             if len(parts) == 4 and parts[:3] == ["api", "market", "days"]:
                 day = parts[3]
                 try:

@@ -38,6 +38,16 @@ async function readJson<T>(response: Response): Promise<T> {
   return payload as T;
 }
 
+const TEST_BOT_LABELS: Record<string, string> = {
+  v3: "T3",
+  v4: "T4",
+};
+
+function botLabel(bot: string): string {
+  if (bot === "oracle") return "Oracle";
+  return TEST_BOT_LABELS[bot] ?? bot;
+}
+
 export function LiveReplays({ end, span, onShow }: {
   end: string;
   span: number;
@@ -150,7 +160,7 @@ export function LiveReplays({ end, span, onShow }: {
                     onChange={() => configure(settings.auto, checked
                       ? settings.selected.filter((value) => value !== bot)
                       : [...settings.selected, bot])} />
-                  {bot === "oracle" ? "Oracle" : bot}
+                  {botLabel(bot)}
                 </label>
               );
             })}
@@ -182,7 +192,7 @@ export function LiveReplays({ end, span, onShow }: {
           <TableBody>
             {results.map((result) => (
               <TableRow key={result.run_id}>
-                <TableCell className="font-medium">{result.bot === "oracle" ? "Oracle · teoretické maximum" : result.bot}</TableCell>
+                <TableCell className="font-medium">{result.bot === "oracle" ? "Oracle · teoretické maximum" : botLabel(result.bot)}</TableCell>
                 <TableCell className="font-mono text-xs text-muted-foreground">{result.run_id}</TableCell>
                 <TableCell className="text-right">{result.days}</TableCell>
                 <TableCell className={`text-right font-mono ${result.total < 0 ? "text-bad" : result.total > 0 ? "text-good" : ""}`}>
@@ -190,7 +200,7 @@ export function LiveReplays({ end, span, onShow }: {
                 </TableCell>
                 <TableCell className="text-right">
                   <Button size="sm" variant="ghost" onClick={() => onShow([{
-                    id: `replay:${result.bot}`, name: `${result.bot} · test`,
+                    id: `replay:${result.bot}`, name: `${botLabel(result.bot)} · test`,
                     hours: new Map(result.hours.map((row) => [hourKey(row.delivery_utc), row])),
                   }])}>Přidat do grafu</Button>
                 </TableCell>

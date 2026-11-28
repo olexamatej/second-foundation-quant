@@ -9,7 +9,7 @@ import { useMarketDays, useMarketRange } from "@/lib/api";
 import { href } from "@/lib/app-state";
 import { deployedBot, deployedBotVersions } from "@/lib/bot-versions";
 import { num } from "@/lib/format";
-import { ORACLE_BOT_ID, TEAM_BOT_ID, dailyBotPnl, hourKey, oracleBot, teamBot, type MarketBot } from "@/lib/market-bots";
+import { ORACLE_BOT_ID, TEAM_BOT_ID, dailyBotPnl, evalBotFromRange, evalBotId, hourKey, oracleBot, teamBot, type MarketBot } from "@/lib/market-bots";
 import type { MarketDay, MarketHour, MarketSource } from "@/lib/types";
 import { LiveReplays } from "./LiveReplays";
 import { BotPeriodSummary, MarketBots, OracleBreakdownPanel, pnlClass } from "./MarketBots";
@@ -28,7 +28,9 @@ export function MarketHistory() {
   const availableDays = source === "live" ? live : archive;
   const liveStrategies = source === "live" ? data?.live_strategies ?? {} : {};
   const deployments = deployedBotVersions(liveStrategies);
+  const evalBots = (data?.eval_bots ?? []).map(({ id, name }) => ({ id: evalBotId(id), name }));
   const selectedVersions = deployments.filter(({ id }) => checked.has(id)).map(({ version }) => version);
+  const selectedEvalIds = (data?.eval_bots ?? []).filter(({ id }) => checked.has(evalBotId(id))).map(({ id }) => id);
   const deploymentEnd = Object.keys(liveStrategies).sort().at(-1);
   const selected = imports.filter(({ id }) => checked.has(id));
   function toggleBot(id: string) {
@@ -79,7 +81,8 @@ export function MarketHistory() {
           deploymentEnd={deploymentEnd} onDeployments={selectDeployments}
           onReplayShow={importBots}
           selectedVersions={selectedVersions}
-          botControls={<MarketBots source={source} deployed={deployments} imports={imports}
+          selectedEvalIds={selectedEvalIds}
+          botControls={<MarketBots source={source} deployed={deployments} evaluated={evalBots} imports={imports}
             checked={checked} onToggle={toggleBot} onImport={importBots} />} />
       ) : data ? (
         <Message>Čekám na data trhu.</Message>
@@ -91,10 +94,10 @@ export function MarketHistory() {
 }
 
 function MarketPeriod({
-  source, availableDays, bots, showTeam, showOracle, botControls, selectedVersions, deploymentEnd, onDeployments, onReplayShow,
+  source, availableDays, bots, showTeam, showOracle, botControls, selectedVersions, selectedEvalIds, deploymentEnd, onDeployments, onReplayShow,
 }: {
   source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; showOracle: boolean; botControls: ReactNode;
-  selectedVersions: string[]; deploymentEnd?: string; onDeployments: () => void;
+  selectedVersions: string[]; selectedEvalIds: string[]; deploymentEnd?: string; onDeployments: () => void;
   onReplayShow: (bots: MarketBot[]) => void;
 }) {
   const [span, setSpan] = useState(7);
@@ -138,22 +141,27 @@ function MarketPeriod({
       {botControls}
       {source === "live" && <LiveReplays end={end} span={span} onShow={onReplayShow} />}
       <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots}
-        showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} />
+        showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} selectedEvalIds={selectedEvalIds} />
     </>
   );
 }
 
-function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedVersions }: {
+function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedVersions, selectedEvalIds }: {
   source: MarketSource; end: string; span: number; bots: MarketBot[]; showTeam: boolean; showOracle: boolean;
-  selectedVersions: string[];
+  selectedVersions: string[]; selectedEvalIds: string[];
 }) {
   const { data, error } = useMarketRange(source, end, span);
   const [detail, setDetail] = useState<string>();
   if (!data) return error ? <Message tone="bad">{error}</Message> : <Message>Načítám data období…</Message>;
 
+  const evalSet = new Set(selectedEvalIds);
+  const evaluated = (data.eval_bots ?? [])
+    .filter(({ id }) => evalSet.has(id))
+    .map(evalBotFromRange);
   const builtins = [
     ...selectedVersions.map((version) => deployedBot(data.days, version)),
     ...(showTeam ? [teamBot(data.days)] : []),
+    ...evaluated,
     ...(showOracle ? [oracleBot(data.days)] : []),
   ];
   const activeBots = [...builtins, ...bots];

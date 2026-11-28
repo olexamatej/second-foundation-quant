@@ -132,10 +132,23 @@ export interface MarketDay {
 
 export type MarketSource = "live" | "archive";
 
+export interface EvalBotMeta {
+  id: string;
+  name: string;
+  hours_count: number;
+}
+
+export interface EvalBotRange {
+  id: string;
+  name: string;
+  hours: Array<BotHour & { delivery_utc: string }>;
+}
+
 export interface MarketRange {
   source: MarketSource;
   days: MarketDay[];
   oracle_summary?: OracleWindowSummary;
+  eval_bots?: EvalBotRange[];
 }
 
 export type SpreadComponent = "wind" | "solar" | "load" | "thermal" | "residual";

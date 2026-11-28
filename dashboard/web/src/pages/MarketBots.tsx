@@ -17,9 +17,10 @@ const COMPONENT_LABELS: Record<string, string> = {
   residual: "Reziduál / volatilita & tok",
 };
 
-export function MarketBots({ source, deployed, imports, checked, onToggle, onImport }: {
+export function MarketBots({ source, deployed, evaluated, imports, checked, onToggle, onImport }: {
   source: MarketSource;
   deployed: Pick<MarketBot, "id" | "name">[];
+  evaluated: Pick<MarketBot, "id" | "name">[];
   imports: MarketBot[];
   checked: Set<string>;
   onToggle: (id: string) => void;
@@ -27,7 +28,7 @@ export function MarketBots({ source, deployed, imports, checked, onToggle, onImp
 }) {
   const [errors, setErrors] = useState<string[]>([]);
   const team = source === "live" ? [{ id: TEAM_BOT_ID, name: "Náš tým · živě" }] : [];
-  const options = [...deployed, ...team, ...imports, { id: ORACLE_BOT_ID, name: ORACLE_BOT_NAME }];
+  const options = [...deployed, ...team, ...evaluated, ...imports, { id: ORACLE_BOT_ID, name: ORACLE_BOT_NAME }];
 
   async function loadFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);

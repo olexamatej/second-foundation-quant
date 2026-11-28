@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { LiveDayAnalysis, MarketRange, MarketSource, RunDetail, RunRow } from "./types";
+import type { EvalBotMeta, LiveDayAnalysis, MarketRange, MarketSource, RunDetail, RunRow } from "./types";
 
 type State<T> = { data?: T; error?: string };
 const POLL_MS = 5000;
@@ -89,7 +89,12 @@ export function useRunDetail(runId: string | null): State<RunDetail> {
 }
 
 export function useMarketDays() {
-  return useJson<{ archive_days: string[]; live_days: string[]; live_strategies?: Record<string, string> }>("api/market/days", true);
+  return useJson<{
+    archive_days: string[];
+    live_days: string[];
+    live_strategies?: Record<string, string>;
+    eval_bots?: EvalBotMeta[];
+  }>("api/market/days", true);
 }
 
 export function useMarketRange(source: MarketSource, end: string, days: number) {

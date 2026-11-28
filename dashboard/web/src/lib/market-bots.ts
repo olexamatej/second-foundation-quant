@@ -1,4 +1,4 @@
-import type { BotHour, MarketDay } from "./types";
+import type { BotHour, EvalBotRange, MarketDay } from "./types";
 
 export interface MarketBot {
   id: string;
@@ -22,6 +22,23 @@ export function teamBot(days: MarketDay[]): MarketBot {
     }
   }
   return { id: TEAM_BOT_ID, name: "Náš tým · živě", hours };
+}
+
+export function evalBotId(id: string): string {
+  return `eval:${id}`;
+}
+
+export function evalBotFromRange(item: EvalBotRange): MarketBot {
+  const hours = new Map<string, BotHour>();
+  for (const row of item.hours) {
+    if (typeof row?.delivery_utc === "string" && Number.isFinite(row?.pnl_eur)) {
+      hours.set(hourKey(row.delivery_utc), {
+        pnl_eur: row.pnl_eur,
+        net_energy_mwh: row.net_energy_mwh ?? null,
+      });
+    }
+  }
+  return { id: evalBotId(item.id), name: item.name, hours };
 }
 
 export function oracleBot(days: MarketDay[]): MarketBot {
