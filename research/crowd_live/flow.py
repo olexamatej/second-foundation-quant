@@ -61,7 +61,10 @@ def build(pnl_path: Path) -> pd.DataFrame:
     cb = cap_bias()
     own = own_fills(pnl_path)
     out = []
+    last_own = own.index.max().strftime("%Y-%m-%d")  # own fills unknown after the log snapshot
     for f in sorted(CACHE.glob("curves_*.json")):
+        if f.stem[7:] > last_own:
+            continue
         prods = json.loads(f.read_text())["products"]
         idx = pd.to_datetime([p["delivery_start"] for p in prods], utc=True)
         lb = {p["delivery_start"]: float(load.get(t, np.nan)) for p, t in zip(prods, idx)}
@@ -130,6 +133,21 @@ def main() -> None:
         for fe in (False, True):
             b, se, n, g = slope(tf, "resid", x, fe)
             L.append(f"resid ~ {x:11s} {'day-FE' if fe else 'pooled'}: {b:+.4f} ± {se:.4f}  90% CI [{b - 1.645 * se:+.4f}, {b + 1.645 * se:+.4f}]  n {n} G {g}")
+    for name, msk in (("Jan–Feb (< 03-01)", tf.day < "2025-03-01"), ("Mar–May (>= 03-01)", tf.day >= "2025-03-01"),
+                      ("since 04-14", tf.day >= "2025-04-14")):
+        for x in ["others", "others_lim"]:
+            for fe in (False, True):
+                b, se, n, g = slope(tf[msk], "resid", x, fe)
+                L.append(f"  {name:19s} resid ~ {x:10s} {'day-FE' if fe else 'pooled'}: {b:+.4f} ± {se:.4f}  n {n} G {g}")
+    tf["month"] = tf.day.str[:7]
+    g = tf.groupby("month").agg(days=("day", "nunique"), others=("others", "mean"), others_lim=("others_lim", "mean"),
+                                buy_lim_total=("buy_lim_total", "mean"), sell_total=("sell_total", "mean"),
+                                n_buy=("n_buy", "mean"), n_sell=("n_sell", "mean"), max_step=("max_team_step", "median"))
+    L.append("\nby month (per-hour means, MW):\n" + g.round(1).to_string())
+    for c in ["others", "others_lim"]:
+        P = tf.pivot_table(index="month", columns="hour", values=c)
+        L.append(f"\n{c} hour profile by month:\n" + P.round(0).to_string())
+        L.append(f"corr of each month's profile with Jan: {P.T.corr().iloc[0].round(2).to_dict()}")
     tf["hour_prof"] = tf.groupby("hour").others.transform("mean")
     b, se, n, g = slope(tf, "resid", "hour_prof")
     L.append(f"resid ~ in-sample hour profile of others: {b:+.4f} ± {se:.4f} (n {n}, G {g}) — hour-level identification only")
