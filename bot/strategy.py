@@ -12,7 +12,9 @@ import pandas as pd
 from bot import fuel_live, strategy_v0, strategy_v2rs
 
 FUEL_LIMITS = True
-NAME = "v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs"
+# -kguard: strategy_v2rb honours SF_V2RB_K=0 as a kill switch again (85af36f, research/drift_fix/parity.py),
+# so a round logged under this name had a working brake on the drift shift and the solar term.
+NAME = ("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
 _active = False
 
 
