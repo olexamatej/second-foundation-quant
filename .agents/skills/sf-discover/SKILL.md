@@ -5,17 +5,17 @@ description: "Profile a new dataset: as-of audit, regimes, generator reverse-eng
 
 # sf-discover
 
-Goal: know **what is in the data, when each column is known, and where the structure lives** before anyone models. Output is hypotheses, never a run claim.
+Before anyone models, establish what is in the data, when each column is known, and where the structure is. Output is hypotheses, never a run claim.
 
-1. **Profile.** `discover --problem <p>` → `runs/discovery/<p>/DISCOVERY.md` (train + dev only). Note spike / negative share, ACF at period / week (strong → `naive` is hard to beat; lag 1 alone is not), features with |corr| > 0.3 (linear only: check the scatter for hinges and thresholds).
+1. **Profile.** Run `discover --problem <p>` to write `runs/discovery/<p>/DISCOVERY.md` (train + dev only). Note the spike and negative share, ACF at period and week (strong ACF means `naive` is hard to beat; lag 1 alone does not), and features with |corr| > 0.3 (linear only, so check the scatter for hinges and thresholds).
    Exit: those numbers copied into your reply.
-2. **As-of audit**, one row per column: `column | known at (vs gate closure) | usable lag`. Forecasts published before gate closure for period `t` are usable; actuals only up to `t−1`. A column you cannot date is a leak until proven otherwise: lag it one period.
+2. **As-of audit.** Write one row per column: `column | known at (vs gate closure) | usable lag`. Forecasts published before gate closure for period `t` are usable; actuals only up to `t−1`. A column you cannot date is a leak until proven otherwise; lag it one period.
    Exit: every column has a row.
-3. **Regimes.** Look for breaks the scorer should know about: weekday / weekend, holidays, DST (23/25-row days → check `rows_per_period`), level shifts, missing blocks, price caps. Each one either becomes a `regimes` label in the adapter's `score` (one label per period, a few coarse buckets rather than every combination) or is written down as absent.
+3. **Regimes.** Look for breaks the scorer should know about: weekday / weekend, holidays, DST (23/25-row days, so check `rows_per_period`), level shifts, missing blocks, price caps. Each one either becomes a `regimes` label in the adapter's `score` (one label per period, a few coarse buckets rather than every combination) or is written down as absent.
    Exit: regime list, each marked *labelled* or *absent*.
-4. **Generator** (synthetic data only, hard box ≈ 10% of the total time): guess the period, the regime switch, the noise distribution and how the target depends on features. Write the guess as a formula; a correct guess is the largest lever there is. It becomes the first `HYPOTHESIS` entry, tested through `sf-experiment` once the adapter passes `selfcheck`.
+4. **Generator** (synthetic data only, hard time box ≈ 10% of the total time). Guess the period, the regime switch, the noise distribution, and how the target depends on features. Write the guess as a formula; a correct guess is the largest lever there is. It becomes the first `HYPOTHESIS` entry, tested through `sf-experiment` once the adapter passes `selfcheck`.
    Exit: formula, or "box hit" with what was ruled out.
-5. **Hypotheses.** Append three `HYPOTHESIS` entries to FINDINGS, each `mechanism · expected Δ (in MDEs once sf-setup has one, else rough size) · regime it wins in, or "global" for a structural change`. Neither = micro-tweak; replace it.
+5. **Hypotheses.** Append three `HYPOTHESIS` entries to FINDINGS, each `mechanism · expected Δ (in MDEs once sf-setup has one, else rough size) · regime it wins in, or "global" for a structural change`. If it is neither a regime nor a structural change, it is a micro-tweak; replace it.
    Exit: three `HYPOTHESIS` entries appended.
 
 **Reply:** profile numbers · as-of leaks found · regimes · generator formula or ruled-out list · the three hypotheses.

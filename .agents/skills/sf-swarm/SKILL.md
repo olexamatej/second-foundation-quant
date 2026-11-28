@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # sf-swarm
 
-The lead frames, workers measure on dev, the lead verifies and decides. Workers run locally in the main checkout and share its `runs/`, so the ledger and budgets are global. Every worker's gated run also raises `tried #N` for the whole problem: a wide swarm buys coverage with shrink_Δ, so stay at 2–4 workers.
+The lead frames, workers measure on dev, the lead verifies and decides. Workers run locally in the main checkout and share its `runs/`, so the ledger and budgets are global. Every worker's gated run also raises `tried #N` for the whole problem. A wide swarm lowers shrink_Δ to gain coverage, so stay at 2–4 workers.
 
 Open a todo list with one entry per phase before spawning: Frame, Fan out, Verify, Decide.
 
@@ -19,7 +19,7 @@ Open a todo list with one entry per phase before spawning: Frame, Fan out, Verif
    | **Partition** | different open hypotheses | its own new `sf_harness/strategies/<idea>.py` | ≥ 2 independent hypotheses |
    | **Probe** | one `sf-debug` question each (measurement, regime, residuals, execution, premise) | nothing (read + dev evals) | a surprise with several possible causes |
 
-3. **Isolation.** Default: each worker owns one new file in the main checkout; disjoint files need no worktree. A worktree only when a brief must edit shared code (adapter, `sf_harness/` core, an existing strategy): `git worktree add ../sf-wt/<idea> -b sf/<idea>`, at most 3 open (check `git worktree list` first).
+3. **Isolation.** By default, each worker owns one new file in the main checkout; disjoint files need no worktree. Use a worktree only when a brief must edit shared code (adapter, `sf_harness/` core, an existing strategy): `git worktree add ../sf-wt/<idea> -b sf/<idea>`, with at most 3 open (check `git worktree list` first).
 4. **Brief**, one per worker, standing alone:
    - hypothesis · expected Δ in MDEs · regime it wins in
    - problem, baseline run id, baseline strategy spec
@@ -32,7 +32,7 @@ Open a todo list with one entry per phase before spawning: Frame, Fan out, Verif
 Exit: every brief names one writable path or "read only", and no two briefs share a path.
 
 ## 2. Fan out
-Spawn all workers in one message, in the background, on the parent model unless the user named one, with your harness's subagent tool (Claude Code `Agent`, Codex `spawn_agent`, OpenCode `task`). No subagent tool → run the briefs yourself, one after another. A worker that drops out: continue with N−1 and note it.
+Spawn all workers in one message, in the background, on the parent model unless the user named one, with your harness's subagent tool (Claude Code `Agent`, Codex `spawn_agent`, OpenCode `task`). If no subagent tool is available, run the briefs yourself, one after another. If a worker drops out, continue with N−1 and note it.
 
 Exit: every worker returned a status or is noted as a dropout.
 
@@ -40,14 +40,14 @@ Exit: every worker returned a status or is noted as a dropout.
 A worker's number is a claim until the ledger backs it.
 - Each run id's `runs/summary/<run_id>.json` (`gate` block) must hold the same numbers; `leaderboard` and `ledger` don't show them. A result without a run id, or with numbers that don't match, gets one respawn; a second miss is a **gap**, and a gap is not a pass.
 - Re-run the best candidate's eval yourself from the main checkout; expect the same Δ.
-- Probe: each claimed cause needs the harness output line that shows it.
+- For a probe, each claimed cause needs the harness output line that shows it.
 
 Exit: every row is verified or marked as a gap.
 
 ## 4. Decide and clean up
 - One table: `worker | idea | run_id | Δ | t vs req | shrink_Δ (tried #N) | status | decision`, decided with the `sf-experiment` step 4 table.
-- KEEP: the lead commits that file (worktree: `git cherry-pick <sha>`). The lead appends every decision entry to FINDINGS (workers write none), then deletes the files that were not kept.
-- Every worktree: `git worktree remove ../sf-wt/<idea> && git branch -D sf/<idea>`, then `git worktree prune`.
+- On KEEP, the lead commits that file (from a worktree, use `git cherry-pick <sha>`). The lead appends every decision entry to FINDINGS (workers write none), then deletes the files that were not kept.
+- Remove every worktree with `git worktree remove ../sf-wt/<idea> && git branch -D sf/<idea>`, then run `git worktree prune`.
 
 Exit: FINDINGS updated, `git status` shows only kept work, `git worktree list` shows only the main checkout.
 

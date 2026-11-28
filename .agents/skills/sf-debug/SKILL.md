@@ -5,10 +5,10 @@ description: "Triage a surprising result in order: measurement, where it loses, 
 
 # sf-debug
 
-Order matters: a wrong measurement makes every later step fiction. Stop at the first step that explains the surprise.
+Order matters because a wrong measurement invalidates every later step. Stop at the first step that explains the surprise.
 
-1. **Measurement.** Did the number change because the scorer, data or split changed? `selfcheck` PASS; data fingerprint equal (`diagnose` refuses otherwise); all flags off prints `[IDENTICAL]`. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path. `ledger` shows crashes, timeouts and causality failures the leaderboard hides.
-2. **Where we lose:** `diagnose <base> <cand>`.
+1. **Measurement.** Did the number change because the scorer, data or split changed? Check that `selfcheck` passes, the data fingerprint matches (`diagnose` refuses otherwise), and all flags off prints `[IDENTICAL]`. `[Δ=0 NOT IDENTICAL]` means a flag leaks into the base path. `ledger` shows crashes, timeouts and causality failures the leaderboard hides.
+2. **Where we lose.** Run `diagnose <base> <cand>`.
 
    | Line | Pattern | Means |
    |---|---|---|
@@ -37,7 +37,7 @@ Order matters: a wrong measurement makes every later step fiction. Stop at the f
    | `capture` ≈ L1 capture (`oracle_signal`) | signal is not the bottleneck | work on execution (L1 → L2 gap) |
    | gain only in `regime=null` | fewer losses, not alpha | fine, label it an abstain flag |
 
-5. **Attack the premise.** Steps 1–4 clean and still surprised → the hypothesis was wrong, not the code. Name the assumption it rested on (the regime exists, the feature is known in time, the scorer rewards this) and test that assumption directly with one `eval` or one `discover` look.
+5. **Attack the premise.** If steps 1–4 are clean and the result still surprises you, the hypothesis was wrong, not the code. Name the assumption it rested on (the regime exists, the feature is known in time, or the scorer rewards this) and test that assumption directly with one `eval` or one `discover` check.
 
 Exit: one cause, backed by a line of harness output.
 

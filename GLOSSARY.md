@@ -5,14 +5,14 @@ One line per term. AGENTS.md, the skills and the CLI output use each word in exa
 ## Zones
 - **dev**: train + walk-forward test, free and unlimited; every experiment runs here (`eval` default).
 - **select**: validation, 10 queries per problem; used to choose, never to tune.
-- **holdout**: test, 2 queries, locked (`--unlock-holdout` + explicit user approval). Optional: with too little data the adapter has none, and select is the last offline check.
+- **holdout**: test, 2 queries, locked (`--unlock-holdout` + explicit user approval). Optional; with too little data the adapter has none, and select is the last offline check.
 - **baseline**: the run id passed as `--baseline`; every Δ is candidate − baseline, paired per period.
 - **free baseline**: a built-in strategy (`zero`, `naive`) at defaults without `--baseline`; costs no budget. The first baseline on select, the baseline on holdout.
 
 ## Gate output (`eval --baseline`)
 - **gate**: 4 checks: trimmed Δ > 0, block-bootstrap p5 > 0, `mean − 0.5·sd` not worse, Newey-West t ≥ req. `GATE` on select is binding; `GATE[dev]` / `GATE[holdout]` informs.
 - **VERDICT:** the line `t vs req | shrink_Δ (tried #N) | MDE`, tagged `NOISE`, `WORSE` or `LIKELY WINNER'S CURSE` when one applies.
-- **req**: the t to clear: fixed on dev, Bonferroni over the gated select queries on select.
+- **req**: the t to clear; fixed on dev, Bonferroni over the gated select queries on select.
 - **tried #N**: distinct gated configs on (problem, zone), summed over all strategies and workers.
 - **shrink_Δ**: Δ discounted for best-of-N selection; ≤ 0 = the gain may be luck (winner's curse).
 - **MDE**: minimum detectable effect at this noise; smaller gains are invisible on dev.
@@ -27,14 +27,14 @@ One line per term. AGENTS.md, the skills and the CLI output use each word in exa
 - **gate closure**: the market's bid deadline for a period (domain term, unrelated to our gate).
 
 ## Lines of work
-Lines are hats, not people: anyone, person or agent, takes one and can hand it on.
+Lines are hats, not people. Anyone, person or agent, takes one and can hand it on.
 - **Eval**: adapter, scorer parity, the one machine that runs select and holdout, submissions, the blend.
 - **Data**: `sf-discover`, then hypotheses and `sf-debug` probes for both research lines.
 - **Exploit**: flags on the current best strategy.
-- **Explore**: a different paradigm as a clean core, gated against Exploit's clean core.
+- **Explore**: a different model family as a clean core, gated against Exploit's clean core.
 
 ## Decisions (FINDINGS.md)
 - **HYPOTHESIS**: logged before the run: mechanism · expected Δ in MDEs · regime, or "global".
 - **KEEP**: `GATE[dev]: PASS` with no VERDICT tag; flag on, new baseline.
-- **KILL**: the flag stays off. A new paradigm worth more time becomes a `HYPOTHESIS` for Explore.
+- **KILL**: the flag stays off. A new model family worth more time becomes a `HYPOTHESIS` for Explore.
 - **PROMOTE**: select `GATE: PASS`; the run is the new champion `*`.
