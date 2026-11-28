@@ -14,7 +14,7 @@ Probe, bootstrap blocks, period scores and level shifts all slice the test set b
 - 15-min data: 96. Irregular days: pad or drop to a fixed count, or index by UTC.
 - Where: adapter `load_split(..., rows_per_period=...)`.
 
-Decision:
+Decision: 24 rows/day for hourly day-ahead (`prices_hourly`, `outlook_hourly`); 96 for 15-min (`prices_15m`, `outlook_15m`, `base_truth_15m`). `market_tz = UTC`, so no DST (always 24 hourly products/day). Note: history ends at `visibility_cutoff_utc = 2024-12-31T12:00:00Z` (last 12 hours of `2024-12-31` have null realised outcomes). (from `kit/05_data-reference.md` + `manifest.json`, 2026-11-28)
 
 ### D2. The official metric is the mean of per-period scores
 The gate compares mean per-period `score()`. A non-additive metric (Sharpe, RMSE over the whole set,
@@ -22,7 +22,7 @@ rank, a capped total) can rank two strategies differently from that mean.
 - Check: compute the official metric for `naive` and one other run; it must order them like the mean does.
 - If not: `score()` returns per-period contributions that sum to the official metric, or we accept the gap knowingly.
 
-Decision:
+Decision: Yes — official score is total cumulative PnL in EUR (`sum` of daily PnL across rounds; plain EUR, no risk penalty). Note for live sizing: per-side caps escalate `20 → 60 → 180 MW` across the 12h schedule, so late rounds carry 9× the MW cap of early rounds. (from `kit/02_game-description.md` + `kit/03_competition-start.md`, 2026-11-28)
 
 ### D3. As-of: `feature_cols` known one period ahead, everything else only up to the current period
 The probe noises the target and every non-`feature_cols` numeric column from the start of the cutoff
@@ -32,7 +32,10 @@ period and checks predictions in that period too.
   no sub-period as-of today; `rows_per_period=1` is the workaround (a period = one row, stats per row). Needs code if we want both.
 - Features published later than gate closure must stay out of `feature_cols`, or a real leak hides.
 
-Decision:
+Decision: Day-ahead auction, `gate_utc` = **12:00 UTC on D−1**.
+- Known at gate (`feature_cols` for day D): `outlook_hourly`/`outlook_15m` (`solar_forecaster_1..4`, `wind_forecaster_1..4`, `load_forecaster_1..4`, `solar_installed_mw`, `wind_installed_mw`, `thermal_announced_mw`), `forecasts` runs with `create_date_utc <= gate_utc` (issued −17h/−9h/−1h before gate), `thermal_notices` with `published_utc <= gate_utc` (take max `version` per `event_id` BEFORE filtering intervals/summing), `commodity_quotes` with `trade_date <= gate_utc` (latest per commodity & maturity).
+- NOT known at gate for day D: `day_ahead_price_eur_mwh`, `day_ahead_volume_mw`, `day_ahead_curves`, `realised_price_eur_mwh`, `spread_eur_mwh`, realised fundamentals (`solar_mw`, `wind_mw`, `demand_mw`, `thermal_available_mw`).
+- **CRITICAL D−1 caveat:** Because gate is 12:00 UTC on D−1 and hourly settlement releases after each hour ends, at day D's gate only D−1 hours `00:00–11:00 UTC` have settled realised prices/fundamentals; D−1 hours `12:00–23:00 UTC` are NOT yet settled (full settled realised day = D−2, while D−1's DA prices/curves ARE already known). (from `kit/05_data-reference.md` + `manifest.json`, 2026-11-28)
 
 ## Gate
 
@@ -43,7 +46,7 @@ score plain PnL, this rejects higher-PnL strategies for being more volatile.
 - Risk-adjusted scoring or a drawdown rule: keep 0.5 or match their formula.
 - Where: adapter class attribute; printed as `mean-<k>sd` on every run.
 
-Decision:
+Decision: `risk_penalty = 0` (official ranking is plain total PnL in EUR; no risk-adjusted scoring or drawdown rule). (from `kit/03_competition-start.md`, 2026-11-28)
 
 ### G2. Significance level `gate_alpha` (default 0.05)
 One-sided level of `t_clears_required`, Bonferroni-split over select queries spent, and the
