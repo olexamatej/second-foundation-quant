@@ -120,3 +120,12 @@ The dashboard can evaluate every checked-in bot policy, including the live selec
   - **Mechanism & robustness:** Flip-hour hit rate **`72.3%`** on 238 hours; 5/6 quarters positive (`2023Q3:+526k | 2023Q4:+196k | 2024Q1:+347k | 2024Q2:+141k | 2024Q3:-81k | 2024Q4:+76k`); `ret == 0` hours exact `+0`; `+14d` placebo `−153,580` (`t=−0.49`, flip `47.5%`). Smooth scale plateau across `0.5..2.0` (`t=+3.26..+3.43` @180 MW, `ΔmaxDD=0` everywhere). Multi-tier (`NUC/gas/coal`, 5 unit types, 24h decay, D-1 thermal persistence, clean thermal ridge) all positive on dev/all, but single-parameter denoised `NUC` dominates on t-stat, `p5`, `drop5`, and flip hit rate.
   - **Parity:** `bot/strategy_v2rs_thermal.py` (`SF_THERMAL_SCALE=0`) verified `[IDENTICAL]` to `bot.strategy:decide` across 1,186 orders; exact live `_notices` match and clean zero fallback on missing/malformed notices; `decide ~327 ms`.
 - **Why / next:** Ready as a drop-in candidate (`bot/strategy_v2rs_thermal.py`, not yet wired into `bot/strategy.py`). Next: verify on live 2025 captured briefs (`live_market` / VM replay) before wiring into `bot/strategy.py` alongside `wind_level`.
+
+### HYPOTHESIS v2rs-wind-post-rollout-august-refresh · Matched no-fuel replay
+
+- Compare wind on and off over the August 29–September 26 settled UTC delivery dates. Keep the no-fuel thermal/nuclear book and the pre-August 29 native price and drift state common. Use observed clearing and settlement prices.
+
+### KILL v2rs-wind-post-rollout-august-refresh · Keep wind off
+
+- Wind lost €113,592.77 on the 29 matched dates (−€3,916.99/day, t −2.50 versus 1.70). The observed-price replay earned €53,629.46 with wind off and lost €59,963.31 with wind on. Both arms passed causality. Flag-off control `20261128T233113Z_dev_thermal_nofuel_wind_shadow_f3d23a`. Wind-on candidate `20261128T233127Z_dev_thermal_nofuel_wind_shadow_75fb89`.
+- This is corroborating evidence for the existing wind-off default. It holds published prices fixed and measures the effect of applying the wind correction to the same later book. The replay does not estimate market-price changes from the alternative orders.
