@@ -62,4 +62,21 @@ days (≥3) 37/65, mean 5.4 teams, Fc −108; rD slope +0.020/MW (physics +0.007
 
 ## 5. Verdict
 
-See the bottom of this file (updated after the 60 MW round) and note-mcp `sf-crowd-180`.
+### Live 60 MW (42 settled days 2025-07-31..09-10, measured 23:22 UTC) vs 20 MW (91 days 2025-05-01..07-30)
+
+| | 20 MW | 60 MW |
+|---|---|---|
+| days with a full cluster (≥3 full sellers or buyers) | 53 % | 24 % |
+| mean full-cluster teams per day | 3.14 | 1.24 |
+| mean crowd net flow mean abs(Fc), MW/h | 62 | 74 (1.2×, not 3×) |
+| cluster side = lag-1 sign | 0.69 | 0.80 |
+| implied MW of cluster teams | 20 | 60 (those who stay go to the cap) |
+| rS (spread − Ŝ), sell-cluster days vs none | +0.65 vs −6.8 | +16 ± 15 (4 days) vs +4 ± 7 |
+
+The cluster does not scale: teams that stay trade 60 MW, but most leave it, so crowd flow is ~1.2× the 20 MW flow
+(≈ 74 MW/h → DA ≈ 0.6 EUR/MWh), not the 300–600 MW/h the candidate assumes for N 5–10. No significant spread residual
+on cluster days (4 sell days, DiD +12 ± 17). rD has a +26 level shift at 60 MW (summer, D̂ bias), unrelated to Fc.
+
+**Verdict for 180 MW: KILL.** Keep v2rs; do not enable `SF_CROWD_N` (default 0 = identical to v2rs). With the real crowd
+≈ 1/4–1/5 of N·cap, the world is close to the backtest's "crowd absent" row (adj0.0075 at 180 N5: −4k/day, N10: −12k/day,
+t −3.4). If 180 MW shows mean abs(Fc) > ~500 MW/h for several days with a significant DiD, revisit with N = mean abs(Fc)/cap.
