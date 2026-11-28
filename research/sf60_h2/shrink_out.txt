@@ -1,0 +1,12 @@
+HIST: n 13188 h, 550 d; corr 0.293 hit 0.594; hi-dis share 0.38
+   hi: corr 0.266 hit 0.582 slope 0.77
+   lo: corr 0.318 hit 0.602 slope 0.89
+   m0.50: Δ   +70.4k t +2.48 ex5 +42.9k   (base 7909k)
+   m0.75: Δ   +19.9k t +1.86 ex5 +9.4k   (base 7909k)
+   m1.25: Δ   -12.5k t -1.63 ex5 -19.1k   (base 7909k)
+LIVE: n 5472 h, 228 d; corr 0.123 hit 0.538; hi-dis share 0.32
+   hi: corr 0.147 hit 0.562 slope 0.50
+   lo: corr 0.109 hit 0.527 slope 0.32
+   m0.50: Δ   -36.0k t -1.30 ex5 -55.9k   (base 1294k)
+   m0.75: Δ   -17.4k t -1.49 ex5 -23.4k   (base 1294k)
+   m1.25: Δ    +1.3k t +0.23 ex5 -7.2k   (base 1294k)

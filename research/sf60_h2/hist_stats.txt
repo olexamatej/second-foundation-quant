@@ -1,0 +1,40 @@
+/home/dev/projects/personal/second-foundation-quant/research/sf60_h2/feat.py:27: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+  X[f'{t}_dis'] = df[[f'{t}_{q}_l1' for q in PROVIDERS]].std(1) / scale
+/home/dev/projects/personal/second-foundation-quant/research/sf60_h2/feat.py:28: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+  X[f'{t}_disrev'] = pd.concat([(df[f'{t}_{q}_l1'] - df[f'{t}_{q}_l17']) for q in PROVIDERS], axis=1).std(1) / scale
+/home/dev/projects/personal/second-foundation-quant/research/sf60_h2/feat.py:27: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+  X[f'{t}_dis'] = df[[f'{t}_{q}_l1' for q in PROVIDERS]].std(1) / scale
+/home/dev/projects/personal/second-foundation-quant/research/sf60_h2/feat.py:28: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+  X[f'{t}_disrev'] = pd.concat([(df[f'{t}_{q}_l1'] - df[f'{t}_{q}_l17']) for q in PROVIDERS], axis=1).std(1) / scale
+/home/dev/projects/personal/second-foundation-quant/research/sf60_h2/feat.py:20: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  scale = o[f'{t}_installed_mw'].reindex(df.index) if t != 'load' else o[[f'load_{q}' for q in PROVIDERS]].mean(1).reindex(df.index)
+/home/dev/projects/personal/second-foundation-quant/research/sf60_h2/feat.py:27: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+  X[f'{t}_dis'] = df[[f'{t}_{q}_l1' for q in PROVIDERS]].std(1) / scale
+/home/dev/projects/personal/second-foundation-quant/research/sf60_h2/feat.py:28: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+  X[f'{t}_disrev'] = pd.concat([(df[f'{t}_{q}_l1'] - df[f'{t}_{q}_l17']) for q in PROVIDERS], axis=1).std(1) / scale
+['delivery_day', 'gate_utc', 'day_ahead_price_eur_mwh', 'realised_price_eur_mwh', 'spread_eur_mwh', 'day_ahead_volume_mw', 'solar_forecaster_1', 'solar_forecaster_2', 'solar_forecaster_3', 'solar_forecaster_4', 'solar_installed_mw', 'wind_forecaster_1', 'wind_forecaster_2', 'wind_forecaster_3', 'wind_forecaster_4', 'wind_installed_mw', 'thermal_announced_mw', 'load_forecaster_1', 'load_forecaster_2', 'load_forecaster_3', 'load_forecaster_4', 'solar_mw', 'wind_mw', 'thermal_available_mw', 'demand_mw', 'day']
+n hours 13188 2023-07-01 00:00:00+00:00 2024-12-31 11:00:00+00:00
+base corr(s_hat,spread) 0.293 sign-hit 0.594
+solar_rev9       h corr(res) +0.018 corr(spr) -0.092 | d corr(res) +0.003
+solar_rev17      h corr(res) +0.016 corr(spr) -0.076 | d corr(res) +0.003
+solar_rev9_17    h corr(res) +0.004 corr(spr) -0.018 | d corr(res) +0.003
+solar_mrev17     h corr(res) +0.023 corr(spr) -0.069 | d corr(res) +0.012
+solar_dis        h corr(res) -0.004 corr(spr) +0.031 | d corr(res) -0.001
+solar_disrev     h corr(res) +0.003 corr(spr) +0.029 | d corr(res) -0.026
+wind_rev9        h corr(res) -0.001 corr(spr) -0.139 | d corr(res) -0.044
+wind_rev17       h corr(res) +0.012 corr(spr) -0.111 | d corr(res) -0.018
+wind_rev9_17     h corr(res) +0.021 corr(spr) -0.029 | d corr(res) +0.017
+wind_mrev17      h corr(res) +0.018 corr(spr) -0.114 | d corr(res) -0.008
+wind_dis         h corr(res) -0.000 corr(spr) -0.082 | d corr(res) -0.033
+wind_disrev      h corr(res) -0.008 corr(spr) -0.076 | d corr(res) -0.024
+load_rev9        h corr(res) -0.022 corr(spr) +0.066 | d corr(res) -0.043
+load_rev17       h corr(res) -0.001 corr(spr) +0.072 | d corr(res) -0.005
+load_rev9_17     h corr(res) +0.025 corr(spr) +0.046 | d corr(res) +0.040
+load_mrev17      h corr(res) -0.001 corr(spr) +0.072 | d corr(res) -0.005
+load_dis         h corr(res) -0.011 corr(spr) -0.024 | d corr(res) -0.046
+load_disrev      h corr(res) +0.023 corr(spr) +0.016 | d corr(res) +0.044
+net_rev17        h corr(res) +0.018 corr(spr) -0.133 | d corr(res) -0.015
+dis_tot          h corr(res) -0.007 corr(spr) -0.033 | d corr(res) -0.047
+dis_tot abs res {'lo': 30.1, 'mid': 37.3, 'hi': 44.4} hit {'lo': 0.607, 'mid': 0.594, 'hi': 0.582} slope spr~shat {'lo': 0.86, 'mid': 0.89, 'hi': 0.77}
+wind_dis abs res {'lo': 35.3, 'mid': 37.5, 'hi': 39.0} hit {'lo': 0.598, 'mid': 0.589, 'hi': 0.596} slope spr~shat {'lo': 0.76, 'mid': 0.9, 'hi': 0.81}
+wind_disrev abs res {'lo': 35.0, 'mid': 37.4, 'hi': 39.4} hit {'lo': 0.591, 'mid': 0.588, 'hi': 0.604} slope spr~shat {'lo': 0.77, 'mid': 0.83, 'hi': 0.85}
