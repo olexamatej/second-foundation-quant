@@ -29,7 +29,7 @@ the window. Zoom the linked price, spread, and auction volume charts together.
 The daily table opens hourly detail and shows how many hours have a published
 spread. The hourly spread profile averages those published values across the
 selected days. Live data refresh every five seconds while the tab is visible.
-**Přehled** and **Srovnání** show harness runs.
+**Testy strategií** shows harness runs. Select two tests to compare them.
 
 Under **Boti**, select the team's published live PnL or import one JSON file
 per bot or backtest. Selected results appear alongside the market charts

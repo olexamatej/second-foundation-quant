@@ -19,7 +19,7 @@ export function MarketHistory() {
   const { data, error } = useMarketDays();
   const [selectedSource, setSource] = useState<MarketSource>();
   const [imports, setImports] = useState<MarketBot[]>([]);
-  const [checked, setChecked] = useState(new Set([TEAM_BOT_ID, ORACLE_BOT_ID]));
+  const [checked, setChecked] = useState(new Set([TEAM_BOT_ID]));
   const live = data?.live_days ?? [];
   const archive = data?.archive_days ?? [];
   const source = selectedSource ?? (live.length ? "live" : "archive");
@@ -55,7 +55,7 @@ export function MarketHistory() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Trh</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Ceny, spread a objem podle času dodávky v UTC</p>
+          <p className="mt-1 text-sm text-muted-foreground">Ceny a výsledky botů podle času dodávky v UTC</p>
         </div>
         {data && (
           <div role="group" aria-label="Zdroj dat" className="flex gap-1">
@@ -179,20 +179,20 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
       {error && <Message tone="bad">{error}</Message>}
       <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
         <MarketMetric label="Období UTC" value={`${first} – ${end}`} />
-        <MarketMetric label="Hodiny se spreadem" value={`${spread.length} / ${span * 24}`} />
-        <MarketMetric label="Průměrný spread (EUR/MWh)" value={num(average(spread), 2, true)} />
-        <MarketMetric label="Průměrný |spread| (EUR/MWh)" value={num(average(spread.map(Math.abs)))} />
+        <MarketMetric label="Hodiny s oběma cenami" value={`${spread.length} / ${span * 24}`} />
+        <MarketMetric label="Průměrný rozdíl cen (EUR/MWh)" value={num(average(spread), 2, true)} />
+        <MarketMetric label="Průměrná velikost rozdílu (EUR/MWh)" value={num(average(spread.map(Math.abs)))} />
       </div>
       {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={data.days} />}
-      {showOracle && <OracleBreakdownPanel summary={data.oracle_summary} />}
       <Timeline days={data.days} bots={activeBots} subtitle="Hodinové hodnoty · Posuvník přibližuje všechny grafy současně." />
-      <Panel title="Spread podle hodiny dodávky" subtitle="Průměr vypořádání − denní aukce pro každou hodinu UTC napříč obdobím. Chybějící hodnoty se do průměru nepočítají.">
+      <Panel title="Rozdíl cen podle hodiny dodávky" subtitle="Cena vypořádání minus cena aukce, zprůměrovaná pro danou hodinu napříč vybranými dny.">
         <EChart build={(p) => spreadProfileOption(p, profile)} height={220} deps={[data]} />
       </Panel>
       <DailySummary days={data.days} bots={activeBots} onOpen={(day) => {
         setDetail(day);
         document.getElementById("market-timeline")?.scrollIntoView({ block: "start" });
       }} />
+      {showOracle && <OracleBreakdownPanel summary={data.oracle_summary} />}
     </>
   );
 }
@@ -209,7 +209,7 @@ function MarketMetric({ label, value }: { label: string; value: string }) {
 function Timeline({ days, subtitle, bots }: { days: MarketDay[]; subtitle: string; bots: MarketBot[] }) {
   return (
     <div id="market-timeline" className="scroll-mt-28">
-      <Panel title="Ceny, spread a objem" subtitle={subtitle}>
+      <Panel title="Ceny, objem a výsledky" subtitle={subtitle}>
         <div className="flex flex-wrap gap-x-4 gap-y-1 px-2 pt-2 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-accent-line" />Denní aukce</span>
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-good" />Vypořádání</span>
@@ -231,16 +231,16 @@ function average(values: number[]): number | null {
 
 function DailySummary({ days, bots, onOpen }: { days: MarketDay[]; bots: MarketBot[]; onOpen: (day: string) => void }) {
   return (
-    <Panel title="Denní přehled" subtitle="Ceny a spready v EUR/MWh, objem v MW. PnL je součet dostupných hodin. Kliknutím na datum otevřete hodinový detail.">
+    <Panel title="Denní přehled" subtitle="Ceny a jejich rozdíly v EUR/MWh, objem v MW. Výsledky botů jsou součtem dostupných hodin. Kliknutím na datum otevřete hodinový detail.">
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Dodávka (UTC)</TableHead>
-            <TableHead className="text-right">Hodiny se spreadem</TableHead>
+            <TableHead className="text-right">Hodiny s oběma cenami</TableHead>
             <TableHead className="text-right">Prům. aukce</TableHead>
             <TableHead className="text-right">Prům. vypořádání</TableHead>
-            <TableHead className="text-right">Prům. spread</TableHead>
-            <TableHead className="text-right">Min / max spread</TableHead>
+            <TableHead className="text-right">Prům. rozdíl cen</TableHead>
+            <TableHead className="text-right">Min / max rozdíl</TableHead>
             <TableHead className="text-right">Prům. objem</TableHead>
             <BotHeaders bots={bots} />
           </TableRow>
@@ -316,7 +316,7 @@ function DeliveryDay({ day, source, bots }: { day: MarketDay; source: MarketSour
 }
 
 function BotHeaders({ bots }: { bots: MarketBot[] }) {
-  return bots.map((bot) => <TableHead key={bot.id} className="text-right">{bot.name} · PnL (EUR)</TableHead>);
+  return bots.map((bot) => <TableHead key={bot.id} className="text-right">{bot.name} · výsledek (EUR)</TableHead>);
 }
 
 function BotCell({ pnl, energy }: { pnl: number | null; energy?: number | null }) {

@@ -8,6 +8,7 @@ export interface MarketBot {
 
 export const TEAM_BOT_ID = "team";
 export const ORACLE_BOT_ID = "oracle";
+export const ORACLE_BOT_NAME = "Oracle · teoretické maximum";
 
 export function hourKey(timestamp: string): string {
   return timestamp.slice(0, 16).replace("T", " ");
@@ -30,7 +31,7 @@ export function oracleBot(days: MarketDay[]): MarketBot {
       if (row.oracle_result) hours.set(hourKey(row.delivery_utc), row.oracle_result);
     }
   }
-  return { id: ORACLE_BOT_ID, name: "Oracle · strop", hours };
+  return { id: ORACLE_BOT_ID, name: ORACLE_BOT_NAME, hours };
 }
 
 export function parseMarketBot(content: string): MarketBot {

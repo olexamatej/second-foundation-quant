@@ -58,7 +58,7 @@ export function marketOption(p: Palette, days: MarketDay[], bots: MarketBot[]): 
         formatter: (label: string) => multiDay ? label.slice(5) : label.slice(11),
       },
     })),
-    yAxis: ["Cena (EUR/MWh)", "Rozdíl (EUR/MWh)", "Objem (MW)", "PnL botů (EUR)"].slice(0, axes.length).map((name, gridIndex) => ({
+    yAxis: ["Cena (EUR/MWh)", "Rozdíl (EUR/MWh)", "Objem (MW)", "Zisk a ztráta (EUR)"].slice(0, axes.length).map((name, gridIndex) => ({
       ...axisCommon(p),
       type: "value",
       gridIndex,

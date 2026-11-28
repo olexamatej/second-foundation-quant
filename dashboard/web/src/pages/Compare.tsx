@@ -29,14 +29,15 @@ export function ComparePage({ a, b, runs }: { a: string | null; b: string | null
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Srovnání</h1>
-        <p className="mt-1 text-sm text-muted-foreground">O kolik je kandidát lepší než baseline v každé periodě. Kladné číslo = kandidát vydělal víc. Jen dev běhy.</p>
+        <a href={href.overview()} className="text-xs text-muted-foreground underline">Zpět na testy strategií</a>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight">Porovnání testů</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Kladný rozdíl znamená, že porovnávaný test dopadl lépe. Záporný rozdíl znamená, že dopadl hůře.</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <RunSelect label="Baseline" value={aId} runs={devRuns} onChange={(v) => go(v, bId)} />
+        <RunSelect label="Výchozí test" value={aId} runs={devRuns} onChange={(v) => go(v, bId)} />
         <ArrowRight className="size-4 text-muted-foreground" />
-        <RunSelect label="Kandidát" value={bId} runs={devRuns} onChange={(v) => go(aId, v)} />
+        <RunSelect label="Porovnávaný test" value={bId} runs={devRuns} onChange={(v) => go(aId, v)} />
       </div>
 
       {A.error || B.error ? (
@@ -68,14 +69,14 @@ function CompareBody({ a, b }: { a: RunDetail; b: RunDetail }) {
         <Kpi label={`Náskok celkem · ${gain.length} period`} value={num(cum.at(-1) ?? 0, 1, true)} tone={toneOf(cum.at(-1) ?? 0)} />
         <Kpi label="Kandidát vyhrál" value={pct(winRate)} hint="v kolika periodách byl kandidát lepší" />
         <div className="rounded-xl border bg-card px-4 py-3">
-          <div className="text-xs text-muted-foreground">Gate kandidáta</div>
+          <div className="text-xs text-muted-foreground">Podmínky přijetí</div>
           {gated ? (
             <div className="mt-1.5 space-y-1">
               <VerdictPill v={verdict(b.summary)} />
               <div className="text-[11px] text-muted-foreground tnum">{verdict(b.summary).detail}</div>
             </div>
           ) : (
-            <div className="mt-1.5 text-xs text-muted-foreground">Kandidát nebyl gatován proti této baseline.</div>
+            <div className="mt-1.5 text-xs text-muted-foreground">Pro tuto dvojici jsou k dispozici jen výsledky.</div>
           )}
         </div>
       </div>

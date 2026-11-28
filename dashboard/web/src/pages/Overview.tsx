@@ -14,12 +14,13 @@ const SELECT_BUDGET = 10; // sf_harness.evaluator.SELECT_BUDGET
 export function Overview({ runs }: { runs: RunRow[] }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [focus, setFocus] = useState(false);
-  if (!runs.length)
-    return <Message>Zatím žádné běhy. Spusť <code className="font-mono">uv run sf-harness eval …</code></Message>;
-  const champ = championId(runs);
-  const shown = focus ? runs.filter((r) => r.status === "ok" && !isCeiling(r)) : runs;
-  const hidden = runs.length - shown.length;
-  const pickedRows = picked.map((id) => runs.find((r) => r.run_id === id)).filter((r): r is RunRow => !!r);
+  const [showDemo, setShowDemo] = useState(false);
+  const hasDemo = runs.some((r) => r.problem === "auction_sim");
+  const visible = showDemo ? runs : runs.filter((r) => r.problem !== "auction_sim");
+  const champ = championId(visible);
+  const shown = focus ? visible.filter((r) => r.status === "ok" && !isCeiling(r)) : visible;
+  const hidden = visible.length - shown.length;
+  const pickedRows = picked.map((id) => shown.find((r) => r.run_id === id)).filter((r): r is RunRow => !!r);
   const groups = leaderboard(shown);
 
   // Up to two dev runs of the same problem; a third pick drops the oldest pick.
@@ -35,16 +36,32 @@ export function Overview({ runs }: { runs: RunRow[] }) {
       onClick={() => setFocus((f) => !f)}
       className="rounded-md px-2 py-0.5 text-xs text-muted-foreground ring-1 ring-border transition-colors hover:bg-muted hover:text-foreground"
     >
-      {focus ? `Zobrazit vše (${hidden} skryto)` : "Jen soutěžní běhy"}
+      {focus ? `Zobrazit vše (${hidden} skryto)` : "Jen dokončené testy strategií"}
     </button>
   );
 
   return (
     <div className="space-y-8 pb-20">
+      <header className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight">Testy strategií</h1>
+        <p className="text-sm text-muted-foreground">Výsledky z testovacího prostředí. Živé výsledky botů najdete na kartě Trh.</p>
+        {hasDemo && (
+          <label className="inline-flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={showDemo} onChange={(event) => setShowDemo(event.target.checked)} />
+            Zobrazit ukázkové testy
+          </label>
+        )}
+      </header>
       {groups.map((g, i) => (
         <ProblemTable key={g.problem} group={g} champ={champ} picked={picked} onPick={toggle} toolbar={i === 0 ? toolbar : undefined} />
       ))}
-      {!groups.length && <div className="flex justify-end">{toolbar}</div>}
+      {!visible.length && (
+        <Message>
+          Zatím tu nejsou uložené testy našich strategií.{" "}
+          <a href={href.market()} className="font-medium text-foreground underline underline-offset-4">Otevřít výsledky botů</a>
+        </Message>
+      )}
+      {!!visible.length && !groups.length && <div className="flex justify-end">{toolbar}</div>}
       {pickedRows.length > 0 && <CompareBar rows={pickedRows} onClear={() => setPicked([])} />}
     </div>
   );
@@ -58,12 +75,12 @@ function CompareBar({ rows, onClear }: { rows: RunRow[]; onClear: () => void }) 
       <div className="flex max-w-full items-center gap-3 rounded-xl border bg-popover py-2 pl-4 pr-2 text-sm shadow-lg">
         {pair ? (
           <span className="truncate">
-            <span className="text-muted-foreground">Baseline</span> <b className="font-medium">{label(pair[0])}</b>
+            <span className="text-muted-foreground">Výchozí test</span> <b className="font-medium">{label(pair[0])}</b>
             <span className="mx-2 text-muted-foreground">→</span>
-            <span className="text-muted-foreground">Kandidát</span> <b className="font-medium">{label(pair[1])}</b>
+            <span className="text-muted-foreground">Porovnávaný test</span> <b className="font-medium">{label(pair[1])}</b>
           </span>
         ) : (
-          <span className="text-muted-foreground">Vyber ještě jeden dev běh ke srovnání</span>
+          <span className="text-muted-foreground">Vyber ještě jeden test stejného problému</span>
         )}
         <Button size="sm" disabled={!pair} asChild={!!pair}>
           {pair ? (
@@ -92,14 +109,14 @@ function ProblemTable({ group, champ, picked, onPick, toolbar }: { group: Proble
   return (
     <section>
       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="text-lg font-semibold tracking-tight">{group.problem}</h2>
+        <h2 className="text-lg font-semibold tracking-tight">{group.problem === "auction_sim" ? "Ukázková aukce" : group.problem}</h2>
         <span className="text-sm text-muted-foreground">
           {group.metric} {group.higherIsBetter ? "↑ vyšší je lepší" : "↓ nižší je lepší"}
         </span>
         <div className="ml-auto flex items-baseline gap-3">
           {toolbar}
           <span className="text-xs text-muted-foreground tnum">
-            select {selectUsed}/{SELECT_BUDGET} dotazů
+            Ověření {selectUsed}/{SELECT_BUDGET}
           </span>
         </div>
       </div>
@@ -110,9 +127,9 @@ function ProblemTable({ group, champ, picked, onPick, toolbar }: { group: Proble
               <TableHead className="w-8 pl-4" />
               <TableHead className="w-8">#</TableHead>
               <TableHead>Strategie</TableHead>
-              <TableHead>Zóna</TableHead>
+              <TableHead>Druh testu</TableHead>
               <TableHead className="w-[260px]">Průměrné skóre / perioda</TableHead>
-              <TableHead className="text-right">CVaR 10 %</TableHead>
+              <TableHead className="text-right">Průměr nejhorších 10 %</TableHead>
               {showCapture && (
                 <TableHead className="text-right" title="Kolik z nejvyššího možného zisku (oracle) strategie získala">
                   Podíl z maxima

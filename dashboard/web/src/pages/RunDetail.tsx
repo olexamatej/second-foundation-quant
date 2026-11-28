@@ -28,7 +28,7 @@ export function RunDetailPage({ runId, runs }: { runId: string; runs: RunRow[] }
   return (
     <div className="space-y-5">
       <a href={href.overview()} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-3.5" /> Přehled
+        <ArrowLeft className="size-3.5" /> Testy strategií
       </a>
 
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -48,7 +48,7 @@ export function RunDetailPage({ runId, runs }: { runId: string; runs: RunRow[] }
         {baseline && (
           <Button variant="outline" size="sm" asChild>
             <a href={href.compare(baseline.run_id, s.run_id)}>
-              <GitCompareArrows /> Porovnat s baseline ({baseline.strategy})
+              <GitCompareArrows /> Porovnat s výchozím testem ({baseline.strategy})
             </a>
           </Button>
         )}

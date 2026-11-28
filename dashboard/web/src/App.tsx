@@ -26,8 +26,7 @@ export default function App() {
             </a>
             <nav className="flex gap-1 text-sm">
               <NavLink to={href.market()} active={route.page === "market"}>Trh</NavLink>
-              <NavLink to={href.overview()} active={route.page === "overview" || route.page === "run"}>Přehled</NavLink>
-              <NavLink to={href.compare()} active={route.page === "compare"}>Srovnání</NavLink>
+              <NavLink to={href.overview()} active={route.page !== "market"}>Testy strategií</NavLink>
             </nav>
             <Button className="ml-auto" variant="ghost" size="icon" onClick={toggleTheme} aria-label="Přepnout motiv">
               {theme === "dark" ? <Sun /> : <Moon />}

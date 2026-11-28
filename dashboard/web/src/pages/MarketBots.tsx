@@ -3,7 +3,7 @@ import { Upload } from "lucide-react";
 import { Panel } from "@/components/common";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { num } from "@/lib/format";
-import { ORACLE_BOT_ID, TEAM_BOT_ID, parseMarketBot, type MarketBot } from "@/lib/market-bots";
+import { ORACLE_BOT_ID, ORACLE_BOT_NAME, TEAM_BOT_ID, parseMarketBot, type MarketBot } from "@/lib/market-bots";
 import type { MarketDay, MarketSource, OracleWindowSummary } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 
@@ -26,10 +26,8 @@ export function MarketBots({ source, deployed, imports, checked, onToggle, onImp
   onImport: (bots: MarketBot[]) => void;
 }) {
   const [errors, setErrors] = useState<string[]>([]);
-  const builtins = source === "live"
-    ? [{ id: TEAM_BOT_ID, name: "Náš tým · živě" }, { id: ORACLE_BOT_ID, name: "Oracle · strop (baseline)" }]
-    : [{ id: ORACLE_BOT_ID, name: "Oracle · strop (baseline)" }];
-  const options = [...deployed, ...builtins, ...imports];
+  const team = source === "live" ? [{ id: TEAM_BOT_ID, name: "Náš tým · živě" }] : [];
+  const options = [...deployed, ...team, ...imports, { id: ORACLE_BOT_ID, name: ORACLE_BOT_NAME }];
 
   async function loadFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
@@ -51,7 +49,7 @@ export function MarketBots({ source, deployed, imports, checked, onToggle, onImp
   return (
     <section aria-labelledby="market-bots" className="space-y-2">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 id="market-bots" className="mr-1 text-sm font-semibold">Boti</h2>
+        <h2 id="market-bots" className="mr-1 text-sm font-semibold">Výsledky botů</h2>
         {options.map((bot) => (
           <label key={bot.id} className="flex cursor-pointer items-center gap-1.5 text-sm">
             <input type="checkbox" checked={checked.has(bot.id)} onChange={() => onToggle(bot.id)} />
@@ -61,14 +59,17 @@ export function MarketBots({ source, deployed, imports, checked, onToggle, onImp
         ))}
         <Button size="sm" variant="outline" asChild>
           <label className="cursor-pointer focus-within:ring-2 focus-within:ring-ring">
-            <Upload /> Přidat výsledky JSON
+            <Upload /> Přidat výsledky testu
             <input aria-label="Přidat výsledky botů ve formátu JSON" className="sr-only" type="file"
               accept=".json,application/json" multiple onChange={loadFiles} />
           </label>
         </Button>
       </div>
       {deployed.length > 0 && (
-        <p className="text-xs text-muted-foreground">Verze mají PnL ze svých dnů nasazení.</p>
+        <p className="text-xs text-muted-foreground">Tlačítko Dny nasazení otevře skutečné výsledky jednotlivých verzí.</p>
+      )}
+      {checked.has(ORACLE_BOT_ID) && (
+        <p className="text-xs text-muted-foreground">Oracle odhaduje možný zisk, kdyby bot znal konečné ceny předem.</p>
       )}
       {errors.map((error, index) => <p key={index} role="alert" className="text-xs text-bad">{error}</p>)}
     </section>
@@ -94,13 +95,17 @@ export function BotPeriodSummary({ bots, days }: { bots: MarketBot[]; days: Mark
         return (
           <div key={bot.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-2 text-sm">
             <dt className="font-medium">{bot.name}</dt>
-            <dd className={pnlClass(total)}>{total == null ? "Bez zveřejněného PnL v tomto období" : `${num(total, 2, true)} EUR`}</dd>
+            <dd className={pnlClass(total)}>
+              {total == null ? "Za toto období chybí výsledky" :
+                total === 0 ? "Výsledek 0 EUR" :
+                `${total > 0 ? "Zisk" : "Ztráta"} ${num(Math.abs(total))} EUR`}
+            </dd>
             {total != null && cap > 0 && (
               <dd className="text-xs font-medium text-muted-foreground">
                 {num(100 * total / cap, 1)} % stropu Oracle{isDeployment ? " za dny nasazení" : ""}
               </dd>
             )}
-            {total != null && <dd className="text-xs text-muted-foreground">{wins} ziskových · {losses} ztrátových · {pnl.length} hodin s PnL</dd>}
+            {total != null && <dd className="text-xs text-muted-foreground">{wins} ziskových · {losses} ztrátových · {pnl.length} hodin s výsledkem</dd>}
           </div>
         );
       })}
@@ -115,7 +120,7 @@ export function OracleBreakdownPanel({ summary }: { summary?: OracleWindowSummar
 
   return (
     <Panel
-      title="Oracle baseline · strop a rozklad podle složek"
+      title="Oracle · odhad možného zisku"
       subtitle={`Limit ${caps} · ${summary.settled_hours} vypořádaných hodin · strop bez dopadu ${num(summary.frictionless_pnl_eur, 0)} EUR (daň z dopadu ${num(summary.impact_tax_eur, 0)} EUR)`}
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
