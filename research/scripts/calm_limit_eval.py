@@ -29,8 +29,10 @@ RESIDUAL_LOAD_FEATURES = [
 
 
 @cache
-def replay():
+def replay(single_order_reference=False):
     original = MarketProblem("market_live", None).load_split("dev")
+    if single_order_reference:
+        original = replace(original, test_df=original.test_df.assign(**{LIMITS[2]: 1}))
     forecasts = {}
     book = strategy_v2rd.book
 
