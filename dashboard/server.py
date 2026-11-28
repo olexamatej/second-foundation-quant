@@ -168,6 +168,7 @@ def main() -> int:
         default=os.environ.get("SF_MARKET_DB") or REPO / "data" / "market_index" / "live.sqlite3",
         help="Live market index (default: SF_MARKET_DB or data/market_index/live.sqlite3)",
     )
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
     Handler.runs_dir = (args.runs_dir or default_runs_dir()).resolve()
@@ -177,8 +178,8 @@ def main() -> int:
         if args.history_dir is not None
         else (REPO / "data" / "history", REPO / "data", REPO / "history", REPO / "kit" / "history")
     )
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"Strategy Lab on http://127.0.0.1:{args.port}  (runs: {Handler.runs_dir})")
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"Strategy Lab on http://{args.host}:{args.port}  (runs: {Handler.runs_dir})")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -225,6 +225,43 @@ indexed days available to the dashboard.
 Environment=SF_MARKET_DB=/srv/hackathon/apps/market-index/data/live.sqlite3
 ```
 
+#### GitHub deployment
+
+Open a PR against `master` to edit the dashboard. GitHub Actions builds and
+checks the container on dashboard changes. A matching push to `master`
+publishes the image to GHCR with tags for the commit SHA and `production`.
+The VM's existing deploy timer checks `production` about every two minutes.
+
+To provision the VM, install [the dashboard Compose file](../deploy/dashboard.compose.yaml)
+as `/srv/hackathon/apps/strategy-lab/compose.yaml`. Keep the `metju` database
+ACLs above and set the container's numeric identity to match that account.
+Use a GitHub account with package read access and a classic token scoped to
+`read:packages` for the VM's registry login.
+
+```sh
+stack=/srv/hackathon/apps/strategy-lab
+printf 'DASHBOARD_UID=%s\nDASHBOARD_GID=%s\n' "$(id -u metju)" "$(id -g metju)" \
+    | sudo tee "$stack/.env" >/dev/null
+sudo docker login ghcr.io -u GITHUB_USERNAME
+sudo systemctl start hackathon-deploy@strategy-lab.service
+curl -fsS http://127.0.0.1:8767/api/market/days
+```
+
+Once the response includes live days, point the existing Caddy
+`handle_path /dashboard/*` upstream at `127.0.0.1:8767`. Validate and reload
+Caddy, check the VPN URL, then disable the old service and enable polling.
+
+```sh
+sudo systemctl disable --now second-foundation-dashboard.service
+sudo systemctl enable --now hackathon-deploy@strategy-lab.timer
+sudo journalctl -u hackathon-deploy@strategy-lab.service -n 50 --no-pager
+```
+
+To roll back, set `DASHBOARD_IMAGE` in the stack's `.env` to the full GHCR image
+name with a known-good commit tag or digest and restart
+`hackathon-deploy@strategy-lab.service`. Remove that override to resume
+deploying `production`.
+
 The `second-foundation-bot` and `second-foundation-pnl` services use
 `runs/live` for their logs and read `SF_HACKATHON_API_KEY` from
 `/etc/second-foundation-quant/market.env`. The environment file must be
