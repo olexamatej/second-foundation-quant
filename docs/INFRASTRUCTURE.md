@@ -2,6 +2,37 @@
 
 **Containerize new application services by default.** Prefer rootless Podman for bots, dashboards, workers, and their dependencies wherever the workload supports it. See [deployment runtime](#deployment-runtime) before provisioning a service.
 
+## Service inventory
+
+This is the entry point for deployed hackathon services. The access column
+lists the URL or the way to reach a worker that has no HTTP listener.
+
+| Service | Access | Runtime and configuration | Verification or runbook |
+| --- | --- | --- | --- |
+| VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
+| Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8766`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | `second-foundation-dashboard.service` runs as `metju` in `/srv/hackathon/apps/second-foundation-quant`. Its `market-index.conf` systemd drop-in points `SF_MARKET_DB` at the watcher database. | [Market days API](http://10.77.42.1/dashboard/api/market/days) and [dashboard runbook](#second-foundation-quant) |
+| Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
+| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
+| PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
+
+### Keep the service inventory current
+
+1. Before changing a deployment, read its inventory entry and runbook. Compare
+   them with the effective configuration on the target host, including any
+   systemd drop-ins, Compose overrides and proxy routes.
+2. In the same change, add or update the entry with the service name, host,
+   runtime and account, endpoint and access scope, configuration source,
+   persistent data and a read-only verification command. For workers, give the
+   consumer path in place of a URL. Document secret names and provisioning
+   locations only. When retiring a service, remove its active entry and fix
+   links or dependent instructions.
+3. Verify the service under its documented account and runtime. For HTTP
+   services, check the documented URL from its intended access network. For
+   workers, check the documented status and one safe read of their output.
+   Record what you checked in the change summary. If a check is blocked, mark
+   the affected entry as unverified and record what remains to check.
+
 ## Connect to the VM
 
 Each team member receives one private bundle from the operator. Bundles are named `lufy.tar.gz`, `ramsay.tar.gz`, `metju.tar.gz`, and `padi.tar.gz`. Use the account named by your bundle.

@@ -24,7 +24,9 @@ Live market (a bid every tick): start with `sf-live`, which runs a fast subset o
 
 ## Hackathon infrastructure
 
-For VM access, live-service deployment, dashboard hosting, or VPN troubleshooting, read [the infrastructure runbook](docs/INFRASTRUCTURE.md). Use the `<user>.tar.gz` bundle your operator received privately. Extract it outside the checkout, import `hackathon.conf` into WireGuard, and use `id_ed25519` and `known_hosts` together for SSH as that user. If the bundle is missing, ask the operator where it was extracted. Keep credentials out of Git and tool output.
+**Services.** Read the [infrastructure runbook](docs/INFRASTRUCTURE.md) for VM access, deployments, dashboard hosting, or VPN troubleshooting. Use your own [private access bundle and pinned SSH host key](docs/INFRASTRUCTURE.md#connect-to-the-vm). If the bundle is missing, ask the operator where it was extracted. Keep credentials out of Git and tool output.
+
+When adding, changing, moving, or retiring a deployed service, update the [service inventory](docs/INFRASTRUCTURE.md#service-inventory) and affected runbook steps in the same change. Follow the [verification steps](docs/INFRASTRUCTURE.md#keep-the-service-inventory-current) before calling the deployment complete.
 
 ## Exploit trap
 - Explore is gated against Exploit's clean core (no overlays), in a fixed slot agreed up front (≈ 20% of T).
