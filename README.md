@@ -6,7 +6,7 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 
 - `sf_harness/`: generic core (`eval`, `ablate`, `waterfall`, `diagnose`, `stress`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck --problem <p>`).
 - `sf_harness/problems/`: thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for a new problem).
-- `sf_harness/strategies/`: baselines (`zero`, `naive`, `oracle` = ceiling, dev only), `template.py` (signal/act + flags), `robust.py` (`walk_forward`, `causal_fill`). Put your strategies here (`sf_harness.strategies.mine:MyStrategy`), because `uv run` does not add the cwd to `sys.path` and `freeze` snapshots `sf_harness/`.
+- `sf_harness/strategies/`: baselines (`zero`, `naive`, `oracle` = ceiling, dev only), `template.py` (signal/act + flags), `robust.py` (`walk_forward`, `causal_fill`). Put your strategies here (`cp template.py mine.py` -> `sf_harness.strategies.mine:CandidateStrategy`), because `uv run` does not add the cwd to `sys.path` and `freeze` snapshots `sf_harness/`.
 - `docs/`: reference the skills point to: `IDEA_MENU.md` (techniques by archetype), `PROMPTS.md` (forensics, oracle headroom, clean-slate and red-team prompts), `ANALYSIS_TEMPLATE.md` (analysis modules and dashboard spec).
 - `.agents/skills/`: `<name>/SKILL.md` skills (`sf-discover`, `sf-setup`, `sf-experiment`, `sf-debug`, `sf-swarm`, `sf-robustness`). `.claude/skills` and `CLAUDE.md` are symlinks to `.agents/skills` and `AGENTS.md`.
 - `runs/`, `data/`: anchored to the main git checkout, so every `git worktree` shares one ledger and one budget (`SF_HARNESS_HOME` overrides).
@@ -18,7 +18,7 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 
 ```bash
 uv sync
-S=sf_harness.strategies.mine:MyStrategy   # cp sf_harness/strategies/template.py sf_harness/strategies/mine.py
+S=sf_harness.strategies.mine:CandidateStrategy   # cp sf_harness/strategies/template.py sf_harness/strategies/mine.py, then implement signal()
 
 # 0. Scorer parity: the adapter's known-answer checks (organisers' example PnL to the cent)
 uv run sf-harness selfcheck --problem auction_sim
@@ -26,7 +26,7 @@ uv run sf-harness selfcheck --problem auction_sim
 # 1. Profile train+dev data (select & holdout excluded) -> runs/discovery/<problem>/DISCOVERY.md
 uv run sf-harness discover --problem auction_sim
 
-# 2. Experiment on dev (GATE[dev] is advisory; exit code 3 on FAIL, 0 on PASS)
+# 2. Experiment on dev (GATE[dev] is advisory; exit code 3 on FAIL, 0 on PASS or IDENTICAL)
 uv run sf-harness eval --problem auction_sim --strategy naive --zone dev
 uv run sf-harness eval --problem auction_sim --strategy $S --zone dev --baseline <naive_id>
 
@@ -45,7 +45,7 @@ uv run sf-harness waterfall --problem auction_sim --strategy $S     # or --from 
 uv run sf-harness stress --problem auction_sim --strategy $S    # NaN / outlier / zero features / partial day
 uv run sf-harness perturb --problem auction_sim --strategy $S   # jitters non-zero numeric DEFAULTS ±15%
 
-# 6. Promote on select (naive at defaults, ungated = free baseline; champion `*` = latest select GATE: PASS)
+# 6. Promote on select (naive at defaults, ungated = free baseline; champion `*`: see GLOSSARY.md)
 uv run sf-harness eval --problem auction_sim --strategy naive --zone select
 uv run sf-harness eval --problem auction_sim --strategy $S --zone select --baseline <select_naive_id>
 uv run sf-harness leaderboard                                    # grouped by (problem, zone) + budgets
@@ -57,9 +57,9 @@ uv run sf-harness freeze <champion_run_id>
 
 ## Guardrails (automatic)
 
-- **Causality probe.** On every run, the future after the middle period is shifted by 1e4 and predictions up to it must not move. Columns in `split.feature_cols` count as known one period ahead (day-ahead); every other numeric column (target, clearing/scoring columns) is unknown from the current period. An adapter must list every column known at gate closure in `feature_cols`. `--no-causality-check` works on dev only.
-- **Budgets.** Select has 10 queries and holdout has 2 per problem, counted from `runs/summary/` in `SF_HARNESS_HOME` (not `--runs-dir`). Only a registry built-in (`zero`, `naive`) at defaults without `--baseline` is a free baseline; your own strategy always costs a query.
-- **Oracle runs** (`oracle`, `oracle_signal: true`). Dev only, no causality probe, and excluded from the leaderboard and `tried #N`.
+- **Causality probe.** Each numeric column of the future after a cutoff period (at 1/3 and 2/3 of the test) gets independent per-row noise of size 1e3–1e4, and predictions up to the cutoff must not move (NaN positions included). It runs on every select/holdout eval; on dev it is skipped when the same code (`sf_harness/` + strategy file) with the same params already passed. Columns in `split.feature_cols` count as known one period ahead (day-ahead); every other numeric column (target, clearing/scoring columns) is unknown from the current period. An adapter must list every column known at gate closure in `feature_cols`. `--no-causality-check` works on dev only.
+- **Budgets.** Select has 10 queries and holdout has 2 per problem, counted from `runs/summary/` in `SF_HARNESS_HOME` (not `--runs-dir`). Only a registry built-in (`zero`, `naive`) at defaults without `--baseline` is a free baseline; your own strategy always costs a query, including a run that crashes, times out or fails the probe.
+- **Oracle runs** (`oracle`, `oracle_signal: true`, `ORACLE = True`). Dev only, no causality probe, and excluded from the leaderboard and `tried #N`. A `--no-causality-check` run is not an oracle: it counts in `tried #N` and shows `[no-probe]` on the leaderboard.
 
 ## Knowledge base (optional)
 

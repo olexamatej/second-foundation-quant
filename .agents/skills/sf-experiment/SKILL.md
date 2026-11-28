@@ -1,13 +1,13 @@
 ---
 name: sf-experiment
-description: "Run one hypothesis behind one flag through one gated run, then decide KEEP / KILL from the `GATE[dev]` and `VERDICT:` lines. Use for every change to a strategy and after every gated `eval` or `ablate`."
+description: "Run one hypothesis behind one flag through one gated run, then decide KEEP / HOLD / KILL from the `GATE[dev]` and `VERDICT:` lines. Use for every change to a strategy and after every gated `eval` or `ablate`."
 ---
 
 # sf-experiment
 
 One change, one measurement, one decision. The harness keeps the numbers honest; this loop keeps the *choices* honest.
 
-1. **Hypothesis.** Take an open hypothesis from FINDINGS (your line's last *next* first), or append a new `HYPOTHESIS` entry: `mechanism · expected Δ (in MDEs) · regime it wins in`. It exists **before** the run. An idea that is neither a regime nor a structural change (loss, calibration, model family) is a micro-tweak; pick a structural idea instead (`docs/IDEA_MENU.md`, the section for this problem's archetype). A plausible effect below MDE is unmeasurable here; make the change bigger. A hypothesis that predicts something (a regime, a spike, a true input) gets its ceiling first: `sf-harness waterfall --from <baseline> --aspect <module:Class>` with an `ORACLE = True` copy that knows it; `BAN` → drop the hypothesis, since perfect knowledge would not pay either.
+1. **Hypothesis.** Take an open hypothesis from FINDINGS (your line's last *next* first), or append a new `HYPOTHESIS` entry: `mechanism · expected Δ (in MDEs) · regime it wins in`. It exists **before** the run. An idea that is neither a regime nor a structural change (loss, calibration, model family) is a micro-tweak; pick a structural idea instead (`docs/IDEA_MENU.md`, the section for this problem's archetype). A plausible effect below MDE usually reads as NOISE; make the change bigger. A hypothesis that predicts something (a regime, a spike, a true input) gets its ceiling first: `sf-harness waterfall --from <baseline> --aspect <module:Class>` with an `ORACLE = True` copy that knows it; `BAN` → drop the hypothesis, since perfect knowledge would not pay either.
    Exit: the `HYPOTHESIS` entry is in FINDINGS.
 2. **One flag.** The mechanic goes behind one boolean in `DEFAULTS` whose default reproduces the base. All flags off must print `[IDENTICAL]`.
    Exit: `[IDENTICAL]` seen once for this strategy file.
@@ -23,10 +23,10 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
    | `LIKELY WINNER'S CURSE` (shrink_Δ ≤ 0) | **KILL**; a new model family worth more time → a `HYPOTHESIS` for Explore |
    | `risk_adj_Δ < 0 < Δ` | gain bought with variance; size down or **KILL** |
    | `GATE[dev]: FAIL` (trimmed_Δ or boot_p5 ≤ 0) | a few periods carry it → `sf-debug` step 2 or **KILL** |
-   | `GATE[dev]: PASS`, but `diagnose <baseline> <run>` (By Regime) puts the gain outside the predicted regime, or in one regime for a "global" hypothesis | not yet; the mechanism is unproven → `sf-debug` step 2 |
+   | `GATE[dev]: PASS`, but `diagnose <baseline> <run>` (By Regime) puts the gain outside the predicted regime, or in one regime for a "global" hypothesis | **HOLD**; the mechanism is unproven → `sf-debug` step 2 |
    | `GATE[dev]: PASS`, no verdict tag, gain where the hypothesis said | **KEEP**; flag on in Exploit's best, new baseline |
 
-   Only 3 levers raise `t`: fewer tries (N), less noise (paired Δ, more periods), bigger true Δ (structural, ≥ 2× MDE). Param fiddling pulls none of them.
+   Only 2 levers raise `t`: less noise (paired Δ, more periods) and a bigger true Δ (structural, ≥ 2× MDE). Fewer tries (N) lower select req and the shrink penalty instead. Param fiddling pulls none of them.
    Exit: one decision word.
 5. **Record.** Append the decision entry with the same slug: *Got* and *Why / next*. A KILL states its scope (`failed with parent X, trigger Y`), never a blanket ban on the mechanism. Go to 1.
    Exit: the decision entry is appended.

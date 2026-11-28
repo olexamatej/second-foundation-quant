@@ -12,14 +12,14 @@ One line per term. AGENTS.md, the skills and the CLI output use each word in exa
 ## Gate output (`eval --baseline`)
 - **gate**: 4 checks: trimmed Δ > 0, block-bootstrap p5 > 0, `mean − 0.5·sd` not worse, Newey-West t ≥ req. `GATE` on select is binding; `GATE[dev]` / `GATE[holdout]` informs.
 - **VERDICT:** the line `t vs req | shrink_Δ (tried #N) | MDE`, tagged `NOISE`, `WORSE` or `LIKELY WINNER'S CURSE` when one applies.
-- **req**: the t to clear; fixed on dev, Bonferroni over the gated select queries on select.
+- **req**: the t to clear; fixed on dev, Bonferroni over every select query spent on select (failed runs included).
 - **tried #N**: distinct gated configs on (problem, zone), summed over all strategies and workers.
-- **shrink_Δ**: Δ discounted for best-of-N selection; ≤ 0 = the gain may be luck (winner's curse).
-- **MDE**: minimum detectable effect at this noise; smaller gains are invisible on dev.
-- **[IDENTICAL]**: candidate equals baseline in every period; all flags off must print it. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path.
+- **shrink_Δ**: Δ discounted for best-of-N selection (conservative: it over-penalises); ≤ 0 = the gain may be luck (winner's curse).
+- **MDE**: the Δ this baseline/candidate pair detects with 80% power at its noise; a smaller true gain usually reads as NOISE.
+- **[IDENTICAL]**: candidate equals baseline in every period; all flags off must print it (exit 0 on dev). `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path.
 
 ## Runs and data
-- **champion `*`**: the latest select run with `GATE: PASS` (`leaderboard`). None until one passes.
+- **champion `*`**: a chain on select, oldest first: the first `GATE: PASS` against the free baseline, then each `GATE: PASS` against the current champion (`leaderboard`). A PASS against anything else does not take over. None until one passes.
 - **flag**: one boolean in `strategy.DEFAULTS` for one mechanic; its default reproduces the base.
 - **oracle ladder**: L0 ours · L1 perfect signal, our `act` · L1+noise · L2 perfect actions (`sf-setup`). Oracle runs are dev-only and count in neither the leaderboard nor tried #N.
 - **regime**: a per-period label (weekday, holiday, spike, …) the adapter's `score` returns; `diagnose` splits Δ by it.
@@ -37,5 +37,6 @@ Lines are hats, not people. Anyone, person or agent, takes one and can hand it o
 ## Decisions (FINDINGS.md)
 - **HYPOTHESIS**: logged before the run: mechanism · expected Δ in MDEs · regime, or "global".
 - **KEEP**: `GATE[dev]: PASS` with no VERDICT tag; flag on, new baseline.
+- **HOLD**: `GATE[dev]: PASS`, but the gain sits outside the predicted regime; the flag stays off until `sf-debug` explains it.
 - **KILL**: the flag stays off. A new model family worth more time becomes a `HYPOTHESIS` for Explore.
 - **PROMOTE**: select `GATE: PASS`; the run is the new champion `*`.

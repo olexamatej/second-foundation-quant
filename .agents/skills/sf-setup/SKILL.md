@@ -18,20 +18,20 @@ Before the first real model, verify that the measurement is right, find the ceil
 
 ## 2. Ceiling (exit: MDE + L0/L1/L1+noise/L2 in FINDINGS)
 For more aspects than signal and execution (true regime, true tail event, relaxed cap or fee), use `docs/PROMPTS.md` Prompt 3.
-- Run the ladder on dev from `zero` to `naive` to the simplest model. Read MDE from the gated eval; gains below it are invisible here.
+- Run the ladder on dev from `zero` to `naive` to the simplest model. Read MDE from the gated eval; a true gain below it usually reads as NOISE.
 - Oracle waterfall: `uv run sf-harness waterfall --from <L0_run_id>` (dev only; oracle rows are off the leaderboard and `tried #N`). Split the strategy into `signal` + `act` (`sf_harness/strategies/template.py`) so L1 keeps our execution. One call runs every row below and prints Δ, t and share of the ceiling:
 
   | Level | Run | Gap means |
   |---|---|---|
   | L0 ours | our params | |
   | L1 perfect signal, our `act` | `oracle_signal: true` | L1 − L0 = **signal** loss → work on the forecast |
-  | L1+noise | truth + iid noise at our signal RMSE (`--noise-sd` overrides) | ≈ L0 → only a lower RMSE pays; well above L0 → our errors are structured, reshape the forecast |
+  | L1+noise | the best forecast at our signal RMSE: truth + iid noise, shrunk to the mean (`--noise-sd` overrides) | ≈ L0 → only a lower RMSE pays; well above L0 → same accuracy, better shaped errors pay (bias, calibration, which periods carry the error) |
   | level vs shape | truth + one level shift per period (`day_shift_sd`) | ≈ L1 → period-level error is free; the loss is in the within-period shape |
   | L2 perfect actions | adapter extra `oracle_PnL` | L2 − L1 = **execution** loss → bidding, sizing, abstain |
   | aspect | `--aspect module:Class`, an `ORACLE = True` copy that swaps one input for the truth | share < 5% → **BAN**: stop work there |
 
   Before our own strategy exists, running `zero`, `naive`, and `oracle` (truth used as the action) gives the first ceiling in minutes.
-- If a search eval takes over 60 s, fix speed now.
+- If a dev eval takes over 60 s, fix speed now.
 
 ## 3. Levers (exit: ranked list with Δ and t)
 - Each candidate mechanic = one flag, all in one `ablate`. Rank by Δ/MDE, not by gut. Then loop with `sf-experiment`.
