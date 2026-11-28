@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+runs/artifacts/
+runs/discovery/
+*.png
+# Uncomment the next line if running solo and you don't want even tiny run summaries in git:
+# runs/summary/
