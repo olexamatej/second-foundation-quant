@@ -48,7 +48,8 @@ def round_row(tr: dict, bot_row: dict) -> dict:
     s = tr["score"]
     return {
         "round": tr["round_id"], "day": bot_row.get("day"), "submitted_utc": bot_row.get("utc"),
-        "strategy": "v2" if bot_row.get("utc", "") >= SWAP_UTC else "v0", "revision": tr.get("revision"),
+        "strategy": bot_row.get("strategy") or ("v2" if bot_row.get("utc", "") >= SWAP_UTC else "v0"),
+        "revision": tr.get("revision"),
         "pnl_eur": s.get("pnl_eur"), "traded_mwh": s.get("traded_mwh"), "hit_rate": s.get("hit_rate"),
         "fill_rate": s.get("fill_rate"), "n_orders": s.get("n_orders"), "voided_by": tr.get("voided_by"),
         "hours": [
