@@ -1,49 +1,20 @@
 """Replay a day-ahead merit-order feature based on gate-known nuclear supply."""
 
 from dataclasses import replace
-from functools import cache
 
 import numpy as np
 import pandas as pd
 
-from bot import _v1_core as v1, _v2_core as v2, strategy_v2
-from research.scripts.thermal_dispatch_eval import CHEAP_OFFERS, OUTAGE, nuclear_offer_inputs, raw_residual
+from bot.nuclear_day_ahead import (
+    CHEAP_OFFERS, HOUR, OUTAGE, added_fossil_demand, nuclear_offer_inputs,
+    predict_from_day, raw_residual, refit_day_ahead,
+)
 from sf_harness import cli, problems
 from sf_harness.problems.market import DA, MAX_ORDERS_PER_SIDE, TIME, MarketProblem
 from sf_harness.strategies.v2rb_replay import V2RBReplay
 
 MARKET = "market_archive_nuclear_merit"
 FORECAST = "da_archive_nuclear_merit"
-HOUR = pd.Timedelta(hours=1)
-
-
-def added_fossil_demand(net_load_mw, installed_mw, available_mw):
-    with_outages = np.maximum(0, net_load_mw - available_mw)
-    without_outages = np.maximum(0, net_load_mw - installed_mw)
-    return (with_outages - without_outages) / 1000
-
-
-@cache
-def nuclear_training():
-    outage, offers = nuclear_offer_inputs()
-    data = v2.training_arrays()
-    timestamps = pd.to_datetime(data["t"], utc=True)
-    known = raw_residual(v2.history_frame().reindex(timestamps)).to_numpy()
-    return known, outage.reindex(timestamps).to_numpy(), offers.reindex(timestamps).to_numpy()
-
-
-@cache
-def refit_day_ahead(cutoff, block_cutoff):
-    data = v2.training_arrays()
-    load, outage, offered = nuclear_training()
-    block_rows = data["t"] < block_cutoff
-    block_size = float(np.nanmedian(outage[block_rows] + offered[block_rows]))
-    if not np.isfinite(block_size):
-        raise ValueError("No settled auction curves to estimate the nuclear block")
-    past = data["t"] < cutoff
-    feature = added_fossil_demand(load[past], block_size, np.maximum(0, block_size - outage[past]))
-    predictors = np.column_stack((data["F"][past], feature))
-    return block_size, v1.ridge_fit(predictors, data["d"][past], strategy_v2.LAM)
 
 
 class NuclearMeritReplay(V2RBReplay):
@@ -63,10 +34,7 @@ class NuclearMeritReplay(V2RBReplay):
             return da
         gate_end = (day["gate_utc"].iloc[0] - HOUR).value + 1
         block, model = refit_day_ahead(cutoff, min(gate_end, self.freeze_before))
-        feature = added_fossil_demand(raw_residual(day).to_numpy(), block, self.available_mw(day, block))
-        columns = v2.training_arrays()["F_names"]
-        common = v1.features(day, v1.providers(day.columns))[columns].to_numpy()
-        return v1.ridge_predict(model, np.column_stack((common, feature)))
+        return predict_from_day(day, model, block, self.available_mw(day, block))
 
 
 class PerfectNuclearMerit(NuclearMeritReplay):

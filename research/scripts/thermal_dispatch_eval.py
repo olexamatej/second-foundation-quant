@@ -8,15 +8,13 @@ import numpy as np
 import pandas as pd
 
 from bot import _v1_core as v1, _v2_core as v2, strategy_v2
-from bot.features import load_category, notice_unavailable_hourly, notices_as_of
+from bot.nuclear_day_ahead import CHEAP_OFFERS, OUTAGE, nuclear_offer_inputs, raw_residual
 from sf_harness import cli, problems
 from sf_harness.core import compute_data_fingerprint
-from sf_harness.problems.market import MAX_ORDERS_PER_SIDE, TIME, MarketProblem, archive_curves
+from sf_harness.problems.market import MAX_ORDERS_PER_SIDE, TIME, MarketProblem
 from sf_harness.strategies.v2rb_replay import SPREAD, V2RBReplay
 
 RESIDUAL = "residual_load"
-OUTAGE = "announced_nuclear_unavailable_mw"
-CHEAP_OFFERS = "cheap_thermal_offers"
 RESIDUAL_PANEL = "residual_load_archive"
 NUCLEAR_PANEL = "nuclear_offer_archive"
 MIDDAY = range(10, 16)
@@ -24,11 +22,6 @@ EVENING = range(16, 22)
 HOUR = pd.Timedelta(hours=1)
 RESIDUAL_SIGNS = np.array([-1, -1, 1])
 FUNDAMENTALS = ("solar", "wind", "load")
-
-
-def raw_residual(day):
-    blend = v2.with_da_view(day)
-    return blend["load_da"] - blend["solar_da"] - blend["wind_da"]
 
 
 def structural_inputs(day, model, extras):
@@ -127,28 +120,6 @@ class PerfectMiddayResidualLoad(PerfectResidualLoad):
 class PerfectEveningResidualLoad(PerfectResidualLoad):
     name = "perfect_evening_residual_load"
     hours = EVENING
-
-
-@cache
-def nuclear_offer_inputs():
-    notices = load_category(v2._archive(), "thermal_notices")
-    history = v2.history_frame()
-    unavailable = []
-    for date, day in history.groupby(history.index.floor("D")):
-        gate = date - 12 * HOUR
-        known = notices_as_of(notices, gate)
-        nuclear = known[known["unit_id"].str.fullmatch(r"NUC\d+", na=False)]
-        unavailable.append(notice_unavailable_hourly(nuclear, day.index, gate).rename(OUTAGE))
-
-    def supply_at(price, price_points, cumulative):
-        index = np.searchsorted(price_points, price, side="right") - 1
-        return cumulative[index] if index >= 0 else 0.0
-
-    cheap_supply = {
-        stamp: supply_at(20, prices, supply) - supply_at(0, prices, supply)
-        for stamp, (prices, supply, _) in archive_curves().items()
-    }
-    return pd.concat(unavailable), pd.Series(cheap_supply, name=CHEAP_OFFERS)
 
 
 class NuclearOfferForecast:

@@ -28,7 +28,9 @@ def upstream_bot():
             files.extractall(checkout, filter="data")
         for directory in ("data", "kit"):
             (checkout / directory).symlink_to(ROOT / directory, target_is_directory=True)
-        bot.__path__ = [str(checkout / "bot")]
+        # Prefer every module from the pinned revision. Benchmark-only forecast
+        # modules added since then come from the working checkout.
+        bot.__path__ = [str(checkout / "bot"), *original]
         try:
             yield
         finally:
