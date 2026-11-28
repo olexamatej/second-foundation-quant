@@ -11,6 +11,8 @@ Pure functions; inputs are DataFrames keyed by delivery_utc.
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 import numpy as np
 import pandas as pd
 
@@ -87,3 +89,100 @@ def final_features(df: pd.DataFrame, s_struct: np.ndarray) -> pd.DataFrame:
     F = v1.features(df, v1.providers(df.columns))
     F["s_struct"] = s_struct
     return F
+
+
+# ---------- live/backtest glue (cached here: bot/run.py reloads only the strategy module) ----------
+
+def _archive():
+    files = sorted((v1.ROOT / "data" / "history").glob("*/prices_hourly/*.parquet"))
+    return max({f.parents[1] for f in files}, key=lambda p: p.stat().st_mtime)
+
+
+@lru_cache(maxsize=1)
+def history_frame() -> pd.DataFrame:
+    """bot/features.gate_frame over the newest archive (gate-known columns + outcomes), index delivery_utc.
+
+    Every gate-known column is built as of that day's gate (runs issued before it, notices published before
+    it), so a historical day's row equals what the live feeds would have given at its gate.
+    """
+    from bot.features import gate_frame
+
+    return gate_frame(_archive())
+
+
+@lru_cache(maxsize=1)
+def training_arrays() -> dict:
+    """Finished rows: delivery ns, v1 features, imbalance features (with extras last), targets."""
+    g = history_frame().reset_index()
+    g = g.dropna(subset=["realised_price_eur_mwh", "day_ahead_price_eur_mwh"]).reset_index(drop=True)
+    days = g["delivery_utc"].dt.floor("D")
+    rec = v1.recent_spreads(pd.DataFrame({"delivery_utc": g["delivery_utc"], "spread": g["spread_eur_mwh"]}), days)
+    g = g.merge(rec, on="delivery_utc", how="left")
+    F = v1.features(g, v1.providers(g.columns))
+    I = imbalance_features(g, True)
+    E = np.column_stack([(g[a] - g[b]).to_numpy() / 1000.0 for a, b in TARGETS.values()])
+    ok = np.isfinite(I.to_numpy()).all(1) & np.isfinite(E).all(1) & np.isfinite(F.to_numpy()).all(1)
+    return {"t": g["delivery_utc"].astype("int64").to_numpy()[ok], "F": F.to_numpy()[ok], "F_names": list(F.columns),
+            "I": I.to_numpy()[ok], "I_names": list(I.columns), "E": E[ok],
+            "s": g["spread_eur_mwh"].to_numpy()[ok], "d": g["day_ahead_price_eur_mwh"].to_numpy()[ok]}
+
+
+@lru_cache(maxsize=8)
+def fitted(cutoff_ns: int, extras: bool, lam: float) -> dict:
+    """v2 models on finished rows with delivery_utc < cutoff: imbalance ridges, c, final spread ridge, DA ridge."""
+    a = training_arrays()
+    tr = a["t"] < cutoff_ns
+    cols = [i for i, n in enumerate(a["I_names"]) if extras or n not in EXTRA_COLS]
+    I, E, F = a["I"][tr][:, cols], a["E"][tr], a["F"][tr]
+    imb = [v1.ridge_fit(I, E[:, k], lam) for k in range(E.shape[1])]
+    c, *_ = np.linalg.lstsq(np.column_stack([np.ones(len(E)), E]), a["s"][tr], rcond=None)
+    s_struct = c[0] + sum(c[k + 1] * v1.ridge_predict(m, I) for k, m in enumerate(imb))
+    final = v1.ridge_fit(np.column_stack([F, s_struct]), a["s"][tr], lam)
+    da = v1.ridge_fit(F, a["d"][tr], lam)
+    return {"imb": imb, "c": c, "final": final, "da": da, "F_names": a["F_names"],
+            "I_names": [a["I_names"][i] for i in cols]}
+
+
+def predict(model: dict, day: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """(s_hat, d_hat) per row of a day frame (outlook columns, optional extras, recent_*)."""
+    I = imbalance_features(with_da_view(day), [c for c in EXTRA_COLS if c in model["I_names"]])
+    I = I.reindex(columns=model["I_names"]).to_numpy()
+    F = v1.features(day, v1.providers(day.columns)).reindex(columns=model["F_names"]).to_numpy()
+    if not (np.isfinite(I).all() and np.isfinite(F).all()):
+        raise ValueError("v2 features incomplete")
+    s_struct = model["c"][0] + sum(model["c"][k + 1] * v1.ridge_predict(m, I) for k, m in enumerate(model["imb"]))
+    return v1.ridge_predict(model["final"], np.column_stack([F, s_struct])), v1.ridge_predict(model["da"], F)
+
+
+def extras_from_feeds(products, outlook: pd.DataFrame, forecast_rows, notice_rows) -> pd.DataFrame:
+    """EXTRA_COLS for one day from the live feeds (get_forecasts / get_outage_notices rows), as gate_frame builds them."""
+    from bot.features import gate_inputs
+
+    X = gate_inputs(products, forecast_rows, notice_rows)
+    da = da_blend(outlook)
+    out = pd.DataFrame(index=X.index)
+    for tech in TECHS:
+        da_l9 = sum(w * X[f"{tech}_{p}_l9"] for w, p in zip(DA_WEIGHTS[tech], PROVIDERS))
+        out[f"{tech}_rev"] = da[f"{tech}_da"].to_numpy() - da_l9.to_numpy()
+    out["returning_outage_mw"] = X["returning_outage_mw"].to_numpy()
+    return out
+
+
+@lru_cache(maxsize=8)
+def fitted_disc(cutoff_ns: int) -> dict:
+    """Discovery's structural model (bot/features.fit_struct_model) on finished rows before cutoff."""
+    from bot.features import fit_struct_model
+
+    h = history_frame()
+    return fit_struct_model(h[(h.index.astype("int64") < cutoff_ns) & h["spread_eur_mwh"].notna()])
+
+
+def predict_disc(model: dict, day: pd.DataFrame) -> np.ndarray:
+    from bot.features import predict_spread
+
+    X = with_da_view(day.drop(columns=[c for c in ("solar_da", "wind_da", "load_da") if c in day.columns]))
+    X = X.assign(hour=pd.to_datetime(day["delivery_utc"], utc=True).dt.hour.to_numpy())
+    s = predict_spread(model, X)["spread_hat"].to_numpy()
+    if not np.isfinite(s).all():
+        raise ValueError("disc inputs incomplete")
+    return s
