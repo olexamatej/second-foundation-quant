@@ -1,12 +1,12 @@
 ---
 name: sf-swarm
-description: "Fan out 2–4 local subagents on open hypotheses or a debug probe, verify their claims and return one decision table. Use only when the user explicitly asks for a swarm or parallel agents."
+description: "Fan out up to 6 local subagents on open hypotheses or a debug probe, verify their claims and return one decision table. Use only when the user explicitly asks for a swarm or parallel agents."
 disable-model-invocation: true
 ---
 
 # sf-swarm
 
-The lead frames, workers measure on dev, the lead verifies and decides. Workers run locally in the main checkout and share its `runs/`, so the ledger and budgets are global. Every worker's gated run also raises `tried #N` for the whole problem. A wide swarm lowers shrink_Δ to gain coverage, so stay at 2–4 workers.
+The lead frames, workers measure on dev, the lead verifies and decides. Workers run locally in the main checkout and share its `runs/`, so the ledger and budgets are global. Every worker's gated run also raises `tried #N` for the whole problem, but the shrink grows only with √(2·ln N), so it does not set the size. The size is set by three limits. Each worker needs its own independent hypothesis, the lead verifies every claim, and parallel evals share the machine's cores; if any eval takes over 60 s, run fewer workers. Partition gets one worker per independent open hypothesis, at most 6. Probe gets at most 5, one per `sf-debug` question.
 
 Open a todo list with one entry per phase before spawning: Frame, Fan out, Verify, Decide.
 

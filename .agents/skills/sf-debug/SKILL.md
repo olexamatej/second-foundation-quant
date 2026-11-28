@@ -23,9 +23,9 @@ Order matters because a wrong measurement invalidates every later step. Stop at 
    | Signal | Fix |
    |---|---|
    | `bias` ≠ 0, or one dow/hour far from 0 | missing dow/hour term, or level drift → shorter calibration |
-   | `|ACF period|` or `|ACF week|` > 0.2 | daily/weekly structure unmodelled → lag one period / one week |
+   | `abs(ACF period)` or `abs(ACF week)` > 0.2 | daily/weekly structure unmodelled → lag one period / one week |
    | ACF1 high | normal for day-ahead (one fit per day), not a bug |
-   | `|corr(resid, feature)|` > 0.1 | feature under-used → wrong lag or scaling, too much regularisation, or a missing nonlinearity / hour interaction |
+   | `abs(corr(resid, feature))` > 0.1 | feature under-used → wrong lag or scaling, too much regularisation, or a missing nonlinearity / hour interaction |
 
 4. **Execution** (bidding problems; these `extras` exist only if the adapter's `score` emits them, as `auction_sim` does):
 
