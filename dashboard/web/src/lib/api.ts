@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import type {
   EvalBotMeta,
+  EvalHubStatusResponse,
+  EvalJobRecord,
   LiveDayAnalysis,
   MarketRange,
   MarketSource,
   OraclePartsResponse,
   RunDetail,
   RunRow,
+  SubmitEvalJobRequest,
   TeamsDayDetail,
   TeamsOverview,
   TeamsSpan,
@@ -136,4 +139,57 @@ export function useOracleParts(query = "strategy=current") {
 export function useWeather(source: MarketSource, end: string, days: number) {
   const params = new URLSearchParams({ source, end, days: String(days) });
   return useJson<WeatherResponse>(`api/weather?${params}`, source === "live");
+}
+
+export function useEvalHubStatus(limit = 30) {
+  return useJson<EvalHubStatusResponse>(`api/eval-jobs?limit=${limit}`, true);
+}
+
+export async function submitEvalJob(payload: SubmitEvalJobRequest): Promise<EvalJobRecord> {
+  const response = await fetch("api/eval-jobs", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const text = await response.text();
+  if (!response.ok) {
+    let message = response.statusText;
+    try {
+      message = JSON.parse(text).error ?? message;
+    } catch {
+      if (text) message = text;
+    }
+    throw new Error(message);
+  }
+  return JSON.parse(text) as EvalJobRecord;
+}
+
+export async function cancelEvalJob(jobId: string): Promise<EvalJobRecord> {
+  const response = await fetch(`api/eval-jobs/${encodeURIComponent(jobId)}/cancel`, { method: "POST" });
+  const text = await response.text();
+  if (!response.ok) {
+    let message = response.statusText;
+    try {
+      message = JSON.parse(text).error ?? message;
+    } catch {
+      if (text) message = text;
+    }
+    throw new Error(message);
+  }
+  return JSON.parse(text) as EvalJobRecord;
+}
+
+export async function fetchEvalJobDetail(jobId: string): Promise<EvalJobRecord> {
+  const response = await fetch(`api/eval-jobs/${encodeURIComponent(jobId)}`);
+  const text = await response.text();
+  if (!response.ok) {
+    let message = response.statusText;
+    try {
+      message = JSON.parse(text).error ?? message;
+    } catch {
+      if (text) message = text;
+    }
+    throw new Error(message);
+  }
+  return JSON.parse(text) as EvalJobRecord;
 }

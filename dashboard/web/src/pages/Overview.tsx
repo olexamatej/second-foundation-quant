@@ -3,6 +3,7 @@ import { ChevronRight, GitCompareArrows, Lock, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Message, Pill, VerdictPill, ZonePill } from "@/components/common";
+import { LatestTestsSection, MetaCentrumPanel, problemLabel } from "@/components/MetaCentrumPanel";
 import { href } from "@/lib/app-state";
 import { absTime, num, paramsText, pct, relTime } from "@/lib/format";
 import { captureOf, championId, comparePair, isCeiling, leaderboard, verdict, type ProblemGroup } from "@/lib/metrics";
@@ -63,6 +64,8 @@ export function Overview({ runs }: { runs: RunRow[] }) {
           </label>
         )}
       </header>
+      <MetaCentrumPanel runs={visible} />
+      <LatestTestsSection runs={visible} />
       {groups.map((g, i) => (
         <ProblemTable key={g.problem} group={g} newest={sort === "newest"} champ={champ} picked={picked} onPick={toggle} toolbar={i === 0 ? toolbar : undefined} />
       ))}
@@ -121,7 +124,7 @@ function ProblemTable({ group, newest, champ, picked, onPick, toolbar }: { group
   return (
     <section>
       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="text-lg font-semibold tracking-tight">{group.problem === "auction_sim" ? "Ukázková aukce" : group.problem}</h2>
+        <h2 className="text-lg font-semibold tracking-tight">{problemLabel(group.problem)}</h2>
         <span className="text-sm text-muted-foreground">
           {group.metric} {group.higherIsBetter ? "↑ vyšší je lepší" : "↓ nižší je lepší"}
         </span>

@@ -216,16 +216,32 @@ class EvalHubStore:
             timeout_s = int(body.get("timeout", 600))
             if not 10 <= timeout_s <= 3600:
                 raise ValueError("timeout must be between 10 and 3600 seconds")
+            dataset = body.get("dataset")
+            if dataset is not None:
+                dataset = str(dataset).strip()
+                if dataset not in ("historical", "full"):
+                    raise ValueError("dataset must be 'historical' or 'full'")
+            env_overrides: dict[str, str] = {}
+            raw_env = body.get("env")
+            if raw_env is not None:
+                if not isinstance(raw_env, dict):
+                    raise ValueError("env must be a JSON object of SF_* string overrides")
+                for key, val in raw_env.items():
+                    if not isinstance(key, str) or not re.fullmatch(r"SF_[A-Z0-9_]{1,64}", key):
+                        raise ValueError(f"Invalid env key: {key!r}")
+                    env_overrides[key] = str(val)[:256]
             spec: dict[str, Any] = {
                 "problem": problem,
                 "strategy": strategy,
                 "zone": "dev",
+                "dataset": dataset or ("full" if problem in ("market_full", "live_market") else "historical"),
                 "params": params,
                 "baseline": body.get("baseline"),
                 "note": str(body.get("note") or "")[:300],
                 "timeout": timeout_s,
                 "causality_check": body.get("causality_check"),
                 "git_ref": str(body.get("git_ref") or "").strip()[:120] or None,
+                "env": env_overrides,
             }
         else:
             end = str(body.get("end") or "").strip()

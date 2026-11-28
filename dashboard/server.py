@@ -27,6 +27,7 @@ REPO = Path(__file__).resolve().parents[1]
 if __package__:
     from .agent_api import catalog, oracle_gap
     from .day_analysis import live_day_analysis
+    from .eval_jobs import cancel_eval_job, get_eval_job, hub_status, submit_eval_job
     from .market import delivery_date, find_history, indexed_market, market_days, market_range
     from .oracle_parts import oracle_parts_payload
     from .replay import ReplayJobs
@@ -37,6 +38,7 @@ else:
     sys.path.insert(0, str(REPO))
     from agent_api import catalog, oracle_gap
     from day_analysis import live_day_analysis
+    from eval_jobs import cancel_eval_job, get_eval_job, hub_status, submit_eval_job
     from market import delivery_date, find_history, indexed_market, market_days, market_range
     from oracle_parts import oracle_parts_payload
     from replay import ReplayJobs
@@ -213,6 +215,31 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        parts = [unquote(p) for p in path.split("/") if p]
+        if parts == ["api", "eval-jobs"]:
+            if self.headers.get_content_type() != "application/json":
+                return self.send_json({"error": "Expected JSON"}, HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
+            try:
+                size = int(self.headers.get("Content-Length", "0"))
+                if not 1 <= size <= 12 * 1024 * 1024:
+                    raise ValueError("Payload size out of bounds (1 B .. 12 MiB)")
+                body = json.loads(self.rfile.read(size))
+                if not isinstance(body, dict):
+                    raise ValueError("Expected JSON object")
+                job = submit_eval_job(body)
+            except (KeyError, TypeError, ValueError, OverflowError) as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            except RuntimeError as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_GATEWAY)
+            return self.send_json(job, HTTPStatus.ACCEPTED)
+        if len(parts) == 4 and parts[:2] == ["api", "eval-jobs"] and parts[3] == "cancel":
+            try:
+                job = cancel_eval_job(parts[2])
+            except ValueError as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            except RuntimeError as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_GATEWAY)
+            return self.send_json(job)
         if path not in ("/api/market/replay", "/api/market/replay/settings"):
             return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
         if self.headers.get_content_type() != "application/json":
@@ -276,6 +303,23 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_rounds(parts[4:], url.query)
             if parts == ["api", "runs"]:
                 return self.send_json({"runs": list_runs(self.runs_dir)})
+            if parts == ["api", "eval-jobs"]:
+                try:
+                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=1)
+                    raw_limit = (params.get("limit") or ["30"])[0]
+                    limit = int(raw_limit)
+                    if not 1 <= limit <= 100:
+                        raise ValueError
+                except ValueError:
+                    return self.send_json({"error": "Expected limit=1..100"}, HTTPStatus.BAD_REQUEST)
+                return self.send_json(hub_status(limit=limit))
+            if len(parts) == 3 and parts[:2] == ["api", "eval-jobs"]:
+                try:
+                    return self.send_json(get_eval_job(parts[2]))
+                except ValueError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+                except RuntimeError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_GATEWAY)
             if len(parts) == 3 and parts[1] == "runs":
                 status, payload = run_detail(self.runs_dir, parts[2])
                 return self.send_json(payload, status)

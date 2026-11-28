@@ -219,7 +219,12 @@ def main() -> int:
                                         client.download(f"/worker/runs/{baseline}/summary", cached_base)
                                     except urllib.error.HTTPError as err:
                                         print(f"[frontend_sync] baseline {baseline} fetch skipped: {err}", file=sys.stderr, flush=True)
-                            if job.get("kind") == "live_replay":
+                            needs_market_db = (
+                                job.get("kind") == "live_replay"
+                                or spec.get("problem") in ("market_full", "live_market", "wind_tail_live")
+                                or spec.get("dataset") == "full"
+                            )
+                            if needs_market_db:
                                 if time.time() - last_market_db_fetch >= MARKET_DB_REFRESH_S or not (spool / "market_db" / "live.sqlite3").is_file():
                                     client.download("/worker/market-db", spool / "market_db" / "live.sqlite3")
                                     last_market_db_fetch = time.time()

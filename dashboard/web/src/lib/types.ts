@@ -618,3 +618,86 @@ export interface WeatherResponse {
   provider_mae: Record<WeatherTech, WeatherTechMae>;
   prediction: WeatherPrediction | null;
 }
+
+export type EvalDatasetId = "historical" | "full";
+
+export interface EvalDatasetOption {
+  id: EvalDatasetId;
+  problem: string;
+  label: string;
+  description: string;
+}
+
+export interface EvalStrategyOption {
+  spec: string;
+  id: string;
+  label: string;
+}
+
+export interface EvalWorkerStatus {
+  worker_id: string;
+  online: boolean;
+  host?: string;
+  mode?: string;
+  cpus?: number;
+  max_parallel?: number;
+  active_jobs?: number;
+  pbs_job_id?: string;
+  last_seen_utc?: string;
+}
+
+export interface EvalJobRecord {
+  job_id: string;
+  kind: "eval" | "live_replay";
+  status: "queued" | "running" | "done" | "failed" | "cancelled";
+  spec: {
+    problem?: string;
+    dataset?: EvalDatasetId;
+    strategy?: string;
+    zone?: string;
+    params?: Record<string, unknown>;
+    baseline?: string | null;
+    note?: string;
+    timeout?: number;
+    causality_check?: boolean | null;
+    env?: Record<string, string>;
+  };
+  submitted_by: string;
+  has_bundle: boolean;
+  created_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+  worker_id: string | null;
+  result?: {
+    run_id?: string | null;
+    exit_code?: number;
+  } | null;
+  error?: string | null;
+  stdout?: string;
+  stderr?: string;
+}
+
+export interface EvalHubStatusResponse {
+  configured: boolean;
+  online: boolean;
+  workers: EvalWorkerStatus[];
+  jobs: EvalJobRecord[];
+  datasets: EvalDatasetOption[];
+  strategies: EvalStrategyOption[];
+  problems: string[];
+  error?: string;
+}
+
+export interface SubmitEvalJobRequest {
+  dataset: EvalDatasetId;
+  problem?: string;
+  strategy: string;
+  params?: Record<string, unknown>;
+  baseline?: string;
+  note?: string;
+  start?: string;
+  stop?: string;
+  timeout?: number;
+  causality_check?: boolean;
+  submitted_by?: string;
+}

@@ -122,9 +122,22 @@ def cmd_status(args: argparse.Namespace) -> int:
 
 def cmd_eval(args: argparse.Namespace) -> int:
     params = json.loads(args.params) if args.params else {}
+    problem = args.problem
+    if not problem:
+        problem = "market_full" if args.dataset == "full" else "market_historical"
+    env_overrides: dict[str, str] = {}
+    if args.start:
+        env_overrides["SF_MARKET_EVAL_START"] = args.start
+    if args.stop:
+        env_overrides["SF_MARKET_EVAL_STOP"] = args.stop
+    if args.limit_mw is not None:
+        env_overrides["SF_MARKET_EVAL_LIMIT_MW"] = str(args.limit_mw)
+    if args.max_orders is not None:
+        env_overrides["SF_MARKET_EVAL_MAX_ORDERS"] = str(args.max_orders)
     payload: dict[str, Any] = {
         "kind": "eval",
-        "problem": args.problem,
+        "problem": problem,
+        "dataset": args.dataset or ("full" if problem in ("market_full", "live_market") else "historical"),
         "strategy": args.strategy,
         "zone": "dev",
         "params": params,
@@ -133,6 +146,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
         "timeout": args.timeout,
         "causality_check": args.causality_check,
         "submitted_by": args.user,
+        "env": env_overrides,
     }
     if not args.no_bundle:
         payload["bundle_tar_gz_b64"] = build_code_overlay(REPO_ROOT)
@@ -215,8 +229,15 @@ def main() -> int:
     p_st.set_defaults(func=cmd_status)
 
     p_ev = sub.add_parser("eval", help="Submit a dev sf-harness eval to MetaCentrum")
-    p_ev.add_argument("--problem", required=True)
+    p_ev.add_argument("--dataset", choices=["historical", "full"], default="full",
+                      help="Dataset shortcut when --problem is omitted: historical=market_historical, full=market_full (historical + captured live)")
+    p_ev.add_argument("--problem", default=None,
+                      help="Explicit problem adapter (default derived from --dataset)")
     p_ev.add_argument("--strategy", required=True)
+    p_ev.add_argument("--start", default=None, help="Optional YYYY-MM-DD start date (SF_MARKET_EVAL_START)")
+    p_ev.add_argument("--stop", default=None, help="Optional YYYY-MM-DD exclusive stop date (SF_MARKET_EVAL_STOP)")
+    p_ev.add_argument("--limit-mw", type=float, default=None, help="Optional archive MW cap (SF_MARKET_EVAL_LIMIT_MW)")
+    p_ev.add_argument("--max-orders", type=int, default=None, help="Optional archive max orders/side (SF_MARKET_EVAL_MAX_ORDERS)")
     p_ev.add_argument("--params", default=None, help="JSON dict of strategy params")
     p_ev.add_argument("--baseline", default=None)
     p_ev.add_argument("--note", default="")

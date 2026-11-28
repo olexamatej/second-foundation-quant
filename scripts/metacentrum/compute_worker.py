@@ -263,6 +263,7 @@ def run_eval_job(
     base_repo: Path,
     py_bin: Path,
     spool: Path,
+    scratch: Path,
     jobs_root: Path,
     threads: int,
 ) -> dict[str, Any]:
@@ -306,11 +307,24 @@ def run_eval_job(
     elif spec.get("causality_check") is True:
         cmd.append("--causality-check")
 
+    extra_env: dict[str, str] = {}
+    if isinstance(spec.get("env"), dict):
+        for k, v in spec["env"].items():
+            if isinstance(k, str) and k.startswith("SF_"):
+                extra_env[k] = str(v)
+    if (
+        spec.get("problem") in ("market_full", "live_market", "wind_tail_live")
+        or spec.get("dataset") == "full"
+    ):
+        local_db = get_cached_market_db(spool, scratch)
+        if local_db.is_file():
+            extra_env.setdefault("SF_MARKET_DB", str(local_db))
+
     try:
         proc = subprocess.run(
             cmd,
             cwd=workdir,
-            env=make_thread_env(workdir, threads),
+            env=make_thread_env(workdir, threads, extra=extra_env),
             capture_output=True,
             text=True,
             timeout=int(spec.get("timeout", 600)) + 120,
@@ -583,7 +597,7 @@ def main() -> int:
                     warm_pool=warm_pool,
                 )
             else:
-                body = run_eval_job(job, base_repo, py_bin, spool, jobs_root, threads=threads_per_job)
+                body = run_eval_job(job, base_repo, py_bin, spool, scratch, jobs_root, threads=threads_per_job)
             atomic_write_json(
                 spool / "outbox" / f"{job_id}.json",
                 {"job_id": job_id, "event": "complete", "body": body},

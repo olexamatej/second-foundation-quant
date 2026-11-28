@@ -29,6 +29,20 @@ Live market (a bid every tick): start with `sf-live`, which runs a fast subset o
 
 When adding, changing, moving, or retiring a deployed service, update the [service inventory](docs/INFRASTRUCTURE.md#service-inventory) and affected runbook steps in the same change. Follow the [verification steps](docs/INFRASTRUCTURE.md#keep-the-service-inventory-current) before calling the deployment complete.
 
+- **No local evals or tests (hard rule).** NEVER run `sf-harness eval|ablate|perturb`, bot backtests, pytest, or heavy tests on the local laptop/workstation. Always run them either on **MetaCentrum** (preferred for dev evals via Eval Hub / Dashboard API / `scripts/remote_eval.py`) or over SSH on the **VM** (`sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`).
+- **Main evaluator (VM).** Run select queries, VM-side checks, and fallback dev evals over SSH on `sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`, where canonical `data/` and `runs/` live. Use the VM ledger and baselines for comparisons. The Eval line runs `select` there one query at a time under the existing gate and budget rules.
+- **MetaCentrum remote dev evals (Dashboard & API).** Submit dev evaluations to MetaCentrum either from the dashboard UI (**Testy strategií → Spustit eval na MetaCentru**), via the Dashboard API (`http://10.77.42.1/dashboard/api/eval-jobs`), via the Eval Hub API (`http://10.77.42.1/eval-hub/api/jobs`), or via `python3 scripts/remote_eval.py`.
+  - **Datasets:** Every market eval targets either `dataset="historical"` (`problem="market_historical"`, original history archive only) or `dataset="full"` (`problem="market_full"`, original archive + all captured settled live rounds from `live.sqlite3`).
+  - **Submit via CLI (auto-bundles local `sf_harness/` + `bot/`):**
+    `python3 scripts/remote_eval.py eval --dataset full --strategy sf_harness.strategies.live_bots:v2rs --baseline <run_id> --note "<slug>" --wait`
+    (use `--dataset historical` for archive-only, `--start YYYY-MM-DD --stop YYYY-MM-DD` to slice, `--params '{...}'`, `--pull` to fetch summary/artifact locally).
+  - **Submit via Dashboard API:**
+    `curl -fsS -X POST http://10.77.42.1/dashboard/api/eval-jobs -H 'Content-Type: application/json' -d '{"dataset":"full","strategy":"v2rs","note":"<slug>"}'`
+    Then poll `GET http://10.77.42.1/dashboard/api/eval-jobs/{job_id}` until `status` is `done` or `failed`, and read `result.run_id` + `GET http://10.77.42.1/dashboard/api/runs/{run_id}` (note: when submitting uncommitted local code changes, use `scripts/remote_eval.py` or pass `bundle_tar_gz_b64` so the worker receives your overlay).
+  - **Check workers & queue:** `GET http://10.77.42.1/dashboard/api/eval-jobs` or `python3 scripts/remote_eval.py status`.
+- **Strategy Lab.** Open [the VPN dashboard](http://10.77.42.1/dashboard/) for market history, MetaCentrum eval submission, **Latest tests**, and harness runs.
+- **Live orders.** Use offline backtests on MetaCentrum or the VM for experiments. Leave the VM order writer off while the team bot is running elsewhere.
+
 ### Strategy Lab API for analysis
 
 On WireGuard, start at the [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) with `curl -fsS`. Catalog paths are relative to `http://10.77.42.1/dashboard/`.
@@ -63,5 +77,5 @@ Applies to every change to the live auction strategy (`bot/`), in addition to ru
 - Each person runs agents only on their own machine.
 - Sync through git. After every decision, and at least every ~30 minutes, commit your strategy file, `runs/summary/` and FINDINGS, then run `git pull --rebase --autostash && git push`. `data/` is not in git, so everyone uses the same files from the shared drive.
 - The adapter is locked once Setup ends. Only Eval changes it and tells the others, who pull. Everyone then re-runs the baselines they gate against, because a change to the data, split or scorer makes old runs incomparable.
-- Select runs on one machine, the Eval line's, one query at a time: `git pull --rebase --autostash` right before `eval --zone select`, then commit and push its summary right after. The budget, `tried #N` and the Bonferroni count see only that machine's runs, and two parallel queries both pass the budget check.
-- Gate against a baseline you ran on your own machine. Artifacts are not in git, so a teammate's run gives `diagnose` no regimes or residuals; re-run their strategy at the same params first.
+- The Eval line runs select on the VM one query at a time. Sync Git and update the VM checkout right before `eval --zone select`, then commit and push the new summary right after. The budget, `tried #N` and the Bonferroni count see only the evaluator's runs, and two parallel queries both pass the budget check.
+- Gate against a baseline in the same VM ledger. If a baseline came from another machine and its artifacts are missing, re-run it on the VM with the same params before using `diagnose`.
