@@ -1,0 +1,75 @@
+as of 2025-09-03: 60MW days 35 (2025-07-31..2025-09-03), 20MW days 211
+our bad days (bottom third, n=12): our mean -41,944
+
+team                       total_k  60MW mean   sd    hit  corr_us  beta_us  bad-day mean  win-on-bad  beta_fullsell beta_hbias  sd60/sd20 mean60/mean20 oracle%
+aLLMighty aLLMonds            1275    11,498 42,403  0.54    0.49     0.51       -1,201       0.75       -0.120     0.158      2.72        2.78   17.7
+Els Quantre Fantàstics        1149     9,002 33,883  0.57    0.73     0.61      -14,733       0.83       -0.269     0.218      2.35        2.28   13.8
+gex                           1128    10,769 40,068  0.51    0.68     0.68      -17,018       0.58       -0.326     0.256      3.00        3.02   16.6
+Gaians                        1049    10,021 36,735  0.57    0.66     0.60      -15,636       0.75       -0.074     0.565      2.66        3.03   15.4
+fritezovane opice              979    10,538 38,409  0.54    0.73     0.70      -17,469       0.83       -0.343     0.183      3.03        3.65   16.2
+bahnaci.cz                     970     1,971 40,259  0.51    1.00     1.00      -41,944       0.00       -0.334    -0.032      3.21        0.46    3.0
+Pastikari                      959     3,277 36,190  0.46    0.75     0.67      -23,253       0.67       -0.140     0.450      3.04        0.82    5.0
+Watt Street                    919     9,283 42,347  0.51    0.71     0.75      -23,920       0.67       -0.398     0.361      3.56        3.30   14.3
+2Good2BeTrue                   889     5,304 18,505  0.69    0.80     0.37       -7,659       1.00       -0.135    -0.114      1.54        1.59    8.2
+Mixstars                       835      -622 25,812  0.49    0.49     0.31       -8,067       1.00        0.045    -0.029      1.88       -0.15   -1.0
+
+per-day 60MW (k EUR): day regime full_sell | us | top5
+day        regime          fs_k   us  aLLMigh Els Qua     gex  Gaians fritezo
+2025-07-31 mixed            -31.6 -43.8   -34.2   -23.4   -31.0   -49.0    -6.5
+2025-08-01 mixed             19.6  -7.8   -19.6   -16.7   -19.2   -20.4    -6.2
+2025-08-02 one_sided_buy    -43.0  22.2    41.9    34.2    -5.9    15.9    25.0
+2025-08-03 one_sided_buy    -45.3  42.5    45.3    32.7    45.3    45.3    38.2
+2025-08-04 mixed            -17.2  20.1    17.2    17.8    17.2    17.2    17.2
+2025-08-05 mixed            -63.1  76.3    62.1    75.9    56.6    65.9    69.3
+2025-08-06 mixed             45.3  42.0    56.7     6.4    30.4    14.9    23.7
+2025-08-07 mixed             -4.8 -34.2    -4.8   -27.1    -8.1   -31.8   -18.0
+2025-08-08 one_sided_buy   -122.4  67.9    94.2    78.3    95.7    60.7    57.5
+2025-08-09 mixed            -55.2  55.2    55.2    51.4    45.9    51.0    54.7
+2025-08-10 mixed             18.9 -45.2   -18.9   -35.0    17.9    21.9   -20.1
+2025-08-11 one_sided_buy   -108.7  -9.3   -93.8    -4.3    61.8    58.7    57.4
+2025-08-12 mixed             44.3 -24.0   -44.3   -28.1   -39.2   -44.2   -44.3
+2025-08-13 mixed             -6.4   7.0    -1.6   -14.6    -2.9     3.3   -44.4
+2025-08-14 one_sided_buy   -110.6  41.0    20.5    33.1    80.5    32.3   103.1
+2025-08-15 one_sided_buy    -82.1  66.4    82.1    83.5    82.1    83.1    82.1
+2025-08-16 one_sided_sell    61.6 -46.7     2.1    10.9   -61.6   -32.6   -25.1
+2025-08-17 mixed            -19.8  27.0    23.2    39.0    15.9    48.5    32.3
+2025-08-18 mixed             14.0 -20.3     7.9   -11.6   -14.0    -7.1    -7.7
+2025-08-19 one_sided_sell   103.0 -50.2    79.0     3.6    48.6    40.8    27.2
+2025-08-20 mixed             13.5  16.0    13.5    17.2     8.2   -17.8     6.7
+2025-08-21 mixed             -3.4  -7.3    -3.4     4.1    -3.8    -7.6    -3.4
+2025-08-22 mixed             27.7  27.7    -4.3    13.2    27.7    27.7    12.8
+2025-08-23 mixed              7.5  15.8   -21.1   -19.7    -9.2   -23.7     3.2
+2025-08-24 one_sided_buy    -84.7 -73.2    77.4    37.7    18.3    23.7    -8.8
+2025-08-25 one_sided_buy    -31.5 -17.2    12.9    -4.5    -7.7     5.2   -23.7
+2025-08-26 one_sided_buy    -80.4 -49.3    -6.5    14.4     2.3    -6.1     8.6
+2025-08-27 mixed             19.5   6.7   -19.5    -1.7   -19.5   -19.5   -22.9
+2025-08-28 mixed             10.3  -1.9    -5.4   -10.7   -12.7    -9.9   -12.9
+2025-08-29 one_sided_buy    -73.9  73.0    73.1    58.9    72.6    72.8    73.1
+2025-08-30 one_sided_sell    43.6 -43.6   -43.6   -40.7   -43.6   -42.7   -39.4
+2025-08-31 one_sided_sell    56.0 -40.6     5.2   -34.2   -49.2   -15.8   -34.4
+2025-09-01 one_sided_buy    -33.1   8.6   -17.2    16.9    22.5    30.6    24.9
+2025-09-02 one_sided_sell    44.6 -32.2   -33.6   -43.2   -44.6   -44.6   -41.1
+2025-09-03 one_sided_sell    76.8   0.3     5.0     1.6    -0.5     3.8    10.9
+
+cumulative 60MW gap (rival - us), split by regime, k EUR
+aLLMighty aLLMonds         total     333 | one_sided_buy:   157 one_sided_sell:   227 mixed:   -51
+Els Quantre Fantàstics     total     246 | one_sided_buy:   208 one_sided_sell:   111 mixed:   -73
+gex                        total     308 | one_sided_buy:   295 one_sided_sell:    62 mixed:   -49
+Gaians                     total     282 | one_sided_buy:   250 one_sided_sell:   122 mixed:   -90
+fritezovane opice          total     300 | one_sided_buy:   265 one_sided_sell:   111 mixed:   -76
+
+projection: 445 more 60MW + 720 180MW rounds = 2605 60MW-equivalent days (linear x3)
+ gap to #3 now 159k -> needs +61 EUR/60MW-day = +183 EUR/180MW-day over #3 (sd of daily us-vs-#3 diff at 60MW = 32,000; total-diff sd ~2.7M)
+ observed 60MW us-minus-#3 drift -8,798/day -> x3 at 180 = -19.0M over the phase if it persists
+ equal-skill null, our edge shift per 60MW-day (x3 at 180):
+   shift  -6000: P(top3) 0.000 P(top1) 0.000
+   shift  -3000: P(top3) 0.000 P(top1) 0.000
+   shift  -1000: P(top3) 0.031 P(top1) 0.005
+   shift     +0: P(top3) 0.300 P(top1) 0.101
+   shift  +1000: P(top3) 0.776 P(top1) 0.491
+   shift  +3000: P(top3) 0.999 P(top1) 0.980
+ variance vs mean at fixed per-MW edge (our 180MW size vs rivals' x3):
+   shift  -3000 our_scale 2.0: P(top3) 0.000 P(top1) 0.000
+   shift  -3000 our_scale 3.0: P(top3) 0.000 P(top1) 0.000
+   shift     +0 our_scale 2.0: P(top3) 0.000 P(top1) 0.000
+   shift     +0 our_scale 3.0: P(top3) 0.290 P(top1) 0.099
