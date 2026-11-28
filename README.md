@@ -60,7 +60,3 @@ uv run sf-harness freeze <champion_run_id>
 - **Causality probe** on every run: the future after the middle period is shifted by 1e4 and predictions up to it must not move. Columns in `split.feature_cols` count as known one period ahead (day-ahead); every other numeric column (target, clearing/scoring columns) is unknown from the current period. So an adapter must list every column known at gate closure in `feature_cols`. `--no-causality-check` works on search only.
 - **Budgets**: select 10 / holdout 2 per problem, counted from `runs/summary/` in `SF_HARNESS_HOME` (not `--runs-dir`). Only a registry built-in (`zero`, `naive`) at defaults without `--baseline` is a free reference; your own strategy always costs a query.
 - **Oracle runs** (`oracle`, `oracle_signal: true`): search only, no probe, off the leaderboard and `tried #N`.
-
-```bash
-uv run --frozen python -m unittest discover -s tests -t .   # adversarial guard tests + freeze + CLI e2e
-```
