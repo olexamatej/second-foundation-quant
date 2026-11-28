@@ -479,3 +479,20 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 
 ### Validation v2rs-solar-weather-energy and v2rs-solar-conditional-live-energy · June rounds
 - Freeze both recipes and replay with January–May warm-up. Score June 1–6, the complete rounds available when the organizer endpoint was checked. Use the same recorded one-order 20 MW constraints. Treat six days as a transfer check.
+
+### HYPOTHESIS v2rs-solar-conditional-live-energy · Explore
+- **Expected:** Daily energy errors vary with clearness, provider disagreement and daylight potential. Fitting a shrunken correction on earlier live days in these regimes should improve daily MWh error and trading by one dev MDE. It can update when bias changes sign.
+- **Protocol:** Standardize the three regime variables on the archive. Select the exponential half-life from 7, 21 and 63 days by forward archive residual MAE, with a fixed 30-day zero-correction ridge prior. Freeze the selected recipe and regress only on complete prior live days at each gate. Score daily MWh and shadow PnL through May 31 using the live daily-energy oracle as headroom.
+
+### HYPOTHESIS v2rs-solar-conditional-vs-rolling · Eval
+- **Expected:** Conditioning explains part of the June gain beyond an unconditional rolling scale. Freeze both previously measured recipes and compare them on the same six June dates. Also score the conditional forecast's daily MWh on June only.
+
+### HOLD v2rs-solar-conditional-live-energy (`20261128T220859Z_dev_v2rs_solar_conditional_energy_b4e6a1`, `20261128T220931Z_dev_v2rs_solar_conditional_energy_34a029`)
+- **Tuning:** Archive-only forward validation selected the 63-day half-life. The live forecast uses only prior completed days. Harness causality passed, external truth mutation after two test gates left earlier forecasts identical, and flag off was IDENTICAL (`20261128T220859Z_dev_v2rs_solar_conditional_energy_950161`).
+- **January–May:** On 151 dates, trading gained €630.93/day vs geometry (FAIL, t 0.86 vs 1.66, NOISE). Removing five best days changed it to −€293.24/day. The second half gained and the first lost. Daily MWh MAE fell from 17,492.10 to 17,129.01 (NOISE, `20261128T220859Z_dev_solar_conditional_energy_forecast_91bd17`).
+- **June 1–6:** The frozen conditional method gained €7,099.32/day over geometry (PASS, t 3.63 vs 2.02), and daily MWh MAE fell from 38,377.27 to 21,114.43 (PASS, `20261128T221039Z_dev_solar_conditional_energy_forecast_816d24`). Five dates gained and June 4 and 6 carried most of the upside. The archive-fit model lost €484.48/day on the same dates (FAIL, `20261128T220931Z_dev_v2rs_solar_weather_energy_c858af`). Hold the conditional rule for longer independent confirmation.
+- **Reproduce:** Run `python -m research.scripts.solar_energy_eval` for `solar_daily_energy_live` or `market_live_solar_june`. For June set `SF_SOLAR_SCORE_FROM=2025-06-01` and replay the full warm-up with `SF_SWARM_LIVE=data/market_index/solar-fresh-market-2025-06-06.json` (SHA-256 `f219de81c017d69646ad8d44de81dba6a77df145b46a35b3202c2d11ab005373`) and `SF_SOLAR_LIVE_FUNDAMENTALS=data/market_index/solar-live-2025-06-06.json` (SHA-256 `2acd38789404bda6a661b2a5eb834111de0ca8db726dfb642461fb8eaac9358f`). The endpoint matched the May 31 overlap in prices, settled solar and source round.
+
+### HOLD v2rs-solar-conditional-vs-rolling (`20261128T221058Z_dev_v2rs_solar_conditional_energy_fd8d03`)
+- **Got:** The original unconditional rolling scale added €344.29/day in January–May (FAIL, `20261128T221059Z_dev_v2rs_solar_adaptive_energy_55401b`) and €5,498.97/day in the six June dates (PASS, `20261128T221021Z_dev_v2rs_solar_adaptive_energy_47926b`). The conditional recipe improved on it by €1,600.35/day in June, gate PASS, t 2.48 vs 2.02.
+- **Why:** Both online recipes helped in a six-day stretch of underforecast generation. The incremental June gain from the conditional method merits a longer frozen replay before promotion.

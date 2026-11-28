@@ -1,0 +1,88 @@
+{
+  "run_id": "20261128T220931Z_dev_v2rs_solar_conditional_energy_34a029",
+  "timestamp_utc": "2026-11-28T22:09:31+00:00",
+  "problem": "market_live_solar_june",
+  "strategy": "v2rs_solar_conditional_energy",
+  "strategy_spec": "sf_harness.strategies.solar_conditional_energy:V2RSSolarConditionalEnergy",
+  "zone": "dev",
+  "kind": "eval",
+  "metric_name": "daily_PnL",
+  "higher_is_better": true,
+  "mean_score": 10542.961243,
+  "median_score": 8656.63555,
+  "cvar_10": 7925.430837,
+  "risk_adj": 10542.961243,
+  "n_periods": 6,
+  "wall_seconds": 13.347,
+  "data_fingerprint": "b48c60271a0c2543",
+  "period_ids": [
+    "2025-06-01",
+    "2025-06-02",
+    "2025-06-03",
+    "2025-06-04",
+    "2025-06-05",
+    "2025-06-06"
+  ],
+  "period_scores": [
+    9596.44041564022,
+    7925.4308367221975,
+    8921.117119417739,
+    8117.316460402792,
+    8392.153981527146,
+    20305.308644761055
+  ],
+  "params": {
+    "hourly_da_bias": false,
+    "solar_conditional_energy": true
+  },
+  "extra_metrics": {
+    "total_PnL": 63257.767458,
+    "filled_MWh": 2173.746,
+    "orders": 144.0
+  },
+  "git_sha": "578b64d-dirty",
+  "strategy_sha256": "ca8e4706d905",
+  "causality_checked": true,
+  "causality_disabled": false,
+  "oracle": false,
+  "code_sha256": "472d50833c11",
+  "risk_penalty": 0.0,
+  "reference": false,
+  "note": "v2rs-solar-conditional-live-energy-june",
+  "select_runs_so_far": null,
+  "gate": {
+    "passed": true,
+    "baseline_run_id": "20261128T220859Z_dev_v2rs_solar_2163f8",
+    "identical": false,
+    "raw_delta": 7099.318353,
+    "trimmed_delta": 7099.318353,
+    "bootstrap_p5": 4192.752226,
+    "dm_stat": 3.628494,
+    "dm_p": 0.015084,
+    "dm_lag": 2,
+    "cvar_baseline": -9990.602201,
+    "cvar_candidate": 7925.430837,
+    "paired_tail_gain": 18107.918662,
+    "cvar_ok": true,
+    "checks": {
+      "trimmed_gain_positive": true,
+      "block_bootstrap_p5_positive": true,
+      "risk_adj_not_worse": true,
+      "t_clears_required": true
+    },
+    "se": 1786.074935,
+    "t_stat": 3.628494,
+    "n_trials": 1,
+    "z_required": 2.015048,
+    "mde": 5099.330337,
+    "n_tried": 2,
+    "shrink_delta": 4996.375823,
+    "risk_adj_gain": 7099.318353,
+    "risk_penalty": 0.0,
+    "alpha": 0.05,
+    "binding_checks": [
+      "block_bootstrap_p5_positive",
+      "t_clears_required"
+    ]
+  }
+}

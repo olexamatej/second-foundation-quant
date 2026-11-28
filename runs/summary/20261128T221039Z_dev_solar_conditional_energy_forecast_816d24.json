@@ -1,0 +1,88 @@
+{
+  "run_id": "20261128T221039Z_dev_solar_conditional_energy_forecast_816d24",
+  "timestamp_utc": "2026-11-28T22:10:39+00:00",
+  "problem": "solar_daily_energy_live",
+  "strategy": "solar_conditional_energy_forecast",
+  "strategy_spec": "sf_harness.strategies.solar_conditional_energy:SolarConditionalEnergyForecast",
+  "zone": "dev",
+  "kind": "eval",
+  "metric_name": "daily_energy_MAE_MWh",
+  "higher_is_better": false,
+  "mean_score": 21114.429704,
+  "median_score": 23219.463234,
+  "cvar_10": 40229.858355,
+  "risk_adj": 21114.429704,
+  "n_periods": 6,
+  "wall_seconds": 5.613,
+  "data_fingerprint": "0ea25196f047a327",
+  "period_ids": [
+    "2025-06-01",
+    "2025-06-02",
+    "2025-06-03",
+    "2025-06-04",
+    "2025-06-05",
+    "2025-06-06"
+  ],
+  "period_scores": [
+    40229.85835478387,
+    689.461217913952,
+    5389.879237245134,
+    33938.45294617853,
+    17962.709067323885,
+    28476.217399933852
+  ],
+  "params": {
+    "solar_conditional_energy": true
+  },
+  "extra_metrics": {
+    "energy_bias_MWh": -21114.429704,
+    "energy_RMSE_MWh": 25603.841252,
+    "above_all_providers": 5.0,
+    "below_all_providers": 0.0
+  },
+  "git_sha": "578b64d-dirty",
+  "strategy_sha256": "406d81076a58",
+  "causality_checked": true,
+  "causality_disabled": false,
+  "oracle": false,
+  "code_sha256": "1a4017a5f864",
+  "risk_penalty": 0.0,
+  "reference": false,
+  "note": "v2rs-solar-conditional-june-energy",
+  "select_runs_so_far": null,
+  "gate": {
+    "passed": true,
+    "baseline_run_id": "20261128T221021Z_dev_solar_weather_energy_forecast_846948",
+    "identical": false,
+    "raw_delta": 17262.842611,
+    "trimmed_delta": 17262.842611,
+    "bootstrap_p5": 14212.426863,
+    "dm_stat": 11.760898,
+    "dm_p": 7.8e-05,
+    "dm_lag": 2,
+    "cvar_baseline": 52100.525958,
+    "cvar_candidate": 40229.858355,
+    "paired_tail_gain": 18162.073012,
+    "cvar_ok": true,
+    "checks": {
+      "trimmed_gain_positive": true,
+      "block_bootstrap_p5_positive": true,
+      "risk_adj_not_worse": true,
+      "t_clears_required": true
+    },
+    "se": 1339.927167,
+    "t_stat": 11.760898,
+    "n_trials": 1,
+    "z_required": 2.015048,
+    "mde": 3825.556878,
+    "n_tried": 2,
+    "shrink_delta": 15685.198936,
+    "risk_adj_gain": 17262.842611,
+    "risk_penalty": 0.0,
+    "alpha": 0.05,
+    "binding_checks": [
+      "block_bootstrap_p5_positive",
+      "t_clears_required"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "run_id": "20261128T221021Z_dev_solar_weather_energy_forecast_846948",
+  "timestamp_utc": "2026-11-28T22:10:21+00:00",
+  "problem": "solar_daily_energy_live",
+  "strategy": "solar_weather_energy_forecast",
+  "strategy_spec": "sf_harness.strategies.solar_weather_energy:SolarWeatherEnergyForecast",
+  "zone": "dev",
+  "kind": "eval",
+  "metric_name": "daily_energy_MAE_MWh",
+  "higher_is_better": false,
+  "mean_score": 38377.272315,
+  "median_score": 40012.743392,
+  "cvar_10": 52100.525958,
+  "risk_adj": 38377.272315,
+  "n_periods": 6,
+  "wall_seconds": 4.48,
+  "data_fingerprint": "0ea25196f047a327",
+  "period_ids": [
+    "2025-06-01",
+    "2025-06-02",
+    "2025-06-03",
+    "2025-06-04",
+    "2025-06-05",
+    "2025-06-06"
+  ],
+  "period_scores": [
+    50575.62404915418,
+    17470.884992964413,
+    29449.86273572025,
+    52100.5259583833,
+    28874.32191089878,
+    51792.414243398445
+  ],
+  "params": {
+    "solar_weather_energy": false
+  },
+  "extra_metrics": {
+    "energy_bias_MWh": -38377.272315,
+    "energy_RMSE_MWh": 40745.276679,
+    "above_all_providers": 5.0,
+    "below_all_providers": 0.0
+  },
+  "git_sha": "578b64d-dirty",
+  "strategy_sha256": "1284e2623e5d",
+  "causality_checked": true,
+  "causality_disabled": false,
+  "oracle": false,
+  "code_sha256": "99fde90fcf3e",
+  "risk_penalty": 0.0,
+  "reference": false,
+  "note": "v2rs-solar-conditional-june-energy-control",
+  "select_runs_so_far": null,
+  "gate": null
+}
