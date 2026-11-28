@@ -6,10 +6,12 @@ import contextlib
 import io
 import json
 import os
+import sqlite3
 import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from dashboard.live_pair import paired_result, settled_bot_results
 from dashboard.replay_cache import cache_entry, cached_run, replay_key
 from sf_harness.cli import main as harness
 from sf_harness.problems import get_problem
@@ -83,21 +85,29 @@ def main():
         SF_MARKET_DB=database, SF_LIVE_REPLAY_HISTORY=history,
         SF_LIVE_REPLAY_START=start.isoformat(), SF_LIVE_REPLAY_STOP=stop.isoformat(),
     )
-    status = {"job": job, "start": str(start), "end": end, "state": "running",
+    status = {"job": job, "start": str(start), "end": end, "requested_days": int(count), "state": "running",
               "bots": versions, "results": [], "failures": {}}
     write_status(status_path, status)
     try:
         problem = get_problem("live_market")
         split = problem.load_split("dev")
+        status["scored_days"] = [t.date().isoformat() for t in split.test_df["delivery_utc"].iloc[::24]]
         key = replay_key(split, problem.snapshot, Path(history))
     except (OSError, ValueError, SystemExit) as error:
         print(f"Live replay input unavailable: {error}", file=sys.stderr)
         status.update(state="failed", error="V období nejsou vypořádaná kola s uloženými vstupy nebo chybí archiv.")
         write_status(status_path, status)
         return
+    try:
+        actual = settled_bot_results(Path(database), runs.parent, status["scored_days"], problem.snapshot)
+    except (OSError, ValueError, sqlite3.Error) as error:
+        print(f"Current live results unavailable for pairing: {error}", file=sys.stderr)
+        actual = {}
     for version in versions:
         try:
-            status["results"].append(evaluate(runs, version, job, cache_entry(runs, key, version)))
+            result = evaluate(runs, version, job, cache_entry(runs, key, version))
+            result["paired_live"] = paired_result(result, actual)
+            status["results"].append(result)
         except Exception as error:
             print(f"Live replay {version}: {error}", file=sys.stderr)
             status["failures"][version] = "Výpočet se nezdařil."

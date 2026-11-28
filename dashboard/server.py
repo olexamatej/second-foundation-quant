@@ -241,12 +241,13 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["api", "market", "days"]:
                 archived = market_days(self.history_dirs)
                 live = indexed_market(self.market_db)
-                live_days = [day for day, _ in live]
+                live_days = [day for day, _, _ in live]
                 return self.send_json({
                     "days": sorted(set(archived).union(live_days)),
                     "archive_days": list(archived),
                     "live_days": live_days,
-                    "live_strategies": {day: strategy for day, strategy in live if strategy},
+                    "live_strategies": {day: strategy for day, strategy, _ in live if strategy},
+                    "latest_settled": next((day for day, _, complete in reversed(live) if complete), None),
                     "eval_bots": list_market_bots(self.runs_dir),
                 })
             if parts == ["api", "market", "analysis"]:

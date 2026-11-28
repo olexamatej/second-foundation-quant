@@ -92,6 +92,7 @@ export function useMarketDays() {
   return useJson<{
     archive_days: string[];
     live_days: string[];
+    latest_settled?: string | null;
     live_strategies?: Record<string, string>;
     eval_bots?: EvalBotMeta[];
   }>("api/market/days", true);

@@ -69,9 +69,9 @@ def indexed_market(
             return []
         if bounds is None:
             return [
-                (row["delivery_day"], DEPLOYED_STRATEGIES.get(row["source_round_id"]))
+                (row["delivery_day"], DEPLOYED_STRATEGIES.get(row["source_round_id"]), bool(row["complete"]))
                 for row in db.execute(
-                    "SELECT r.delivery_day, r.source_round_id FROM releases r JOIN games g USING (game_id)"
+                    "SELECT r.delivery_day, r.source_round_id, r.complete FROM releases r JOIN games g USING (game_id)"
                     " WHERE r.id IN (SELECT MAX(id) FROM releases WHERE game_id = ? GROUP BY delivery_day)"
                     " AND r.history_revision = g.history_revision AND r.available AND r.voided_by IS NULL"
                     " AND r.source_round_id IS NOT NULL"

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RotateCw } from "lucide-react";
 import { Panel } from "@/components/common";
 import { Button } from "@/components/ui/button";
@@ -13,12 +13,14 @@ type ReplayResult = {
   cached?: boolean;
   days: number;
   total: number;
+  paired_live?: { days: string[]; live_eur: number; replay_eur: number } | null;
   hours: (BotHour & { delivery_utc: string })[];
 };
 
 type ReplayStatus = {
-  start?: string;
+  job: string;
   end: string;
+  scored_days?: string[];
   state: "running" | "done" | "failed";
   bots: string[];
   results: ReplayResult[];
@@ -30,7 +32,6 @@ type ReplaySettings = {
   bots: string[];
   selected: string[];
   auto: boolean;
-  latest?: string;
 };
 
 async function readJson<T>(response: Response): Promise<T> {
@@ -54,34 +55,35 @@ export function LiveReplays({ end, span, onShow }: {
   span: number;
   onShow: (bots: MarketBot[]) => void;
 }) {
-  const [job, setJob] = useState<string>();
   const [status, setStatus] = useState<ReplayStatus>();
   const [error, setError] = useState<string>();
   const [pending, setPending] = useState(false);
   const [settings, setSettings] = useState<ReplaySettings>();
   const [saving, setSaving] = useState(false);
+  const manual = useRef<AbortController>(null);
+  const windowUrl = `api/market/replay/window_${end}_${span}`;
 
   useEffect(() => {
     const abort = new AbortController();
-    let first = true;
-    async function refreshSettings() {
+    async function loadSettings() {
       try {
         const data = await readJson<ReplaySettings>(await fetch("api/market/replay/settings", { signal: abort.signal }));
-        if (abort.signal.aborted) return;
-        if (first) setSettings(data);
-        if (data.latest) setJob(data.latest);
-        first = false;
+        if (!abort.signal.aborted) setSettings(data);
       } catch (error) {
-        if (first && !abort.signal.aborted) setError((error as Error).message);
+        if (!abort.signal.aborted) setError((error as Error).message);
       }
     }
-    refreshSettings();
-    const timer = window.setInterval(refreshSettings, 5000);
+    loadSettings();
     return () => {
       abort.abort();
-      window.clearInterval(timer);
+      manual.current?.abort();
     };
   }, []);
+
+  async function readWindow(signal?: AbortSignal) {
+    const response = await fetch(windowUrl, { signal });
+    return response.status === 404 ? undefined : await readJson<ReplayStatus>(response);
+  }
 
   async function configure(auto: boolean, selected: string[]) {
     setSaving(true);
@@ -100,38 +102,45 @@ export function LiveReplays({ end, span, onShow }: {
   }
 
   async function run() {
+    const abort = new AbortController();
+    manual.current = abort;
     setPending(true);
     setError(undefined);
     try {
-      const result = await readJson<{ job: string }>(await fetch("api/market/replay", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ end, days: span }),
-      }));
-      setStatus(undefined);
-      setJob(result.job);
+      while (!abort.signal.aborted) {
+        const result = await readJson<{ job: string }>(await fetch("api/market/replay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ end, days: span }),
+          signal: abort.signal,
+        }));
+        const scoped = await readWindow(abort.signal);
+        if (scoped?.job === result.job) {
+          setStatus(scoped);
+          return;
+        }
+        // A different window is still running. Keep its result out of this view.
+        await new Promise((resolve) => window.setTimeout(resolve, 2500));
+      }
     } catch (error) {
-      setError((error as Error).message);
+      if (!abort.signal.aborted) setError((error as Error).message);
     } finally {
-      setPending(false);
+      if (!abort.signal.aborted) setPending(false);
     }
   }
 
   useEffect(() => {
-    if (!job) return;
     const abort = new AbortController();
     let timer: number | undefined;
     async function refresh() {
       try {
-        const data = await readJson<ReplayStatus>(await fetch(`api/market/replay/${job}`, { signal: abort.signal }));
-        if (abort.signal.aborted) return;
-        setStatus(data);
-        setError(undefined);
-        if (data.state === "running") timer = window.setTimeout(refresh, 1800);
+        const response = await fetch(windowUrl, { signal: abort.signal });
+        const data = response.status === 404 ? undefined : await readJson<ReplayStatus>(response);
+        if (!abort.signal.aborted) setStatus(data);
       } catch (error) {
-        if (abort.signal.aborted) return;
-        setError((error as Error).message);
-        timer = window.setTimeout(refresh, 3500);
+        if (!abort.signal.aborted) setError((error as Error).message);
+      } finally {
+        if (!abort.signal.aborted) timer = window.setTimeout(refresh, 4000);
       }
     }
     refresh();
@@ -139,13 +148,15 @@ export function LiveReplays({ end, span, onShow }: {
       abort.abort();
       window.clearTimeout(timer);
     };
-  }, [job]);
+  }, [windowUrl]);
 
-  const running = pending || (job != null && status?.state === "running") || (job != null && !status);
+  const running = pending || status?.state === "running";
   const results = [...(status?.results ?? [])].sort((a, b) => b.total - a.total);
+  const scored = status?.scored_days ?? [...new Set(results[0]?.hours.map((h) => h.delivery_utc.slice(0, 10)))];
+  const replayEnd = scored.at(-1) ?? status?.end ?? end;
   return (
     <Panel title="Test botů na živých datech"
-      subtitle="Vybrané verze obchodují ve stejných vypořádaných dnech za zaznamenané ceny. Výsledky jsou ze simulace."
+      subtitle="Simulace použije uložené vstupy a zaznamenané ceny. Skutečný výsledek uvádíme za stejná kola s potvrzenou verzí bota."
       action={<Button size="sm" onClick={run} disabled={running || saving || !settings?.selected.length}>
         <RotateCw className={running ? "animate-spin" : ""} /> Přepočítat
       </Button>}>
@@ -175,9 +186,14 @@ export function LiveReplays({ end, span, onShow }: {
       {running && <p role="status" className="px-2 py-2 text-sm text-muted-foreground">
         {status?.bots.length ? `Hotovo ${results.length + Object.keys(status.failures).length} / ${status.bots.length}` : "Připravuji výpočet…"}
       </p>}
+      {!running && !status && (
+        <p className="px-2 py-2 text-sm text-muted-foreground">Pro vybrané období zatím není uložený výsledek.</p>
+      )}
       {(error || status?.error) && <p role="alert" className="px-2 py-2 text-sm text-bad">{error || status?.error}</p>}
-      {status?.start && (
-        <p className="px-2 py-2 text-sm text-muted-foreground">Výpočet pro {status.start} až {status.end} UTC.</p>
+      {scored.length > 0 && (
+        <p className="px-2 py-2 text-sm text-muted-foreground">
+          Vyhodnocené dny UTC · {scored.length === 1 ? scored[0] : `${scored[0]} až ${replayEnd}`}
+        </p>
       )}
       {results.length > 0 && (
         <Table>
@@ -186,7 +202,8 @@ export function LiveReplays({ end, span, onShow }: {
               <TableHead>Bot</TableHead>
               <TableHead>Test</TableHead>
               <TableHead className="text-right">Vypořádané dny</TableHead>
-              <TableHead className="text-right">Výsledek (EUR)</TableHead>
+              <TableHead className="text-right">Simulace (EUR)</TableHead>
+              <TableHead className="text-right">Skutečně (EUR)</TableHead>
               <TableHead><span className="sr-only">Graf</span></TableHead>
             </TableRow>
           </TableHeader>
@@ -201,6 +218,16 @@ export function LiveReplays({ end, span, onShow }: {
                 <TableCell className="text-right">{result.days}</TableCell>
                 <TableCell className={`text-right font-mono ${result.total < 0 ? "text-bad" : result.total > 0 ? "text-good" : ""}`}>
                   {num(result.total, 2, true)}
+                </TableCell>
+                <TableCell className="text-right">
+                  {result.paired_live ? (
+                    <>
+                      <div className="font-mono">{num(result.paired_live.live_eur, 2, true)}</div>
+                      <div className="text-xs text-muted-foreground" title={result.paired_live.days.join(", ")}>
+                        Simulace za stejné dny · {num(result.paired_live.replay_eur, 2, true)} · {result.paired_live.days.length}/{result.days} dní
+                      </div>
+                    </>
+                  ) : <span className="text-muted-foreground" title="Bez potvrzeného nasazení v těchto kolech">–</span>}
                 </TableCell>
                 <TableCell className="text-right">
                   <Button size="sm" variant="ghost" onClick={() => onShow([{

@@ -67,6 +67,10 @@ class ReplayJobs:
         )
         self.latest = settings["latest"] = job
         self._save(directory, settings)
+        pointer = directory / f"window_{end}_{days}.id"
+        stage = pointer.with_suffix(".tmp")
+        stage.write_text(job, encoding="ascii")
+        stage.replace(pointer)
         return job
 
     def start(self, directory: Path, history: Path, database: Path, end: str, days: int):
@@ -77,9 +81,14 @@ class ReplayJobs:
             return self._start(directory, history, database, end, days, settings), True
 
     def status(self, directory: Path, job: str):
-        if not re.fullmatch(r"[0-9a-f]{32}", job):
-            return None
         with self.lock:
+            if re.fullmatch(r"window_\d{4}-\d{2}-\d{2}_(?:[1-9]|[12]\d|30)", job, re.ASCII):
+                try:
+                    job = (directory / f"{job}.id").read_text(encoding="ascii")
+                except FileNotFoundError:
+                    return None
+            if not re.fullmatch(r"[0-9a-f]{32}", job):
+                return None
             running = job == self.latest and self._busy()
             try:
                 status = json.loads((directory / f"{job}.json").read_text())

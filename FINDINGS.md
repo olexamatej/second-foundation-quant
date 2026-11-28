@@ -69,3 +69,11 @@ A cached replay of the same effective inputs can reuse the original dev run. Ver
 ### HOLD `live-dashboard-replay-cache` (strategy selection)
 
 The VM replay reused the original run IDs with no new ledger entries for identical inputs. Selecting an extra bot evaluated only that bot. Editing a settlement price in the test snapshot caused a cache miss and fresh dev runs. The cache preserves the original evaluation evidence and does not change any strategy verdict.
+
+### HYPOTHESIS `live-replay-date-pairing`
+
+The apparently conflicting v2rs values use different simulated delivery dates. The one-day harness run resolves to April 5, while the reported team result resolves to April 7. Verify that replay rows pair official settlement with the matching accepted bot and delivery date and that two dates keep distinct results. This is a dashboard measurement check.
+
+### HOLD `live-replay-date-pairing` (strategy selection)
+
+The VM replay matched v2rs to its own accepted revisions on April 5 and April 7, and the paired result reproduced each day's published settlement. Replay scope checks kept different dates and range sizes separate after reloading. These checks address the display mismatch and leave strategy selection to the gate.

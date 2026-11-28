@@ -76,6 +76,7 @@ export function MarketHistory() {
       {error && <Message tone="bad">{error}</Message>}
       {availableDays.length ? (
         <MarketPeriod key={source} source={source} availableDays={availableDays}
+          latestSettled={source === "live" ? data?.latest_settled : undefined}
           bots={selected} showTeam={source === "live" && checked.has(TEAM_BOT_ID)}
           showOracle={checked.has(ORACLE_BOT_ID)}
           deploymentEnd={deploymentEnd} onDeployments={selectDeployments}
@@ -94,18 +95,22 @@ export function MarketHistory() {
 }
 
 function MarketPeriod({
-  source, availableDays, bots, showTeam, showOracle, botControls, selectedVersions, selectedEvalIds, deploymentEnd, onDeployments, onReplayShow,
+  source, availableDays, latestSettled, bots, showTeam, showOracle, botControls, selectedVersions, selectedEvalIds, deploymentEnd, onDeployments, onReplayShow,
 }: {
-  source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; showOracle: boolean; botControls: ReactNode;
+  source: MarketSource; availableDays: string[]; latestSettled?: string | null; bots: MarketBot[]; showTeam: boolean; showOracle: boolean; botControls: ReactNode;
   selectedVersions: string[]; selectedEvalIds: string[]; deploymentEnd?: string; onDeployments: () => void;
   onReplayShow: (bots: MarketBot[]) => void;
 }) {
   const [span, setSpan] = useState(7);
   const [selectedEnd, setEnd] = useState("");
-  const latest = availableDays.at(-1)!;
+  const latest = latestSettled ?? availableDays.at(-1)!;
   const pinnedEnd = availableDays.includes(selectedEnd) ? selectedEnd : "";
   const end = pinnedEnd || latest;
   const index = availableDays.indexOf(end);
+  const followLive = () => {
+    setEnd("");
+    setSpan(1);
+  };
 
   return (
     <>
@@ -124,13 +129,18 @@ function MarketPeriod({
           )}
         </div>
         <div className="flex items-center gap-1">
+          {source === "live" && (
+            <Button size="sm" variant={pinnedEnd ? "outline" : "secondary"} onClick={followLive}>
+              {pinnedEnd ? "Zpět na živý den" : "Sledovat živý den"}
+            </Button>
+          )}
           <Button variant="outline" size="icon" aria-label="Předchozí datum" disabled={index <= 0} onClick={() => setEnd(availableDays[index - 1])}>
             <ChevronLeft />
           </Button>
           <select aria-label={span === 1 ? "Den dodávky UTC" : "Konec období UTC"}
             className="h-9 rounded-md border bg-card px-2 text-sm" value={pinnedEnd}
             onChange={(event) => setEnd(event.target.value)}>
-            <option value="">Nejnovější · {latest}</option>
+            <option value="">{source === "live" ? "Poslední vypořádaný" : "Nejnovější"} · {latest}</option>
             {availableDays.toReversed().map((day) => <option key={day} value={day}>{day}</option>)}
           </select>
           <Button variant="outline" size="icon" aria-label="Další datum" disabled={index === availableDays.length - 1} onClick={() => setEnd(availableDays[index + 1])}>
@@ -139,16 +149,17 @@ function MarketPeriod({
         </div>
       </div>
       {botControls}
-      {source === "live" && <LiveReplays end={end} span={span} onShow={onReplayShow} />}
       <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots}
+        onReplayShow={onReplayShow} onFollowLive={followLive} latest={latest}
         showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} selectedEvalIds={selectedEvalIds} />
     </>
   );
 }
 
-function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedVersions, selectedEvalIds }: {
+function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedVersions, selectedEvalIds, onReplayShow, onFollowLive, latest }: {
   source: MarketSource; end: string; span: number; bots: MarketBot[]; showTeam: boolean; showOracle: boolean;
   selectedVersions: string[]; selectedEvalIds: string[];
+  onReplayShow: (bots: MarketBot[]) => void; onFollowLive: () => void; latest: string;
 }) {
   const { data, error } = useMarketRange(source, end, span);
   const [detail, setDetail] = useState<string>();
@@ -177,6 +188,13 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
             Otevřít analýzu dne {day.day}
           </a>
         )}
+        {source === "live" && day.day !== latest && (
+          <Button size="sm" variant="ghost" onClick={() => {
+            setDetail(undefined);
+            onFollowLive();
+          }}>Poslední vypořádaný den · {latest}</Button>
+        )}
+        {source === "live" && <LiveReplays key={day.day} end={day.day} span={1} onShow={onReplayShow} />}
         {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={[day]} />}
         {showOracle && span === 1 && <OracleBreakdownPanel summary={data.oracle_summary} />}
         <DeliveryDay day={day} source={source} bots={activeBots} />
@@ -195,6 +213,7 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
   return (
     <>
       {error && <Message tone="bad">{error}</Message>}
+      {source === "live" && <LiveReplays end={end} span={span} onShow={onReplayShow} />}
       <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
         <MarketMetric label="Období UTC" value={`${first} – ${end}`} />
         <MarketMetric label="Hodiny s oběma cenami" value={`${spread.length} / ${span * 24}`} />
