@@ -862,3 +862,11 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### KILL v2rs-round2-side-price-calibration · Buy and sell clearing bias
 - Eight settled 60 MW rounds through September 26. Side-specific limit repricing lost €1,862.32/day, GATE[dev] FAIL, NOISE (t −1.87 vs 1.89, run `20261128T233511Z_dev_round2_side_price_075f70`). It added 294 adverse MWh versus 111.55 favorable MWh. Flag-off was IDENTICAL (`20261128T233506Z_dev_round2_side_price_ce7002`), and the candidate passed causality. Perfect hourly selection of these same price shifts gained only €67.62/day (`20261128T233508Z_dev_round2_perfect_side_price_41c350`).
 - Both tests preserve tranche volumes and bypass the 20 MW rules. Their accepted-book baseline is `20261128T233041Z_dev_high_cap_accepted_book_be88e8`. The sources can be rerun locally using `PYTHONPATH=. python runs/artifacts/round2-adjustment-source/evaluate.py eval --problem market_high_cap_fresh` with the saved strategy and parameters. The side-price test reads the frozen native DA forecast extract `data/market_index/round2-da-forecasts-before-sep19.jsonl`, SHA-256 `e1d8ad49b733fd295393d8969f158bed18dc73f7003676731b43fd5f71067a41`. Leave both candidates off.
+
+### HYPOTHESIS v2rs-wind-no-fuel-loss-attribution · Eval
+- Reconcile the paired loss by filled position and distinguish changes in order side from changes within a side. Check the level adjustment against settled wind output.
+
+### HOLD v2rs-wind-no-fuel-loss-attribution (`20261128T233807Z_dev_thermal_nofuel_wind_attribution_32999f`)
+- Daily attribution reconciles to the original €113,592.77 loss. Products whose offered side flipped lost €72,872.61 across 33 hours, and products whose side stayed the same lost €40,720.16.
+- Daily mean wind MAE increased from 1,194.49 MW to 1,289.01 MW and improved on 10 of 29 dates. The adjustment raised already-overestimated wind on all three largest trading loss dates.
+- September 19's mean wind was 5,666.72 MW. The correction raised the forecast from 5,762.95 to 6,367.83 MW, lowering the predicted spread by €12.24/MWh. At 14:00 UTC it flipped a filled buy of 30 MW to a 60 MW sell even though the realised spread was +€105.55/MWh, reducing PnL by €9,499.49 at observed clearing.
