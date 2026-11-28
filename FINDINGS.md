@@ -337,6 +337,10 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Got:** Across 134 complete live days (2025-01-01 through 2025-05-14), geometry earned €612,700.95 (€4,572.40/day) vs €619,478.04 (€4,622.97/day) for the original solar forecast (`20261128T214940Z_dev_v2rb_solar_geometry_b3e018`). Paired Δ −€6,777.08 total and −€50.58/day. The dev gate failed with NOISE, t −0.16 vs 1.66, MDE €763.60/day. Both passed causality and matched data fingerprints.
 - **Why:** The first half gained €236.69/day and the second lost €337.84/day. The geometry book gained on weekends and lost on weekdays in both quarters. The scope is the pooled brief-only replay under one-order 20 MW limits and observed-market shadow fills.
 
+### HYPOTHESIS v2rs-wind-uncertainty-sizing · Explore
+- **Expected:** Wind forecast uncertainty explains some order losses even when the forecast misses the error's sign. At the same offered MW, putting less volume on the most uncertain products could improve trading by one dev MDE.
+- **Protocol:** Keep order sides and limits fixed. Allocate half of each day's original offered MW in ascending order of predicted absolute wind error and compare with uniformly halving each product. Use a perfect absolute-error oracle on archive first. If it shows headroom, fit absolute errors from walk-forward native predictions with the four gate-time provider curves' hourly disagreement, level and ramps, then replay both periods. Compare with the original book as well to measure the cost of reducing exposure.
+
 ### HYPOTHESIS v2rs-solar-day-context · Eval
 - **Expected:** Neighboring hours and the daily provider envelope help identify persistent cloud cover and provider biases, improving solar MAE by at least one live dev MDE and translating into a daylight PnL gain.
 - **Protocol:** Add daily attenuation and provider disagreement, plus centered three-hour local attenuation and disagreement, to the existing physical solar ridge. All inputs are in each gate's delivery-day outlook. Fit to the pre-gate archive with the existing ridge penalty. Gate direct MAE on the complete early-live truth and PnL on the pooled live briefs against unchanged geometry. Use the existing perfect-daylight-solar run for headroom.
@@ -348,6 +352,11 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### HYPOTHESIS v2rs-solar-tightness · Eval
 - **Expected:** A geometry-predicted solar imbalance has a larger price effect under tight thermal headroom. Letting the solar price slope vary with headroom should improve live shadow PnL by one dev MDE, primarily in daylight hours with low thermal headroom.
 - **Protocol:** Use v1's gate-known thermal-margin tightness, and estimate a partial solar slope with a tightness interaction for every realised imbalance channel on pre-gate archive rows. Apply only the incremental solar slope to the geometry-predicted imbalance, holding the other channels, fitted geometry, and execution fixed. Gate on the same 134 settled live rounds. Use the existing perfect-daylight-solar headroom result.
+
+### KILL v2rs-wind-uncertainty-sizing (`20261128T215226Z_dev_v2rs_solar_f97a36`, `20261128T215308Z_dev_v2rs_solar_037a5a`)
+- **Oracle:** Allocating half the book to the lowest absolute wind-error hours lost €553.86/day in archive (t −1.70, BAN) and gained €827.09/day in the March–April shadow replay (t 2.08, PASS) against the equal-offered-volume uniform haircut. The corresponding controls were `20261128T215128Z_dev_v2rs_wind_uniform_budget_125b6b` and `20261128T215249Z_dev_v2rs_wind_uniform_budget_e772dd`.
+- **Decision:** The perfect ranking reversed sign across panels and the live oracle earned €3,088.03/day versus €4,521.88/day for the full original book on the same panel. End this half-budget allocation rule before fitting an uncertainty estimator. Absolute wind error measures the size of the miss and does not distinguish whether the miss helped the particular order side.
+- **Reproduce:** Run the waterfall with `UniformWindRiskBudget` and the `PerfectWindRiskBudget` aspect in `sf_harness.strategies.wind_uncertainty`. For live, join the pinned settled wind labels by UTC hour as oracle outcomes only. Retain the warm-up briefs and filter scores to March 3–April 23.
 
 ### KILL v2rs-solar-tightness (`20261128T215341Z_dev_v2rs_solar_tightness_844975`)
 - **Got:** Pooled live shadow PnL moved by +€0.40/day (+€53.87 total). Gate FAIL, t 0.57 vs 1.66, NOISE. The trimmed delta was zero. Both runs passed causality and flag off was IDENTICAL.
