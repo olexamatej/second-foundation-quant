@@ -28,7 +28,7 @@ class ReplayJobs:
             settings.update(json.loads((directory / "settings.json").read_text()))
         except FileNotFoundError:
             pass
-        settings["selected"] = [v for v in STRATEGIES if v in settings["selected"]]
+        settings["selected"] = [v for v in STRATEGIES if v == "oracle" or v in settings["selected"]]
         return settings
 
     def _save(self, directory, settings):
@@ -42,13 +42,13 @@ class ReplayJobs:
             return {**self._settings(directory), "bots": list(STRATEGIES)}
 
     def configure(self, directory, auto, selected):
-        if type(auto) is not bool or not isinstance(selected, list) or not selected:
-            raise ValueError("Select at least one bot")
+        if type(auto) is not bool or not isinstance(selected, list):
+            raise ValueError("Invalid replay settings")
         if any(not isinstance(bot, str) or bot not in STRATEGIES for bot in selected):
             raise ValueError("Unknown bot")
         with self.lock:
             settings = self._settings(directory)
-            settings.update(auto=auto, selected=list(dict.fromkeys(selected)))
+            settings.update(auto=auto, selected=[v for v in STRATEGIES if v == "oracle" or v in selected])
             self._save(directory, settings)
             return {**settings, "bots": list(STRATEGIES)}
 
@@ -74,8 +74,6 @@ class ReplayJobs:
             if self._busy():
                 return self.latest, False
             settings = self._settings(directory)
-            if not settings["selected"]:
-                raise ValueError("Select at least one bot")
             return self._start(directory, history, database, end, days, settings), True
 
     def status(self, directory: Path, job: str):
@@ -96,7 +94,7 @@ class ReplayJobs:
     def tick(self, directory, history, database):
         with self.lock:
             settings = self._settings(directory)
-            if self._busy() or not settings["auto"] or not settings["selected"] or not database.is_file():
+            if self._busy() or not settings["auto"] or not database.is_file():
                 return
             with connect(database) as db:
                 active = db.execute("SELECT game_id FROM releases ORDER BY id DESC LIMIT 1").fetchone()

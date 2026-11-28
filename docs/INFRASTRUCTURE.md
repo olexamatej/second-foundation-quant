@@ -284,8 +284,8 @@ can show an auction outlook with pending settlement and missing team PnL.
 
 In **Trh → Živá data → Test botů na živých datech**, select bot versions and
 click **Přepočítat** to replay the chosen dates. The shared selection is saved on
-the VM and reused when each new delivery day settles. Turn off the automatic
-checkbox to keep manual replays only.
+the VM and reused when each new delivery day settles. The replay always
+includes Oracle. Turn off the automatic checkbox to keep manual replays only.
 
 The container runs `sf-harness eval --problem live_market --zone dev` for each
 selected version and saves the run IDs, summaries and hourly artifacts in

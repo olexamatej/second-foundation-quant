@@ -146,7 +146,7 @@ export function LiveReplays({ end, span, onShow }: {
               const checked = settings.selected.includes(bot);
               return (
                 <label key={bot} className="inline-flex items-center gap-1.5">
-                  <input type="checkbox" checked={checked} disabled={checked && settings.selected.length === 1}
+                  <input type="checkbox" checked={checked} disabled={bot === "oracle"}
                     onChange={() => configure(settings.auto, checked
                       ? settings.selected.filter((value) => value !== bot)
                       : [...settings.selected, bot])} />
