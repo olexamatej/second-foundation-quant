@@ -115,6 +115,10 @@ def main() -> None:
                         rows.append({"day": d, "base": base, "variant": v, "limit": L,
                                      "pnl": net * (real0 - KREAL * net - (da0 + KDA * net))})
     print(pd.DataFrame(fits).to_string(index=False))
+    out = ROOT / "runs/research/sizing/live_late"
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).groupby(["base", "variant", "limit", "day"])["pnl"].sum().reset_index().to_parquet(out / "daily.parquet")
+    pd.DataFrame(fits).to_parquet(out / "fits.parquet")
     R = pd.DataFrame(rows).groupby(["base", "variant", "limit", "day"])["pnl"].sum().unstack("day").round(-2)
     R["total"] = R.sum(axis=1)
     print((R / 1000).round(1).to_string())
