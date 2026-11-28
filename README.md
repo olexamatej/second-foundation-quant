@@ -4,7 +4,7 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 
 ## Layout
 
-- `sf_harness/`: generic core (`eval`, `ablate`, `diagnose`, `stress`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck --problem <p>`).
+- `sf_harness/`: generic core (`eval`, `ablate`, `waterfall`, `diagnose`, `stress`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck --problem <p>`).
 - `sf_harness/problems/`: thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for a new problem).
 - `sf_harness/strategies/`: baselines (`zero`, `naive`, `oracle` = ceiling, dev only), `template.py` (signal/act + flags), `robust.py` (`walk_forward`, `causal_fill`). Put your strategies here (`sf_harness.strategies.mine:MyStrategy`), because `uv run` does not add the cwd to `sys.path` and `freeze` snapshots `sf_harness/`.
 - `docs/`: reference the skills point to: `IDEA_MENU.md` (techniques by archetype), `PROMPTS.md` (forensics, oracle headroom, clean-slate and red-team prompts), `ANALYSIS_TEMPLATE.md` (analysis modules and dashboard spec).
@@ -38,9 +38,8 @@ uv run sf-harness ablate --problem auction_sim --strategy $S --drop   # leave-on
 # 3. Inspect where candidate won/lost (drop-top-5, half-split, regimes, extras, residual bias/ACF/feature corr, worst 5 days)
 uv run sf-harness diagnose <naive_id> <cand_id>
 
-# 4. Ceiling (dev only, off the leaderboard): truth as the action, then truth as the signal + our execution
-uv run sf-harness eval --problem auction_sim --strategy oracle --params '{"noise_sd": 8}'
-uv run sf-harness eval --problem auction_sim --strategy $S --params '{"oracle_signal": true}'
+# 4. Ceiling (dev only, oracle rows off the leaderboard): L0 / L1 / L1+noise / level vs shape / L2 + aspects, ranked
+uv run sf-harness waterfall --problem auction_sim --strategy $S     # or --from <run_id>; --aspect module:Class (ORACLE = True copy)
 
 # 5. Robustness before any select query
 uv run sf-harness stress --problem auction_sim --strategy $S    # NaN / outlier / zero features / partial day

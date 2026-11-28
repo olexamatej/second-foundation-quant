@@ -7,7 +7,7 @@ description: "Run one hypothesis behind one flag through one gated run, then dec
 
 One change, one measurement, one decision. The harness keeps the numbers honest; this loop keeps the *choices* honest.
 
-1. **Hypothesis.** Take an open hypothesis from FINDINGS (your line's last *next* first), or append a new `HYPOTHESIS` entry: `mechanism · expected Δ (in MDEs) · regime it wins in`. It exists **before** the run. An idea that is neither a regime nor a structural change (loss, calibration, model family) is a micro-tweak; pick a structural idea instead (`docs/IDEA_MENU.md`, the section for this problem's archetype). A plausible effect below MDE is unmeasurable here; make the change bigger.
+1. **Hypothesis.** Take an open hypothesis from FINDINGS (your line's last *next* first), or append a new `HYPOTHESIS` entry: `mechanism · expected Δ (in MDEs) · regime it wins in`. It exists **before** the run. An idea that is neither a regime nor a structural change (loss, calibration, model family) is a micro-tweak; pick a structural idea instead (`docs/IDEA_MENU.md`, the section for this problem's archetype). A plausible effect below MDE is unmeasurable here; make the change bigger. A hypothesis that predicts something (a regime, a spike, a true input) gets its ceiling first: `sf-harness waterfall --from <baseline> --aspect <module:Class>` with an `ORACLE = True` copy that knows it; `BAN` → drop the hypothesis, since perfect knowledge would not pay either.
    Exit: the `HYPOTHESIS` entry is in FINDINGS.
 2. **One flag.** The mechanic goes behind one boolean in `DEFAULTS` whose default reproduces the base. All flags off must print `[IDENTICAL]`.
    Exit: `[IDENTICAL]` seen once for this strategy file.

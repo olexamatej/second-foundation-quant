@@ -19,15 +19,16 @@ Before the first real model, verify that the measurement is right, find the ceil
 ## 2. Ceiling (exit: MDE + L0/L1/L1+noise/L2 in FINDINGS)
 For more aspects than signal and execution (true regime, true tail event, relaxed cap or fee), use `docs/PROMPTS.md` Prompt 3.
 - Run the ladder on dev from `zero` to `naive` to the simplest model. Read MDE from the gated eval; gains below it are invisible here.
-- Oracle waterfall (dev only; oracle runs are auto-excluded from the leaderboard and `tried #N`). Split the strategy into `signal` + `act` (`sf_harness/strategies/template.py`) so L1 keeps our execution:
+- Oracle waterfall: `uv run sf-harness waterfall --from <L0_run_id>` (dev only; oracle rows are off the leaderboard and `tried #N`). Split the strategy into `signal` + `act` (`sf_harness/strategies/template.py`) so L1 keeps our execution. One call runs every row below and prints Δ, t and share of the ceiling:
 
   | Level | Run | Gap means |
   |---|---|---|
-  | L0 ours | `--params '{}'` | |
-  | L1 perfect signal, our `act` | `--params '{"oracle_signal": true}'` | L1 − L0 = **signal** loss → work on the forecast |
-  | L1+noise realistic ceiling | `--params '{"oracle_signal": true, "noise_sd": <our RMSE>}'` (RMSE from `diagnose` Residuals; `noise_sd` is a Gaussian sd) | L1+noise ≈ L0 → a better forecast barely pays |
-  | L2 perfect actions | adapter extras `oracle_PnL`, `capture` | L2 − L1 = **execution** loss → bidding, sizing, abstain |
-  | level vs shape | `"day_shift_sd": <our RMSE>` instead of `noise_sd` (add `day_shift_sd` to `DEFAULTS` first) | ≈ L1 → period-level error is free; the loss is in the within-period shape |
+  | L0 ours | our params | |
+  | L1 perfect signal, our `act` | `oracle_signal: true` | L1 − L0 = **signal** loss → work on the forecast |
+  | L1+noise | truth + iid noise at our signal RMSE (`--noise-sd` overrides) | ≈ L0 → only a lower RMSE pays; well above L0 → our errors are structured, reshape the forecast |
+  | level vs shape | truth + one level shift per period (`day_shift_sd`) | ≈ L1 → period-level error is free; the loss is in the within-period shape |
+  | L2 perfect actions | adapter extra `oracle_PnL` | L2 − L1 = **execution** loss → bidding, sizing, abstain |
+  | aspect | `--aspect module:Class`, an `ORACLE = True` copy that swaps one input for the truth | share < 5% → **BAN**: stop work there |
 
   Before our own strategy exists, running `zero`, `naive`, and `oracle` (truth used as the action) gives the first ceiling in minutes.
 - If a search eval takes over 60 s, fix speed now.

@@ -8,6 +8,7 @@ for the truth and keep our execution:
   L0  --params '{}'                                      ours
   L1  --params '{"oracle_signal": true}'                 perfect signal + our `act`
   L1+noise --params '{"oracle_signal": true, "noise_sd": <our RMSE>}'
+All levels in one call: sf-harness waterfall --problem <p> --strategy <this strategy>
 """
 
 from __future__ import annotations
@@ -28,7 +29,8 @@ class CandidateStrategy:
     DEFAULTS: dict[str, Any] = {
         "use_new_mechanic": False,
         ORACLE_SIGNAL: False,  # dev only; `ablate` never flips it
-        "noise_sd": 0.0,  # oracle_signal noise; add "day_shift_sd" for level vs shape
+        "noise_sd": 0.0,  # oracle_signal noise (iid per row)
+        "day_shift_sd": 0.0,  # oracle_signal noise (one level shift per period): level vs shape
     }
 
     def fit_predict(self, split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:

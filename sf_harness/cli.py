@@ -1,4 +1,4 @@
-"""Unified CLI: `sf-harness {discover,eval,ablate,diagnose,stress,leaderboard,perturb,freeze,ledger,selfcheck}`."""
+"""Unified CLI: `sf-harness {discover,eval,ablate,waterfall,diagnose,stress,leaderboard,perturb,freeze,ledger,selfcheck}`."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ from sf_harness.perturb import run_perturbation_check
 from sf_harness.problems import get_problem, list_problems
 from sf_harness.store import load_summary, read_ledger
 from sf_harness.strategies import get_strategy, list_strategies
+from sf_harness.waterfall import run_waterfall
 
 
 def _parse_params(raw: str | None) -> dict[str, Any]:
@@ -78,6 +79,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_abl.add_argument("--flags", default=None, help="Comma list; default = all off flags (add) / all flags (drop)")
     p_abl.add_argument("--drop", action="store_true", help="Leave-one-out from all-on champion")
     p_abl.add_argument("--runs-dir", type=Path, default=None)
+
+    # waterfall
+    p_wf = sub.add_parser("waterfall", help="Oracle ceiling L0/L1/L1+noise/level/L2 + aspect oracles -> ranked headroom (dev only)")
+    p_wf.add_argument("--from", dest="from_run", default=None, help="Take problem/strategy/params from this run_id")
+    p_wf.add_argument("--problem", default=None, choices=list_problems())
+    p_wf.add_argument("--strategy", default=None)
+    p_wf.add_argument("--params", default=None, help="JSON dict of L0 params")
+    p_wf.add_argument("--aspect", action="append", default=[], metavar="module:Class",
+                      help="ORACLE = True copy of the strategy that swaps one input for the truth; repeatable")
+    p_wf.add_argument("--noise-sd", type=float, default=None,
+                      help="Noise sd for L1+noise and level (default: RMSE of the strategy's `signal` on dev)")
+    p_wf.add_argument("--runs-dir", type=Path, default=None)
 
     # diagnose
     p_diag = sub.add_parser("diagnose", help="Compare two runs (regimes, hours, worst-5)")
@@ -244,6 +257,26 @@ def main(argv: list[str] | None = None) -> int:
                     base_params=params,
                     flags=flags,
                     drop=drop,
+                    runs_dir=args.runs_dir,
+                )
+            )
+            return 0
+
+        if args.command == "waterfall":
+            problem_name, strat_spec, params = args.problem, args.strategy, _parse_params(args.params)
+            if args.from_run:
+                src_run = load_summary(args.from_run, runs_dir=args.runs_dir)
+                problem_name, strat_spec = src_run["problem"], src_run["strategy_spec"]
+                params = {**src_run["params"], **params}
+            if not (problem_name and strat_spec):
+                raise ValueError("waterfall needs --from <run_id> or --problem and --strategy")
+            print(
+                run_waterfall(
+                    get_problem(problem_name),
+                    get_strategy(strat_spec),
+                    base_params=params,
+                    aspects=args.aspect,
+                    noise_sd=args.noise_sd,
                     runs_dir=args.runs_dir,
                 )
             )
