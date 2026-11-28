@@ -1,0 +1,17 @@
+services:
+  watcher:
+    image: sf-market-index:local
+    build:
+      context: ./app
+      dockerfile: deploy/market-index.Dockerfile
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/srv/hackathon/apps/market-index/data
+    command:
+      - --db
+      - /srv/hackathon/apps/market-index/data/live.sqlite3
+      - watch
+      - --history
+      - /srv/hackathon/apps/market-index/data/history

@@ -34,6 +34,51 @@ directory containing a single checksum-named archive folder. To use a download
 elsewhere or pick one archive explicitly, run
 `uv run python dashboard/server.py --history-dir /path/to/extracted/archive`.
 
+## Live market index
+
+On the hackathon VM, [read live data](docs/INFRASTRUCTURE.md#read-live-data-as-a-teammate)
+or [export a pinned snapshot](docs/INFRASTRUCTURE.md#work-with-a-pinned-snapshot)
+through the team watcher. For local development, run these commands.
+
+```bash
+uv run --env-file .env python bot/index_market.py watch
+uv run python bot/index_market.py snapshot --game GAME_ID
+```
+
+The watcher prints the game ID and stores published round briefs and hourly
+`/data` updates in `data/market_index/live.sqlite3`. It uses read-only API calls
+and verifies or reuses the organizer archive in the background. Run one watcher
+per database. Use `watch --once` for a smoke test, or increase `watch --interval`
+if teammates are sharing the key. Run the export command while the watcher runs.
+It prints the directory of the published snapshot under
+`data/market_index/snapshots`.
+
+```python
+from datetime import date
+from pathlib import Path
+from sf_harness.market_index import MarketSnapshot
+
+snapshot = MarketSnapshot(Path("data/market_index/snapshots/SNAPSHOT_ID"))
+history = snapshot.history("prices_hourly", columns=["delivery_utc", "spread_eur_mwh"])
+live = snapshot.live_market(date(2025, 1, 1), date(2025, 1, 8))
+```
+
+Both readers yield Arrow batches. `history` accepts an Arrow filter and reads
+the pinned organizer shards in place. Keep the verified archive available and
+unchanged. Pass `archive_root` if you move it. Live timestamps are UTC, date
+ranges are half-open, and `seen_by` replays the latest day version captured by
+that wall-clock timestamp. Live settlement includes team price impact. The
+archive contains zero-team outcomes. Use `include_boundary=True` to also read
+the historical cutoff day's API rows, identified by a null source round, and
+reconcile them by product if you combine them with the archive.
+
+The `releases` and `briefs` snapshot tables retain the captured payloads. The
+current live view filters voided days and hides old versions during recovery
+until the watcher rechecks those days. The watcher retries incomplete dates
+and fills missing hourly windows from the archive cutoff. Briefs are captured
+while rounds are observed open. The SQLite reader `latest_market` exposes the
+current live view immediately after commit.
+
 ## Quickstart
 
 ```bash

@@ -38,6 +38,117 @@ The health page should say `Hackathon VM is online`. If the SSH host key changes
 
 The four accounts have private home directories and passwordless sudo inside the guest. Use `/srv/hackathon/apps` for shared workloads and `sudo` for Docker and systemd administration. Each team member runs agents on their own workstation and uses SSH to operate services on the VM.
 
+## Live market indexer
+
+The `market-index` Docker Compose stack runs on `sf-hackathon` as `lufy`
+(UID 1000, GID 1001). It uses the read-only game API, shares the team's
+request quota and restarts with Docker. This VM already has Docker Compose
+installed.
+
+| Path under `/srv/hackathon/apps/market-index` | Contents |
+| --- | --- |
+| `app/` | Indexer sources, organizer client and Dockerfile |
+| `compose.yaml` | Watcher service definition |
+| `.env` | Private `SF_HACKATHON_API_KEY` and optional `SF_HACKATHON_API_URL` |
+| `data/` | SQLite index, verified history and replay snapshots |
+
+### Read live data as a teammate
+
+Connect over WireGuard with [your own VM account](#connect-to-the-vm). The
+index lives in the private watcher directory. Teammates with VM sudo access
+can read through the running container using the commands below. These reads
+use the existing index, so they require no game API key on your workstation
+and consume no game API quota.
+
+```sh
+stack=/srv/hackathon/apps/market-index
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
+    -p market-index exec -T watcher python - 2025-01-01 2025-01-08 <<'PY'
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+from sf_harness.market_index import connect, latest_market
+
+start, end = map(date.fromisoformat, sys.argv[1:])
+path = Path("/srv/hackathon/apps/market-index/data/live.sqlite3")
+with connect(path) as db:
+    game_id = db.execute("SELECT game_id FROM games ORDER BY rowid DESC LIMIT 1").fetchone()[0]
+    print(json.dumps(latest_market(db, game_id, start, end)))
+PY
+```
+
+Replace the two arguments with the simulated UTC delivery dates you want.
+The end date is exclusive. Check `realised_available` before using settlement
+values. For refresh timing, inspect `first_seen_utc` in the returned rows.
+
+### Work with a pinned snapshot
+
+For backtests, use a snapshot ID. The following commands run on the VM over
+SSH. Read the game ID from the logs and substitute it for `GAME_ID`.
+
+```sh
+stack=/srv/hackathon/apps/market-index
+market_data="$stack/data"
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
+    -p market-index logs --tail 50 watcher
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
+    -p market-index exec -T watcher python bot/index_market.py \
+    --db "$market_data/live.sqlite3" snapshot --game GAME_ID --output "$market_data/snapshots"
+```
+
+The export prints the snapshot directory. To pull it into your local checkout,
+run the following from your workstation with `member` and `access_dir` set
+as in the [connection instructions](#connect-to-the-vm). Snapshot payloads
+include team results, so share them within the team.
+
+```bash
+set -o pipefail
+snapshot_id=SNAPSHOT_ID
+mkdir -p data/market_index/snapshots
+ssh -i "$access_dir/id_ed25519" -o IdentitiesOnly=yes \
+    -o "UserKnownHostsFile=$access_dir/known_hosts" -o StrictHostKeyChecking=yes \
+    "$member@10.77.42.1" \
+    "sudo -u lufy tar -C /srv/hackathon/apps/market-index/data/snapshots -cf - -- '$snapshot_id'" \
+    | tar -xf - -C data/market_index/snapshots
+```
+
+Use the [Arrow reader examples](../README.md#live-market-index) in the repo.
+For historical rows, pass your local checksum-named archive directory as
+`archive_root` to `snapshot.history(...)`. The snapshot includes its live
+Parquet files and pins the historical archive by checksum.
+
+### Deploy and operate the watcher
+
+For a fresh install, connect as `lufy` using the pinned SSH command above.
+Prepare the directory and its data bind mount.
+
+```sh
+sudo install -d -m 0700 -o lufy -g "$(id -gn)" /srv/hackathon/apps/market-index
+cd /srv/hackathon/apps/market-index
+install -d -m 0700 app data
+```
+
+Upload `bot/index_market.py`, `sf_harness/{__init__,market_index}.py`,
+`kit/sf_hackathon_client/`, `deploy/market-index.Dockerfile` and its
+`.dockerignore` into `app/`, retaining their relative paths. Upload
+`deploy/market-index.compose.yaml` as `compose.yaml` in the stack directory.
+Provision `.env` privately with mode `0600`. Docker receives it at runtime.
+Start only one watcher against this database.
+
+```sh
+sudo docker compose -p market-index build
+sudo docker compose -p market-index up -d --no-build
+sudo docker compose -p market-index ps
+sudo docker compose -p market-index logs --tail 50 watcher
+```
+
+For a code update, upload the changed sources and repeat the build and
+`up` commands. To retire the watcher, run
+`sudo docker compose -p market-index down`. The bind-mounted data stays on
+disk. The VM builds this stack locally.
+
 ## Deployment runtime
 
 - **Preferred for new workloads** — Build an OCI image from a version-controlled `Containerfile` or `Dockerfile` and run it with rootless Podman where supported. For an always-on service, check `podman --version` on the VM and use a rootless Quadlet under the service owner's account when available. Keep persistent data in volumes or explicit bind mounts and publish HTTP ports on loopback for Caddy. [Podman Quadlet documentation](https://docs.podman.io/en/stable/markdown/podman-systemd.unit.5.html)

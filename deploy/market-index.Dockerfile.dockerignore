@@ -1,0 +1,9 @@
+**
+!bot/
+!bot/index_market.py
+!sf_harness/
+!sf_harness/__init__.py
+!sf_harness/market_index.py
+!kit/
+!kit/sf_hackathon_client/
+!kit/sf_hackathon_client/*.py
