@@ -4,7 +4,8 @@
 set -euo pipefail
 
 test -n "${SCRATCHDIR:-}" || { echo "ERROR: SCRATCHDIR is not set (are you on a compute node?)." >&2; exit 1; }
-trap 'clean_scratch' EXIT TERM
+# Only wipe scratch on PBS TERM so Ctrl+C + restart reuses the warm .venv in <1s.
+trap 'clean_scratch' TERM
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_FROM_SCRIPT="$(cd "$SCRIPT_DIR/../.." && pwd)"

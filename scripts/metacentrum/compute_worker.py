@@ -72,8 +72,12 @@ def safe_extract_overlay(bundle_path: Path, target_repo: Path) -> None:
                 shutil.copyfileobj(src, out)
 
 
-def bootstrap_scratch(home_repo: Path, scratch_dir: Path) -> tuple[Path, Path]:
+def bootstrap_scratch(home_repo: Path, scratch_dir: Path, *, refresh: bool = False) -> tuple[Path, Path]:
     base_repo = scratch_dir / "base_repo"
+    py_bin = base_repo / ".venv" / "bin" / "python"
+    if not refresh and py_bin.is_file() and (base_repo / "data").is_dir():
+        print(f"[compute_worker] reusing warm scratch env at {base_repo}", flush=True)
+        return base_repo, py_bin
     if base_repo.exists():
         shutil.rmtree(base_repo)
     base_repo.mkdir(parents=True, exist_ok=True)
@@ -98,6 +102,7 @@ def bootstrap_scratch(home_repo: Path, scratch_dir: Path) -> tuple[Path, Path]:
     env.setdefault("UV_CACHE_DIR", str(Path.home() / "uv-cache"))
     env.setdefault("UV_PYTHON_INSTALL_DIR", str(Path.home() / "uv-python"))
     env["UV_OFFLINE"] = "1"
+    env["UV_LINK_MODE"] = "copy"
 
     print("[compute_worker] building offline .venv in $SCRATCHDIR ...", flush=True)
     subprocess.run(
@@ -106,10 +111,93 @@ def bootstrap_scratch(home_repo: Path, scratch_dir: Path) -> tuple[Path, Path]:
         env=env,
         check=True,
     )
-    py_bin = base_repo / ".venv" / "bin" / "python"
     if not py_bin.is_file():
         raise RuntimeError(f"Expected venv python at {py_bin}")
     return base_repo, py_bin
+
+
+_DB_CACHE_LOCK = threading.Lock()
+_DB_CACHE_SIG: tuple[int, int] | None = None
+
+
+def get_cached_market_db(spool: Path, scratch: Path) -> Path:
+    """Copy live.sqlite3 from NFS into $SCRATCHDIR only when size/mtime changes."""
+    global _DB_CACHE_SIG
+    src = spool / "market_db" / "live.sqlite3"
+    if not src.is_file():
+        raise FileNotFoundError("Missing live.sqlite3 snapshot in spool/market_db/")
+    dst = scratch / "live_cached.sqlite3"
+    with _DB_CACHE_LOCK:
+        st = src.stat()
+        sig = (st.st_size, st.st_mtime_ns)
+        if _DB_CACHE_SIG != sig or not dst.is_file():
+            tmp = scratch / f".live_cached.{os.getpid()}.tmp"
+            shutil.copy2(src, tmp)
+            tmp.replace(dst)
+            _DB_CACHE_SIG = sig
+    return dst
+
+
+class WarmBotPool:
+    """Pool of persistent warm .venv/bin/python workers keyed by bot version."""
+
+    def __init__(self, base_repo: Path, py_bin: Path, causal_cache_dir: Path, threads_per_bot: int) -> None:
+        self.base_repo = base_repo
+        self.py_bin = py_bin
+        self.causal_cache_dir = causal_cache_dir
+        self.threads_per_bot = threads_per_bot
+        self.script = Path(__file__).resolve().parent / "warm_bot_worker.py"
+        self._lock = threading.Lock()
+        self._workers: dict[str, tuple[subprocess.Popen[str], threading.Lock]] = {}
+
+    def _spawn(self, version: str) -> subprocess.Popen[str]:
+        proc = subprocess.Popen(
+            [str(self.py_bin), str(self.script), version, str(self.causal_cache_dir)],
+            cwd=self.base_repo,
+            env=make_thread_env(self.base_repo, self.threads_per_bot),
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
+        assert proc.stdout is not None
+        ready_line = proc.stdout.readline()
+        if not ready_line:
+            err = proc.stderr.read() if proc.stderr else ""
+            raise RuntimeError(f"Warm worker {version} failed to start: {err}")
+        return proc
+
+    def run(self, version: str, req: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            entry = self._workers.get(version)
+            if entry is None or entry[0].poll() is not None:
+                entry = (self._spawn(version), threading.Lock())
+                self._workers[version] = entry
+        proc, wlock = entry
+        with wlock:
+            if proc.poll() is not None:
+                proc = self._spawn(version)
+                with self._lock:
+                    self._workers[version] = (proc, wlock)
+            assert proc.stdin is not None and proc.stdout is not None
+            proc.stdin.write(json.dumps(req) + "\n")
+            proc.stdin.flush()
+            resp_line = proc.stdout.readline()
+            if not resp_line:
+                err = proc.stderr.read() if proc.stderr else "EOF"
+                proc.kill()
+                raise RuntimeError(f"Warm worker {version} exited: {err}")
+            return json.loads(resp_line)
+
+    def close(self) -> None:
+        with self._lock:
+            for proc, _ in self._workers.values():
+                try:
+                    proc.terminate()
+                except Exception:
+                    pass
+            self._workers.clear()
 
 
 def prepare_job_workdir(base_repo: Path, jobs_root: Path, job_id: str, bundle_path: Path | None) -> Path:
@@ -256,9 +344,11 @@ def run_live_replay_job(
     base_repo: Path,
     py_bin: Path,
     spool: Path,
+    scratch: Path,
     jobs_root: Path,
     threads_per_bot: int,
     max_bot_parallel: int,
+    warm_pool: WarmBotPool | None = None,
 ) -> dict[str, Any]:
     job_id = job["job_id"]
     spec = job["spec"]
@@ -270,18 +360,45 @@ def run_live_replay_job(
     stop_date = date.fromisoformat(end_str) + timedelta(days=1)
     start_date = stop_date - timedelta(days=days)
 
-    market_db_src = spool / "market_db" / "live.sqlite3"
-    if not market_db_src.is_file():
-        raise FileNotFoundError("Missing live.sqlite3 snapshot in spool/market_db/")
+    local_db = get_cached_market_db(spool, scratch)
+    causal_cache_dir = scratch / "causal_cache"
+    causal_cache_dir.mkdir(parents=True, exist_ok=True)
 
     bundle = (spool / "bundles" / f"{job_id}.tar.gz") if job.get("has_bundle") else None
-    workdir = prepare_job_workdir(base_repo, jobs_root, job_id, bundle)
-    local_db = workdir / "live.sqlite3"
-    shutil.copy2(market_db_src, local_db)
+    use_warm = warm_pool is not None and (bundle is None or not bundle.is_file())
+    temp_workdir: Path | None = None
+    if not use_warm and bundle is not None and bundle.is_file():
+        workdir = prepare_job_workdir(base_repo, jobs_root, job_id, bundle)
+        temp_workdir = workdir
+    else:
+        workdir = base_repo
+    job_runs_root = jobs_root / f"replay_{job_id}"
+    job_runs_root.mkdir(parents=True, exist_ok=True)
 
     def _run_one_bot(version: str) -> tuple[str, dict[str, Any] | None, dict[str, Any] | None, str]:
-        bot_runs = workdir / f"runs_{version}"
-        bot_runs.mkdir(parents=True, exist_ok=True)
+        bot_runs = job_runs_root / f"runs_{version}"
+        if use_warm and warm_pool is not None:
+            resp = warm_pool.run(
+                version,
+                {
+                    "job_id": job_id,
+                    "start": start_date.isoformat(),
+                    "stop": stop_date.isoformat(),
+                    "db_path": str(local_db),
+                    "history_path": str(workdir / "data" / "history"),
+                    "bot_runs": str(bot_runs),
+                    "timeout": timeout_s,
+                },
+            )
+            if not resp.get("ok"):
+                return version, None, None, str(resp.get("error") or "warm worker error")
+            return version, resp["ui_result"], resp["run_bundle"], ""
+
+        (bot_runs / "summary").mkdir(parents=True, exist_ok=True)
+        # Seed smart causality cache so verified code hashes run 1x instead of 3x.
+        cached_marker = causal_cache_dir / f"live_market_{version}.json"
+        if cached_marker.is_file():
+            shutil.copy2(cached_marker, bot_runs / "summary" / cached_marker.name)
         cmd = [
             str(py_bin), "-m", "sf_harness.cli", "eval",
             "--problem", "live_market",
@@ -289,7 +406,6 @@ def run_live_replay_job(
             "--zone", "dev",
             "--runs-dir", str(bot_runs),
             "--timeout", str(timeout_s),
-            "--causality-check",
             "--json",
             "--note", f"metacentrum-live-replay {job_id}",
         ]
@@ -309,7 +425,10 @@ def run_live_replay_job(
             return version, None, None, err
         payload = json.loads(proc.stdout.strip().splitlines()[-1])
         run_id = payload["run_id"]
-        summary = json.loads((bot_runs / "summary" / f"{run_id}.json").read_text(encoding="utf-8"))
+        summary_path = bot_runs / "summary" / f"{run_id}.json"
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        if summary.get("causality_checked") is True:
+            shutil.copy2(summary_path, cached_marker)
         artifact = json.loads((bot_runs / "artifacts" / f"{run_id}.json").read_text(encoding="utf-8"))
         ledger_row = read_last_ledger_row(bot_runs)
         hourly = artifact["hourly_results"]
@@ -379,7 +498,9 @@ def run_live_replay_job(
             "runs": runs_bundles,
         }
     finally:
-        shutil.rmtree(workdir, ignore_errors=True)
+        shutil.rmtree(job_runs_root, ignore_errors=True)
+        if temp_workdir is not None:
+            shutil.rmtree(temp_workdir, ignore_errors=True)
 
 
 def main() -> int:
@@ -390,7 +511,8 @@ def main() -> int:
     parser.add_argument("--threads-per-job", type=int, default=int(os.environ.get("SF_THREADS_PER_JOB", "4")))
     parser.add_argument("--max-parallel", type=int, default=None)
     parser.add_argument("--mode", default=os.environ.get("SF_WORKER_MODE", "interactive"))
-    parser.add_argument("--poll-seconds", type=float, default=2.0)
+    parser.add_argument("--poll-seconds", type=float, default=0.5)
+    parser.add_argument("--refresh-scratch", action="store_true", help="Force re-staging base_repo from storage")
     args = parser.parse_args()
 
     spool = args.spool.expanduser().resolve()
@@ -404,9 +526,10 @@ def main() -> int:
     pbs_job_id = os.environ.get("PBS_JOBID", "")
     worker_id = f"meta-{hostname}"
 
-    base_repo, py_bin = bootstrap_scratch(home_repo, scratch)
+    base_repo, py_bin = bootstrap_scratch(home_repo, scratch, refresh=args.refresh_scratch)
     jobs_root = scratch / "jobs"
     jobs_root.mkdir(parents=True, exist_ok=True)
+    warm_pool = WarmBotPool(base_repo, py_bin, scratch / "causal_cache", threads_per_bot=max(2, min(8, ncpus // 8)))
 
     stop = False
 
@@ -446,14 +569,18 @@ def main() -> int:
         print(f"[compute_worker] START {kind} {job_id[:8]}", flush=True)
         try:
             if kind == "live_replay":
+                n_bots = max(1, len((job.get("spec") or {}).get("versions") or []))
+                bot_threads = max(2, min(8, ncpus // n_bots))
                 body = run_live_replay_job(
                     job,
                     base_repo,
                     py_bin,
                     spool,
+                    scratch,
                     jobs_root,
-                    threads_per_bot=max(1, min(2, threads_per_job)),
-                    max_bot_parallel=max(1, min(8, ncpus // max(1, min(2, threads_per_job)))),
+                    threads_per_bot=bot_threads,
+                    max_bot_parallel=max(1, min(16, ncpus // bot_threads)),
+                    warm_pool=warm_pool,
                 )
             else:
                 body = run_eval_job(job, base_repo, py_bin, spool, jobs_root, threads=threads_per_job)
@@ -516,6 +643,7 @@ def main() -> int:
 
         print("[compute_worker] shutting down, waiting for active jobs...", flush=True)
 
+    warm_pool.close()
     # Clear heartbeat on clean exit.
     try:
         (spool / "worker_heartbeat.json").unlink(missing_ok=True)

@@ -106,7 +106,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spool", type=Path, default=Path(os.environ.get("SF_META_SPOOL", Path.home() / "eval-hub-spool")))
     parser.add_argument("--repo", type=Path, default=Path(os.environ.get("SF_META_REPO", Path.home() / "second-foundation-quant")))
-    parser.add_argument("--poll-seconds", type=float, default=5.0)
+    parser.add_argument("--poll-seconds", type=float, default=1.0)
     parser.add_argument("--url", default=None, help="Override EVAL_HUB_URL")
     parser.add_argument("--token", default=None, help="Override EVAL_WORKER_TOKEN")
     args = parser.parse_args()

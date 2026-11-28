@@ -6,6 +6,18 @@
     <meta name="color-scheme" content="light dark" />
     <title>Strategy Lab</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13l4-4 3 2 6-7' fill='none' stroke='%232f6fdb' stroke-width='2'/%3E%3C/svg%3E" />
+    <style>
+      html { background: #f5f6f8; color: #14161a; }
+      html.dark { background: #0e1013; color: #e9ebef; }
+    </style>
+    <script>
+      try {
+        var t = localStorage.getItem("strategy-lab-theme");
+        if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
