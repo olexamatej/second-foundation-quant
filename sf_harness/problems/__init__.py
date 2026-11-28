@@ -5,12 +5,15 @@ from __future__ import annotations
 from sf_harness.core import Problem
 from sf_harness.problems.auction_sim import AuctionSimProblem
 from sf_harness.problems.live_market import LiveMarketProblem
+from sf_harness.problems.wind_tail_replay import WindTailReplay
 
 
 def _build_registry() -> dict[str, Problem]:
     return {
         "auction_sim": AuctionSimProblem(),
         "live_market": LiveMarketProblem(),
+        "wind_tail_archive": WindTailReplay("archive"),
+        "wind_tail_live": WindTailReplay("live"),
     }
 
 
