@@ -12,12 +12,14 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-from sf_harness import market_index
+from sf_harness.market_index import connect, latest_market, latest_oracle_context, latest_own_results
 from sf_harness.oracle_core import (
     COMPONENTS,
+    DEFAULT_LIVE_CAP_MW,
     K_TOTAL_DEFAULT,
     decompose_fundamentals,
     oracle_hour_result,
@@ -58,53 +60,82 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
     """Compute live VM market Oracle per-parts breakdown directly from `live.sqlite3`."""
     if not market_db.is_file():
         return None
-    game_id = market_index.latest_game_id(market_db)
-    if game_id is None:
-        return None
-    hours = market_index.latest_hours(market_db, game_id)
+
+    with connect(market_db) as db:
+        db.execute("BEGIN")
+        game = db.execute("SELECT game_id FROM releases ORDER BY id DESC LIMIT 1").fetchone()
+        if game is None:
+            return None
+        game_id = str(game[0])
+        bounds_row = db.execute(
+            "SELECT MIN(r.delivery_day) AS lo, MAX(r.delivery_day) AS hi"
+            " FROM releases r JOIN games g USING (game_id)"
+            " WHERE r.game_id = ? AND r.history_revision = g.history_revision"
+            " AND r.available AND r.voided_by IS NULL AND r.source_round_id IS NOT NULL",
+            (game_id,),
+        ).fetchone()
+        if bounds_row is None or not bounds_row["lo"] or not bounds_row["hi"]:
+            return None
+        start_d = date.fromisoformat(bounds_row["lo"])
+        end_d = date.fromisoformat(bounds_row["hi"]) + timedelta(days=1)
+
+        hours = latest_market(db, game_id, start_d, end_d)
+        own = latest_own_results(db, game_id, start_d, end_d)
+        oracle_ctx = latest_oracle_context(db, game_id, start_d, end_d)
+
     if not hours:
         return None
 
-    start_day = hours[0]["delivery_utc"][:10]
-    end_day = hours[-1]["delivery_utc"][:10]
-    ctx_map = market_index.latest_oracle_context(market_db, game_id, start_day, end_day)
-
     oracle_rows: list[dict[str, Any]] = []
-    team_rows: list[dict[str, Any]] = []
     settled_records: list[dict[str, Any]] = []
 
     for h in hours:
+        if not h.get("realised_available"):
+            continue
         sp = h.get("spread_eur_mwh")
         if sp is None:
             continue
         t = h["delivery_utc"]
-        c = ctx_map.get(t, {})
-        cap_mw = float(c.get("cap_mw") or 20.0)
-        comps = decompose_fundamentals(float(sp), c.get("outlook"), c.get("realised_fund"))
-        ores = oracle_hour_result(float(sp), cap_mw=cap_mw, k_total=K_TOTAL_DEFAULT)
+        day_str = t[:10]
+        cap_buy, cap_sell = oracle_ctx["caps_by_day"].get(day_str, (DEFAULT_LIVE_CAP_MW, DEFAULT_LIVE_CAP_MW))
+        comps = decompose_fundamentals(
+            float(sp),
+            oracle_ctx["outlook"].get(t),
+            oracle_ctx["realised"].get(t),
+        )
+        ores = oracle_hour_result(
+            float(sp),
+            cap_buy_mw=cap_buy,
+            cap_sell_mw=cap_sell,
+            k_eff=K_TOTAL_DEFAULT,
+            fundamentals=comps,
+        )
+        if ores is None:
+            continue
 
-        own_pnl = h.get("own_pnl_eur")
-        own_mw = h.get("own_net_position_mw")
+        team = own.get(t)
+        own_pnl = None if team is None else float(team["pnl_eur"])
+        own_mw = None if (team is None or team.get("net_energy_mwh") is None) else float(team["net_energy_mwh"])
 
         oracle_rows.append({
             "delivery_utc": t,
             "spread_eur_mwh": float(sp),
-            "oracle_result": {**ores, "components": comps},
+            "oracle_result": ores,
             "team_result": None if own_pnl is None else {
-                "pnl_eur": float(own_pnl),
-                "net_position_mw": float(own_mw or 0.0),
+                "pnl_eur": own_pnl,
+                "net_energy_mwh": own_mw or 0.0,
             },
         })
         settled_records.append({
             "delivery_utc": t,
-            "day": t[:10],
+            "day": day_str,
             "hour": int(t[11:13]),
-            "cap_mw": cap_mw,
+            "cap_mw": float(ores["cap_mw"]),
             "spread": float(sp),
             "oracle_pnl": float(ores["pnl_eur"]),
-            "oracle_mw": float(ores["net_position_mw"]),
-            "team_pnl": None if own_pnl is None else float(own_pnl),
-            "team_mw": None if own_mw is None else float(own_mw),
+            "oracle_mw": float(ores["net_energy_mwh"]),
+            "team_pnl": own_pnl,
+            "team_mw": own_mw,
             "comps": comps,
         })
 
@@ -112,6 +143,8 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
         return None
 
     base = summarize_oracle_window(oracle_rows) or {}
+    start_day = settled_records[0]["day"]
+    end_day = settled_records[-1]["day"]
 
     # Per-fundamental correlation + dominant-driver capture
     comp_rows: list[dict[str, Any]] = []
@@ -196,7 +229,7 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
             "hit_pct": round(100.0 * hits / len(filled), 1) if filled else 0.0,
         })
 
-    # Daily trend (all live settled days, plus recent 21d highlight)
+    # Daily trend (all live settled days)
     by_day: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in settled_records:
         by_day[r["day"]].append(r)
