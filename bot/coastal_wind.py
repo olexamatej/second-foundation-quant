@@ -29,6 +29,7 @@ EARTH_ROTATION = 7.292115e-5  # rad/s
 SITE_FOLDS = ("2023-04-01", "2023-07-01", "2023-10-01")
 LOCATION_FIT_END = pd.Timestamp("2023-12-31T12:00Z").value  # First scored year's opening gate.
 RIDGE = 100.0
+DEFAULT_RESPONSE_HOURS = (3.0, 36.0, 5.0)
 
 
 def thermal_response(forcing: np.ndarray, days: np.ndarray, decay: complex, initial: np.ndarray) -> np.ndarray:
@@ -49,7 +50,11 @@ def periodic_response(forcing: np.ndarray, days: np.ndarray, decay: complex) -> 
     return thermal_response(forcing, days, decay, np.repeat(boundary, lengths))
 
 
-def design(frame: pd.DataFrame, site: str) -> np.ndarray:
+def design(
+    frame: pd.DataFrame,
+    site: str | tuple[float, float],
+    response_hours: tuple[float, float, float] = DEFAULT_RESPONSE_HOURS,
+) -> np.ndarray:
     """Scale the coastal signal by regional insolation and forecast background wind."""
     day = v2.with_da_view(frame)
     stamps = pd.DatetimeIndex(day["delivery_utc"])
@@ -64,17 +69,18 @@ def design(frame: pd.DataFrame, site: str) -> np.ndarray:
         season = np.column_stack([np.ones(count), np.sin(phase), np.cos(phase)])
         return (harmonic[:, :, None] * season[:, None, :] * weak_background[:, None, None]).reshape(count, -1)
 
-    lat, lon = COORDINATES[site]
+    lat, lon = COORDINATES[site] if isinstance(site, str) else site
     angles = solar_geometry.solar_minutes(stamps, solar_geometry.SUBHOUR_MINUTES)
     clear = np.maximum(solar_geometry.elevation_sine(angles, lat, lon), 0).mean(axis=1)
     solar_level = day[SOLAR_COLS].mean(axis=1).to_numpy() / day["solar_installed_mw"].to_numpy()
     cloud_transmission = np.clip(solar_level / np.maximum(clear, 0.05), 0, 1)
     absorbed = clear * (0.2 + 0.8 * cloud_transmission)
-    land = periodic_response(absorbed, days, np.exp(-1 / 3))
-    water = periodic_response(absorbed, days, np.exp(-1 / 36))
+    land_hours, water_hours, drag_hours = response_hours
+    land = periodic_response(absorbed, days, np.exp(-1 / land_hours))
+    water = periodic_response(absorbed, days, np.exp(-1 / water_hours))
     contrast = land - water
     coriolis = 2 * EARTH_ROTATION * np.sin(np.deg2rad(lat))
-    rotary_decay = np.exp(-1 / 5 - 1j * coriolis * 3600)
+    rotary_decay = np.exp(-1 / drag_hours - 1j * coriolis * 3600)
     breeze = periodic_response(contrast, days, rotary_decay)
     # Components are in an unspecified cross-shore frame. The wind fleet's sign and exposure are fitted.
     stability = np.maximum(-contrast, 0)
