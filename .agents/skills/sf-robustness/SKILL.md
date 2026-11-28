@@ -9,8 +9,9 @@ No new mechanics; only make the candidate survivable. Run checks in order of che
 
 1. **`freeze <run_id>`** on the dev best must return `parity_ok: true` (clean-subprocess replay). A FAIL means hidden state or a non-copied module; fix it before anything else.
 2. **`stress --problem <p> --strategy <s> --params …`** tests NaN target/features, ×50 sd outlier, zeroed features, partial last day, and unlabelled test (the submission split); all must return OK. On FAIL, start `fit_predict` with `causal_fill(split)` (`sf_harness/strategies/robust.py`), always return `len(test_df)` predictions, and clip or fall back to `naive`.
-3. **Plateau vs needle** (time box ≈ 5% of the total time):
+3. **Plateau vs needle** (time box ≈ 10% of the total time):
    - Run `ablate --from <run_id>` (drop mode) and remove every flag with t > −1; fewer flags mean less overfit selection. When dropping several flags, run one `eval` of the pruned config with `--baseline <run_id>` and confirm it is not `WORSE` (two redundant flags each look droppable alone).
+   - **One joint sweep**, the only fine tuning. Pick the 4–6 parameters that matter most among the remaining flags and params and declare their ranges before the first run. Evaluate at most 30 random points on dev with `eval --params … --baseline <run_id>` in a shell loop. Take the centre of the region where neighbouring points score close to the best, not the best point itself. Every point raises `tried #N`.
    - Run `perturb` (±15% on every non-zero numeric param in `DEFAULTS`/`--params`; a constant hard-coded in `fit_predict` is never tested, so expose tuned thresholds and windows in `DEFAULTS`) and confirm STABLE. On FRAGILE, move to the centre of the plateau; if there is no plateau, it was a needle and you should revert.
    - `diagnose` Half-split not `UNSTABLE`, Drop-top-5 not `FRAGILE`.
    - In a simulator, worsen the environment, not only the params (+latency, worse slippage or queue position, input noise). Δ must keep its sign.

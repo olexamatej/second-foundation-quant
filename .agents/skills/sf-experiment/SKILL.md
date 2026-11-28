@@ -33,6 +33,8 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
 
 **Stop the line** (AGENTS.md *Exploit trap*). If 2–3 oracle-backed hypotheses in a row come back `NOISE` on Exploit, stop patching it and take the Explore hat.
 
+**Tuning.** During Experiment a new parameter gets a coarse grid of 3–5 log-spaced points (for example 0.1, 0.3, 1, 3, 10), one gated dev eval each. Fine tuning waits for the one joint sweep in `sf-robustness` step 3, after the architecture is locked. A parameter the strategy can choose itself (ridge alpha, window length) may instead be tuned inside `fit_predict` by walk-forward on train only; dev then sees one recipe and `tried #N` does not grow.
+
 **Select candidate** (Eval line only, see `sf-robustness`). Requires `GATE[dev]: PASS` on dev with no verdict tag and `sf-robustness` steps 1–3 clean. Select req is Bonferroni over the select queries spent, this one included.
 
 **Reply:** hypothesis · `GATE[dev]:` + `VERDICT:` lines verbatim · regime the gain came from · decision · next hypothesis.
