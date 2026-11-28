@@ -132,8 +132,9 @@ def has_verified_causality(
 ) -> bool:
     """True if this strategy hash already passed the probe with the same *code path* on this problem.
 
-    Code path = params with numbers reduced to zero/non-zero: `blend=0 -> 0.5` or a flag flip
-    re-probes (it can switch on new code), a sweep over `alpha=1,10,100` does not (no 2x cost).
+    Code path = params with numbers reduced to their sign: `blend=0 -> 0.5`, `shift=24 -> -1` or a
+    flag flip re-probes (it can switch on new code or look ahead), a sweep over `alpha=1,10,100`
+    does not (no 2x cost).
     """
     if strategy_sha256 == "unknown":
         return False
@@ -150,7 +151,7 @@ def has_verified_causality(
 def _code_path(params: dict[str, Any] | None) -> str:
     def reduce(v: Any) -> Any:
         if isinstance(v, (int, float)) and not isinstance(v, bool):
-            return v != 0
+            return (v > 0) - (v < 0)
         return v
 
     return json.dumps({k: reduce(v) for k, v in (params or {}).items()}, sort_keys=True, default=str)
