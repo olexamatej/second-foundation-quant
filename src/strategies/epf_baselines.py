@@ -9,6 +9,7 @@ import pandas as pd
 from sklearn.linear_model import Ridge
 
 from src.core import DatasetSplit
+from src.strategies.robust import causal_fill
 
 
 class ZeroStrategy:
@@ -28,6 +29,8 @@ class NaiveEPFStrategy:
     DEFAULTS: dict[str, Any] = {}
 
     def fit_predict(self, split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:
+        split = causal_fill(split)
+        p = int(split.rows_per_period)
         full = pd.concat([split.train_df, split.test_df], ignore_index=True)
         prices = full[split.target_col].to_numpy(dtype=float)
         dates = pd.to_datetime(full[split.time_col])
@@ -38,8 +41,8 @@ class NaiveEPFStrategy:
 
         for i in range(n_test):
             idx = n_train + i
-            lag = 168 if dates.iloc[idx].dayofweek in (0, 5, 6) else 24
-            preds[i] = prices[idx - lag] if idx >= lag else prices[max(0, idx - 24)]
+            lag = 7 * p if dates.iloc[idx].dayofweek in (0, 5, 6) else p
+            preds[i] = prices[idx - lag] if idx >= lag else prices[max(0, idx - p)]
         return preds
 
 
@@ -150,23 +153,25 @@ class LEARStrategy:
         use_arcsinh = bool(params["use_arcsinh"])
         use_exo = bool(params["use_exo"])
 
+        split = causal_fill(split)
+        p = int(split.rows_per_period)
         full = pd.concat([split.train_df, split.test_df], ignore_index=True)
-        n_train_days = len(split.train_df) // 24
-        n_test_days = len(split.test_df) // 24
+        n_test = len(split.test_df)
+        n_train_days = len(split.train_df) // p
+        n_test_days = -(-n_test // p)  # a partial last day still gets a prediction
         n_total_days = n_train_days + n_test_days
+        n_rows = n_train_days * p + n_test
 
-        prices_raw = full[split.target_col].to_numpy(dtype=float)[: n_total_days * 24].reshape(
-            n_total_days, 24
-        )
+        def by_day(col: str) -> np.ndarray:
+            arr = full[col].to_numpy(dtype=float)[:n_rows]
+            return np.pad(arr, (0, n_total_days * p - n_rows), mode="edge").reshape(n_total_days, p)
+
+        prices_raw = by_day(split.target_col)
         exo_list: list[np.ndarray] = []
         if use_exo:
-            for col in split.feature_cols:
-                if col in full.columns:
-                    exo_list.append(
-                        full[col].to_numpy(dtype=float)[: n_total_days * 24].reshape(n_total_days, 24)
-                    )
+            exo_list = [by_day(col) for col in split.feature_cols if col in full.columns]
 
-        dates = pd.to_datetime(full[split.time_col].iloc[: n_total_days * 24 : 24])
+        dates = pd.to_datetime(full[split.time_col].iloc[:n_rows:p])
         dow = dates.dt.dayofweek.to_numpy()
 
         step = n_test_days if recal_every <= 0 else recal_every
@@ -188,4 +193,4 @@ class LEARStrategy:
                     use_arcsinh=use_arcsinh,
                 )
             )
-        return np.vstack(blocks).reshape(-1)
+        return np.vstack(blocks).reshape(-1)[:n_test]

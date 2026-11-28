@@ -3,7 +3,7 @@
 No new mechanics; only make the champion survivable. Order = cheapest catastrophe first.
 
 1. **`freeze <run_id>`** on the search champion → `parity_ok: true` (clean-subprocess replay). FAIL = hidden state or a non-copied module; fix before anything else.
-2. **`doctor --problem <p> --strategy <s> --params …`**: NaN target/features, ×50 sd outlier, zeroed features, partial last day → all OK. FAIL → fallback inside `fit_predict` (ffill, clip, `naive`).
+2. **`doctor --problem <p> --strategy <s> --params …`**: NaN target/features, ×50 sd outlier, zeroed features, partial last day → all OK. FAIL → start `fit_predict` with `causal_fill(split)` (`src/strategies/robust.py`), always return `len(test_df)` predictions, then clip or fall back to `naive`.
 3. **Plateau vs needle** (time box 45 min):
    - `ablate --from <run_id>` (drop mode): remove every flag with t > −1; fewer flags = less overfit selection.
    - `perturb` (±15% on every numeric param) → STABLE. FRAGILE → move to the centre of the plateau; no plateau → it was a needle, revert.
