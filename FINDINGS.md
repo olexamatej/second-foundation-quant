@@ -336,3 +336,11 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### KILL v2rs-solar-geometry-live-pool (`20261128T214955Z_dev_v2rb_solar_geometry_70f249`)
 - **Got:** Across 134 complete live days (2025-01-01 through 2025-05-14), geometry earned €612,700.95 (€4,572.40/day) vs €619,478.04 (€4,622.97/day) for the original solar forecast (`20261128T214940Z_dev_v2rb_solar_geometry_b3e018`). Paired Δ −€6,777.08 total and −€50.58/day. The dev gate failed with NOISE, t −0.16 vs 1.66, MDE €763.60/day. Both passed causality and matched data fingerprints.
 - **Why:** The first half gained €236.69/day and the second lost €337.84/day. The geometry book gained on weekends and lost on weekdays in both quarters. The scope is the pooled brief-only replay under one-order 20 MW limits and observed-market shadow fills.
+
+### HYPOTHESIS v2rs-solar-day-context · Eval
+- **Expected:** Neighboring hours and the daily provider envelope help identify persistent cloud cover and provider biases, improving solar MAE by at least one live dev MDE and translating into a daylight PnL gain.
+- **Protocol:** Add daily attenuation and provider disagreement, plus centered three-hour local attenuation and disagreement, to the existing physical solar ridge. All inputs are in each gate's delivery-day outlook. Fit to the pre-gate archive with the existing ridge penalty. Gate direct MAE on the complete early-live truth and PnL on the pooled live briefs against unchanged geometry. Use the existing perfect-daylight-solar run for headroom.
+
+### KILL v2rs-solar-day-context (`20261128T215258Z_dev_v2rs_solar_day_context_aab4e3`)
+- **Got:** Pooled live shadow PnL moved by −€0.42/day (−€56.72 total) against geometry. The dev gate failed with NOISE (t −0.00 vs 1.66). The early live daylight MAE fell from 1,004.62 to 994.78 MW, a 9.85 MW gain (t 1.20 vs 1.67, NOISE, `20261128T215252Z_dev_solar_day_context_forecast_b1454a`). Both passed causality. The trading flag-off comparison was IDENTICAL.
+- **Why / next:** The daily and neighboring-hour features improved forecast error slightly at this ridge penalty without a corresponding PnL gain. Test whether the translation of solar imbalance into spread is the limiting step.
