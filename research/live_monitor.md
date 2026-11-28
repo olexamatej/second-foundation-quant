@@ -67,6 +67,19 @@ Důsledek: denní šum v2 (σ ≈ 3–4 × μ) neumožňuje rychle poznat, že e
 7–34 %). Pravidlo spolehlivě chytí jen hrubé selhání (obrácené znaménko, bug, výpadek vstupů). To je záměr: v2 má
 v backtestu ~8× vyšší střední den než v0, takže zbytečný rollback stojí víc než pozdní.
 
+## Od 21:47 CET: ref = v2rd
+
+Live strategie se měnila bez změny značky v `pnl.jsonl` (pořád `v2`): v2 s feeds do 21:31 CET, v2rd (d37d184)
+od 21:31, v2rb (7e06166, v2rd + drift posun Ŝ) od ~21:36 (`strategy` v bot.jsonl). Pro v2rb backtest CSV není, takže
+aktivní `ref.json` = v2rd z gate reviewera s `da` (/tmp/review/bt/v2rdDA_{20_1,60_10,180_10}.csv, přes symlinky
+v /tmp/sfbt_v2rd), ref v2 je v `ref_v2.json`.
+
+| limit | μ v2rd / den | σ | z_crit | součet 20 kol | watch_z | FA hist 150 | detekce edge→v0 40 | obráceně 40 |
+|---|---|---|---|---|---|---|---|---|
+| 20 MW (n=1) | 5 154 | 10 617 | **-3.25** | < −51k | -2.7 | 0% | 49% | 99% |
+| 60 MW (n=10) | 14 226 | 31 324 | **-3.55** | < −213k | -3.05 | 0% | 29% | 97% |
+| 180 MW (n=10) | 33 810 | 88 236 | **-3.80** | < −823k | -3.25 | 0% | 12% | 84% |
+
 ## Pozor
 
 - Live dny jsou leden 2025, mimo historii. μ z celé walk-forward je konzervativní (posledních 90 d bylo výš).
