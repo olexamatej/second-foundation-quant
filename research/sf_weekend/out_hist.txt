@@ -1,0 +1,15 @@
+/home/dev/projects/personal/second-foundation-quant/research/sf_weekend/wk.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  dow = pd.to_datetime(df.reset_index(drop=True).day).dt.dayofweek.to_numpy()
+sun05 mean m 0.928
+sun0 mean m 0.856
+wkd05 mean m 0.856
+wkd0 mean m 0.713
+wkd0 5696995
+sun0 6986191
+base 7889550
+wkd05 7895446
+sun05 7886047
+{"set": "hist", "variant": "sun05", "days": 550, "delta_k": -3.5, "t": -0.25, "ex_top5_k": -18.3}
+{"set": "hist", "variant": "sun0", "days": 550, "delta_k": -903.4, "t": -3.31, "ex_top5_k": -1155.9}
+{"set": "hist", "variant": "wkd05", "days": 550, "delta_k": 5.9, "t": 0.27, "ex_top5_k": -21.2}
+{"set": "hist", "variant": "wkd0", "days": 550, "delta_k": -2192.6, "t": -5.16, "ex_top5_k": -2445.1}
