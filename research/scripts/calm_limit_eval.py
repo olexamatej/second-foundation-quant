@@ -208,7 +208,7 @@ class ResidualLoadDirection(MarginalDirectionExecution):
         return residual_load_design(frame)
 
 
-def forecast_calm_hours(train, test):
+def forecast_calm_hours(train, test, training_quantile=None):
     features = residual_load_design(train)
     center = features.mean(axis=0)
     scale = features.std(axis=0)
@@ -221,28 +221,47 @@ def forecast_calm_hours(train, test):
     )
     forecast = ((residual_load_design(test) - center) / scale) @ weights
     ranks = pd.Series(forecast, index=test.index).groupby(test[TIME].dt.floor("D")).rank(method="first")
-    return ranks.to_numpy() <= 6
+    eligible = ranks.to_numpy() <= 6
+    if training_quantile is not None:
+        eligible &= forecast <= np.quantile(features @ weights, training_quantile)
+    return eligible
 
 
 class ForecastCalmDirection(ResidualLoadDirection):
     name = "calm_forecast_mask"
     DEFAULTS = {"forecast_calm_mask": False}
     flag = "forecast_calm_mask"
+    training_quantile = None
 
     def choose(self, split, params):
         selected = super().choose(split, params)
         if not params[self.flag]:
             return selected
-        return selected & forecast_calm_hours(split.train_df, split.test_df)
+        return selected & forecast_calm_hours(split.train_df, split.test_df, self.training_quantile)
+
+
+class ConservativeCalmDirection(ForecastCalmDirection):
+    name = "calm_absolute_quiet"
+    DEFAULTS = {"absolute_quiet": False}
+    flag = "absolute_quiet"
+    training_quantile = 0.15
 
 
 class PerfectFillInCalmForecast(SelectiveExecution):
     name = "calm_forecast_mask_oracle"
     ORACLE = True
+    training_quantile = None
 
     def choose(self, split, params):
         band, markout = marginal_outcomes(split.test_df)
-        return band & (markout > 0) & forecast_calm_hours(split.train_df, split.test_df)
+        return band & (markout > 0) & forecast_calm_hours(
+            split.train_df, split.test_df, self.training_quantile
+        )
+
+
+class PerfectFillInQuietForecast(PerfectFillInCalmForecast):
+    name = "calm_absolute_quiet_oracle"
+    training_quantile = ConservativeCalmDirection.training_quantile
 
 
 class FairLimitExecution(SelectiveExecution):
@@ -342,22 +361,28 @@ class FreshCalmMarket(CalmMarket):
 
 class LaterOpeningCalmMarket(CalmMarket):
     def __init__(self):
-        MarketProblem.__init__(self, "market_live_calm_residual_load", None)
+        self.fresh = bool(os.getenv("SF_CALM_QUIET_FRESH"))
+        name = "market_live_quiet_fresh" if self.fresh else "market_live_calm_residual_load"
+        MarketProblem.__init__(self, name, None)
 
     def load_split(self, zone):
         if zone != "dev":
             raise ValueError("Dev only")
         frame = replay()
         delivery = frame[TIME].dt.strftime("%Y-%m-%d")
-        train = frame[delivery <= "2025-06-06"]
-        test = frame[delivery.between("2025-06-07", "2025-07-11")
-                     & ~delivery.between("2025-06-24", "2025-07-06")]
-        if not test[TIME].is_unique or len(test) != 22 * 24:
-            raise ValueError("Expected all 22 previously unscored opening rounds")
+        # June 6 was still delivering at the first gate of the original panel.
+        train = frame[delivery <= "2025-06-05"]
+        if self.fresh:
+            test = frame[delivery >= "2025-07-12"]
+            if test.empty or not test[TIME].is_unique:
+                raise ValueError("Expected fresh, unique opening rounds after July 11")
+        else:
+            test = frame[delivery.between("2025-06-07", "2025-07-11")
+                         & ~delivery.between("2025-06-24", "2025-07-06")]
+            if not test[TIME].is_unique or len(test) != 22 * 24:
+                raise ValueError("Expected all 22 previously unscored opening rounds")
         if train[TIME].max() + pd.Timedelta(hours=1) > test["gate_utc"].min():
-            # The previous day's late hours have not settled by the first gate.
-            first_gate = test["gate_utc"].min()
-            train = train[train[TIME].dt.floor("D") + pd.Timedelta(days=1) <= first_gate]
+            raise ValueError("Training outcomes must settle before the first scored gate")
         return DatasetSplit(zone, train, test, TARGET, TIME, FEATURES + RESIDUAL_LOAD_FEATURES)
 
 
@@ -365,7 +390,9 @@ class CalmPnLMarket(LaterOpeningCalmMarket):
     metric_name = "daily_calm_PnL"
 
     def __init__(self):
-        MarketProblem.__init__(self, "market_live_forecast_calm_pnl", None)
+        self.fresh = bool(os.getenv("SF_CALM_QUIET_FRESH"))
+        name = "market_live_fresh_quiet_pnl" if self.fresh else "market_live_forecast_calm_pnl"
+        MarketProblem.__init__(self, name, None)
 
     def score(self, split, orders):
         output = super().score(split, orders)
@@ -374,6 +401,9 @@ class CalmPnLMarket(LaterOpeningCalmMarket):
         spread = frame[TARGET].to_numpy() - da
         calm = np.abs(spread) <= np.quantile(np.abs(spread), 0.25)
         predicted_calm = forecast_calm_hours(split.train_df, frame)
+        predicted_quiet = forecast_calm_hours(
+            split.train_df, frame, ConservativeCalmDirection.training_quantile
+        )
         signed = orders[:, 0, 1]
         fills = np.sign(signed) * (orders[:, 0, 0] - da) >= 0
         pnl = np.where(calm & fills, signed * spread, 0.0)
@@ -382,13 +412,15 @@ class CalmPnLMarket(LaterOpeningCalmMarket):
             "actual_calm_hours": float(calm.sum()),
             "forecast_calm_hours": float(predicted_calm.sum()),
             "correct_calm_hours": float((calm & predicted_calm).sum()),
+            "forecast_quiet_hours": float(predicted_quiet.sum()),
+            "correct_quiet_hours": float((calm & predicted_quiet).sum()),
         })
 
 
 def load_market(_name):
     if os.getenv("SF_CALM_PNL"):
         return CalmPnLMarket()
-    if os.getenv("SF_CALM_LATER_OPENING"):
+    if os.getenv("SF_CALM_LATER_OPENING") or os.getenv("SF_CALM_QUIET_FRESH"):
         return LaterOpeningCalmMarket()
     if os.getenv("SF_CALM_FRESH_BOOK"):
         return FreshCalmMarket()
