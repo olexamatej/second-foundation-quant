@@ -161,7 +161,7 @@ export function MetaCentrumPanel({ runs }: { runs: RunRow[] }) {
           ) : hub?.configured ? (
             <Pill tone="warn">MetaCentrum offline (úlohy se zařadí do fronty)</Pill>
           ) : (
-            <Pill tone="muted">Eval Hub nepřipojen</Pill>
+            <Pill tone="neutral">Eval Hub nepřipojen</Pill>
           )}
         </div>
       </div>
@@ -500,7 +500,7 @@ export function LatestTestsSection({ runs }: { runs: RunRow[] }) {
                     {r.n_periods ?? "—"}
                   </TableCell>
                   <TableCell>
-                    <VerdictPill verdict={v} />
+                    <VerdictPill v={v} />
                   </TableCell>
                   <TableCell className="max-w-[240px] truncate pr-4 text-xs text-muted-foreground" title={r.note || r.error}>
                     {r.note || r.error || "—"}
@@ -518,7 +518,7 @@ export function LatestTestsSection({ runs }: { runs: RunRow[] }) {
 function JobStatusPill({ status }: { status: EvalJobRecord["status"] }) {
   if (status === "done") return <Pill tone="good">done</Pill>;
   if (status === "running") return <Pill tone="warn">running</Pill>;
-  if (status === "queued") return <Pill tone="muted">queued</Pill>;
-  if (status === "cancelled") return <Pill tone="muted">cancelled</Pill>;
+  if (status === "queued") return <Pill tone="neutral">queued</Pill>;
+  if (status === "cancelled") return <Pill tone="neutral">cancelled</Pill>;
   return <Pill tone="bad">failed</Pill>;
 }
