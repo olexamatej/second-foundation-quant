@@ -24,12 +24,12 @@ def delivery_date(value: str) -> date:
     return day
 
 
-def indexed_market(path: Path, bounds: tuple[date, date] | None = None) -> list:
+def indexed_market(path: Path, bounds: tuple[date, date] | None = None, *, with_team: bool = False) -> list:
     """List indexed dates, or read hourly releases for a half-open UTC range."""
     if not path.exists():
         return []
 
-    from sf_harness.market_index import connect, latest_market
+    from sf_harness.market_index import connect, latest_market, latest_own_results
 
     with connect(path) as db:
         db.execute("BEGIN")
@@ -50,12 +50,14 @@ def indexed_market(path: Path, bounds: tuple[date, date] | None = None) -> list:
                     (game[0],),
                 )
             ]
+        own = latest_own_results(db, game[0], *bounds) if with_team else {}
         return [
             {
                 "delivery_utc": row["delivery_utc"],
                 **{column: row[column] for column in MARKET_COLUMNS},
                 "realised_price_eur_mwh": row["realised_price_eur_mwh"] if row["realised_available"] else None,
                 "spread_eur_mwh": row["spread_eur_mwh"] if row["realised_available"] else None,
+                **({"team_result": own[row["delivery_utc"]]} if row["delivery_utc"] in own else {}),
             }
             for row in latest_market(db, game[0], *bounds)
         ]
@@ -65,7 +67,7 @@ def market_range(path: Path, history_dirs: tuple[Path, ...], source: str, start:
     """Return the selected UTC calendar days, including days without a release."""
     if source == "live":
         by_day: dict[str, list[dict]] = {}
-        for row in indexed_market(path, (start, stop)):
+        for row in indexed_market(path, (start, stop), with_team=True):
             by_day.setdefault(row["delivery_utc"][:10], []).append(row)
     else:
         by_day = market_days(history_dirs)

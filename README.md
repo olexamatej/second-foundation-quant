@@ -31,6 +31,25 @@ spread. The hourly spread profile averages those published values across the
 selected days. Live data refresh every five seconds while the tab is visible.
 **Přehled** and **Srovnání** show harness runs.
 
+Under **Boti**, select the team's published live PnL or import one JSON file
+per bot or backtest. Selected results appear alongside the market charts
+and in the daily and hourly tables. Positive and negative hours are counted
+from available results. The team's live series represents the account's
+actual fills across the selected period.
+
+```json
+{
+  "name": "bot-v2 replay",
+  "hours": [
+    {"delivery_utc": "2025-01-05T07:00:00Z", "pnl_eur": -42.5, "net_energy_mwh": -20}
+  ]
+}
+```
+
+Use one row per UTC delivery hour. `net_energy_mwh` is optional and signed
+(buys positive, sells negative). Leave out hours with unknown PnL and use zero
+for measured zero PnL. Imported results stay in the open market view.
+
 The dashboard reads `data/market_index/live.sqlite3` by default. To use
 another index, pass `--market-db /path/to/live.sqlite3` or set `SF_MARKET_DB`.
 

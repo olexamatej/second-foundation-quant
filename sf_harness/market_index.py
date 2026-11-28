@@ -264,19 +264,38 @@ LATEST_RELEASE_SQL = """
     ) latest ON latest.id = r.id
 """
 
+CURRENT_RELEASE_SQL = f"""
+    FROM ({LATEST_RELEASE_SQL}) r
+    JOIN games g ON g.game_id = r.game_id AND g.history_revision = r.history_revision
+"""
+
 
 def latest_market(db: sqlite3.Connection, game_id: str, start: date, end: date, *,
                   include_boundary: bool = False) -> list[dict]:
     """Read the current hourly view over a half-open UTC delivery range."""
     rows = db.execute(
         f"SELECT h.*, r.source_round_id, r.history_revision, r.data_version, r.first_seen_utc"
-        f" FROM ({LATEST_RELEASE_SQL}) r JOIN hourly h ON h.release_id = r.id"
-        " JOIN games g ON g.game_id = r.game_id AND g.history_revision = r.history_revision"
+        f" {CURRENT_RELEASE_SQL} JOIN hourly h ON h.release_id = r.id"
         " WHERE r.available AND r.voided_by IS NULL AND (? OR r.source_round_id IS NOT NULL)"
         " ORDER BY h.delivery_utc",
         (game_id, _day(start), _day(end), include_boundary),
     )
     return [dict(row) for row in rows]
+
+
+def latest_own_results(db: sqlite3.Connection, game_id: str, start: date, end: date) -> dict[str, dict]:
+    """Read published team PnL from the latest valid release of each live day."""
+    releases = db.execute(
+        f"SELECT r.payload_json {CURRENT_RELEASE_SQL}"
+        " WHERE r.available AND r.voided_by IS NULL AND r.source_round_id IS NOT NULL",
+        (game_id, _day(start), _day(end)),
+    )
+    return {
+        _utc(row["delivery_start"]): {"pnl_eur": row["pnl_eur"], "net_energy_mwh": row.get("net_energy_mwh")}
+        for (payload,) in releases
+        for row in json.loads(payload).get("own_results", [])
+        if row.get("pnl_available") and row.get("pnl_eur") is not None
+    }
 
 
 def _arrow_rows(rows: list[sqlite3.Row], schema: pa.Schema) -> pa.Table:
