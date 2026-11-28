@@ -20,7 +20,7 @@ No new mechanics; only make the candidate survivable. Run checks in order of che
 5. **`freeze <select_run_id>`** writes `final/<run_id>/` (copy of `sf_harness/`, replay parity) and `submission.<ext>`, refit on every labelled row through the adapter's `load_submission_split` (holdout rows only with `--unlock-holdout`, after step 6). The output must say `refit on all labelled data`; check the file's rows and columns against the organisers' spec.
 6. **Holdout** (if the adapter has one, with explicit user approval). The baseline must be a holdout run, so run the free baseline `eval --zone holdout --unlock-holdout --strategy naive` (no budget) first, then the champion with `--unlock-holdout --baseline <that run id>`. A big drop vs select means overfit selection; report it and never fix it.
 
-Exit: steps 1–5 green, or the step that failed and the champion you fell back to.
+Exit: steps 1–5 green (and 6 if there is a holdout), or the step that failed and the champion you fell back to.
 
 ## Live rounds
 Offline zones stay frozen. Live data feeds only the monitor (sim vs server PnL, drift, fill rate). Refit the frozen recipe on all data (`freeze` again once the new rows are in the adapter); never choose a new one. If sim vs server diverges beyond noise, return to `sf-setup` step 1.

@@ -32,6 +32,7 @@ Lines are hats, not people. Anyone, person or agent, takes one and can hand it o
 - **Data**: `sf-discover`, then hypotheses and `sf-debug` probes for both research lines.
 - **Exploit**: flags on the current best strategy.
 - **Explore**: a different model family as a clean core, gated against Exploit's clean core.
+- **lead**: the agent session a person talks to directly. It commits; subagents never do.
 
 ## Decisions (FINDINGS.md)
 - **HYPOTHESIS**: logged before the run: mechanism · expected Δ in MDEs · regime, or "global".
