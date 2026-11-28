@@ -1,43 +1,56 @@
 ---
 name: sf-swarm
-description: "Run 2–3 hypotheses in parallel with local subagents, one git worktree each, aggregated into one table by the lead. Use only when the user explicitly asks for a swarm or parallel worktrees."
+description: "Fan out 2–4 local subagents on Queue hypotheses, a race, or a debug probe, verify their claims and return one decision table. Use only when the user explicitly asks for a swarm or parallel agents."
 disable-model-invocation: true
 ---
 
 # sf-swarm
 
-Opt-in only: the user asked for it in the current turn. The lead fans out, workers search, the lead decides. Every checkout of the repo shares one `runs/` and `data/` (`harness_home()` resolves to the main checkout), so the ledger, `tried #N` and the budgets are global across worktrees.
+The lead frames, workers measure on search, the lead verifies and decides. Workers run locally in the main checkout and share its `runs/`, so the ledger and budgets are global. Every worker's gated run also raises `tried #N` for the whole problem: a wide swarm buys coverage with shrink_Δ, so stay at 2–4 workers.
 
-## 1. Frame (lead, main checkout)
-`git worktree list`: with 3 worktrees already open, clean up (step 4) before adding one. Pick ≤ 3 Queue rows, minus the worktrees already open, that touch different files. For each, write a brief: hypothesis with expected Δ and regime, base run id, the one file the worker owns (`src/strategies/<idea>.py`), and the completion criterion "`SIGNAL:` line for the flag".
-Exit: one brief per worker, no two workers owning the same file, ≤ 3 worktrees in total.
+Open a todo list with one entry per phase before spawning: Frame, Fan out, Verify, Decide.
+
+## 1. Frame
+1. **Done predicate** and the table the swarm returns.
+2. **Shape**, one per swarm:
+
+   | Shape | Workers get | Each writes | Use when |
+   |---|---|---|---|
+   | **Partition** | different Queue rows | its own new `src/strategies/<idea>.py` | ≥ 2 independent hypotheses |
+   | **Race** | the same hypothesis, different implementations | its own new file | one idea, several plausible model families |
+   | **Probe** | one `sf-debug` question each (measurement, regime, residuals, execution, premise) | nothing (read + search evals) | a surprise with several possible causes |
+
+   For a Race, declare the selection rule before spawning: best shrink_Δ with t ≥ req, ties to the simpler file.
+3. **Isolation.** Default: each worker owns one new file in the main checkout; disjoint files need no worktree. A worktree only when a brief must edit shared code (adapter, `src/` core, an existing strategy): `git worktree add ../sf-wt/<idea> -b sf/<idea>`, at most 3 open (check `git worktree list` first).
+4. **Brief**, one per worker, standing alone:
+   - hypothesis · expected Δ in MDEs · regime it wins in
+   - problem, base run id, base strategy spec
+   - the one path it may write (or "read only"), and its worktree if any
+   - allowed: `eval` / `ablate` / `diagnose` / `doctor` on `--zone search`, ≤ 5 gated runs
+   - off limits: other files, `git commit` in the main checkout, select / holdout, spawning subagents or worktrees
+   - follow `sf-experiment` steps 1–4, then report one status:
+     `PASS` (`SIGNAL:` line verbatim + run id + path) · `ISSUES` (the `SIGNAL:` line + every problem it can show) · `BLOCKED` (what stopped it)
+
+Exit: every brief names one writable path or "read only", and no two briefs share a path.
 
 ## 2. Fan out
-For each brief, create a worktree on its own branch, then start a local subagent with your harness's subagent tool, working directory set to that worktree:
+Spawn all workers in one message, in the background, on the parent model unless the user named one, with your harness's subagent tool (Claude Code `Agent`, Codex `spawn_agent`, OpenCode `task`). No subagent tool → run the briefs yourself, one after another. A worker that drops out: continue with N−1 and note it.
 
-```bash
-git worktree add ../sf-wt/<idea> -b sf/<idea>   # from the main checkout
-cd ../sf-wt/<idea> && uv run sf-harness selfcheck --problem <p>   # builds its own .venv
-```
+Exit: every worker returned a status or is noted as a dropout.
 
-Each worker runs `sf-experiment` steps 1–4 on **search only**, commits its strategy file on `sf/<idea>`, and ends with exactly one status:
-- `PASS`: `SIGNAL:` line verbatim + run id + commit sha
-- `ISSUES`: the `SIGNAL:` line + what looked wrong
-- `BLOCKED`: what stopped it
+## 3. Verify
+A worker's number is a claim until the ledger backs it.
+- Each run id must exist in `leaderboard` / `ledger` with the same `SIGNAL:` values. A result without a run id, or with numbers that don't match, gets one respawn; a second miss is a **gap**, and a gap is not a pass.
+- Re-run the best candidate's eval yourself from the main checkout; expect the same Δ.
+- Probe: each claimed cause needs the harness output line that shows it.
 
-Exit: every worker returned one status.
+Exit: every row is verified or marked as a gap.
 
-## 3. Aggregate (lead)
-`leaderboard` lists every worker's run. Build one table: `idea | run_id | Δ | t vs req | shrink_Δ (tried #N) | status`. Decide each row with the `sf-experiment` step 4 table. `tried #N` already counts every worker's search runs, so read shrink_Δ, not raw Δ.
-Exit: one decision per row.
+## 4. Decide and clean up
+- One table: `worker | idea | run_id | Δ | t vs req | shrink_Δ (tried #N) | status | decision`, decided with the `sf-experiment` step 4 table (Race: the declared rule).
+- KEEP: the lead commits that file (worktree: `git cherry-pick <sha>`). Everything else: one FINDINGS line, then delete the file.
+- Every worktree: `git worktree remove ../sf-wt/<idea> && git branch -D sf/<idea>`, then `git worktree prune`.
 
-## 4. Merge and clean up (lead)
-- KEEP: `git cherry-pick <sha>` (or `git merge sf/<idea>`) into main, re-run the eval from the main checkout, expect the same Δ.
-- Everything else: record it in FINDINGS and drop it.
-- `git worktree remove ../sf-wt/<idea> && git branch -D sf/<idea>`, then `git worktree prune`.
+Exit: FINDINGS updated, `git status` shows only kept work, `git worktree list` shows only the main checkout.
 
-Exit: `git worktree list` shows only the worktrees still running.
-
-Guardrails: one agent per checkout; workers never create worktrees or subagents themselves; workers never run `--zone select` or `--zone holdout` (two at once race the budget count).
-
-**Reply:** the aggregated table · decisions · merged shas · worktrees still open.
+**Reply:** shape · the table · gaps and dropouts · the Race rule if used · next Queue row.
