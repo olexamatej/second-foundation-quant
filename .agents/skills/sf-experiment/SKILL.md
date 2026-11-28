@@ -28,7 +28,7 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
 
    Only 3 levers raise `t`: fewer tries (N), less noise (paired Δ, more periods), bigger true Δ (structural, ≥ 2× MDE). Param fiddling pulls none of them.
    Exit: one decision word.
-5. **Record.** Append the decision entry with the same slug: *Got* and *Why / next*. Go to 1.
+5. **Record.** Append the decision entry with the same slug: *Got* and *Why / next*. A KILL states its scope (`failed with parent X, trigger Y`), never a blanket ban on the mechanism. Go to 1.
    Exit: the decision entry is appended.
 
 **Stop the line** (AGENTS.md *Exploit trap*). If 2–3 oracle-backed hypotheses in a row come back `NOISE` on Exploit, stop patching it and take the Explore hat; a clean-slate candidate starts from `docs/PROMPTS.md` Prompt 4B.
