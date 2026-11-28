@@ -1,0 +1,34 @@
+days 153 2025-01-01..2025-06-02  (live 20 MW)
+
+Els       total   807.7k  fullsell 61 fullbuy 5
+   a: corr 0.514 R2 0.264 slope 0.42 agree 0.91  proxy 707.5k  {'nd': 1, 'w1': 2.0, 'c': 0, 'beta': 0.0, 'gamma': 0.0}
+   b: corr 0.580 R2 0.336 slope 0.47 agree 0.97  proxy 454.9k  {'nd': 0, 'w1': 1.0, 'c': -400, 'beta': 0.0, 'gamma': 0.0}
+   c: corr 0.689 R2 0.475 slope 0.86 agree 0.92  proxy 397.9k  {'nd': 2, 'w1': 0.0, 'c': -1000000000.0, 'beta': 1.0, 'gamma': 0.0}
+   d: corr 0.772 R2 0.596 slope 0.89 agree 0.92  proxy 700.9k  {'nd': 2, 'w1': 0.0, 'c': -1000000000.0, 'beta': 0.5, 'gamma': 1.0}
+Mixstars  total   783.0k  fullsell 34 fullbuy 2
+   a: corr 0.639 R2 0.408 slope 0.47 agree 0.94  proxy 707.5k  {'nd': 1, 'w1': 2.0, 'c': 0, 'beta': 0.0, 'gamma': 0.0}
+   b: corr 0.724 R2 0.525 slope 0.53 agree 1.0  proxy 684.0k  {'nd': 1, 'w1': 1.0, 'c': -400, 'beta': 0.0, 'gamma': 0.0}
+   c: corr 0.744 R2 0.553 slope 0.62 agree 1.0  proxy 680.3k  {'nd': 1, 'w1': 1.0, 'c': -400, 'beta': 0.5, 'gamma': 0.0}
+   d: corr 0.800 R2 0.640 slope 0.71 agree 1.0  proxy 788.8k  {'nd': 1, 'w1': 1.0, 'c': -400, 'beta': 0.0, 'gamma': 1.0}
+Pastikari total   694.5k  fullsell 11 fullbuy 1
+   a: corr 0.389 R2 0.151 slope 0.26 agree 0.75  proxy 442.6k  {'nd': 6, 'w1': 2.0, 'c': 0, 'beta': 0.0, 'gamma': 0.0}
+   b: corr 0.431 R2 0.185 slope 0.28 agree 1.0  proxy 661.8k  {'nd': 0, 'w1': 1.0, 'c': -200, 'beta': 0.0, 'gamma': 0.0}
+   c: corr 0.431 R2 0.185 slope 0.28 agree 1.0  proxy 661.8k  {'nd': 0, 'w1': 1.0, 'c': -200, 'beta': 0.0, 'gamma': 0.0}
+   d: corr 0.557 R2 0.310 slope 0.47 agree 1.0  proxy 687.7k  {'nd': 0, 'w1': 1.0, 'c': -400, 'beta': 0.5, 'gamma': 1.0}
+aLLMonds  total   736.4k  fullsell 60 fullbuy 16
+   a: corr 0.609 R2 0.371 slope 0.52 agree 0.88  proxy 584.6k  {'nd': 2, 'w1': 1.0, 'c': 0, 'beta': 0.0, 'gamma': 0.0}
+   b: corr 0.648 R2 0.420 slope 0.56 agree 0.91  proxy 771.2k  {'nd': 2, 'w1': 2.0, 'c': -200, 'beta': 0.0, 'gamma': 0.0}
+   c: corr 0.717 R2 0.514 slope 0.79 agree 0.91  proxy 735.4k  {'nd': 2, 'w1': 2.0, 'c': -400, 'beta': 1.0, 'gamma': 0.0}
+   d: corr 0.747 R2 0.558 slope 0.77 agree 0.87  proxy 861.4k  {'nd': 2, 'w1': 0.0, 'c': -200, 'beta': 1.0, 'gamma': 1.0}
+gex       total   630.9k  fullsell 31 fullbuy 6
+   a: corr 0.645 R2 0.417 slope 0.51 agree 1.0  proxy 707.5k  {'nd': 1, 'w1': 2.0, 'c': 0, 'beta': 0.0, 'gamma': 0.0}
+   b: corr 0.704 R2 0.496 slope 0.55 agree 0.95  proxy 661.8k  {'nd': 0, 'w1': 1.0, 'c': -200, 'beta': 0.0, 'gamma': 0.0}
+   c: corr 0.806 R2 0.649 slope 0.86 agree 0.95  proxy 650.9k  {'nd': 0, 'w1': 1.0, 'c': -200, 'beta': 1.0, 'gamma': 0.0}
+   d: corr 0.854 R2 0.730 slope 0.81 agree 0.95  proxy 862.7k  {'nd': 0, 'w1': 1.0, 'c': -200, 'beta': 1.0, 'gamma': 1.0}
+my        total   737.8k  fullsell 8 fullbuy 5
+   a: corr 0.536 R2 0.287 slope 0.36 agree 0.77  proxy 110.7k  {'nd': 13, 'w1': 0.0, 'c': 0, 'beta': 0.0, 'gamma': 0.0}
+   b: corr 0.543 R2 0.295 slope 0.37 agree 0.77  proxy 86.3k  {'nd': 13, 'w1': 0.0, 'c': 100, 'beta': 0.0, 'gamma': 0.0}
+   c: corr 0.632 R2 0.399 slope 0.55 agree 0.77  proxy 370.2k  {'nd': 13, 'w1': 0.0, 'c': 100, 'beta': 1.0, 'gamma': 0.0}
+   d: corr 0.799 R2 0.638 slope 0.63 agree 0.77  proxy 471.5k  {'nd': 13, 'w1': 0.0, 'c': 100, 'beta': 0.5, 'gamma': 1.0}
+bench full_sell: 297.8k  corr Els=nan Mixstars=0.42 Pastikari=0.16 aLLMonds=nan gex=nan my=0.03
+bench lag1_am: 724.7k  corr Els=nan Mixstars=0.44 Pastikari=0.31 aLLMonds=nan gex=nan my=0.42

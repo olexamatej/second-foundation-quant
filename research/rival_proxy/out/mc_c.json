@@ -1,0 +1,140 @@
+{
+ "start_day": "2025-06-02",
+ "start_cum_k": {
+  "Els": 807.7,
+  "Mixstars": 783.0,
+  "Pastikari": 694.5,
+  "aLLMonds": 736.4,
+  "gex": 630.9,
+  "my": 737.8
+ },
+ "future_days": {
+  "20": 57,
+  "60": 480,
+  "180": 720
+ },
+ "end_day": "2028-11-10",
+ "kL": {
+  "v2rs": 0.9487376486674753,
+  "Els": 1.5281395289763433,
+  "Mixstars": 1.6827224171642168,
+  "Pastikari": 1.593788193499529,
+  "aLLMonds": 1.7205933393115418,
+  "gex": 1.3902416761224874
+ },
+ "kH": {
+  "v2rs": 1.0,
+  "Els": 2.0299070118120133,
+  "Mixstars": 1.1509628105247685,
+  "Pastikari": 1.0494106980961015,
+  "aLLMonds": 1.0013598041881968,
+  "gex": 0.9692733138730988
+ },
+ "fam": "c",
+ "results": {
+  "H|v2rs": {
+   "P1": 1.0,
+   "med_final_M": {
+    "v2rs": 32.06,
+    "Els": -1.26,
+    "Mixstars": 10.73,
+    "Pastikari": 3.06,
+    "aLLMonds": 7.27,
+    "gex": 6.35
+   },
+   "p10_gap_M": 16.54
+  },
+  "H|v2rs+season(placeholder)": {
+   "P1": 1.0,
+   "med_final_M": {
+    "v2rs": 35.11,
+    "Els": -1.26,
+    "Mixstars": 10.73,
+    "Pastikari": 3.06,
+    "aLLMonds": 7.27,
+    "gex": 6.35
+   },
+   "p10_gap_M": 19.59
+  },
+  "H|edge_sweep_EUR_per_MW_day": {
+   "-60": 1.0,
+   "-40": 1.0,
+   "-20": 1.0,
+   "-10": 1.0,
+   "0": 1.0,
+   "10": 1.0,
+   "20": 1.0,
+   "40": 1.0
+  },
+  "H|per_day_mean_k": {
+   "60": {
+    "v2rs": 15.45,
+    "Els": 1.86,
+    "Mixstars": 6.93,
+    "Pastikari": 4.73,
+    "aLLMonds": 4.77,
+    "gex": 3.94
+   },
+   "180": {
+    "v2rs": 32.98,
+    "Els": -3.9,
+    "Mixstars": 9.24,
+    "Pastikari": 0.1,
+    "aLLMonds": 5.93,
+    "gex": 5.21
+   }
+  },
+  "L|v2rs": {
+   "P1": 0.999,
+   "med_final_M": {
+    "v2rs": 30.46,
+    "Els": -0.75,
+    "Mixstars": 15.33,
+    "Pastikari": 4.29,
+    "aLLMonds": 11.95,
+    "gex": 8.84
+   },
+   "p10_gap_M": 8.08
+  },
+  "L|v2rs+season(placeholder)": {
+   "P1": 1.0,
+   "med_final_M": {
+    "v2rs": 33.5,
+    "Els": -0.75,
+    "Mixstars": 15.33,
+    "Pastikari": 4.29,
+    "aLLMonds": 11.95,
+    "gex": 8.84
+   },
+   "p10_gap_M": 11.13
+  },
+  "L|edge_sweep_EUR_per_MW_day": {
+   "-60": 0.839,
+   "-40": 0.949,
+   "-20": 0.99,
+   "-10": 0.996,
+   "0": 0.999,
+   "10": 1.0,
+   "20": 1.0,
+   "40": 1.0
+  },
+  "L|per_day_mean_k": {
+   "60": {
+    "v2rs": 14.66,
+    "Els": 1.4,
+    "Mixstars": 10.14,
+    "Pastikari": 7.18,
+    "aLLMonds": 8.19,
+    "gex": 5.65
+   },
+   "180": {
+    "v2rs": 31.29,
+    "Els": -2.94,
+    "Mixstars": 13.51,
+    "Pastikari": 0.16,
+    "aLLMonds": 10.19,
+    "gex": 7.48
+   }
+  }
+ }
+}

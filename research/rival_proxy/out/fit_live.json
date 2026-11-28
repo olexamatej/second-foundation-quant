@@ -1,0 +1,368 @@
+{
+ "Els": {
+  "total_k": 807.7,
+  "n_full_sell": 61,
+  "n_full_buy": 5,
+  "a": {
+   "params": {
+    "nd": 1,
+    "w1": 2.0,
+    "c": 0,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.514,
+   "r2": 0.264,
+   "slope": 0.422,
+   "agree_fullside": 0.91,
+   "proxy_total_k": 707.5
+  },
+  "b": {
+   "params": {
+    "nd": 0,
+    "w1": 1.0,
+    "c": -400,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.58,
+   "r2": 0.336,
+   "slope": 0.471,
+   "agree_fullside": 0.97,
+   "proxy_total_k": 454.9
+  },
+  "c": {
+   "params": {
+    "nd": 2,
+    "w1": 0.0,
+    "c": -1000000000.0,
+    "beta": 1.0,
+    "gamma": 0.0
+   },
+   "corr": 0.689,
+   "r2": 0.475,
+   "slope": 0.859,
+   "agree_fullside": 0.92,
+   "proxy_total_k": 397.9
+  },
+  "d": {
+   "params": {
+    "nd": 2,
+    "w1": 0.0,
+    "c": -1000000000.0,
+    "beta": 0.5,
+    "gamma": 1.0
+   },
+   "corr": 0.772,
+   "r2": 0.596,
+   "slope": 0.89,
+   "agree_fullside": 0.92,
+   "proxy_total_k": 700.9
+  }
+ },
+ "Mixstars": {
+  "total_k": 783.0,
+  "n_full_sell": 34,
+  "n_full_buy": 2,
+  "a": {
+   "params": {
+    "nd": 1,
+    "w1": 2.0,
+    "c": 0,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.639,
+   "r2": 0.408,
+   "slope": 0.465,
+   "agree_fullside": 0.94,
+   "proxy_total_k": 707.5
+  },
+  "b": {
+   "params": {
+    "nd": 1,
+    "w1": 1.0,
+    "c": -400,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.724,
+   "r2": 0.525,
+   "slope": 0.527,
+   "agree_fullside": 1.0,
+   "proxy_total_k": 684.0
+  },
+  "c": {
+   "params": {
+    "nd": 1,
+    "w1": 1.0,
+    "c": -400,
+    "beta": 0.5,
+    "gamma": 0.0
+   },
+   "corr": 0.744,
+   "r2": 0.553,
+   "slope": 0.625,
+   "agree_fullside": 1.0,
+   "proxy_total_k": 680.3
+  },
+  "d": {
+   "params": {
+    "nd": 1,
+    "w1": 1.0,
+    "c": -400,
+    "beta": 0.0,
+    "gamma": 1.0
+   },
+   "corr": 0.8,
+   "r2": 0.64,
+   "slope": 0.709,
+   "agree_fullside": 1.0,
+   "proxy_total_k": 788.8
+  }
+ },
+ "Pastikari": {
+  "total_k": 694.5,
+  "n_full_sell": 11,
+  "n_full_buy": 1,
+  "a": {
+   "params": {
+    "nd": 6,
+    "w1": 2.0,
+    "c": 0,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.389,
+   "r2": 0.151,
+   "slope": 0.262,
+   "agree_fullside": 0.75,
+   "proxy_total_k": 442.6
+  },
+  "b": {
+   "params": {
+    "nd": 0,
+    "w1": 1.0,
+    "c": -200,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.431,
+   "r2": 0.185,
+   "slope": 0.285,
+   "agree_fullside": 1.0,
+   "proxy_total_k": 661.8
+  },
+  "c": {
+   "params": {
+    "nd": 0,
+    "w1": 1.0,
+    "c": -200,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.431,
+   "r2": 0.185,
+   "slope": 0.285,
+   "agree_fullside": 1.0,
+   "proxy_total_k": 661.8
+  },
+  "d": {
+   "params": {
+    "nd": 0,
+    "w1": 1.0,
+    "c": -400,
+    "beta": 0.5,
+    "gamma": 1.0
+   },
+   "corr": 0.557,
+   "r2": 0.31,
+   "slope": 0.47,
+   "agree_fullside": 1.0,
+   "proxy_total_k": 687.7
+  }
+ },
+ "aLLMonds": {
+  "total_k": 736.4,
+  "n_full_sell": 60,
+  "n_full_buy": 16,
+  "a": {
+   "params": {
+    "nd": 2,
+    "w1": 1.0,
+    "c": 0,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.609,
+   "r2": 0.371,
+   "slope": 0.517,
+   "agree_fullside": 0.88,
+   "proxy_total_k": 584.6
+  },
+  "b": {
+   "params": {
+    "nd": 2,
+    "w1": 2.0,
+    "c": -200,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.648,
+   "r2": 0.42,
+   "slope": 0.56,
+   "agree_fullside": 0.91,
+   "proxy_total_k": 771.2
+  },
+  "c": {
+   "params": {
+    "nd": 2,
+    "w1": 2.0,
+    "c": -400,
+    "beta": 1.0,
+    "gamma": 0.0
+   },
+   "corr": 0.717,
+   "r2": 0.514,
+   "slope": 0.791,
+   "agree_fullside": 0.91,
+   "proxy_total_k": 735.4
+  },
+  "d": {
+   "params": {
+    "nd": 2,
+    "w1": 0.0,
+    "c": -200,
+    "beta": 1.0,
+    "gamma": 1.0
+   },
+   "corr": 0.747,
+   "r2": 0.558,
+   "slope": 0.773,
+   "agree_fullside": 0.87,
+   "proxy_total_k": 861.4
+  }
+ },
+ "gex": {
+  "total_k": 630.9,
+  "n_full_sell": 31,
+  "n_full_buy": 6,
+  "a": {
+   "params": {
+    "nd": 1,
+    "w1": 2.0,
+    "c": 0,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.645,
+   "r2": 0.417,
+   "slope": 0.505,
+   "agree_fullside": 1.0,
+   "proxy_total_k": 707.5
+  },
+  "b": {
+   "params": {
+    "nd": 0,
+    "w1": 1.0,
+    "c": -200,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.704,
+   "r2": 0.496,
+   "slope": 0.549,
+   "agree_fullside": 0.95,
+   "proxy_total_k": 661.8
+  },
+  "c": {
+   "params": {
+    "nd": 0,
+    "w1": 1.0,
+    "c": -200,
+    "beta": 1.0,
+    "gamma": 0.0
+   },
+   "corr": 0.806,
+   "r2": 0.649,
+   "slope": 0.858,
+   "agree_fullside": 0.95,
+   "proxy_total_k": 650.9
+  },
+  "d": {
+   "params": {
+    "nd": 0,
+    "w1": 1.0,
+    "c": -200,
+    "beta": 1.0,
+    "gamma": 1.0
+   },
+   "corr": 0.854,
+   "r2": 0.73,
+   "slope": 0.814,
+   "agree_fullside": 0.95,
+   "proxy_total_k": 862.7
+  }
+ },
+ "my": {
+  "total_k": 737.8,
+  "n_full_sell": 8,
+  "n_full_buy": 5,
+  "a": {
+   "params": {
+    "nd": 13,
+    "w1": 0.0,
+    "c": 0,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.536,
+   "r2": 0.287,
+   "slope": 0.364,
+   "agree_fullside": 0.77,
+   "proxy_total_k": 110.7
+  },
+  "b": {
+   "params": {
+    "nd": 13,
+    "w1": 0.0,
+    "c": 100,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "corr": 0.543,
+   "r2": 0.295,
+   "slope": 0.369,
+   "agree_fullside": 0.77,
+   "proxy_total_k": 86.3
+  },
+  "c": {
+   "params": {
+    "nd": 13,
+    "w1": 0.0,
+    "c": 100,
+    "beta": 1.0,
+    "gamma": 0.0
+   },
+   "corr": 0.632,
+   "r2": 0.399,
+   "slope": 0.545,
+   "agree_fullside": 0.77,
+   "proxy_total_k": 370.2
+  },
+  "d": {
+   "params": {
+    "nd": 13,
+    "w1": 0.0,
+    "c": 100,
+    "beta": 0.5,
+    "gamma": 1.0
+   },
+   "corr": 0.799,
+   "r2": 0.638,
+   "slope": 0.626,
+   "agree_fullside": 0.77,
+   "proxy_total_k": 471.5
+  }
+ }
+}
