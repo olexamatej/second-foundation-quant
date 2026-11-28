@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
+import numpy as np
+
+from sf_harness.core import compute_data_fingerprint
 from sf_harness.market_index import CURRENT_RELEASE_SQL, connect
 from sf_harness.oracle_core import decompose_fundamentals
+from sf_harness.store import load_artifact, load_summary
 
 if __package__:
     from .live_pair import _live_logs_path, settled_strategy_labels
@@ -17,7 +22,7 @@ else:
     from market import DEPLOYED_STRATEGIES, _canonical_hour_iso
 
 
-def live_day_analysis(path: Path, day: date | None) -> dict | None:
+def live_day_analysis(path: Path, day: date | None, replay_dir: Path | None = None) -> dict | None:
     """Keep prices, fundamentals, and fills on one release and gate limits on its round."""
     if not path.is_file():
         return None
@@ -72,8 +77,17 @@ def live_day_analysis(path: Path, day: date | None) -> dict | None:
         )
         rows.append(row)
 
+    oracle_run_id, oracle_hours = _oracle_eval(replay_dir, release, brief_row, rows)
+    for row in rows:
+        result = oracle_hours.get(_canonical_hour_iso(row["delivery_utc"]))
+        row["oracle_eval"] = result
+        row["oracle_eval_gap_eur"] = (
+            round(result["pnl_eur"] - row["pnl_eur"], 2)
+            if result is not None and row["pnl_eur"] is not None else None
+        )
     return {
         "day": release["delivery_day"],
+        "oracle_eval_run_id": oracle_run_id,
         "round_id": release["source_round_id"],
         "strategy": settled_strategy_labels(path, live_logs, [release["delivery_day"]]).get(release["delivery_day"]) or DEPLOYED_STRATEGIES.get(release["source_round_id"]),
         "complete": bool(release["complete"]),
@@ -82,6 +96,52 @@ def live_day_analysis(path: Path, day: date | None) -> dict | None:
         "order_constraints": brief.get("order_constraints"),
         "rows": rows,
     }
+
+
+def _oracle_eval(replay_dir, release, brief, rows):
+    """Read a matching single-day harness run, not a newly calculated ceiling."""
+    if replay_dir is None or brief is None or len(rows) != 24:
+        return None, {}
+    prices = [(row["day_ahead_price_eur_mwh"], row["realised_price_eur_mwh"]) for row in rows]
+    if any(da is None or settlement is None for da, settlement in prices):
+        return None, {}
+    day = release["delivery_day"]
+    # Same snapshot fields and label array as LiveMarketProblem.score.
+    fingerprint = compute_data_fingerprint("live_market", "dev", [day], np.asarray(prices), {
+        "game": release["game_id"], "revision": release["history_revision"],
+        "rounds": [[release["source_round_id"], brief["gate_utc"], release["data_version"]]],
+    })
+    try:
+        job = (replay_dir / f"window_{day}_1.id").read_text(encoding="ascii")
+        if not re.fullmatch(r"[0-9a-f]{32}", job):
+            return None, {}
+        status = json.loads((replay_dir / f"{job}.json").read_text(encoding="utf-8"))
+        result = next((r for r in status["results"] if r["bot"] == "oracle"), None)
+        if result is None:
+            return None, {}
+        run_id = result["run_id"]
+        if not re.fullmatch(r"\d{8}T\d{6}Z_dev_live_oracle_[0-9a-f]{6}", run_id):
+            return None, {}
+        summary = load_summary(run_id, runs_dir=replay_dir)
+        if (summary["run_id"], summary["problem"], summary["zone"], summary["strategy"], summary["data_fingerprint"]) != (
+            run_id, "live_market", "dev", "live_oracle", fingerprint
+        ):
+            return None, {}
+        artifact = load_artifact(run_id, runs_dir=replay_dir)
+        if artifact["run_id"] != run_id or artifact["data_fingerprint"] != fingerprint:
+            return None, {}
+        hourly = artifact["hourly_results"]
+        hours = {
+            _canonical_hour_iso(hour): {"pnl_eur": pnl, "net_energy_mwh": energy}
+            for hour, pnl, energy in zip(artifact["timestamps"], hourly["pnl_eur"], hourly["net_energy_mwh"], strict=True)
+        }
+        if len(artifact["timestamps"]) != 24 or hours.keys() != {
+            _canonical_hour_iso(row["delivery_utc"]) for row in rows
+        }:
+            return None, {}
+        return run_id, hours
+    except (OSError, ValueError, KeyError, TypeError):
+        return None, {}
 
 
 def _by_hour(rows: list[dict]) -> dict:

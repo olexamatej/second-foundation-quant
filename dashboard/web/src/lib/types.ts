@@ -158,11 +158,14 @@ export interface AnalysisHour extends Omit<MarketHour, "team_result" | "oracle_r
   pnl_eur: number | null;
   net_energy_mwh: number | null;
   pnl_from_spread_eur: number | null;
+  oracle_eval: { pnl_eur: number; net_energy_mwh: number } | null;
+  oracle_eval_gap_eur: number | null;
   spread_components_eur_mwh: Record<SpreadComponent, number> | null;
 }
 
 export interface LiveDayAnalysis {
   day: string;
+  oracle_eval_run_id: string | null;
   round_id: string;
   strategy: string | null;
   complete: boolean;

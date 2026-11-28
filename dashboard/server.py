@@ -351,7 +351,7 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError
                 except (KeyError, ValueError):
                     return self.send_json({"error": "Expected day=YYYY-MM-DD"}, HTTPStatus.BAD_REQUEST)
-                analysis = live_day_analysis(self.market_db, day)
+                analysis = live_day_analysis(self.market_db, day, self.replay_dir)
                 if analysis is None:
                     return self.send_json({"error": "Pro tento den nejsou dostupná živá data."}, HTTPStatus.NOT_FOUND)
                 return self.send_json(analysis)

@@ -132,10 +132,12 @@ export function spreadProfileOption(p: Palette, profile: { mean: number | null; 
 }
 
 export function dayPnlOption(p: Palette, rows: AnalysisHour[]): ChartOption {
-  const pnl = new Map(rows.map((row) => [row.delivery_utc.slice(11, 16), row.pnl_eur]));
+  const byHour = new Map(rows.map((row) => [row.delivery_utc.slice(11, 16), row]));
+  const hasOracle = rows.some((row) => row.oracle_eval != null);
   return {
     animation: false,
-    grid: { left: 72, right: 16, top: 12, bottom: 25 },
+    grid: { left: 72, right: 16, top: hasOracle ? 32 : 12, bottom: 25 },
+    legend: hasOracle ? { top: 0, textStyle: { color: p.axis } } : undefined,
     xAxis: {
       ...axisCommon(p), type: "category", data: utcHours,
       axisLabel: { ...axisCommon(p).axisLabel, hideOverlap: true },
@@ -148,10 +150,13 @@ export function dayPnlOption(p: Palette, rows: AnalysisHour[]): ChartOption {
     series: [{
       name: "PnL týmu", type: "bar", barMaxWidth: 20,
       data: utcHours.map((hour) => {
-        const value = pnl.get(hour);
+        const value = byHour.get(hour)?.pnl_eur;
         return value == null ? null : { value, itemStyle: { color: value < 0 ? p.bad : p.good } };
       }),
-    }],
+    }, ...(hasOracle ? [{
+      name: "Oracle eval", type: "line" as const, color: p.accent, symbolSize: 5,
+      data: utcHours.map((hour) => byHour.get(hour)?.oracle_eval?.pnl_eur ?? null),
+    }] : [])],
   };
 }
 

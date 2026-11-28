@@ -113,6 +113,7 @@ function DayReport({ data }: { data: LiveDayAnalysis }) {
     return Math.abs(row.pnl_eur - row.pnl_from_spread_eur) >= 1;
   }).length;
   const limits = data.order_constraints;
+  const oracleRun = data.oracle_eval_run_id;
 
   return (
     <div className="space-y-6">
@@ -136,10 +137,16 @@ function DayReport({ data }: { data: LiveDayAnalysis }) {
         </p>
       </section>
 
-      {results.length ? (
-        <section className="space-y-3" aria-label="Hodinové PnL">
-          <h2 className="text-sm font-semibold">Hodinové PnL (EUR)</h2>
-          <EChart build={(palette) => dayPnlOption(palette, data.rows)} height={210} deps={[data]} />
+      <section className="space-y-3" aria-label="Hodinové PnL">
+        <h2 className="text-sm font-semibold">Hodinové PnL (EUR)</h2>
+        {(results.length > 0 || oracleRun) && <EChart build={(palette) => dayPnlOption(palette, data.rows)} height={210} deps={[data]} />}
+        {oracleRun ? (
+          <p className="text-xs text-muted-foreground">
+            Oracle eval zná vypořádací cenu a používá zaznamenanou cenu aukce bez vlastního dopadu na trh.
+            {" "}<span className="font-mono">{oracleRun}</span>
+          </p>
+        ) : <p className="text-xs text-muted-foreground">Pro tuto verzi dne zatím není uložený Oracle eval.</p>}
+        {results.length ? (<>
           <div className="flex flex-wrap gap-x-5 gap-y-1 border-b pb-2 text-xs">
             {([["Nákupní hodiny", buy], ["Prodejní hodiny", sell]] as const).map(([label, rows]) => (
               <p key={label} className="text-muted-foreground">
@@ -158,10 +165,10 @@ function DayReport({ data }: { data: LiveDayAnalysis }) {
               {mismatches > 0 && <li>Hodiny, kdy se zveřejněné PnL liší od součinu pozice a spreadu o 1 EUR či víc · {mismatches}</li>}
             </ul>
           )}
-        </section>
-      ) : (
-        <Message>{released ? "Trh má vypořádané hodiny. Týmové PnL zatím chybí." : "Čekáme na vypořádání tohoto dne."}</Message>
-      )}
+        </>) : (
+          <Message>{released ? "Trh má vypořádané hodiny. Týmové PnL zatím chybí." : "Čekáme na vypořádání tohoto dne."}</Message>
+        )}
+      </section>
       {selected && <HourDetail row={selected} />}
       {!!data.rows.length && (
         <section className="space-y-2">
@@ -174,7 +181,9 @@ function DayReport({ data }: { data: LiveDayAnalysis }) {
                 <TableHead className="text-right">Vypořádání (EUR/MWh)</TableHead>
                 <TableHead className="text-right">Spread (EUR/MWh)</TableHead>
                 <TableHead className="text-right">Pozice (MWh)</TableHead>
-                <TableHead className="text-right">PnL (EUR)</TableHead>
+                <TableHead className="text-right">PnL týmu (EUR)</TableHead>
+                <TableHead className="text-right">Oracle eval (EUR)</TableHead>
+                <TableHead className="text-right">Oracle − tým (EUR)</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -192,6 +201,8 @@ function DayReport({ data }: { data: LiveDayAnalysis }) {
                   <TableCell className="text-right tnum">{num(row.spread_eur_mwh, 2, true)}</TableCell>
                   <TableCell className="text-right tnum">{num(row.net_energy_mwh, 2, true)}</TableCell>
                   <TableCell className={`text-right tnum ${pnlClass(row.pnl_eur)}`}>{eur(row.pnl_eur)}</TableCell>
+                  <TableCell className="text-right tnum">{eur(row.oracle_eval?.pnl_eur ?? null)}</TableCell>
+                  <TableCell className="text-right tnum">{eur(row.oracle_eval_gap_eur)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -261,6 +272,12 @@ function HourDetail({ row }: { row: AnalysisHour }) {
         </p>
       ) : (
         <p className="text-sm text-muted-foreground">{spread == null ? "Spread této hodiny zatím není dostupný." : "Čistá pozice týmu v této hodině chybí."}</p>
+      )}
+      {row.oracle_eval && (
+        <p className="text-sm">
+          Oracle eval · {position(row.oracle_eval.net_energy_mwh)} · {num(row.oracle_eval.net_energy_mwh, 2, true)} MWh · {eur(row.oracle_eval.pnl_eur)} EUR
+          {row.oracle_eval_gap_eur != null && <> · Oracle − tým {eur(row.oracle_eval_gap_eur)} EUR</>}
+        </p>
       )}
       {breakdown.length ? (
         <>
