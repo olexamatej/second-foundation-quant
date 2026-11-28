@@ -7,20 +7,19 @@ hodinovými vstupmi, výsledkami trhu a výsledkami nášho tímu. Predmet predi
 
 ## Pokrytie VM
 
-Snapshot `57f09524a8884085a2d9e013f234393e`, posledný záznam watchera **28. 11. 2026 20:36:04 UTC**.
+Snapshot `5f6b4ffdfafe4d9f951391a3c1aff5c3`, posledný záznam watchera **28. 11. 2026 20:43:06 UTC**.
 Dátumy dodávky v tabuľke sú v simulačnom čase. Priebežné údaje sa menia po zverejnení ďalších hodín.
 
 | Zdroj | Rozsah dodávky UTC | Pokrytie |
 | --- | --- | --- |
 | Historický archív | 2023-01-01 až 2024-12-31 | 731 dní a 17 544 hodinových produktov. Archív vychádza zo stavu 2024-12-31 o 12:00 UTC. |
 | Hraničný deň v API | 2024-12-31 | API má už 24 zúčtovaných hodín. Pri spájaní nahradí chýbajúce hodinové výsledky po poludní. |
-| Live trh | 2025-01-01 až 2025-03-09 | 68 dní bez medzery, 1 632 hodinových produktov, 1 608 aukčných cien, 1 596 spreadov a 1 509 hodín so zverejneným tímovým PnL. |
-| Zúčtované live dni | Do 2025-03-07 vrátane | 66 kompletných dní. |
-| Čiastočne zúčtovaný deň | 2025-03-08 | 24 aukčných cien a 12 spreadov, posledná zúčtovaná hodina začína o 11:00 UTC. |
-| Najnovší deň v indexe | 2025-03-09 | Brief a 24 hodinových výhľadov. Aukčné a zúčtovacie ceny sú zatiaľ prázdne. |
+| Live trh | 2025-01-01 až 2025-03-16 | 75 dní bez medzery, 1 800 hodinových produktov, 1 776 aukčných cien, 1 764 spreadov a 1 677 hodín so zverejneným tímovým PnL. |
+| Zúčtované live dni | Do 2025-03-14 vrátane | 73 kompletných dní. |
+| Čiastočne zúčtovaný deň | 2025-03-15 | 24 aukčných cien a 12 spreadov, posledná zúčtovaná hodina začína o 11:00 UTC. |
+| Najnovší deň v indexe | 2025-03-16 | Brief a 24 hodinových výhľadov. Aukčné a zúčtovacie ceny sú zatiaľ prázdne. |
 
-Live export obsahuje **270 verzií denných odpovedí**, **6 456 hodinových riadkov naprieč verziami** a
-**68 briefov**. Každý aktuálny live deň má brief s rovnakým ID kola a revíziou histórie. Riadky
+Každý aktuálny live deň má brief s rovnakým ID kola a revíziou histórie. Riadky
 s nulovou hodnotou zachovávame. Prázdne polia a nezverejnené výsledky nechávame prázdne.
 
 ## Surové zdroje
@@ -34,9 +33,9 @@ s nulovou hodnotou zachovávame. Prázdne polia a nezverejnené výsledky nechá
 | Historické `thermal_notices` | 1 886 | Revízie oznámených odstávok. |
 | Historické `commodity_quotes` | 801 540 | Kotácie plynu, uhlia a CO₂ podľa splatnosti. |
 | Historické `day_ahead_curves` | 12 894 935 | Ponukové a dopytové kroky aukcie bez tímov. |
-| Live `briefs.parquet` | 68 | Pôvodný brief s výhľadom, hranicami produktov, časom uzávierky a limitmi príkazov. |
-| Live `releases.parquet` | 270 | Verzie odpovedí s poľami `outlook`, `market`, `realised_fundamentals` a `own_results`. |
-| Live `hourly.parquet` | 6 456 | Normalizovaná aukčná cena a objem, zúčtovacia cena a spread s príznakom zverejnenia. |
+| Live `briefs.parquet` | 75 | Pôvodný brief s výhľadom, hranicami produktov, časom uzávierky a limitmi príkazov. |
+| Live `releases.parquet` | 298 | Verzie odpovedí s poľami `outlook`, `market`, `realised_fundamentals` a `own_results`. |
+| Live `hourly.parquet` | 7 128 | Normalizovaná aukčná cena a objem, zúčtovacia cena a spread s príznakom zverejnenia. Obsahuje viac verzií každej hodiny. |
 
 Live indexer archivuje briefy a hodinové `/data`. Detailné revízie predpovedí a odstávok, komoditné
 kotácie a živé aukčné krivky sú samostatné dostupné feedy hry. Replay z indexu má k dispozícii hodinový
@@ -91,7 +90,7 @@ do hodnotenia cez príslušný adaptér a gate. [Register problémov](../sf_harn
 
 ## Ako pracovať s exportom
 
-Snapshot je v `data/market_index/snapshots/57f09524a8884085a2d9e013f234393e/` na VM aj v lokálnom
+Snapshot je v `data/market_index/snapshots/5f6b4ffdfafe4d9f951391a3c1aff5c3/` na VM aj v lokálnom
 checkoute, ktorý ho vytvoril. `manifest.json` pripína kontrolný súčet historického archívu. Postup na
 stiahnutie najnovšieho snapshotu a ukážka čítania sú v [runbooku](../docs/INFRASTRUCTURE.md#work-with-a-pinned-snapshot)
 a [README](../README.md#live-market-index).
