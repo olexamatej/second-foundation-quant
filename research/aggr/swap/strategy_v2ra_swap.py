@@ -1,0 +1,97 @@
+"""Live strategy candidate: v2ra = v2rs (bot/strategy_v2rs.py) with the aggressive share and offset as constants.
+Hot-swap: cp research/aggr/swap/strategy_v2ra_swap.py bot/strategy.py
+Rollback to v2rs: cp runs/rehearsal/strategy_v2rs_swap.py bot/strategy.py
+
+Book: same side and total q = min(cap, |Ŝ|/2K) as v2.ladder. With n ≥ 2 orders, round(n·AGGR_FRACTION) tranches
+carry AGGR_FRACTION·q at limits AGGR_OFFSET EUR/MWh more aggressive, the rest stays on the v2 ladder; n < 2 is
+exactly v2.ladder (as v2rs). AGGR_HOURS = set of UTC delivery hours that get the aggressive book (None = all);
+other hours get the plain v2 ladder. AGGR_OFFSET = 20, AGGR_FRACTION = 0.5, AGGR_HOURS = None reproduces v2rs.
+
+The book comes from one strategy_v2rb.decide call with v2.ladder swapped for this ladder (every v2rb path —
+v2rb, v2rd, v2r, v2 — gets the same book, v2rb's stores update once). With AGGR_HOURS set, the hour of each
+ladder call is its position in brief["products"] (every path calls v2.ladder once per product, in order); if the
+call count is not exactly one per product the book is discarded. On any exception the swap is undone and the
+book is plain strategy_v2rb.decide. The guard sends v1's re-entry to v0; never calls itself through bot.strategy.
+"""
+
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from bot import strategy_v0, strategy_v2, strategy_v2rb, strategy_v2rs
+
+NAME = "v2ra"
+AGGR_OFFSET = 40.0  # EUR/MWh
+AGGR_FRACTION = 1.0  # share of q (and of the n tranches) made aggressive
+AGGR_HOURS: set[int] | None = None  # UTC delivery hours; None = all
+
+_active = False
+_hours: list[int] = []  # UTC hour of each product of the current brief (only with AGGR_HOURS)
+_calls = 0
+
+
+def _aggr(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: float) -> list[tuple[str, float, float]]:
+    """strategy_v2rs.ladder with OFF = AGGR_OFFSET, FRAC = AGGR_FRACTION."""
+    base = strategy_v2rs._base_ladder
+    off, frac = AGGR_OFFSET, min(1.0, AGGR_FRACTION)
+    if n < 2 or off == 0 or frac <= 0 or strategy_v2.BETA != 1.0:
+        return base(s_hat, d_hat, cap_mw, n, lo, hi)
+    if not (np.isfinite(s_hat) and np.isfinite(d_hat)) or s_hat == 0 or cap_mw <= 0:
+        return []
+    q = min(cap_mw, abs(s_hat) / (2 * strategy_v2.K_REAL))
+    na = min(n, max(1, round(n * frac)))
+    out = strategy_v2rs._tranches(s_hat, d_hat, q * frac, na, lo, hi, off)
+    if na < n and frac < 1:
+        out += strategy_v2rs._tranches(s_hat, d_hat, q * (1 - frac), n - na, lo, hi, 0.0)
+    return out
+
+
+def ladder(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: float) -> list[tuple[str, float, float]]:
+    global _calls
+    if AGGR_HOURS is None:
+        return _aggr(s_hat, d_hat, cap_mw, n, lo, hi)
+    i, _calls = _calls, _calls + 1
+    if i < len(_hours) and _hours[i] in AGGR_HOURS:
+        return _aggr(s_hat, d_hat, cap_mw, n, lo, hi)
+    return strategy_v2rs._base_ladder(s_hat, d_hat, cap_mw, n, lo, hi)
+
+
+def _utc_hour(p: Any) -> int:
+    t = pd.Timestamp(p)
+    return int((t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")).hour)
+
+
+def _decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
+    global _hours, _calls
+    base = strategy_v2rs._base_ladder
+    try:
+        _calls = 0
+        _hours = [_utc_hour(p) for p in brief["products"]] if AGGR_HOURS is not None else []
+        strategy_v2.ladder = ladder
+        out = strategy_v2rb.decide(brief, spreads)
+        if AGGR_HOURS is not None and _calls != len(_hours):
+            raise RuntimeError(f"ladder calls {_calls} != products {len(_hours)}")
+        return out
+    except Exception:
+        strategy_v2.ladder = base
+        return strategy_v2rb.decide(brief, spreads)
+    finally:
+        strategy_v2.ladder = base
+
+
+def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
+    global _active
+    if _active:
+        return strategy_v0.decide(brief, spreads)
+    _active = True
+    try:
+        return _decide(brief, spreads)
+    finally:
+        _active = False
+
+
+def warm() -> str:
+    """Warm the active strategy's caches (called by run.warm_model). Returns its name for the log."""
+    strategy_v2rs.warm()
+    return "v2ra"
