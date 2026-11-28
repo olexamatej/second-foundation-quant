@@ -1,0 +1,6 @@
+{"variant": "a4m_15", "limit": 60.0, "days": 550, "all": 8070467, "secs": 4}
+{"variant": "a4s_30", "limit": 60.0, "days": 550, "all": 7975751, "secs": 4}
+{"variant": "base", "limit": 60.0, "days": 550, "all": 7889550, "secs": 5}
+{"variant": "a4s_60", "limit": 60.0, "days": 550, "all": 8081018, "secs": 5}
+{"variant": "a4m_60", "limit": 60.0, "days": 550, "all": 8377971, "secs": 5}
+{"variant": "a4m_30", "limit": 60.0, "days": 550, "all": 8194964, "secs": 6}

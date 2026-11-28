@@ -1,0 +1,19 @@
+morn_err1 k 15 all  n 205 Δ    +0.2k t +0.00 ex5 -58.6k
+morn_err1 k 15 <Jul n 110 Δ   +27.7k t +0.93 ex5 -15.0k
+morn_err1 k 15 Jul+ n  95 Δ   -27.5k t -0.84 ex5 -69.5k
+morn_err1 k 30 all  n 205 Δ   -11.7k t -0.15 ex5 -109.1k
+morn_err1 k 30 <Jul n 110 Δ    +3.7k t +0.06 ex5 -69.0k
+morn_err1 k 30 Jul+ n  95 Δ   -15.4k t -0.30 ex5 -91.6k
+morn_err1 k 60 all  n 205 Δ   +50.4k t +0.31 ex5 -159.4k
+morn_err1 k 60 <Jul n 110 Δ   +38.9k t +0.31 ex5 -129.7k
+morn_err1 k 60 Jul+ n  95 Δ   +11.6k t +0.11 ex5 -147.9k
+short7    k 15 all  n 205 Δ   +27.6k t +0.82 ex5 -21.9k
+short7    k 15 <Jul n 110 Δ   +32.7k t +1.20 ex5 -7.8k
+short7    k 15 Jul+ n  95 Δ    -5.1k t -0.26 ex5 -27.4k
+short7    k 30 all  n 205 Δ   +14.9k t +0.26 ex5 -62.3k
+short7    k 30 <Jul n 110 Δ   +23.8k t +0.47 ex5 -44.1k
+short7    k 30 Jul+ n  95 Δ    -9.0k t -0.31 ex5 -46.2k
+short7    k 60 all  n 205 Δ   +17.9k t +0.17 ex5 -113.1k
+short7    k 60 <Jul n 110 Δ    -4.3k t -0.05 ex5 -124.8k
+short7    k 60 Jul+ n  95 Δ   +22.2k t +0.46 ex5 -47.6k
+base live proxy k 1398 days 205 2025-01-01 2025-10-03
