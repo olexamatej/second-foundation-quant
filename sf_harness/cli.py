@@ -358,7 +358,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 mod_path, cls_name = args.exchange.split(":", 1)
                 exchange = getattr(importlib.import_module(mod_path), cls_name)(prob)
-            run_live(exchange, get_strategy(args.strategy), _parse_params(args.params),
+            run_live(exchange, args.strategy, _parse_params(args.params),
                      get_strategy(args.fallback), deadline_s=args.deadline)
             if isinstance(exchange, ReplayExchange):
                 print(f"replay cum_pnl={exchange.cum_pnl:.2f}")

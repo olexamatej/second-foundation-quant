@@ -24,6 +24,6 @@ No new mechanics; only make the candidate survivable. Run checks in order of che
 Exit: steps 1–5 green (and 6 if there is a holdout), or the step that failed and the champion you fell back to.
 
 ## Live rounds
-Offline zones stay frozen. Live data feeds only the monitor (sim vs server PnL, drift, fill rate). Refit the frozen recipe on all data (`freeze` again once the new rows are in the adapter); never choose a new one. If sim vs server diverges beyond noise, return to `sf-setup` step 1.
+A live market bot follows `sf-live`; there a candidate that passes the dev gate replaces the running strategy. For scored submission rounds: offline zones stay frozen. Live data feeds only the monitor (sim vs server PnL, drift, fill rate). Refit the frozen recipe on all data (`freeze` again once the new rows are in the adapter); never choose a new one. If sim vs server diverges beyond noise, return to `sf-setup` step 1.
 
 **Reply:** freeze parity · stress · plateau verdict (flags dropped, perturb, half-split) · select GATE line · frozen id · select budget left.

@@ -2,12 +2,13 @@
 
 The strategy's actions go out when it returns a finite array of the right length within the deadline;
 otherwise the fallback's (default `naive`); if that fails too, zeros (abstain). Every tick is one JSONL
-row in runs/live/. `ReplayExchange` replays offline days through the same loop (dry run before the
+row in runs/live/; rewriting runs/live/ACTIVE.json swaps the strategy from the next tick. `ReplayExchange` replays offline days through the same loop (dry run before the
 market opens); a real exchange copies `TemplateExchange`.
 """
 
 from __future__ import annotations
 
+import importlib
 import json
 import time
 from collections.abc import Iterator
@@ -21,6 +22,7 @@ import pandas as pd
 
 from sf_harness.core import DatasetSplit, Strategy, harness_home, resolve_params
 from sf_harness.evaluator import EvalTimeoutError, _wall_timeout
+from sf_harness.strategies import get_strategy
 
 
 @dataclass
@@ -72,21 +74,46 @@ def decide(
     return np.zeros(len(tick.split.test_df)), "abstain", err
 
 
+def load_active(path: Path) -> tuple[Strategy, dict[str, Any]]:
+    """Strategy + params from ACTIVE.json; a `module:Class` spec is re-imported so edits take effect."""
+    spec = json.loads(path.read_text())
+    name = spec["strategy"]
+    if ":" in name:
+        importlib.reload(importlib.import_module(name.split(":", 1)[0]))
+    strategy = get_strategy(name)
+    return strategy, resolve_params(strategy, spec.get("params"))
+
+
 def run_live(
     exchange: Exchange,
-    strategy: Strategy,
+    strategy_spec: str,
     params: dict[str, Any] | None,
     fallback: Strategy,
     deadline_s: int = 40,
-    log_path: Path | None = None,
+    log_dir: Path | None = None,
 ) -> Path:
-    """Bid every tick until the exchange closes; return the JSONL log path."""
-    params = resolve_params(strategy, params)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
-    log_path = log_path or harness_home() / "runs" / "live" / f"{stamp}_{strategy.name}.jsonl"
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    print(f"live log: {log_path}")
+    """Bid every tick until the exchange closes; return the JSONL log path.
+
+    `<log_dir>/ACTIVE.json` holds the running strategy. Rewrite it to swap: the next tick loads it,
+    and a load that fails keeps the previous strategy and logs the error.
+    """
+    log_dir = log_dir or harness_home() / "runs" / "live"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    active = log_dir / "ACTIVE.json"
+    active.write_text(json.dumps({"strategy": strategy_spec, "params": params or {}}, indent=1) + "\n")
+    strategy, params = load_active(active)
+    seen = active.stat().st_mtime_ns
+    log_path = log_dir / f"{datetime.now(timezone.utc):%Y%m%dT%H%M%S}_{strategy.name}.jsonl"
+    print(f"live log: {log_path}\nswap: rewrite {active}")
     for tick in exchange.ticks():
+        swap = ""
+        if active.exists() and active.stat().st_mtime_ns != seen:
+            seen = active.stat().st_mtime_ns
+            try:
+                strategy, params = load_active(active)
+                swap = strategy.name
+            except Exception as exc:
+                swap = f"FAILED, kept {strategy.name}: {type(exc).__name__}: {exc}"
         t0 = time.monotonic()
         actions, source, err = decide(tick, strategy, params, fallback, deadline_s)
         decide_s = time.monotonic() - t0
@@ -98,6 +125,7 @@ def run_live(
             "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "day": tick.day,
             "source": source,
+            "swap": swap,
             "error": err,
             "decide_s": round(decide_s, 2),
             "limit": tick.limit,
@@ -108,6 +136,7 @@ def run_live(
         with log_path.open("a") as f:
             f.write(json.dumps(row, default=str) + "\n")
         flag = " SUBMIT FAILED" if "submit_error" in info else ""
+        flag += f" | SWAP {swap}" if swap else ""
         extra = " ".join(f"{k}={v}" for k, v in info.items())
         print(f"{tick.day} | {source:10s} | {decide_s:5.1f}s | limit={tick.limit:g} | {extra}{flag}"
               + (f" | {err}" if err else ""))
@@ -154,7 +183,8 @@ class TemplateExchange:
             "Poll or subscribe until the next day's data arrives; build DatasetSplit('submission', "
             "train=<all history incl. today's revealed rows>, test=<delivery day rows, target NaN>) and "
             "yield Tick(day, split, limit=<current volume cap from the API or the published schedule>). "
-            "Return when the market closes."
+            "When the cap varies, also put it in a test_df column (and in the adapter's offline split) so "
+            "`act` can size on it. Return when the market closes."
         )
 
     def submit(self, tick: Tick, actions: np.ndarray) -> dict[str, Any]:

@@ -20,6 +20,8 @@ Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
 | Experiment | Exploit ∥ Explore, `sf-experiment` loop | the last ~25% of T starts (spend ≤ 3 select queries before then) |
 | Robustness | `sf-robustness` | freeze parity, select PASS, holdout 1× (if there is one) |
 
+Live market (a bid every tick): start with `sf-live`, which runs a fast subset of Setup until the bot bids, then these phases in full while it runs.
+
 ## Exploit trap
 - Explore is gated against Exploit's clean core (no overlays), in a fixed slot agreed up front (≈ 20% of T).
 - **Stall trigger.** If 2–3 oracle-backed hypotheses in a row on Exploit come back `NOISE`, stop patching and move that hat to Explore.
