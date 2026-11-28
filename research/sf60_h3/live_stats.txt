@@ -1,0 +1,19 @@
+dwind_l0.1       x1 all  n 228 Δ    +9.8k t +0.08 ex5 -122.8k
+dwind_l0.1       x1 <Jul n 110 Δ   -27.1k t -0.29 ex5 -139.8k
+dwind_l0.1       x1 Jul+ n 118 Δ   +36.8k t +0.48 ex5 -62.2k
+dwind_l0.1       x2 all  n 228 Δ  +144.5k t +0.59 ex5 -175.4k
+dwind_l0.1       x2 <Jul n 110 Δ    +8.9k t +0.05 ex5 -226.5k
+dwind_l0.1       x2 Jul+ n 118 Δ  +135.6k t +0.77 ex5 -119.3k
+ridge_live_l1.0  x1 all  n 228 Δ   -68.5k t -0.85 ex5 -159.0k
+ridge_live_l1.0  x1 <Jul n 110 Δ   +11.8k t +0.21 ex5 -66.8k
+ridge_live_l1.0  x1 Jul+ n 118 Δ   -80.4k t -1.40 ex5 -134.4k
+ridge_live_l1.0  x2 all  n 228 Δ  -106.8k t -0.62 ex5 -326.3k
+ridge_live_l1.0  x2 <Jul n 110 Δ   -16.9k t -0.14 ex5 -179.1k
+ridge_live_l1.0  x2 Jul+ n 118 Δ   -89.9k t -0.71 ex5 -236.0k
+dwind_dnet_l1.0  x1 all  n 228 Δ   -41.3k t -0.44 ex5 -144.8k
+dwind_dnet_l1.0  x1 <Jul n 110 Δ    +3.5k t +0.05 ex5 -100.0k
+dwind_dnet_l1.0  x1 Jul+ n 118 Δ   -44.8k t -0.79 ex5 -104.4k
+dwind_dnet_l1.0  x2 all  n 228 Δ   -43.9k t -0.22 ex5 -271.4k
+dwind_dnet_l1.0  x2 <Jul n 110 Δ    +3.0k t +0.02 ex5 -205.6k
+dwind_dnet_l1.0  x2 Jul+ n 118 Δ   -46.9k t -0.39 ex5 -193.3k
+base live proxy k 1294 days 228 2025-01-01 2025-10-26

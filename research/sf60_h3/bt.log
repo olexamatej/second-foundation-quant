@@ -1,0 +1,7 @@
+{"variant": "base", "limit": 60.0, "days": 550, "all": 7889550, "secs": 5}
+{"variant": "h3:dwind_dnet_l1.0x2", "limit": 60.0, "days": 550, "all": 8245792, "secs": 5}
+{"variant": "h3:ridge_live_l1.0x2", "limit": 60.0, "days": 550, "all": 8049525, "secs": 6}
+{"variant": "h3:ridge_live_l1.0x1", "limit": 60.0, "days": 550, "all": 7995813, "secs": 6}
+{"variant": "h3:dwind_l0.1x2", "limit": 60.0, "days": 550, "all": 8257735, "secs": 7}
+{"variant": "h3:dwind_l0.1x1", "limit": 60.0, "days": 550, "all": 8172796, "secs": 7}
+{"variant": "h3:dwind_dnet_l1.0x1", "limit": 60.0, "days": 550, "all": 8182701, "secs": 8}
