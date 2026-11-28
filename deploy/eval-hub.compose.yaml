@@ -1,0 +1,65 @@
+services:
+  eval-hub:
+    image: sf-eval-hub:local
+    build:
+      context: ./app
+      dockerfile: deploy/eval-hub.Dockerfile
+    user: "${EVAL_HUB_UID:?Set EVAL_HUB_UID}:${EVAL_HUB_GID:?Set EVAL_HUB_GID}"
+    group_add:
+      - "${HACKATHON_GID:?Set HACKATHON_GID}"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    env_file: .env
+    ports:
+      - "127.0.0.1:8768:8768"
+      - "127.0.0.1:8769:8769"
+    command:
+      - --state-dir
+      - /state
+      - --runs-dir
+      - /runs
+      - --market-db
+      - /market-index/live.sqlite3
+    volumes:
+      - type: bind
+        source: /srv/hackathon/apps/eval-hub/data
+        target: /state
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/hackathon/apps/second-foundation-quant/runs
+        target: /runs
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/hackathon/apps/market-index/data
+        target: /market-index
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8768/healthz', timeout=5).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  cloudflared:
+    image: cloudflare/cloudflared:2025.4.0
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      eval-hub:
+        condition: service_healthy
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --protocol
+      - http2
+      - --url
+      - http://eval-hub:8769

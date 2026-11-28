@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N sf-eval-worker
+#PBS -l select=1:ncpus=64:mem=64gb:scratch_local=20gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+set -euo pipefail
+test -n "${SCRATCHDIR:-}" || { echo "ERROR: SCRATCHDIR is not set!" >&2; exit 1; }
+trap 'clean_scratch' EXIT TERM
+
+STORAGE_HOME="${SF_STORAGE_HOME:-$(dirname "${PBS_O_WORKDIR:-$HOME}")}"
+if [[ ! -d "$STORAGE_HOME/second-foundation-quant" ]]; then
+    STORAGE_HOME="$HOME"
+fi
+
+export SF_META_REPO="${SF_META_REPO:-$STORAGE_HOME/second-foundation-quant}"
+export SF_META_SPOOL="${SF_META_SPOOL:-$STORAGE_HOME/eval-hub-spool}"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$STORAGE_HOME/uv-cache}"
+export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-$STORAGE_HOME/uv-python}"
+export PATH="$STORAGE_HOME/.local/bin:$HOME/.local/bin:$PATH"
+export TMPDIR="$SCRATCHDIR"
+export SF_WORKER_MODE="batch"
+
+python3 "$SF_META_REPO/scripts/metacentrum/compute_worker.py" \
+    --spool "$SF_META_SPOOL" \
+    --repo "$SF_META_REPO" \
+    --scratch "$SCRATCHDIR" \
+    --threads-per-job "${SF_THREADS_PER_JOB:-4}"

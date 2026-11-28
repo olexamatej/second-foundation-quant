@@ -11,7 +11,8 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | --- | --- | --- | --- |
 | VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
 | Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
-| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data and attaches to `eval-hub_default` (`SF_EVAL_HUB_URL=http://eval-hub:8768`) for optional MetaCentrum replay offload. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
+| Eval Hub + Cloudflare Tunnel | [Eval Hub API](http://10.77.42.1/eval-hub/healthz) over WireGuard (team submissions) and ephemeral `https://<id>.trycloudflare.com` (Bearer-authenticated worker API only) | Docker Compose project `eval-hub` runs `eval-hub` as `metju:hackathon` (`127.0.0.1:8768` team API, `127.0.0.1:8769` worker API) alongside `cloudflared` (`--protocol http2 --url http://eval-hub:8769`). Stack config and SQLite queue live at `/srv/hackathon/apps/eval-hub`. Writes completed dev runs into `/srv/hackathon/apps/second-foundation-quant/runs/`. | [Remote MetaCentrum Eval Hub](#remote-metacentrum-eval-hub) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
@@ -415,6 +416,55 @@ http://hackathon.lufy.cz {
         header_up X-Forwarded-Proto https
     }
 }
+```
+
+## Remote MetaCentrum Eval Hub
+
+`eval-hub` lets teammates submit `dev`-only `sf-harness eval` jobs and parallel `live_market` replays over WireGuard (`http://10.77.42.1/eval-hub`), while a MetaCentrum 64-core worker polls the Bearer-authenticated worker API through a `cloudflared` quick tunnel (`trycloudflare.com`) and writes finished summaries/artifacts directly into `/srv/hackathon/apps/second-foundation-quant/runs/` so Strategy Lab updates automatically.
+
+Docker Compose is used because Podman is not installed on `sf-hackathon`.
+
+| Path under `/srv/hackathon/apps/eval-hub` | Contents |
+| --- | --- |
+| `app/` | `eval_hub/server.py` and `deploy/eval-hub.Dockerfile` |
+| `compose.yaml` | `eval-hub` + `cloudflared` Compose stack (`deploy/eval-hub.compose.yaml`) |
+| `.env` | Private `EVAL_WORKER_TOKEN`, `EVAL_HUB_UID`, `EVAL_HUB_GID`, `HACKATHON_GID` (mode `0600`) |
+| `data/` | SQLite queue (`queue.sqlite3`), temporary code overlay bundles, and transient WAL backups |
+
+### Deploy and verify on the VM
+
+```sh
+stack=/srv/hackathon/apps/eval-hub
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" -p eval-hub up -d --build
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" -p eval-hub ps
+# Read the active trycloudflare.com worker URL (changes on cloudflared restart):
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" -p eval-hub logs cloudflared 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | tail -n 1
+# Read-only VPN verification:
+curl -fsS http://10.77.42.1/eval-hub/healthz
+curl -fsS http://10.77.42.1/eval-hub/api/workers
+```
+
+### Run the MetaCentrum side
+
+1. On a MetaCentrum frontend (`skirit.metacentrum.cz` or `tarkil.metacentrum.cz`), run `bash scripts/metacentrum/setup_frontend.sh` once and copy `data/` into `~/second-foundation-quant/data/`.
+2. Save the tunnel URL and `EVAL_WORKER_TOKEN` into `~/eval-hub-spool/worker.env` (`chmod 600`).
+3. Inside `tmux` on the frontend, keep the lightweight syncer running:
+   ```sh
+   python3 ~/second-foundation-quant/scripts/metacentrum/frontend_sync.py
+   ```
+4. In a second `tmux` window, allocate a 64-core interactive node and start the compute worker (or submit `qsub ~/second-foundation-quant/scripts/metacentrum/worker.pbs` for unattended 24h runs):
+   ```sh
+   qsub -I -l select=1:ncpus=64:mem=64gb:scratch_local=20gb -l walltime=10:00:00
+   bash /storage/brno2/home/<user>/second-foundation-quant/scripts/metacentrum/start_interactive.sh
+   ```
+
+### Submit evals as a teammate (over WireGuard)
+
+```sh
+python3 scripts/remote_eval.py status
+python3 scripts/remote_eval.py eval --problem dayahead \
+  --strategy sf_harness.strategies.spread_blend:SpreadBlend --params '{"w_trees":0.5}' --wait --pull
+python3 scripts/remote_eval.py replay --end 2025-01-13 --days 7 --bots v2,v2rb,v3,v4 --wait
 ```
 
 ## Diagnose access and infrastructure

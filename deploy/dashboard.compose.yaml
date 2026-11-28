@@ -11,6 +11,7 @@ services:
       - "127.0.0.1:8767:8766"
     environment:
       SF_MARKET_DB: /market-index/live.sqlite3
+      SF_EVAL_HUB_URL: ${SF_EVAL_HUB_URL:-}
     command: ["--runs-dir", "/runs", "--history-dir", "/history"]
     volumes:
       - type: bind

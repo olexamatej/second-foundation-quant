@@ -220,10 +220,15 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             body = json.loads(self.rfile.read(size))
             if path.endswith("/settings"):
-                return self.send_json(self.replays.configure(self.replay_dir, body["auto"], body["selected"]))
+                return self.send_json(
+                    self.replays.configure(self.replay_dir, body["auto"], body["selected"], body.get("runner"))
+                )
             count = body["days"]
             end = delivery_date(body["end"])
+            runner = body.get("runner")
             if type(count) is not int or not 1 <= count <= 30:
+                raise ValueError
+            if runner is not None and runner not in ("auto", "remote", "local"):
                 raise ValueError
             end - timedelta(days=count - 1)
             end + timedelta(days=1)
@@ -237,7 +242,9 @@ class Handler(BaseHTTPRequestHandler):
             if history is None or not self.market_db.is_file():
                 return self.send_json({"error": "Chybí živý index nebo historický archiv."}, HTTPStatus.CONFLICT)
             # Bot models load their training data from the repository's history mount.
-            job, started = self.replays.start(self.replay_dir, history, self.market_db, str(end), count)
+            job, started = self.replays.start(self.replay_dir, history, self.market_db, str(end), count, runner=runner)
+        except RuntimeError as error:
+            return self.send_json({"error": str(error)}, HTTPStatus.CONFLICT)
         except (OSError, ValueError) as error:
             print(f"Could not start replay: {error}", file=sys.stderr)
             return self.send_json({"error": "Výpočet se nepodařilo spustit."}, HTTPStatus.INTERNAL_SERVER_ERROR)

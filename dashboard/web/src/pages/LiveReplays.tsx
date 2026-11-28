@@ -17,6 +17,8 @@ type ReplayResult = {
   hours: (BotHour & { delivery_utc: string })[];
 };
 
+type RunnerMode = "auto" | "remote" | "local";
+
 type ReplayStatus = {
   job: string;
   end: string;
@@ -26,12 +28,17 @@ type ReplayStatus = {
   results: ReplayResult[];
   failures: Record<string, string>;
   error?: string;
+  remote?: boolean;
 };
 
 type ReplaySettings = {
   bots: string[];
   selected: string[];
   auto: boolean;
+  runner?: RunnerMode;
+  remote_configured?: boolean;
+  remote_online?: boolean;
+  remote_cpus?: number;
 };
 
 async function readJson<T>(response: Response): Promise<T> {
@@ -65,17 +72,27 @@ export function LiveReplays({ end, span, onShow }: {
 
   useEffect(() => {
     const abort = new AbortController();
+    let first = true;
     async function loadSettings() {
       try {
         const data = await readJson<ReplaySettings>(await fetch("api/market/replay/settings", { signal: abort.signal }));
-        if (!abort.signal.aborted) setSettings(data);
+        if (abort.signal.aborted) return;
+        setSettings((prev) => first || !prev ? data : {
+          ...prev,
+          remote_configured: data.remote_configured,
+          remote_online: data.remote_online,
+          remote_cpus: data.remote_cpus,
+        });
+        first = false;
       } catch (error) {
-        if (!abort.signal.aborted) setError((error as Error).message);
+        if (first && !abort.signal.aborted) setError((error as Error).message);
       }
     }
     loadSettings();
+    const timer = window.setInterval(loadSettings, 5000);
     return () => {
       abort.abort();
+      window.clearInterval(timer);
       manual.current?.abort();
     };
   }, []);
@@ -85,14 +102,14 @@ export function LiveReplays({ end, span, onShow }: {
     return response.status === 404 ? undefined : await readJson<ReplayStatus>(response);
   }
 
-  async function configure(auto: boolean, selected: string[]) {
+  async function configure(auto: boolean, selected: string[], runner: RunnerMode = settings?.runner ?? "auto") {
     setSaving(true);
     setError(undefined);
     try {
       setSettings(await readJson<ReplaySettings>(await fetch("api/market/replay/settings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ auto, selected }),
+        body: JSON.stringify({ auto, selected, runner }),
       })));
     } catch (error) {
       setError((error as Error).message);
@@ -111,7 +128,7 @@ export function LiveReplays({ end, span, onShow }: {
         const result = await readJson<{ job: string }>(await fetch("api/market/replay", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ end, days: span }),
+          body: JSON.stringify({ end, days: span, runner: settings?.runner ?? "auto" }),
           signal: abort.signal,
         }));
         const scoped = await readWindow(abort.signal);
@@ -154,12 +171,37 @@ export function LiveReplays({ end, span, onShow }: {
   const results = [...(status?.results ?? [])].sort((a, b) => b.total - a.total);
   const scored = status?.scored_days ?? [...new Set(results[0]?.hours.map((h) => h.delivery_utc.slice(0, 10)))];
   const replayEnd = scored.at(-1) ?? status?.end ?? end;
+  const runner: RunnerMode = settings?.runner ?? "auto";
+  const remoteOnline = Boolean(settings?.remote_online);
+  const remoteCpus = settings?.remote_cpus ?? 0;
   return (
     <Panel title="Test botů na živých datech"
       subtitle="Simulace použije uložené vstupy a zaznamenané ceny. Skutečný výsledek uvádíme za stejná kola s potvrzenou verzí bota."
-      action={<Button size="sm" onClick={run} disabled={running || saving || !settings?.selected.length}>
-        <RotateCw className={running ? "animate-spin" : ""} /> Přepočítat
-      </Button>}>
+      action={<div className="flex flex-wrap items-center gap-2">
+        {settings && (
+          <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="sr-only">Kde spustit výpočet</span>
+            <select
+              aria-label="Kde spustit výpočet"
+              value={runner}
+              disabled={saving || running}
+              onChange={(event) => configure(settings.auto, settings.selected, event.target.value as RunnerMode)}
+              className="h-8 rounded-md border bg-background px-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            >
+              <option value="auto">
+                {remoteOnline ? `Automaticky (MetaCentrum · ${remoteCpus} CPU)` : "Automaticky (VM · worker offline)"}
+              </option>
+              <option value="remote">
+                {remoteOnline ? `Vzdálený worker (MetaCentrum · ${remoteCpus} CPU)` : "Vzdálený worker (MetaCentrum · offline)"}
+              </option>
+              <option value="local">Lokálně na VM (8 CPU)</option>
+            </select>
+          </label>
+        )}
+        <Button size="sm" onClick={run} disabled={running || saving || !settings?.selected.length}>
+          <RotateCw className={running ? "animate-spin" : ""} /> Přepočítat
+        </Button>
+      </div>}>
       {settings && (
         <fieldset className="space-y-2 px-2 py-3" disabled={saving}>
           <legend className="sr-only">Verze a automatický výpočet</legend>
@@ -171,19 +213,20 @@ export function LiveReplays({ end, span, onShow }: {
                   <input type="checkbox" checked={checked} disabled={bot === "oracle"}
                     onChange={() => configure(settings.auto, checked
                       ? settings.selected.filter((value) => value !== bot)
-                      : [...settings.selected, bot])} />
+                      : [...settings.selected, bot], runner)} />
                   {botLabel(bot)}
                 </label>
               );
             })}
           </div>
           <label className="inline-flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={settings.auto} onChange={() => configure(!settings.auto, settings.selected)} />
+            <input type="checkbox" checked={settings.auto} onChange={() => configure(!settings.auto, settings.selected, runner)} />
             Přepočítat automaticky po vypořádání každého dalšího dne
           </label>
         </fieldset>
       )}
       {running && <p role="status" className="px-2 py-2 text-sm text-muted-foreground">
+        {status?.remote ? "Běží na vzdáleném workeru (MetaCentrum) · " : ""}
         {status?.bots.length ? `Hotovo ${results.length + Object.keys(status.failures).length} / ${status.bots.length}` : "Připravuji výpočet…"}
       </p>}
       {!running && !status && (

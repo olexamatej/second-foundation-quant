@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
@@ -15,20 +18,79 @@ from uuid import uuid4
 from sf_harness.market_index import connect
 from sf_harness.strategies.live_bots import STRATEGIES
 
+RUNNERS = ("auto", "remote", "local")
+
+
+def _eval_hub_url() -> str:
+    return os.environ.get("SF_EVAL_HUB_URL", "").strip().rstrip("/")
+
+
+def _hub_json(url: str, *, payload: dict | None = None, timeout: float = 3.0) -> dict | None:
+    try:
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        headers = {"Content-Type": "application/json"} if data is not None else {}
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data is not None else "GET")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except (OSError, ValueError, urllib.error.URLError):
+        return None
+
+
+def _remote_status() -> dict:
+    hub = _eval_hub_url()
+    if not hub:
+        return {"remote_configured": False, "remote_online": False, "remote_cpus": 0, "remote_workers": []}
+    health = _hub_json(f"{hub}/healthz", timeout=2.0)
+    workers_resp = _hub_json(f"{hub}/api/workers", timeout=2.0) if health else None
+    workers = [
+        {
+            "worker_id": w.get("worker_id"),
+            "hostname": w.get("hostname"),
+            "ncpus": w.get("ncpus", 0),
+            "active_jobs": w.get("active_jobs", 0),
+            "max_parallel": w.get("max_parallel", 0),
+            "online": bool(w.get("online")),
+        }
+        for w in ((workers_resp or {}).get("workers") or [])
+        if w.get("online")
+    ]
+    return {
+        "remote_configured": True,
+        "remote_online": bool(health and int(health.get("online_workers", 0)) > 0),
+        "remote_cpus": int((health or {}).get("total_online_cpus", 0)),
+        "remote_workers": workers,
+    }
+
+
+def _compute_cache_key(history: Path, database: Path, start: date, stop: date) -> str | None:
+    try:
+        from dashboard.replay_cache import replay_key
+        from sf_harness.core import DatasetSplit
+        from sf_harness.problems.live_market import GATE_FEATURES, SETTLEMENT, load_replay
+
+        train, test, snapshot = load_replay(database, history, start, stop)
+        split = DatasetSplit("dev", train, test, SETTLEMENT, time_col="delivery_utc", feature_cols=list(GATE_FEATURES))
+        return replay_key(split, snapshot, history)
+    except Exception:
+        return None
+
 
 class ReplayJobs:
     def __init__(self):
         self.lock = Lock()
         self.process = None
+        self.remote_job = None
         self.latest = None
 
     def _settings(self, directory):
-        settings = {"auto": True, "selected": list(STRATEGIES)}
+        settings = {"auto": True, "selected": list(STRATEGIES), "runner": "auto"}
         try:
             settings.update(json.loads((directory / "settings.json").read_text()))
         except FileNotFoundError:
             pass
         settings["selected"] = [v for v in STRATEGIES if v == "oracle" or v in settings["selected"]]
+        if settings.get("runner") not in RUNNERS:
+            settings["runner"] = "auto"
         return settings
 
     def _save(self, directory, settings):
@@ -39,32 +101,87 @@ class ReplayJobs:
 
     def settings(self, directory):
         with self.lock:
-            return {**self._settings(directory), "bots": list(STRATEGIES)}
+            base = {**self._settings(directory), "bots": list(STRATEGIES), "runners": list(RUNNERS)}
+        return {**base, **_remote_status()}
 
-    def configure(self, directory, auto, selected):
+    def configure(self, directory, auto, selected, runner=None):
         if type(auto) is not bool or not isinstance(selected, list):
             raise ValueError("Invalid replay settings")
         if any(not isinstance(bot, str) or bot not in STRATEGIES for bot in selected):
             raise ValueError("Unknown bot")
+        if runner is not None and runner not in RUNNERS:
+            raise ValueError("Unknown runner")
         with self.lock:
             settings = self._settings(directory)
-            settings.update(auto=auto, selected=[v for v in STRATEGIES if v == "oracle" or v in selected])
+            updates = {"auto": auto, "selected": [v for v in STRATEGIES if v == "oracle" or v in selected]}
+            if runner is not None:
+                updates["runner"] = runner
+            settings.update(updates)
             self._save(directory, settings)
-            return {**settings, "bots": list(STRATEGIES)}
+            base = {**settings, "bots": list(STRATEGIES), "runners": list(RUNNERS)}
+        return {**base, **_remote_status()}
+
+    def _remote_active(self, job: str) -> bool:
+        hub = _eval_hub_url()
+        if not hub or not job:
+            return False
+        data = _hub_json(f"{hub}/api/jobs/{job}", timeout=2.0)
+        return bool(data and data.get("status") in ("queued", "running"))
 
     def _busy(self):
-        return self.process is not None and self.process.poll() is None
+        if self.process is not None and self.process.poll() is None:
+            return True
+        if self.remote_job is not None:
+            if self._remote_active(self.remote_job):
+                return True
+            self.remote_job = None
+        return False
 
-    def _start(self, directory, history, database, end, days, settings):
+    def _start_remote(self, directory: Path, history: Path, database: Path, end: str, days: int, settings: dict, job: str) -> bool:
+        hub = _eval_hub_url()
+        if not hub:
+            return False
+        health = _hub_json(f"{hub}/healthz", timeout=2.0)
+        if not health or int(health.get("online_workers", 0)) <= 0:
+            return False
+        stop = date.fromisoformat(end) + timedelta(days=1)
+        start = stop - timedelta(days=int(days))
+        cache_key = _compute_cache_key(history, database, start, stop)
+        resp = _hub_json(
+            f"{hub}/api/jobs",
+            payload={
+                "kind": "live_replay",
+                "job_id": job,
+                "start": start.isoformat(),
+                "end": end,
+                "days": int(days),
+                "versions": list(settings["selected"]),
+                "cache_key": cache_key,
+                "submitted_by": "dashboard",
+                "timeout": 180,
+            },
+            timeout=5.0,
+        )
+        if not resp or resp.get("job_id") != job:
+            return False
+        self.remote_job = job
+        return True
+
+    def _start(self, directory, history, database, end, days, settings, runner=None):
         directory.mkdir(parents=True, exist_ok=True)
         job = uuid4().hex
-        self.process = subprocess.Popen(
-            [sys.executable, "-m", "dashboard.replay_worker", end, str(days), str(history), str(database),
-             str(directory), job, *settings["selected"]],
-            cwd=Path(__file__).resolve().parents[1],
-            env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
-            stdin=subprocess.DEVNULL,
-        )
+        target = runner if runner in RUNNERS else settings.get("runner", "auto")
+        if target == "remote":
+            if not self._start_remote(directory, history, database, end, days, settings, job):
+                raise RuntimeError("Vzdálený MetaCentrum worker není online.")
+        elif target == "local" or not self._start_remote(directory, history, database, end, days, settings, job):
+            self.process = subprocess.Popen(
+                [sys.executable, "-m", "dashboard.replay_worker", end, str(days), str(history), str(database),
+                 str(directory), job, *settings["selected"]],
+                cwd=Path(__file__).resolve().parents[1],
+                env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+                stdin=subprocess.DEVNULL,
+            )
         self.latest = settings["latest"] = job
         self._save(directory, settings)
         pointer = directory / f"window_{end}_{days}.id"
@@ -73,12 +190,14 @@ class ReplayJobs:
         stage.replace(pointer)
         return job
 
-    def start(self, directory: Path, history: Path, database: Path, end: str, days: int):
+    def start(self, directory: Path, history: Path, database: Path, end: str, days: int, runner: str | None = None):
+        if runner is not None and runner not in RUNNERS:
+            raise ValueError("Unknown runner")
         with self.lock:
             if self._busy():
                 return self.latest, False
             settings = self._settings(directory)
-            return self._start(directory, history, database, end, days, settings), True
+            return self._start(directory, history, database, end, days, settings, runner=runner), True
 
     def status(self, directory: Path, job: str):
         with self.lock:
@@ -96,6 +215,8 @@ class ReplayJobs:
                 if not running and job != self._settings(directory).get("latest"):
                     return None
                 status = {"job": job, "state": "running", "results": [], "failures": {}, "bots": []}
+            if not running and status.get("remote") and status.get("state") == "running":
+                running = self._remote_active(job)
             if not running and status["state"] == "running":
                 status.update(state="failed", error="Výpočet byl přerušen. Spusťte jej znovu.")
             return status
