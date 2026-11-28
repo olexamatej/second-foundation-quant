@@ -293,10 +293,11 @@ def get_object_source_path(obj: Any) -> Path | None:
 
 
 def get_code_sha256(obj: Any) -> str:
-    """Hash every `.py` file of the `sf_harness/` package plus the strategy's own file.
+    """Hash the strategy identity, every package source file, and external strategy source.
 
     The causality probe is cached on this, so an edit to a helper module, a problem adapter or the
-    harness itself re-probes; `get_object_sha256` (the strategy file only) keys `tried #N`.
+    harness itself re-probes. Different strategies can use the same parameter names and values.
+    `get_object_sha256` keys `tried #N`.
     """
     pkg = Path(__file__).resolve().parent
     files = sorted(pkg.rglob("*.py"))
@@ -304,6 +305,9 @@ def get_code_sha256(obj: Any) -> str:
     if src is not None and src.exists() and not src.is_relative_to(pkg):
         files.append(src)
     h = hashlib.sha256()
+    cls = obj if isinstance(obj, type) else type(obj)
+    h.update(f"{cls.__module__}:{cls.__qualname__}".encode())
+    h.update(b"\0")
     for f in files:
         h.update(f.relative_to(pkg).as_posix().encode() if f.is_relative_to(pkg) else f.name.encode())
         h.update(b"\0" + f.read_bytes() + b"\0")
