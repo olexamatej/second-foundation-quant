@@ -6,6 +6,7 @@ import { marketOption, marketSeries, spreadProfileOption } from "@/components/ch
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useMarketDays, useMarketRange } from "@/lib/api";
+import { href } from "@/lib/app-state";
 import { deployedBot, deployedBotVersions } from "@/lib/bot-versions";
 import { num } from "@/lib/format";
 import { ORACLE_BOT_ID, TEAM_BOT_ID, dailyBotPnl, hourKey, oracleBot, teamBot, type MarketBot } from "@/lib/market-bots";
@@ -159,6 +160,11 @@ function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedV
       <>
         {error && <Message tone="bad">{error}</Message>}
         {selected && <Button variant="outline" onClick={() => setDetail(undefined)}><ChevronLeft /> Zpět na období</Button>}
+        {source === "live" && day.rows.length > 0 && (
+          <a href={href.day(day.day)} className="inline-flex text-sm font-medium text-accent-line hover:underline">
+            Otevřít analýzu dne {day.day}
+          </a>
+        )}
         {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={[day]} />}
         {showOracle && span === 1 && <OracleBreakdownPanel summary={data.oracle_summary} />}
         <DeliveryDay day={day} source={source} bots={activeBots} />

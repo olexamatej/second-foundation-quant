@@ -11,7 +11,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | --- | --- | --- | --- |
 | VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
 | Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
-| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl) and [GitHub deployment](#github-deployment) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard, including [daily analysis](http://10.77.42.1/dashboard/#/day) | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl) and [GitHub deployment](#github-deployment) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
@@ -268,6 +268,17 @@ Select **Dny nasazení** to open the recorded v0 and v2 rounds. Live strategy
 labels are pinned to indexed round IDs and checked against the team results
 documented in [the strategy log](../research/strategies.md#live-sim-dny-2025-01-0101-13-runslivepnljsonl).
 Imported bot result files stay in the browser's market view.
+
+Check that the daily analysis can read the live index through the VPN.
+
+```sh
+curl -fsS "$dashboard/api/market/analysis" \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["day"], len(d["rows"]), sum(h["pnl_eur"] is not None for h in d["rows"]))'
+```
+
+In **Analýza dne**, select a gain or a loss on a day with published team
+results and confirm the position and spread in the hour detail. An open day
+can show an auction outlook with pending settlement and missing team PnL.
 
 #### GitHub deployment
 

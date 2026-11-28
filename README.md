@@ -31,6 +31,13 @@ spread. The hourly spread profile averages those published values across the
 selected days. Live data refresh every five seconds while the tab is visible.
 **Testy strategií** shows harness runs. Select two tests to compare them.
 
+Open **Analýza dne** from the navigation or from a live day in **Trh**. It starts
+on the newest day with published settlement and lets you inspect the biggest
+winning and losing hours, the filled position, and a model-based breakdown of
+the spread. **Pokrytí dat** shows the current archive and live date ranges.
+See the [dataset analysis](research/dataset_analysis.md) for the captured feeds
+and the cutoff rules for replay.
+
 Under **Výsledky botů**, select the team's published live PnL or import one JSON file
 per bot or backtest. Selected results appear alongside the market charts
 and in the daily and hourly tables. Positive and negative hours are counted
