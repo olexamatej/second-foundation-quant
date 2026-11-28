@@ -150,11 +150,14 @@ export function curveOption(opts: {
 
 /** Horizontal bars: mean value per regime, colored by sign. */
 export function regimeOption(p: Palette, stats: RegimeStat[], valueLabel: string): ChartOption {
-  const max = Math.max(1e-9, ...stats.map((s) => Math.abs(s.mean)));
+  // Axis spans zero and only the sides that have data, so all-positive bars use the full width.
+  const lo = Math.min(0, ...stats.map((s) => s.mean));
+  const hi = Math.max(0, ...stats.map((s) => s.mean));
+  const pad = Math.max(1e-9, hi - lo) * 0.1;
   return {
     animation: false,
     grid: { left: 8, right: 64, top: 8, bottom: 8, containLabel: true },
-    xAxis: { type: "value", min: -max * 1.1, max: max * 1.1, show: false },
+    xAxis: { type: "value", min: lo < 0 ? lo - pad : 0, max: hi > 0 || lo === 0 ? hi + pad : 0, show: false },
     yAxis: {
       type: "category",
       data: stats.map((s) => s.regime),
