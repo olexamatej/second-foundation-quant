@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { RunDetail, RunRow } from "./types";
+import type { MarketDay, RunDetail, RunRow } from "./types";
 
 type State<T> = { data?: T; error?: string };
 
@@ -59,4 +59,12 @@ export function useRuns(): State<RunRow[]> {
 
 export function useRunDetail(runId: string | null): State<RunDetail> {
   return useJson<RunDetail>(runId ? `/api/runs/${encodeURIComponent(runId)}` : null);
+}
+
+export function useMarketDays() {
+  return useJson<{ days: string[] }>("/api/market/days");
+}
+
+export function useMarketDay(day: string) {
+  return useJson<MarketDay>(`/api/market/days/${encodeURIComponent(day)}`);
 }

@@ -3,6 +3,7 @@ import type { ChartOption, Palette } from "./EChart";
 import { tooltipBase } from "./EChart";
 import { num, pct } from "@/lib/format";
 import type { RegimeStat } from "@/lib/metrics";
+import type { MarketHour } from "@/lib/types";
 
 const FONT = "IBM Plex Sans Variable, sans-serif";
 
@@ -12,6 +13,58 @@ function axisCommon(p: Palette) {
     axisTick: { show: false },
     axisLabel: { color: p.axis, fontSize: 11, fontFamily: FONT },
     splitLine: { lineStyle: { color: p.grid } },
+  };
+}
+
+export const marketSeries = [
+  { key: "day_ahead_price_eur_mwh", label: "Denní aukce", axis: 0, unit: "EUR/MWh" },
+  { key: "realised_price_eur_mwh", label: "Vypořádání", axis: 0, unit: "EUR/MWh" },
+  { key: "spread_eur_mwh", label: "Rozdíl cen", axis: 1, unit: "EUR/MWh" },
+  { key: "day_ahead_volume_mw", label: "Objem aukce", axis: 2, unit: "MW" },
+] as const;
+
+export function marketOption(p: Palette, rows: MarketHour[]): ChartOption {
+  const hours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`);
+  const byHour = new Map(rows.map((row) => [row.delivery_utc.slice(11, 16), row]));
+  const colors = [p.accent, p.good, p.bad, p.muted];
+  const axes = [0, 1, 2];
+  return {
+    animation: false,
+    color: colors,
+    grid: [
+      { left: 66, right: 24, top: 24, height: 108 },
+      { left: 66, right: 24, top: 172, height: 75 },
+      { left: 66, right: 24, top: 287, height: 75 },
+    ],
+    xAxis: axes.map((gridIndex) => ({
+      ...axisCommon(p),
+      type: "category",
+      gridIndex,
+      data: hours,
+      axisLabel: { ...axisCommon(p).axisLabel, show: gridIndex === 2, hideOverlap: true },
+    })),
+    yAxis: ["Cena", "Rozdíl", "Objem"].map((name, gridIndex) => ({
+      ...axisCommon(p),
+      type: "value",
+      gridIndex,
+      name: `${name} (${gridIndex === 2 ? "MW" : "EUR/MWh"})`,
+      nameTextStyle: { color: p.muted, align: "left" },
+      scale: gridIndex === 0,
+      splitNumber: 3,
+      axisLabel: { ...axisCommon(p).axisLabel, formatter: (value: number) => num(value, 0) },
+    })),
+    axisPointer: { link: [{ xAxisIndex: axes }] },
+    tooltip: { ...tooltipBase(p), valueFormatter: (value: number | null) => num(value) },
+    dataZoom: [{ type: "inside", xAxisIndex: axes }],
+    series: marketSeries.map(({ key, label, axis }) => ({
+      name: label,
+      type: axis === 0 ? "line" : "bar",
+      xAxisIndex: axis,
+      yAxisIndex: axis,
+      data: hours.map((hour) => byHour.get(hour)?.[key] ?? null),
+      symbolSize: 5,
+      barMaxWidth: 16,
+    })),
   };
 }
 

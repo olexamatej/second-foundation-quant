@@ -1,6 +1,6 @@
-"""Strategy Lab: read-only dashboard over sf-harness runs (runs/summary, runs/artifacts, runs/ledger.jsonl).
+"""Strategy Lab: read-only dashboard over market history and sf-harness runs.
 
-Stdlib only. Serves web/dist and /api on one localhost port and never writes anything.
+Serves web/dist and /api on one localhost port and never writes anything.
 Zone rule, enforced here so the data never reaches the browser:
   dev     -> summary + per-period detail
   select  -> summary row only (no period scores)
@@ -18,6 +18,11 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+
+if __package__:
+    from .market import market_days
+else:
+    from market import market_days
 
 REPO = Path(__file__).resolve().parents[1]
 DIST = Path(__file__).resolve().parent / "web" / "dist"
@@ -90,6 +95,7 @@ def run_detail(runs_dir: Path, run_id: str) -> tuple[HTTPStatus, dict]:
 
 class Handler(BaseHTTPRequestHandler):
     runs_dir: Path
+    history_dirs: tuple[Path, ...]
     server_version = "strategy-lab/1"
 
     def log_message(self, fmt, *args):
@@ -130,6 +136,13 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) == 3 and parts[1] == "runs":
                 status, payload = run_detail(self.runs_dir, parts[2])
                 return self.send_json(payload, status)
+            if parts == ["api", "market", "days"]:
+                return self.send_json({"days": list(market_days(self.history_dirs))})
+            if len(parts) == 4 and parts[:3] == ["api", "market", "days"]:
+                rows = market_days(self.history_dirs).get(parts[3])
+                if rows is None:
+                    return self.send_json({"error": "Unknown delivery day"}, HTTPStatus.NOT_FOUND)
+                return self.send_json({"day": parts[3], "rows": rows})
             return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
         except (BrokenPipeError, ConnectionResetError):
             return None
@@ -141,9 +154,15 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs-dir", type=Path, default=None, help="runs/ directory (default: harness home)")
+    parser.add_argument("--history-dir", type=Path, help="Extracted history archive or its parent directory")
     parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
     Handler.runs_dir = (args.runs_dir or default_runs_dir()).resolve()
+    Handler.history_dirs = (
+        (args.history_dir.expanduser().resolve(),)
+        if args.history_dir is not None
+        else (REPO / "data" / "history", REPO / "data", REPO / "history", REPO / "kit" / "history")
+    )
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     print(f"Strategy Lab on http://127.0.0.1:{args.port}  (runs: {Handler.runs_dir})")
     try:

@@ -58,3 +58,16 @@ export interface RunDetail {
   period_scores: number[];
   regimes: string[] | null;
 }
+
+export interface MarketHour {
+  delivery_utc: string;
+  day_ahead_price_eur_mwh: number | null;
+  realised_price_eur_mwh: number | null;
+  spread_eur_mwh: number | null;
+  day_ahead_volume_mw: number | null;
+}
+
+export interface MarketDay {
+  day: string;
+  rows: MarketHour[];
+}

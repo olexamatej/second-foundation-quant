@@ -15,6 +15,25 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 - `runs/artifacts/`: gitignored granular predictions and timestamps used by `diagnose`.
 - `final/<run_id>/`: `freeze` output (copy of `sf_harness/`, params, `FINAL.json`, `submission.<ext>`).
 
+## Strategy Lab dashboard
+
+```bash
+(cd dashboard/web && npm ci && npm run build)
+uv run python dashboard/server.py
+```
+
+Open [Strategy Lab](http://127.0.0.1:8766). The **Trh** tab shows the
+organizers' historical day-ahead and settlement prices, spreads, and auction
+volumes by UTC delivery day. **Přehled** and **Srovnání** show harness runs.
+
+`data.zip` is the organizers' starter kit. Download the separate historical
+archive using the [kit's download guide](kit/04_client-guide.md#download-historical-data)
+and place it under `data/history`. The dashboard accepts either an extracted
+directory containing `prices_hourly/*.parquet` or the downloader's parent
+directory containing a single checksum-named archive folder. To use a download
+elsewhere or pick one archive explicitly, run
+`uv run python dashboard/server.py --history-dir /path/to/extracted/archive`.
+
 ## Quickstart
 
 ```bash
