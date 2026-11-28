@@ -1,0 +1,16 @@
+history: 17544 hourly rows from bf318d540b5e, last 2024-12-31 23:00:00+00:00
+team: rehearsal  log: /home/dev/projects/personal/second-foundation-quant/runs/rehearsal/logs/run_next_t04.jsonl
+2026-11-28T19:54:13+00:00 day=2025-01-21 orders=240 net=-25.4MW 12.76s 
+2026-11-28T19:54:31+00:00 day=2025-01-22 orders=240 net=+860.49MW 0.64s 
+2026-11-28T19:54:51+00:00 day=2025-01-23 orders=240 net=+2196.58MW 0.95s 
+2026-11-28T19:55:11+00:00 day=2025-01-24 orders=236 net=-2315.45MW 0.38s 
+2026-11-28T19:55:31+00:00 day=2025-01-25 orders=231 net=-3140.43MW 0.43s 
+game finished
+
+=== run_next_t04  wall 110s  load 147  import 0.0s
+ r1 30s/60MW/10    played=1 acc=1 rej=[] orders=240 maxcnt=10 maxMW=60.0 slack=0.0 bytes=23331 decide_s=[12.76] feeds_s=[0.37] left=12.75s limits_ok=True 429=0 req={'team': 1, 'status': 29, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ r2 20s/180MW/10   played=1 acc=1 rej=[] orders=240 maxcnt=10 maxMW=180.0 slack=0.0 bytes=23724 decide_s=[0.64] feeds_s=[0.3] left=14.92s limits_ok=True 429=0 req={'status': 33, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ r3 20s/180MW/10   played=1 acc=1 rej=[] orders=240 maxcnt=10 maxMW=180.0 slack=0.0 bytes=23653 decide_s=[0.95] feeds_s=[0.62] left=14.51s limits_ok=True 429=0 req={'status': 33, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ r4 20s/180MW/10   played=1 acc=1 rej=[] orders=236 maxcnt=10 maxMW=180.0 slack=0.0 bytes=23316 decide_s=[0.38] feeds_s=[0.11] left=14.8s limits_ok=True 429=0 req={'status': 33, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ r5 20s/180MW/10   played=1 acc=1 rej=[] orders=231 maxcnt=10 maxMW=180.0 slack=0.0 bytes=22959 decide_s=[0.43] feeds_s=[0.18] left=14.78s limits_ok=True 429=0 req={'status': 34, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ rate {"combined": {"bot_max_per_1s": 7, "all_max_per_1s": 7, "bot_429": 0, "all_429": 0}, "market": {"bot_max_per_1s": 4, "all_max_per_1s": 4, "bot_429": 0, "all_429": 0}, "write": {"bot_max_per_1s": 1, "all_max_per_1s": 1, "bot_429": 0, "all_429": 0}, "max_inflight": 1}

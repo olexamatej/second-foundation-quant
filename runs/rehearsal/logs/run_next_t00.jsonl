@@ -1,0 +1,4 @@
+{"round": "03c7aebb-8674-4c71-9668-c178e8b321cc", "error": "", "day": "2025-01-21", "feeds": "3456/7", "feeds_s": 0.21, "n_orders": 24, "net_mw": -7.173, "decide_s": 10.18, "revision": 1, "utc": "2026-11-28T19:54:10+00:00"}
+{"round": "a160d957-23d9-40f6-bc4a-22af145bb76b", "error": "", "day": "2025-01-22", "feeds": "3456/13", "feeds_s": 0.23, "n_orders": 240, "net_mw": 134.98, "decide_s": 0.75, "revision": 1, "utc": "2026-11-28T19:55:01+00:00"}
+{"round": "38da07c9-7c5a-449c-b887-eb6ebd9a5399", "error": "", "day": "2025-01-23", "feeds": "3456/13", "feeds_s": 0.52, "n_orders": 240, "net_mw": 889.18, "decide_s": 0.8, "revision": 1, "utc": "2026-11-28T19:55:31+00:00"}
+{"round": "a9d01ff0-096c-4f56-b5cb-cf5024921830", "error": "", "day": "2025-01-24", "feeds": "3456/12", "feeds_s": 0.28, "n_orders": 236, "net_mw": -773.124, "decide_s": 0.55, "revision": 1, "utc": "2026-11-28T19:56:00+00:00"}

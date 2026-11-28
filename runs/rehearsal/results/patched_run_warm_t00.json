@@ -1,0 +1,208 @@
+{
+ "name": "patched_run_warm_t00",
+ "load_avg": [
+  104.744140625,
+  114.5341796875,
+  95.36279296875
+ ],
+ "wall_s": 150.2,
+ "import_s": 0.0,
+ "rounds": [
+  {
+   "n": 1,
+   "phase": "60s/20MW/1",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    2.17
+   ],
+   "feeds_s": [
+    1.46
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 24,
+   "bytes": 2433,
+   "max_count": 1,
+   "max_mw": 20.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 44.41,
+   "used_round_limits": true,
+   "bot_requests": {
+    "team": 1,
+    "status": 76,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  },
+  {
+   "n": 2,
+   "phase": "30s/60MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    0.65
+   ],
+   "feeds_s": [
+    0.36
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 240,
+   "bytes": 23467,
+   "max_count": 10,
+   "max_mw": 60.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 24.88,
+   "used_round_limits": true,
+   "bot_requests": {
+    "status": 51,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  },
+  {
+   "n": 3,
+   "phase": "30s/60MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    0.79
+   ],
+   "feeds_s": [
+    0.32
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 240,
+   "bytes": 23316,
+   "max_count": 10,
+   "max_mw": 60.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 24.79,
+   "used_round_limits": true,
+   "bot_requests": {
+    "status": 51,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  },
+  {
+   "n": 4,
+   "phase": "30s/60MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    0.61
+   ],
+   "feeds_s": [
+    0.27
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 236,
+   "bytes": 22993,
+   "max_count": 10,
+   "max_mw": 60.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 24.77,
+   "used_round_limits": true,
+   "bot_requests": {
+    "status": 50,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  }
+ ],
+ "rate": {
+  "combined": {
+   "bot_max_per_1s": 7,
+   "all_max_per_1s": 7,
+   "bot_429": 0,
+   "all_429": 0
+  },
+  "market": {
+   "bot_max_per_1s": 4,
+   "all_max_per_1s": 4,
+   "bot_429": 0,
+   "all_429": 0
+  },
+  "write": {
+   "bot_max_per_1s": 1,
+   "all_max_per_1s": 1,
+   "bot_429": 0,
+   "all_429": 0
+  },
+  "max_inflight": 1
+ },
+ "rows": [
+  {
+   "round": "e5ebe097-73ad-470b-8b74-f41cbc05560a",
+   "error": "",
+   "day": "2025-01-21",
+   "feeds": "3456/7",
+   "feeds_s": 1.46,
+   "n_orders": 24,
+   "net_mw": -7.173,
+   "decide_s": 2.17,
+   "revision": 1,
+   "utc": "2026-11-28T20:00:41+00:00"
+  },
+  {
+   "round": "d67e3cef-2106-4526-b32e-f3539bd503fe",
+   "error": "",
+   "day": "2025-01-22",
+   "feeds": "3456/13",
+   "feeds_s": 0.36,
+   "n_orders": 240,
+   "net_mw": 134.98,
+   "decide_s": 0.65,
+   "revision": 1,
+   "utc": "2026-11-28T20:01:30+00:00"
+  },
+  {
+   "round": "d02f57da-4dd7-44be-a564-cd79d956ea18",
+   "error": "",
+   "day": "2025-01-23",
+   "feeds": "3456/13",
+   "feeds_s": 0.32,
+   "n_orders": 240,
+   "net_mw": 889.18,
+   "decide_s": 0.79,
+   "revision": 1,
+   "utc": "2026-11-28T20:02:00+00:00"
+  },
+  {
+   "round": "c65ff3e3-0ef4-4cc0-9321-dbdfad6f2196",
+   "error": "",
+   "day": "2025-01-24",
+   "feeds": "3456/12",
+   "feeds_s": 0.27,
+   "n_orders": 236,
+   "net_mw": -773.124,
+   "decide_s": 0.61,
+   "revision": 1,
+   "utc": "2026-11-28T20:02:30+00:00"
+  }
+ ]
+}

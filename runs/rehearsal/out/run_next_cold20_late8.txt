@@ -1,0 +1,14 @@
+history: 17544 hourly rows from bf318d540b5e, last 2024-12-31 23:00:00+00:00
+team: rehearsal  log: /home/dev/projects/personal/second-foundation-quant/runs/rehearsal/logs/run_next_cold20_late8.jsonl
+2026-11-28T19:56:45+00:00 day=2025-01-21 orders=0 net=+0MW 6.46s strategy over 6s, empty book; 
+2026-11-28T19:57:06+00:00 day=2025-01-22 orders=0 net=+0MW 10.38s strategy over 10s, empty book; 
+2026-11-28T19:57:25+00:00 day=2025-01-23 orders=0 net=+0MW 9.8s strategy over 9s, empty book; 
+2026-11-28T19:57:45+00:00 day=2025-01-24 orders=0 net=+0MW 9.61s strategy over 9s, empty book; 
+game finished
+
+=== run_next_cold20_late8  wall 72s  load 140  import 0.0s
+ r1 20s/180MW/10   played=1 acc=1 rej=[] orders=0 maxcnt=0 maxMW=0.0 slack=None bytes=90 decide_s=[6.46] feeds_s=[0.32] left=5.1s limits_ok=True 429=0 req={'team': 1, 'status': 9, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err='strategy over 6s, empty book; '
+ r2 20s/180MW/10   played=1 acc=1 rej=[] orders=0 maxcnt=0 maxMW=0.0 slack=None bytes=90 decide_s=[10.38] feeds_s=[0.23] left=4.81s limits_ok=True 429=0 req={'status': 16, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err='strategy over 10s, empty book; '
+ r3 20s/180MW/10   played=1 acc=1 rej=[] orders=0 maxcnt=0 maxMW=0.0 slack=None bytes=90 decide_s=[9.8] feeds_s=[0.64] left=5.4s limits_ok=True 429=0 req={'status': 17, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err='strategy over 9s, empty book; '
+ r4 20s/180MW/10   played=1 acc=1 rej=[] orders=0 maxcnt=0 maxMW=0.0 slack=None bytes=90 decide_s=[9.61] feeds_s=[0.44] left=5.66s limits_ok=True 429=0 req={'status': 17, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err='strategy over 9s, empty book; '
+ rate {"combined": {"bot_max_per_1s": 6, "all_max_per_1s": 6, "bot_429": 0, "all_429": 0}, "market": {"bot_max_per_1s": 4, "all_max_per_1s": 4, "bot_429": 0, "all_429": 0}, "write": {"bot_max_per_1s": 1, "all_max_per_1s": 1, "bot_429": 0, "all_429": 0}, "max_inflight": 1}

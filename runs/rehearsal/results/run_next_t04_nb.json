@@ -1,0 +1,251 @@
+{
+ "name": "run_next_t04_nb",
+ "load_avg": [
+  134.96923828125,
+  132.72265625,
+  93.2705078125
+ ],
+ "wall_s": 110.3,
+ "import_s": 0.0,
+ "rounds": [
+  {
+   "n": 1,
+   "phase": "30s/60MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    10.32
+   ],
+   "feeds_s": [
+    0.97
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 240,
+   "bytes": 23331,
+   "max_count": 10,
+   "max_mw": 60.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 14.85,
+   "used_round_limits": true,
+   "bot_requests": {
+    "team": 1,
+    "status": 33,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  },
+  {
+   "n": 2,
+   "phase": "20s/180MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    0.46
+   ],
+   "feeds_s": [
+    0.26
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 240,
+   "bytes": 23724,
+   "max_count": 10,
+   "max_mw": 180.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 14.86,
+   "used_round_limits": true,
+   "bot_requests": {
+    "status": 33,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  },
+  {
+   "n": 3,
+   "phase": "20s/180MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    0.5
+   ],
+   "feeds_s": [
+    0.24
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 240,
+   "bytes": 23653,
+   "max_count": 10,
+   "max_mw": 180.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 14.65,
+   "used_round_limits": true,
+   "bot_requests": {
+    "status": 33,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  },
+  {
+   "n": 4,
+   "phase": "20s/180MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    0.67
+   ],
+   "feeds_s": [
+    0.29
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 236,
+   "bytes": 23316,
+   "max_count": 10,
+   "max_mw": 180.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 14.45,
+   "used_round_limits": true,
+   "bot_requests": {
+    "status": 33,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  },
+  {
+   "n": 5,
+   "phase": "20s/180MW/10",
+   "played": 1,
+   "bot_error": "",
+   "decide_s": [
+    0.78
+   ],
+   "feeds_s": [
+    0.43
+   ],
+   "accepted": 1,
+   "rejected": [],
+   "n_orders": 231,
+   "bytes": 22959,
+   "max_count": 10,
+   "max_mw": 180.0,
+   "min_slack_mw": 0.0,
+   "to_deadline_s": 14.34,
+   "used_round_limits": true,
+   "bot_requests": {
+    "status": 33,
+    "data": 1,
+    "brief": 1,
+    "forecasts": 1,
+    "outage-notices": 1,
+    "orders": 1,
+    "orders_PUT": 1
+   },
+   "bot_429": 0
+  }
+ ],
+ "rate": {
+  "combined": {
+   "bot_max_per_1s": 7,
+   "all_max_per_1s": 10,
+   "bot_429": 0,
+   "all_429": 0
+  },
+  "market": {
+   "bot_max_per_1s": 4,
+   "all_max_per_1s": 6,
+   "bot_429": 0,
+   "all_429": 0
+  },
+  "write": {
+   "bot_max_per_1s": 1,
+   "all_max_per_1s": 1,
+   "bot_429": 0,
+   "all_429": 0
+  },
+  "max_inflight": 2
+ },
+ "rows": [
+  {
+   "round": "876c3d29-f8e3-4bf8-b503-abe38281ec6f",
+   "error": "",
+   "day": "2025-01-21",
+   "feeds": "3456/7",
+   "feeds_s": 0.97,
+   "n_orders": 240,
+   "net_mw": -25.399999999999995,
+   "decide_s": 10.32,
+   "revision": 1,
+   "utc": "2026-11-28T19:56:54+00:00"
+  },
+  {
+   "round": "e3830360-419d-4b1f-8362-262038165d95",
+   "error": "",
+   "day": "2025-01-22",
+   "feeds": "3456/13",
+   "feeds_s": 0.26,
+   "n_orders": 240,
+   "net_mw": 860.49,
+   "decide_s": 0.46,
+   "revision": 1,
+   "utc": "2026-11-28T19:57:14+00:00"
+  },
+  {
+   "round": "84764da6-9117-4064-ba65-52a745eed044",
+   "error": "",
+   "day": "2025-01-23",
+   "feeds": "3456/13",
+   "feeds_s": 0.24,
+   "n_orders": 240,
+   "net_mw": 2196.58,
+   "decide_s": 0.5,
+   "revision": 1,
+   "utc": "2026-11-28T19:57:34+00:00"
+  },
+  {
+   "round": "fcfda990-0b41-4f1f-b5a1-3b86defe013e",
+   "error": "",
+   "day": "2025-01-24",
+   "feeds": "3456/12",
+   "feeds_s": 0.29,
+   "n_orders": 236,
+   "net_mw": -2315.454,
+   "decide_s": 0.67,
+   "revision": 1,
+   "utc": "2026-11-28T19:57:54+00:00"
+  },
+  {
+   "round": "d7ae5752-1186-47d8-8052-d7dc9c5432ac",
+   "error": "",
+   "day": "2025-01-25",
+   "feeds": "3456/9",
+   "feeds_s": 0.43,
+   "n_orders": 231,
+   "net_mw": -3140.431,
+   "decide_s": 0.78,
+   "revision": 1,
+   "utc": "2026-11-28T19:58:14+00:00"
+  }
+ ]
+}

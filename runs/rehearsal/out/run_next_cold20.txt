@@ -1,0 +1,14 @@
+history: 17544 hourly rows from bf318d540b5e, last 2024-12-31 23:00:00+00:00
+team: rehearsal  log: /home/dev/projects/personal/second-foundation-quant/runs/rehearsal/logs/run_next_cold20.jsonl
+2026-11-28T19:56:52+00:00 day=2025-01-21 orders=0 net=+0MW 10.41s strategy over 9s, empty book; 
+2026-11-28T19:57:12+00:00 day=2025-01-22 orders=240 net=+860.49MW 9.48s 
+2026-11-28T19:57:23+00:00 day=2025-01-23 orders=240 net=+2196.58MW 1.24s 
+2026-11-28T19:57:43+00:00 day=2025-01-24 orders=236 net=-2315.45MW 0.85s 
+game finished
+
+=== run_next_cold20  wall 80s  load 140  import 0.0s
+ r1 20s/180MW/10   played=1 acc=1 rej=[] orders=0 maxcnt=0 maxMW=0.0 slack=None bytes=90 decide_s=[10.41] feeds_s=[1.09] left=4.95s limits_ok=True 429=0 req={'team': 1, 'status': 16, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err='strategy over 9s, empty book; '
+ r2 20s/180MW/10   played=1 acc=1 rej=[] orders=240 maxcnt=10 maxMW=180.0 slack=0.0 bytes=23724 decide_s=[9.48] feeds_s=[0.79] left=5.68s limits_ok=True 429=0 req={'status': 16, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ r3 20s/180MW/10   played=1 acc=1 rej=[] orders=240 maxcnt=10 maxMW=180.0 slack=0.0 bytes=23653 decide_s=[1.24] feeds_s=[0.45] left=14.31s limits_ok=True 429=0 req={'status': 32, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ r4 20s/180MW/10   played=1 acc=1 rej=[] orders=236 maxcnt=10 maxMW=180.0 slack=0.0 bytes=23316 decide_s=[0.85] feeds_s=[0.36] left=14.26s limits_ok=True 429=0 req={'status': 32, 'data': 1, 'brief': 1, 'forecasts': 1, 'outage-notices': 1, 'orders': 1, 'orders_PUT': 1} err=''
+ rate {"combined": {"bot_max_per_1s": 6, "all_max_per_1s": 6, "bot_429": 0, "all_429": 0}, "market": {"bot_max_per_1s": 4, "all_max_per_1s": 4, "bot_429": 0, "all_429": 0}, "write": {"bot_max_per_1s": 1, "all_max_per_1s": 1, "bot_429": 0, "all_429": 0}, "max_inflight": 1}

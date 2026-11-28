@@ -1,0 +1,4 @@
+{"round": "391c25f9-2a7a-4c1d-b3e4-18d3bebc0fee", "error": "strategy over 9s, empty book; ", "day": "2025-01-21", "n_orders": 0, "net_mw": 0, "decide_s": 9.45, "revision": 1, "utc": "2026-11-28T19:56:51+00:00"}
+{"round": "edb7eb4a-463b-4a66-97b1-65f4a4c68992", "error": "", "day": "2025-01-22", "n_orders": 240, "net_mw": 860.49, "decide_s": 5.93, "revision": 1, "utc": "2026-11-28T19:57:07+00:00"}
+{"round": "0e0ac2a0-da22-4563-b7c0-13870e26136c", "error": "", "day": "2025-01-23", "n_orders": 240, "net_mw": 2196.58, "decide_s": 0.75, "revision": 1, "utc": "2026-11-28T19:57:22+00:00"}
+{"round": "3b49e7cd-fefc-4e70-b541-40ff0a9231c3", "error": "", "day": "2025-01-24", "n_orders": 236, "net_mw": -2315.454, "decide_s": 0.4, "revision": 1, "utc": "2026-11-28T19:57:42+00:00"}

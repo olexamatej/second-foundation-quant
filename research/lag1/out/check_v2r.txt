@@ -1,0 +1,8 @@
+import 0.0s
+cold warm() (history frame + v2 fits with/without feeds + overlay) 2.5s
+2025-01-25: v2r 24 orders (24 buys) in 0.06s | v2 24 orders (24 buys) in 0.05s | Δ mean +8.48
+2025-01-25: missing / partial D−1 morning → identical to v2: OK
+2025-01-26: v2r 24 orders (22 buys) in 0.05s | v2 24 orders (22 buys) in 0.05s | Δ mean -1.85
+2025-01-26: missing / partial D−1 morning → identical to v2: OK
+broken brief: v2 raises too: KeyError
+brief_r0 (2025-01-01) smoke: 24 orders, first {'delivery_utc': '2025-01-01 00:00:00+00:00', 'side': 'sell', 'price_eur_mwh': 76.81, 'volume_mw': 20.0}
