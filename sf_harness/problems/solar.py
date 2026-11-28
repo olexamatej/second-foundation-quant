@@ -1,4 +1,4 @@
-"""Forecast-only audit of solar generation on the existing market dev panels."""
+"""Forecast-only audits of renewable generation on the existing market dev panels."""
 
 from __future__ import annotations
 
@@ -10,51 +10,59 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from bot.solar_geometry import PROVIDER_COLS
+from bot.features import PROVIDERS
 from sf_harness.core import EvaluationOutput, compute_data_fingerprint, harness_home
 from sf_harness.problems.market import TIME, MarketProblem, archive_frame
 
-TARGET = "solar_mw"
-
-
-def daylight_mae(actual: np.ndarray, forecast: np.ndarray, daylight: np.ndarray) -> float:
-    return float(np.abs(forecast - actual)[daylight].mean())
-
-
-class SolarProblem:
-    metric_name = "daylight_MAE_MW"
+class RenewableProblem:
     higher_is_better = False
     risk_penalty = 0.0
 
-    def __init__(self, name: str):
+    def __init__(self, name: str, technology: str):
         self.name = name
+        self.technology = technology
+        self.target = f"{technology}_mw"
+        self.daylight_only = technology == "solar"
+        self.metric_name = "daylight_MAE_MW" if self.daylight_only else "hourly_MAE_MW"
+
+    def score_mask(self, actual, forecasts):
+        if self.daylight_only:
+            return (actual > 1) | (forecasts > 1).any(axis=1)
+        return np.ones(len(actual), dtype=bool)
 
     def selfcheck(self):
-        score = daylight_mae(np.array([0, 40, 70]), np.array([20, 50, 50]), np.array([False, True, True]))
-        return [("Daylight errors use MW and exclude night", score == 15.0, str(score))]
+        actual = np.array([0, 40, 70])
+        forecast = np.array([20, 50, 50])
+        keep = self.score_mask(actual, np.array([[0], [30], [60]]))
+        score = np.abs(forecast - actual)[keep].mean()
+        expected = 15.0 if self.daylight_only else 50 / 3
+        return [("Generation errors use the intended hours and MW", score == expected, str(score))]
+
+    def live_truth(self):
+        default = harness_home() / f"data/market_index/{self.technology}-live-2025-03-02.json"
+        path = Path(os.environ.get(f"SF_{self.technology.upper()}_LIVE_FUNDAMENTALS", default))
+        truth = pd.read_json(path)
+        truth[TIME] = pd.to_datetime(truth[TIME], utc=True)
+        return truth[[TIME, self.target]]
 
     def load_split(self, zone):
-        live = self.name == "solar_live"
+        live = self.name.endswith("_live")
         market = MarketProblem(self.name, None if live else 20).load_split(zone)
         test = market.test_df
         if live:
-            default = harness_home() / "data/market_index/solar-live-2025-03-02.json"
-            path = Path(os.environ.get("SF_SOLAR_LIVE_FUNDAMENTALS", default))
-            truth = pd.read_json(path)
-            truth[TIME] = pd.to_datetime(truth[TIME], utc=True)
-            test = test.merge(truth[[TIME, TARGET]], how="left", on=TIME, validate="one_to_one")
-        elif self.name == "solar_archive_year":
+            test = test.merge(self.live_truth(), how="left", on=TIME, validate="one_to_one")
+        elif self.name.endswith("_archive_year"):
             history = archive_frame()
             start, end = pd.Timestamp("2024-01-01", tz="UTC"), pd.Timestamp("2025-01-01", tz="UTC")
             # The source archive's last day is only partly settled.
             in_year = history.loc[history[TIME].between(start, end, inclusive="left")]
-            settled = in_year[TARGET].notna().groupby(in_year[TIME].dt.floor("D")).transform("sum") == 24
+            settled = in_year[self.target].notna().groupby(in_year[TIME].dt.floor("D")).transform("sum") == 24
             test = in_year[settled].reset_index(drop=True)
             market = replace(market, train_df=history[history[TIME].lt(start)].reset_index(drop=True))
             market = replace(market, feature_cols=[c for c in market.feature_cols if c in test])
-        if not np.isfinite(test[TARGET]).all():
-            raise ValueError("Solar scoring requires complete settled fundamentals on the pinned panel")
-        return replace(market, target_col=TARGET, test_df=test)
+        if not np.isfinite(test[self.target]).all():
+            raise ValueError("Forecast scoring requires complete settled fundamentals on the pinned panel")
+        return replace(market, target_col=self.target, test_df=test)
 
     def load_full_data(self, allow_holdout=False):
         split = self.load_split("dev")
@@ -62,30 +70,37 @@ class SolarProblem:
 
     def score(self, split, y_pred):
         test = split.test_df
-        actual = test[TARGET].to_numpy()
+        actual = test[self.target].to_numpy()
         prediction = np.asarray(y_pred)
-        capacity = test["solar_installed_mw"].to_numpy()
+        capacity = test[f"{self.technology}_installed_mw"].to_numpy()
         if prediction.shape != actual.shape or not np.isfinite(prediction).all():
-            raise ValueError("One finite solar MW prediction per delivery hour is required")
+            raise ValueError("One finite MW prediction per delivery hour is required")
         if (prediction < 0).any() or (prediction > capacity).any():
-            raise ValueError("Solar MW forecast is outside installed capacity")
-        daylight = (actual > 1) | (test[PROVIDER_COLS].max(axis=1).to_numpy() > 1)
+            raise ValueError("Generation MW forecast is outside installed capacity")
+        providers = [f"{self.technology}_{provider}" for provider in PROVIDERS]
+        kept = self.score_mask(actual, test[providers].to_numpy())
         error = prediction - actual
         days = test[TIME].dt.floor("D")
-        losses = pd.Series(np.abs(error)[daylight]).groupby(days[daylight].to_numpy()).mean()
+        losses = pd.Series(np.abs(error)[kept]).groupby(days[kept].to_numpy()).mean()
         periods = [day.date().isoformat() for day in losses.index]
         row_hashes = pd.util.hash_pandas_object(test[[TIME, *split.feature_cols]], index=False)
         fingerprint = compute_data_fingerprint(
             self.name, split.zone, periods, actual, {"inputs": hashlib.sha256(row_hashes.to_numpy().tobytes()).hexdigest()},
         )
         season = np.array(["DJF", "MAM", "JJA", "SON"])
+        qualifier = "daylight" if self.daylight_only else "hourly"
         return EvaluationOutput(
             self.metric_name, self.higher_is_better, periods, losses.to_numpy(), fingerprint,
-            y_true=actual[daylight], y_pred=prediction[daylight],
-            timestamps=test.loc[daylight, TIME].map(pd.Timestamp.isoformat).tolist(),
+            y_true=actual[kept], y_pred=prediction[kept],
+            timestamps=test.loc[kept, TIME].map(pd.Timestamp.isoformat).tolist(),
             regimes=season[(losses.index.month.to_numpy() % 12) // 3].tolist(),
             extra_metrics={
-                "daylight_bias_MW": float(error[daylight].mean()),
-                "daylight_RMSE_MW": float(np.sqrt(np.mean(error[daylight] ** 2))),
+                f"{qualifier}_bias_MW": float(error[kept].mean()),
+                f"{qualifier}_RMSE_MW": float(np.sqrt(np.mean(error[kept] ** 2))),
             },
         )
+
+
+class SolarProblem(RenewableProblem):
+    def __init__(self, name: str):
+        super().__init__(name, "solar")
