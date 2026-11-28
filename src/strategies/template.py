@@ -1,7 +1,7 @@
 """Template for a 1-mechanic = 1-flag candidate strategy.
 
 Run directly without editing strategies/__init__.py:
-  sf-harness eval --problem epf_de_synth --strategy src.strategies.template:CandidateStrategy
+  sf-harness eval --problem auction_sim --strategy src.strategies.template:CandidateStrategy
 """
 
 from __future__ import annotations
