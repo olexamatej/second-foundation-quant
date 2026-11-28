@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { ComparePage } from "@/pages/Compare";
 import { DayAnalysisPage } from "@/pages/DayAnalysis";
 import { MarketHistory } from "@/pages/MarketHistory";
+import { OraclePartsPage } from "@/pages/OracleParts";
 import { Overview } from "@/pages/Overview";
 import { RunDetailPage } from "@/pages/RunDetail";
 
@@ -28,7 +29,8 @@ export default function App() {
             <nav className="flex gap-1 text-sm">
               <NavLink to={href.market()} active={route.page === "market"}>Trh</NavLink>
               <NavLink to={href.day()} active={route.page === "day"}>Analýza dne</NavLink>
-              <NavLink to={href.overview()} active={route.page !== "market" && route.page !== "day"}>Testy strategií</NavLink>
+              <NavLink to={href.oracle()} active={route.page === "oracle"}>Oracle</NavLink>
+              <NavLink to={href.overview()} active={route.page !== "market" && route.page !== "day" && route.page !== "oracle"}>Testy strategií</NavLink>
             </nav>
             <Button className="ml-auto" variant="ghost" size="icon" onClick={toggleTheme} aria-label="Přepnout motiv">
               {theme === "dark" ? <Sun /> : <Moon />}
@@ -37,7 +39,8 @@ export default function App() {
         </header>
         <main className="mx-auto max-w-6xl px-6 py-8">
           {route.page === "market" ? <MarketHistory /> : route.page === "day" ?
-            <DayAnalysisPage key={route.day ?? ""} day={route.day} /> : <RunsPage route={route} />}
+            <DayAnalysisPage key={route.day ?? ""} day={route.day} /> : route.page === "oracle" ?
+            <OraclePartsPage /> : <RunsPage route={route} />}
         </main>
       </div>
     </ThemeContext.Provider>

@@ -30,10 +30,11 @@ export function useThemeState(): [Theme, () => void] {
 export const ThemeContext = createContext<Theme>("light");
 export const useTheme = () => useContext(ThemeContext);
 
-// ---- hash routing: #/market  ·  #/day/<date>  ·  #/  ·  #/run/<id>  ·  #/compare/<baseline>/<candidate>
+// ---- hash routing: #/market  ·  #/day/<date>  ·  #/oracle  ·  #/  ·  #/run/<id>  ·  #/compare/<baseline>/<candidate>
 export type Route =
   | { page: "market" }
   | { page: "day"; day?: string }
+  | { page: "oracle" }
   | { page: "overview" }
   | { page: "run"; runId: string }
   | { page: "compare"; a: string | null; b: string | null };
@@ -42,6 +43,7 @@ export function parseRoute(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
   if (!hash || parts[0] === "market") return { page: "market" };
   if (parts[0] === "day") return { page: "day", day: parts[1] };
+  if (parts[0] === "oracle") return { page: "oracle" };
   if (parts[0] === "run" && parts[1]) return { page: "run", runId: parts[1] };
   if (parts[0] === "compare") return { page: "compare", a: parts[1] ?? null, b: parts[2] ?? null };
   return { page: "overview" };
@@ -50,6 +52,7 @@ export function parseRoute(hash: string): Route {
 export const href = {
   market: () => "#/market",
   day: (date?: string) => date ? `#/day/${encodeURIComponent(date)}` : "#/day",
+  oracle: () => "#/oracle",
   overview: () => "#/",
   run: (id: string) => `#/run/${encodeURIComponent(id)}`,
   compare: (a?: string | null, b?: string | null) =>

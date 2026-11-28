@@ -25,11 +25,13 @@ REPO = Path(__file__).resolve().parents[1]
 if __package__:
     from .day_analysis import live_day_analysis
     from .market import delivery_date, find_history, indexed_market, market_days, market_range
+    from .oracle_parts import oracle_parts_payload
     from .replay import ReplayJobs
 else:
     sys.path.insert(0, str(REPO))
     from day_analysis import live_day_analysis
     from market import delivery_date, find_history, indexed_market, market_days, market_range
+    from oracle_parts import oracle_parts_payload
     from replay import ReplayJobs
 
 DIST = Path(__file__).resolve().parent / "web" / "dist"
@@ -238,6 +240,8 @@ class Handler(BaseHTTPRequestHandler):
                 if status is None:
                     return self.send_json({"error": "Výpočet nebyl nalezen."}, HTTPStatus.NOT_FOUND)
                 return self.send_json(status)
+            if parts == ["api", "oracle", "parts"]:
+                return self.send_json(oracle_parts_payload(self.runs_dir, self.market_db))
             if parts == ["api", "market", "days"]:
                 archived = market_days(self.history_dirs)
                 live = indexed_market(self.market_db)

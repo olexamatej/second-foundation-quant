@@ -171,3 +171,113 @@ export interface LiveDayAnalysis {
   order_constraints: { max_buy_mw_per_product: number; max_sell_mw_per_product: number } | null;
   rows: AnalysisHour[];
 }
+
+// ---- Oracle Per-Parts Diagnostics (`/api/oracle/parts`)
+
+export interface OracleLackItem {
+  rank?: number;
+  severity: "HIGH" | "MEDIUM" | "LOW" | "INFO";
+  part: string;
+  label: string;
+  impact_eur_day: number | null;
+  evidence?: string;
+  metric?: string;
+  diagnosis?: string;
+}
+
+export interface OracleLiveFundamentalRow {
+  component: string;
+  share_pct: number;
+  contrib_eur: number;
+  standalone_eur: number;
+  std_eur: number;
+  corr_spread: number | null;
+  corr_team_mw: number | null;
+  dom_hours: number;
+  dom_capture_pct: number;
+  dom_hit_pct: number;
+  dom_gap_eur: number;
+}
+
+export interface OracleLivePayload {
+  meta: {
+    game_id: string;
+    start: string;
+    end: string;
+    days: number;
+    settled_hours: number;
+    pos_capture_pct: number;
+    neg_capture_pct: number;
+  };
+  summary: Record<string, number | string | null>;
+  fundamentals: OracleLiveFundamentalRow[];
+  vol_regimes: {
+    bucket: string;
+    hours: number;
+    avg_abs_spread: number;
+    oracle_pnl_eur: number;
+    team_pnl_eur: number;
+    capture_pct: number;
+  }[];
+  signed_tails: {
+    bucket: string;
+    hours: number;
+    avg_abs_spread: number;
+    oracle_pnl_eur: number;
+    team_pnl_eur: number;
+    capture_pct: number;
+    hit_pct: number;
+  }[];
+  hour_blocks: {
+    block: string;
+    hours: number;
+    oracle_pnl_eur: number;
+    team_pnl_eur: number;
+    capture_pct: number;
+  }[];
+  daily_trend: {
+    day: string;
+    hours: number;
+    cap_mw: number;
+    avg_abs_spread: number;
+    oracle_pnl_eur: number;
+    team_pnl_eur: number | null;
+    capture_pct: number | null;
+    cum_oracle_eur: number;
+    cum_team_eur: number;
+  }[];
+  lacks: OracleLackItem[];
+}
+
+export interface OracleHistoricalPart {
+  title: string;
+  summary: Record<string, number | string | null>;
+  tables: Record<string, Record<string, number | string | null>[]>;
+}
+
+export interface OracleHistoricalStrategy {
+  meta: {
+    strategy: string;
+    start: string;
+    end: string;
+    n_days: number;
+    limit_mw: number;
+    max_orders: number;
+  };
+  findings: OracleLackItem[];
+  parts: Record<string, OracleHistoricalPart>;
+}
+
+export interface OracleHistoricalReport {
+  id: string;
+  file: string;
+  updated_ts: number;
+  parts_requested: string[];
+  comparison: Record<string, number | string | null>[];
+  strategies: Record<string, OracleHistoricalStrategy>;
+}
+
+export interface OraclePartsResponse {
+  live: OracleLivePayload | null;
+  historical_reports: OracleHistoricalReport[];
+}
