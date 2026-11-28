@@ -71,6 +71,6 @@ def cached_run(entry: Path) -> str | None:
         run_id = json.loads(entry.read_text(encoding="utf-8"))["run_id"]
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if isinstance(run_id, str) and re.fullmatch(r"\d{8}T\d{6}Z_dev_(?:bot_v[0-9]+[a-z]*|live_oracle)_[0-9a-f]{6}", run_id):
+    if isinstance(run_id, str) and re.fullmatch(r"\d{8}T\d{6}Z_dev_(?:bot_(?:active|v[0-9]+[a-z]*(?:_[a-z0-9]+)*)|live_oracle)_[0-9a-f]{6}", run_id):
         return run_id
     return None

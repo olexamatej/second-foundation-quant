@@ -54,6 +54,7 @@ const TEST_BOT_LABELS: Record<string, string> = {
 
 function botLabel(bot: string): string {
   if (bot === "oracle") return "Oracle";
+  if (bot === "active") return "Aktivní · strategy.py";
   return TEST_BOT_LABELS[bot] ?? bot;
 }
 
@@ -68,6 +69,7 @@ export function LiveReplays({ end, span, onShow }: {
   const [pending, setPending] = useState(false);
   const [settings, setSettings] = useState<ReplaySettings>();
   const [saving, setSaving] = useState(false);
+  const [sort, setSort] = useState<"newest" | "pnl">("newest");
   const manual = useRef<AbortController>(null);
   const windowUrl = `api/market/replay/window_${end}_${span}`;
 
@@ -182,7 +184,8 @@ export function LiveReplays({ end, span, onShow }: {
   }, [windowUrl, pinnedJob]);
 
   const running = pending || status?.state === "running";
-  const results = [...(status?.results ?? [])].sort((a, b) => b.total - a.total);
+  const results = [...(status?.results ?? [])].sort((a, b) =>
+    sort === "pnl" ? b.total - a.total : b.run_id.slice(0, 16).localeCompare(a.run_id.slice(0, 16)));
   const scored = status?.scored_days ?? [...new Set(results[0]?.hours.map((h) => h.delivery_utc.slice(0, 10)))];
   const replayEnd = scored.at(-1) ?? status?.end ?? end;
   const runner: RunnerMode = settings?.runner ?? "auto";
@@ -190,7 +193,7 @@ export function LiveReplays({ end, span, onShow }: {
   const remoteCpus = settings?.remote_cpus ?? 0;
   return (
     <Panel title="Test botů na živých datech"
-      subtitle="Simulace použije uložené vstupy a zaznamenané ceny. Skutečný výsledek uvádíme za stejná kola s potvrzenou verzí bota."
+      subtitle="Simulace používá zaznamenané vstupy a ceny; samostatné živé feedy nejsou součástí replaye."
       action={<div className="flex flex-wrap items-center gap-2">
         {settings && (
           <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -219,6 +222,7 @@ export function LiveReplays({ end, span, onShow }: {
       {settings && (
         <fieldset className="space-y-2 px-2 py-3" disabled={saving}>
           <legend className="sr-only">Verze a automatický výpočet</legend>
+          <p className="text-xs text-muted-foreground">Výběr botů a workeru platí pro ruční přepočet.</p>
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {settings.bots.map((bot) => {
               const checked = settings.selected.includes(bot);
@@ -235,7 +239,7 @@ export function LiveReplays({ end, span, onShow }: {
           </div>
           <label className="inline-flex items-center gap-2 text-sm">
             <input type="checkbox" checked={settings.auto} onChange={() => configure(!settings.auto, settings.selected, runner)} />
-            Přepočítat automaticky po vypořádání každého dalšího dne
+            Po vypořádání automaticky otestovat všechny boty na VM
           </label>
         </fieldset>
       )}
@@ -251,6 +255,16 @@ export function LiveReplays({ end, span, onShow }: {
         <p className="px-2 py-2 text-sm text-muted-foreground">
           Vyhodnocené dny UTC · {scored.length === 1 ? scored[0] : `${scored[0]} až ${replayEnd}`}
         </p>
+      )}
+      {results.length > 0 && (
+        <label className="inline-flex items-center gap-2 px-2 py-2 text-sm">
+          Řazení
+          <select className="h-8 rounded-md border bg-background px-2" value={sort}
+            onChange={(event) => setSort(event.target.value === "pnl" ? "pnl" : "newest")}>
+            <option value="newest">Od nejnovějšího</option>
+            <option value="pnl">Od nejvyššího PnL</option>
+          </select>
+        </label>
       )}
       {results.length > 0 && (
         <Table>

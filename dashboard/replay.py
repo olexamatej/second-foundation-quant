@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import base64
 from datetime import date, timedelta
+from functools import lru_cache
+from io import BytesIO
 import json
 import os
 import re
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.request
@@ -19,6 +23,19 @@ from sf_harness.market_index import connect
 from sf_harness.strategies.live_bots import STRATEGIES
 
 RUNNERS = ("auto", "remote", "local")
+RETRY_SECONDS = 3600
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@lru_cache(maxsize=1)
+def _remote_bundle() -> str:
+    # The worker's staged checkout can predate the dashboard's catalog.
+    output = BytesIO()
+    with tarfile.open(fileobj=output, mode="w:gz") as archive:
+        for directory in ("bot", "sf_harness", "kit/sf_hackathon_client"):
+            for path in sorted((ROOT / directory).rglob("*.py")):
+                archive.add(path, arcname=path.relative_to(ROOT).as_posix(), recursive=False)
+    return base64.b64encode(output.getvalue()).decode("ascii")
 
 
 def _eval_hub_url() -> str:
@@ -62,17 +79,11 @@ def _remote_status() -> dict:
     }
 
 
-def _compute_cache_key(history: Path, database: Path, start: date, stop: date) -> str | None:
+def _read_status(directory: Path, job: str) -> dict:
     try:
-        from dashboard.replay_cache import replay_key
-        from sf_harness.core import DatasetSplit
-        from sf_harness.problems.live_market import GATE_FEATURES, SETTLEMENT, load_replay
-
-        train, test, snapshot = load_replay(database, history, start, stop)
-        split = DatasetSplit("dev", train, test, SETTLEMENT, time_col="delivery_utc", feature_cols=list(GATE_FEATURES))
-        return replay_key(split, snapshot, history)
-    except Exception:
-        return None
+        return json.loads((directory / f"{job}.json").read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
 
 class ReplayJobs:
@@ -88,7 +99,12 @@ class ReplayJobs:
             settings.update(json.loads((directory / "settings.json").read_text()))
         except FileNotFoundError:
             pass
-        settings["selected"] = [v for v in STRATEGIES if v == "oracle" or v in settings["selected"]]
+        # Preserve manual exclusions, but include policies absent from the previous catalog.
+        known = settings.get("known_bots")
+        if known is None:
+            known = [v for v in STRATEGIES if re.fullmatch(r"v[0-9]+[a-z]*", v)]
+        settings["selected"] = [v for v in STRATEGIES if v == "oracle" or v not in known or v in settings["selected"]]
+        settings["known_bots"] = list(STRATEGIES)
         if settings.get("runner") not in RUNNERS:
             settings["runner"] = "auto"
         return settings
@@ -141,7 +157,7 @@ class ReplayJobs:
         self._prune_remote_jobs()
         return bool(self.remote_jobs)
 
-    def _start_remote(self, directory: Path, history: Path, database: Path, end: str, days: int, settings: dict, job: str) -> bool:
+    def _start_remote(self, end: str, days: int, settings: dict, job: str) -> bool:
         hub = _eval_hub_url()
         if not hub:
             return False
@@ -150,7 +166,6 @@ class ReplayJobs:
             return False
         stop = date.fromisoformat(end) + timedelta(days=1)
         start = stop - timedelta(days=int(days))
-        cache_key = _compute_cache_key(history, database, start, stop)
         resp = _hub_json(
             f"{hub}/api/jobs",
             payload={
@@ -160,7 +175,7 @@ class ReplayJobs:
                 "end": end,
                 "days": int(days),
                 "versions": list(settings["selected"]),
-                "cache_key": cache_key,
+                "bundle_tar_gz_b64": _remote_bundle(),
                 "submitted_by": "dashboard",
                 "timeout": 180,
             },
@@ -171,24 +186,30 @@ class ReplayJobs:
         self.remote_jobs.add(job)
         return True
 
-    def _start(self, directory, history, database, end, days, settings, runner=None):
+    def _start(self, directory, history, database, end, days, settings, runner=None, *, automatic=None):
         directory.mkdir(parents=True, exist_ok=True)
         job = uuid4().hex
         target = runner if runner in RUNNERS else settings.get("runner", "auto")
         if target == "remote":
-            if not self._start_remote(directory, history, database, end, days, settings, job):
-                raise RuntimeError("Vzdálený MetaCentrum worker není online.")
-        elif target == "local" or not self._start_remote(directory, history, database, end, days, settings, job):
+            if not self._start_remote(end, days, settings, job):
+                raise RuntimeError("Vzdálený MetaCentrum worker není dostupný nebo nepřijal úlohu.")
+        elif target == "local" or not self._start_remote(end, days, settings, job):
             if self._local_busy():
                 return self.latest, False
             self.process = subprocess.Popen(
                 [sys.executable, "-m", "dashboard.replay_worker", end, str(days), str(history), str(database),
-                 str(directory), job, *settings["selected"]],
-                cwd=Path(__file__).resolve().parents[1],
+                 str(directory), job, *(STRATEGIES if automatic else settings["selected"])],
+                cwd=ROOT,
                 env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
                 stdin=subprocess.DEVNULL,
             )
         self.latest = settings["latest"] = job
+        if automatic is not None:
+            game, release = automatic
+            settings["daily_game"] = game
+            settings.setdefault("daily", {})[end] = {
+                "release": release, "job": job, "retry_after": time.time() + RETRY_SECONDS,
+            }
         self._save(directory, settings)
         pointer = directory / f"window_{end}_{days}.id"
         stage = pointer.with_suffix(".tmp")
@@ -201,8 +222,7 @@ class ReplayJobs:
             raise ValueError("Unknown runner")
         with self.lock:
             settings = self._settings(directory)
-            target = runner if runner in RUNNERS else settings.get("runner", "auto")
-            if target == "local" and self._local_busy():
+            if self._busy():
                 return self.latest, False
             return self._start(directory, history, database, end, days, settings, runner=runner)
 
@@ -238,24 +258,34 @@ class ReplayJobs:
                 if active is None:
                     return
                 game = active[0]
-                previous = settings.get("last_day") if settings.get("last_game") == game else None
-                order = "ASC" if previous else "DESC"
-                row = db.execute(
-                    f"""SELECT r.delivery_day FROM releases r
+                rows = db.execute(
+                    """SELECT DISTINCT r.delivery_day, r.id FROM releases r
                     JOIN games g USING (game_id)
                     JOIN briefs b ON b.game_id=r.game_id AND b.round_id=r.source_round_id
                        AND b.history_revision=r.history_revision
                     WHERE r.id IN (SELECT max(id) FROM releases WHERE game_id=? GROUP BY delivery_day)
                       AND r.history_revision=g.history_revision AND r.available AND r.complete AND r.voided_by IS NULL
-                      AND r.delivery_day > ?
                       AND 24 = (SELECT count(*) FROM hourly h WHERE h.release_id=r.id AND h.realised_available
                                 AND h.day_ahead_price_eur_mwh IS NOT NULL AND h.realised_price_eur_mwh IS NOT NULL)
-                    ORDER BY r.delivery_day {order} LIMIT 1""",
-                    (game, previous or ""),
-                ).fetchone()
-            if row is not None:
-                settings.update(last_game=game, last_day=row[0])
-                self._start(directory, history, database, row[0], 1, settings)
+                    ORDER BY r.delivery_day DESC""",
+                    (game,),
+                ).fetchall()
+            if settings.get("daily_game") != game:
+                settings["daily"] = {}
+            daily = settings.get("daily", {})
+            for day, release in rows:
+                record = daily.get(day)
+                if record and record["release"] == release:
+                    status = _read_status(directory, record["job"])
+                    if (status.get("state") == "done"
+                            and {result["bot"] for result in status.get("results", [])} >= STRATEGIES.keys()):
+                        continue
+                    if time.time() < record["retry_after"]:
+                        continue
+                # The VM has the authoritative market index and exactly this bot revision.
+                self._start(directory, history, database, day, 1, settings, runner="local",
+                            automatic=(game, release))
+                break
 
     def schedule(self, directory, histories, database):
         from dashboard.market import find_history

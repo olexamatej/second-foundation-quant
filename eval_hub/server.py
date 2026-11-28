@@ -33,7 +33,7 @@ from uuid import uuid4
 JOB_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 RUN_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{8,128}$")
 CACHE_KEY_RE = re.compile(r"^[0-9a-f]{64}$")
-BOT_NAME_RE = re.compile(r"^(?:v[0-9]+[a-z]*|oracle)$")
+BOT_NAME_RE = re.compile(r"(?:active|v[0-9]+[a-z]*(?:_[a-z0-9]+)*|oracle)", re.ASCII)
 WORKER_ID_RE = re.compile(r"^[A-Za-z0-9_.@-]{1,96}$")
 
 MAX_TEAM_BODY = 12 * 1024 * 1024      # 12 MiB (job spec + optional code overlay tarball)

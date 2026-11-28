@@ -14,10 +14,13 @@ import pandas as pd
 from sf_harness.problems.live_market import PRICE, SETTLEMENT
 
 BOT_DIR = Path(__file__).resolve().parents[2] / "bot"
-BOT_VERSIONS = tuple(
-    file.stem.removeprefix("strategy_") for file in sorted(BOT_DIR.glob("strategy_v*.py"))
-    if re.fullmatch(r"strategy_v[0-9]+[a-z]*", file.stem)
+BOT_POLICY_MODULES = {"active": "bot.strategy"}
+BOT_POLICY_MODULES.update(
+    (file.stem.removeprefix("strategy_"), f"bot.{file.stem}")
+    for file in sorted(BOT_DIR.glob("strategy_v*.py"))
+    if re.fullmatch(r"strategy_v[0-9]+[a-z]*(?:_[a-z0-9]+)*", file.stem)
 )
+BOT_VERSIONS = tuple(BOT_POLICY_MODULES)
 # Test-only candidate strategies are labeled T3, T4, ... in UI / replay outputs.
 BOT_DISPLAY_NAMES = {
     "v3": "T3",
@@ -40,7 +43,7 @@ class BotOrders:
         from bot import _v2rb_core, strategy_v2rd
         from bot.run import clip
 
-        decide = import_module(f"bot.strategy_{self.version}").decide
+        decide = import_module(BOT_POLICY_MODULES[self.version]).decide
         frame = split.test_df
         blocks = list(frame["gate"].iloc[::24])
         slots = 2 * max(g.brief["order_constraints"].get("max_orders_per_side_per_product") or 1 for g in blocks)

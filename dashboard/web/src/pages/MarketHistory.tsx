@@ -101,7 +101,7 @@ function MarketPeriod({
   selectedVersions: string[]; selectedEvalIds: string[]; deploymentEnd?: string; onDeployments: () => void;
   onReplayShow: (bots: MarketBot[]) => void;
 }) {
-  const [span, setSpan] = useState(7);
+  const [span, setSpan] = useState(source === "live" ? 1 : 7);
   const [selectedEnd, setEnd] = useState("");
   const latest = latestSettled ?? availableDays.at(-1)!;
   const pinnedEnd = availableDays.includes(selectedEnd) ? selectedEnd : "";

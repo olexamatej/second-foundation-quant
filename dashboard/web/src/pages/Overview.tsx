@@ -15,6 +15,7 @@ export function Overview({ runs }: { runs: RunRow[] }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [focus, setFocus] = useState(false);
   const [showDemo, setShowDemo] = useState(false);
+  const [sort, setSort] = useState<"newest" | "score">("newest");
   const hasDemo = runs.some((r) => r.problem === "auction_sim");
   const visible = showDemo ? runs : runs.filter((r) => r.problem !== "auction_sim");
   const champ = championId(visible);
@@ -51,9 +52,19 @@ export function Overview({ runs }: { runs: RunRow[] }) {
             Zobrazit ukázkové testy
           </label>
         )}
+        {groups.length > 0 && (
+          <label className="flex items-center gap-2 text-sm">
+            Řazení
+            <select className="h-8 rounded-md border bg-background px-2" value={sort}
+              onChange={(event) => setSort(event.target.value === "score" ? "score" : "newest")}>
+              <option value="newest">Od nejnovějšího</option>
+              <option value="score">Podle skóre</option>
+            </select>
+          </label>
+        )}
       </header>
       {groups.map((g, i) => (
-        <ProblemTable key={g.problem} group={g} champ={champ} picked={picked} onPick={toggle} toolbar={i === 0 ? toolbar : undefined} />
+        <ProblemTable key={g.problem} group={g} newest={sort === "newest"} champ={champ} picked={picked} onPick={toggle} toolbar={i === 0 ? toolbar : undefined} />
       ))}
       {!visible.length && (
         <Message>
@@ -101,7 +112,8 @@ function CompareBar({ rows, onClear }: { rows: RunRow[]; onClear: () => void }) 
   );
 }
 
-function ProblemTable({ group, champ, picked, onPick, toolbar }: { group: ProblemGroup; champ: string | null; picked: string[]; onPick: (r: RunRow) => void; toolbar?: ReactNode }) {
+function ProblemTable({ group, newest, champ, picked, onPick, toolbar }: { group: ProblemGroup; newest: boolean; champ: string | null; picked: string[]; onPick: (r: RunRow) => void; toolbar?: ReactNode }) {
+  const rows = newest ? group.rows.toSorted((a, b) => Date.parse(b.timestamp_utc) - Date.parse(a.timestamp_utc)) : group.rows;
   const scored = group.rows.filter((r) => r.status === "ok" && r.mean_score != null);
   const scale = Math.max(1e-9, ...scored.map((r) => Math.abs(r.mean_score!)));
   const selectUsed = group.rows.filter((r) => r.zone === "select" && r.status === "ok" && !r.reference).length;
@@ -141,7 +153,7 @@ function ProblemTable({ group, champ, picked, onPick, toolbar }: { group: Proble
             </TableRow>
           </TableHeader>
           <TableBody>
-            {group.rows.map((r) => (
+            {rows.map((r) => (
               <Row key={r.run_id} r={r} rank={ranked(group.rows, r)} scale={scale} hib={group.higherIsBetter} champ={r.run_id === champ} picked={picked.includes(r.run_id)} onPick={onPick} showCapture={showCapture} />
             ))}
           </TableBody>

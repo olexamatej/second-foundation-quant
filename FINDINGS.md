@@ -82,3 +82,10 @@ The VM replay matched v2rs to its own accepted revisions on April 5 and April 7,
 - **Decision:** Enable the trailing fill-edge rule as an operator-directed live experiment. Retain v2rs's forecast, volumes, sides and ladder. Track baseline and fuel limits at each gate and fall back to the existing limits until seven comparable days have fully settled. The archived backtest remains a failed gate and the pooled shadow result against plain v2 remains dev evidence.
 - **Monitor:** Review accepted books, quote availability, elapsed time, active sides, and incremental settlement P&L, especially the quality of added sell fills. Follow the trading-bot section of the infrastructure runbook for team edits and rollback.
 - **Matched production replay:** On the pinned 52-day March–April screen, the VM's v2rs policy plus this overlay gained €423.22/day versus unchanged v2rs at recorded prices. Gate FAIL and NOISE, t 1.41 vs 1.68. Both passed causality. Control `20261128T214925Z_dev_vm_v2rs_fuel_dc405b`, candidate `20261128T215004Z_dev_vm_v2rs_fuel_3b5671`. This operator rollout is not a promotion from the replay.
+
+### HYPOTHESIS dashboard-daily-catalog
+The dashboard can evaluate every checked-in bot policy, including the live selector in `bot/strategy.py`, using the same settled UTC day and the dev harness causality probe. This is a catalog/replay validation, not a promotion test or a claim about live-feed parity.
+
+### HOLD dashboard-daily-catalog
+- VM dev smoke on 2025-07-06 UTC: all 14 bot policies and Oracle completed; each bot ran with the causality probe enabled. Replay job `0a765dd0629048ef90e6e30761fd4e60`; active `20261128T223717Z_dev_bot_active_0de748`, suffixed candidate `20261128T223907Z_dev_bot_v2rs_crowd_3d092c`.
+- The catalog and replay wiring are validated. Do not rank policies on this one day: the index omits separate live feeds, so a successful replay may exercise a fallback. There was no gated performance comparison.
