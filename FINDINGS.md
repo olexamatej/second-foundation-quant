@@ -460,3 +460,11 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Development:** The rolling correction added €514.58/day, gate PASS, t 1.79 vs 1.66, with LIKELY WINNER'S CURSE after trial adjustment. Five days accounted for 93% of net gain (remaining +€37.36/day). It cut daylight MAE by 27.12 MW (NOISE, `20261128T220029Z_dev_solar_adaptive_energy_forecast_307c0a`).
 - **Fresh:** May 15–31 lost €997.94/day and €16,964.96 in total (gate FAIL, NOISE, t −0.78 vs 1.75). Control `20261128T220251Z_dev_v2rs_solar_adaptive_energy_9bb5d1`. Both passed causality, development flag off was IDENTICAL, and mutating later solar labels did not affect earlier scale estimates.
 - **Reproduce fresh:** Use `solar-fresh-market-2025-05-31.json` (SHA-256 `4e5272c8c5a868519dff73806aedd7127a271bcad890b1e260fcc37c75f4923f`) and `solar-live-2025-05-31.json` (SHA-256 `679e70bc24844932f0d553c3312cb7222df6ec974e485d0ba74fd28a0ef4d7ff`). Replay through May 31 with the ordinary market adapter. In scoring, subset the test rows and predicted books to May 15 onward before applying the market scorer. Warm-up releases remain visible to the fit at the original gates.
+
+### HYPOTHESIS v2rs-live-solar-headroom-fresh · Explore
+- **Expected:** Exact daily energy still has positive PnL headroom on May 15–31 despite the rolling calibration's loss. The fresh outcome separates a failed predictor from a change in whether daily energy helps the existing order rules.
+- **Protocol:** Replay the frozen full-solar and daily-energy oracles on the same 17 scored days and warm-up as the rolling candidate. Use the same baseline and observe settled solar only in the explicitly marked oracle strategies.
+
+### KEEP v2rs-live-solar-headroom-fresh (dev-only oracle diagnosis)
+- **Got:** In the same May 15–31 replay where rolling calibration failed, exact solar added €8,683.37/day (PASS, t 3.59, `20261128T220336Z_dev_perfect_live_solar_30e92f`). Exact daily energy alone added €8,270.69/day (PASS, t 3.22, `20261128T220336Z_dev_perfect_live_solar_level_006a3b`). Both used the same €5,681.30/day geometry control.
+- **Why:** Daily energy still mattered in those later rounds. The rolling estimate failed to capture that headroom. These shadow results use settled fundamentals deliberately and represent separate counterfactuals.
