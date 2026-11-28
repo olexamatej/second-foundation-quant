@@ -12,15 +12,17 @@ export function MarketHistory() {
   const { data, error } = useMarketDays();
   const [selected, setSelected] = useState<string>();
   const days = data?.days ?? [];
-  const day = selected ?? days.at(-1);
+  const latest = data?.live_days?.at(-1) ?? days.at(-1);
+  const pinned = selected && days.includes(selected) ? selected : undefined;
+  const day = pinned ?? latest;
   const index = day ? days.indexOf(day) : -1;
 
   return (
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Historie trhu</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Hodinové výsledky aukce a vypořádání bez účasti týmů</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Trh</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Hodinové výsledky aukce a vypořádání</p>
         </div>
         {day && (
           <div className="flex items-center gap-1">
@@ -38,17 +40,19 @@ export function MarketHistory() {
             <Button variant="outline" size="icon" aria-label="Další den" disabled={index === days.length - 1} onClick={() => setSelected(days[index + 1])}>
               <ChevronRight />
             </Button>
+            <Button variant="outline" aria-pressed={!pinned} onClick={() => setSelected(undefined)}>
+              Sledovat nejnovější den
+            </Button>
           </div>
         )}
       </header>
-      {error ? (
-        <Message tone="bad">{error}</Message>
-      ) : day ? (
+      {error && <Message tone="bad">{error}</Message>}
+      {day ? (
         <DeliveryDay key={day} day={day} />
       ) : data ? (
-        <Message>Historie trhu chybí. Rozbalte archiv s adresářem <code>prices_hourly</code> do <code>data/history</code> nebo nastavte <code>--history-dir</code>.</Message>
-      ) : (
-        <Message>Načítám historii trhu…</Message>
+        <Message>Čekám na data trhu.</Message>
+      ) : !error && (
+        <Message>Načítám data trhu…</Message>
       )}
     </div>
   );
@@ -56,12 +60,12 @@ export function MarketHistory() {
 
 function DeliveryDay({ day }: { day: string }) {
   const { data, error } = useMarketDay(day);
-  if (error) return <Message tone="bad">{error}</Message>;
-  if (!data) return <Message>Načítám den dodávky…</Message>;
+  if (!data) return error ? <Message tone="bad">{error}</Message> : <Message>Načítám den dodávky…</Message>;
 
   return (
     <>
-      <Panel title="Ceny a objem" subtitle="Čas dodávky v UTC">
+      {error && <Message tone="bad">{error}</Message>}
+      <Panel title="Ceny a objem" subtitle={data.source === "live" ? "Živá data · Čas dodávky v UTC" : "Archiv · Čas dodávky v UTC"}>
         <div className="flex flex-wrap gap-x-4 gap-y-1 px-2 pt-2 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-accent-line" />Denní aukce</span>
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-good" />Vypořádání</span>

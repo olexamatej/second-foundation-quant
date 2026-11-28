@@ -22,9 +22,14 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 uv run python dashboard/server.py
 ```
 
-Open [Strategy Lab](http://127.0.0.1:8766). The **Trh** tab shows the
-organizers' historical day-ahead and settlement prices, spreads, and auction
-volumes by UTC delivery day. **Přehled** and **Srovnání** show harness runs.
+Open [Strategy Lab](http://127.0.0.1:8766). The **Trh** tab shows archived and
+live day-ahead and settlement prices, spreads, and auction volumes by UTC
+delivery day. It follows the latest live day and refreshes every five seconds
+while visible. Choose a date to keep it open as its hourly values update.
+**Přehled** and **Srovnání** show harness runs.
+
+The dashboard reads `data/market_index/live.sqlite3` by default. To use
+another index, pass `--market-db /path/to/live.sqlite3` or set `SF_MARKET_DB`.
 
 `data.zip` is the organizers' starter kit. Download the separate historical
 archive using the [kit's download guide](kit/04_client-guide.md#download-historical-data)

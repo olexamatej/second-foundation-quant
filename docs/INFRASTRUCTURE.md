@@ -201,6 +201,30 @@ sudo systemctl status second-foundation-dashboard
 curl -fsS http://10.77.42.1/dashboard/api/market/days
 ```
 
+The dashboard reads the watcher's SQLite index in read-only mode. After the
+watcher creates the database and its SQLite sidecars, give `metju` read
+access using `setfacl` from the Debian `acl` package. New sidecars inherit
+the default read ACL from the watcher data directory.
+
+```sh
+stack=/srv/hackathon/apps/market-index
+db="$stack/data/live.sqlite3"
+sudo setfacl -m u:metju:--x "$stack" "$stack/data"
+sudo setfacl -m d:u:metju:r-- "$stack/data"
+sudo setfacl -m u:metju:r-- "$db" "$db-wal" "$db-shm"
+sudo systemctl edit second-foundation-dashboard
+```
+
+Add the following drop-in and restart `second-foundation-dashboard`. Deploy
+`sf_harness/market_index.py` with the dashboard Python sources and rebuild the
+frontend when updating the dashboard. The API's `live_days` array lists the
+indexed days available to the dashboard.
+
+```ini
+[Service]
+Environment=SF_MARKET_DB=/srv/hackathon/apps/market-index/data/live.sqlite3
+```
+
 The `second-foundation-bot` and `second-foundation-pnl` services use
 `runs/live` for their logs and read `SF_HACKATHON_API_KEY` from
 `/etc/second-foundation-quant/market.env`. The environment file must be

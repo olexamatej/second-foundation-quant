@@ -19,12 +19,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-if __package__:
-    from .market import market_days
-else:
-    from market import market_days
-
 REPO = Path(__file__).resolve().parents[1]
+if __package__:
+    from .market import indexed_market, market_days
+else:
+    sys.path.insert(0, str(REPO))
+    from market import indexed_market, market_days
+
 DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
 # Per-period fields that must not leave the server for non-dev runs.
@@ -96,6 +97,7 @@ def run_detail(runs_dir: Path, run_id: str) -> tuple[HTTPStatus, dict]:
 class Handler(BaseHTTPRequestHandler):
     runs_dir: Path
     history_dirs: tuple[Path, ...]
+    market_db: Path
     server_version = "strategy-lab/1"
 
     def log_message(self, fmt, *args):
@@ -137,12 +139,18 @@ class Handler(BaseHTTPRequestHandler):
                 status, payload = run_detail(self.runs_dir, parts[2])
                 return self.send_json(payload, status)
             if parts == ["api", "market", "days"]:
-                return self.send_json({"days": list(market_days(self.history_dirs))})
+                archived = market_days(self.history_dirs)
+                live_days = indexed_market(self.market_db)
+                return self.send_json({"days": sorted(set(archived).union(live_days)), "live_days": live_days})
             if len(parts) == 4 and parts[:3] == ["api", "market", "days"]:
-                rows = market_days(self.history_dirs).get(parts[3])
+                day = parts[3]
+                rows = indexed_market(self.market_db, day)
+                if rows:
+                    return self.send_json({"day": day, "rows": rows, "source": "live"})
+                rows = market_days(self.history_dirs).get(day)
                 if rows is None:
                     return self.send_json({"error": "Unknown delivery day"}, HTTPStatus.NOT_FOUND)
-                return self.send_json({"day": parts[3], "rows": rows})
+                return self.send_json({"day": day, "rows": rows, "source": "archive"})
             return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
         except (BrokenPipeError, ConnectionResetError):
             return None
@@ -155,9 +163,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs-dir", type=Path, default=None, help="runs/ directory (default: harness home)")
     parser.add_argument("--history-dir", type=Path, help="Extracted history archive or its parent directory")
+    parser.add_argument(
+        "--market-db", type=Path,
+        default=os.environ.get("SF_MARKET_DB") or REPO / "data" / "market_index" / "live.sqlite3",
+        help="Live market index (default: SF_MARKET_DB or data/market_index/live.sqlite3)",
+    )
     parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
     Handler.runs_dir = (args.runs_dir or default_runs_dir()).resolve()
+    Handler.market_db = args.market_db.expanduser().absolute()
     Handler.history_dirs = (
         (args.history_dir.expanduser().resolve(),)
         if args.history_dir is not None

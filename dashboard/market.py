@@ -1,10 +1,10 @@
-"""Read the organizers' historical hourly market data for the dashboard."""
+"""Read archived and indexed hourly market data for the dashboard."""
 
 from __future__ import annotations
 
 import math
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,6 +15,50 @@ MARKET_COLUMNS = (
     "day_ahead_volume_mw",
 )
 ARCHIVE_HASH = re.compile(r"[0-9a-f]{64}")
+
+
+def indexed_market(path: Path, day: str | None = None) -> list:
+    """List indexed delivery dates, or return the current hourly release for one date."""
+    if not path.exists():
+        return []
+
+    from sf_harness.market_index import connect, latest_market
+
+    with connect(path) as db:
+        db.execute("BEGIN")
+        # A single watcher records releases for one game at a time.
+        game = db.execute("SELECT game_id FROM releases ORDER BY id DESC LIMIT 1").fetchone()
+        if game is None:
+            return []
+        if day is None:
+            return [
+                row[0]
+                for row in db.execute(
+                    "SELECT r.delivery_day FROM releases r JOIN games g USING (game_id)"
+                    " WHERE r.id IN (SELECT MAX(id) FROM releases WHERE game_id = ? GROUP BY delivery_day)"
+                    " AND r.history_revision = g.history_revision AND r.available AND r.voided_by IS NULL"
+                    " AND r.source_round_id IS NOT NULL"
+                    " AND EXISTS (SELECT 1 FROM hourly h WHERE h.release_id = r.id)"
+                    " ORDER BY r.delivery_day",
+                    (game[0],),
+                )
+            ]
+        try:
+            start = date.fromisoformat(day)
+            end = start + timedelta(days=1)
+        except (ValueError, OverflowError):
+            return []
+        if start.isoformat() != day:
+            return []
+        return [
+            {
+                "delivery_utc": row["delivery_utc"],
+                **{column: row[column] for column in MARKET_COLUMNS},
+                "realised_price_eur_mwh": row["realised_price_eur_mwh"] if row["realised_available"] else None,
+                "spread_eur_mwh": row["spread_eur_mwh"] if row["realised_available"] else None,
+            }
+            for row in latest_market(db, game[0], start, end)
+        ]
 
 
 def find_history(search_dirs: tuple[Path, ...]) -> Path | None:
