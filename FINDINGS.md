@@ -333,6 +333,10 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Expected:** Replacing the original solar component with the geometry model improves live shadow PnL, with a practical target of one dev MDE. The mechanism acts during daylight through the forecast spread and resulting orders.
 - **Protocol:** Score complete settled live rounds from the pinned `data/market_index/calendar-live-2025-05-14.json` (SHA-256 `5d7732ea9b2a39238dc650c4fa1c5c558bbba2d9c062e7ff08b4086430d8110e`). Use `V2RBGeometry` with only `solar_geometry` toggled. Keep the original model fit, drift, DA bias, and gate constraints common. The recorded one-order cap makes the v2rs ladder identical to v2rb. The earlier perfect-daylight-solar oracle supplies the headroom check.
 
+### HYPOTHESIS v2rs-wind-daily-shape · Explore
+- **Expected:** Four full gate-time provider trajectories predict some of the native wind forecast's smooth intra-day error. The correction leaves daily mean wind unchanged. Expect one dev MDE of trading improvement if the provider curves capture misplaced ramps.
+- **Protocol:** Freeze the first six nonconstant DCT modes and one regularized cross-mode fit before scoring. Train on complete archive days using native predictions from expanding calendar-month blocks. First score an oracle restricted to the same modes. Then measure hourly wind MAE and one-order 20 MW PnL on the 2024 archive and the previously examined March–April 2025 matched-feed dev replay. No optional forecast-run fields enter the new model.
+
 ### KILL v2rs-solar-geometry-live-pool (`20261128T214955Z_dev_v2rb_solar_geometry_70f249`)
 - **Got:** Across 134 complete live days (2025-01-01 through 2025-05-14), geometry earned €612,700.95 (€4,572.40/day) vs €619,478.04 (€4,622.97/day) for the original solar forecast (`20261128T214940Z_dev_v2rb_solar_geometry_b3e018`). Paired Δ −€6,777.08 total and −€50.58/day. The dev gate failed with NOISE, t −0.16 vs 1.66, MDE €763.60/day. Both passed causality and matched data fingerprints.
 - **Why:** The first half gained €236.69/day and the second lost €337.84/day. The geometry book gained on weekends and lost on weekdays in both quarters. The scope is the pooled brief-only replay under one-order 20 MW limits and observed-market shadow fills.
@@ -344,6 +348,16 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### HYPOTHESIS v2rs-solar-day-context · Eval
 - **Expected:** Neighboring hours and the daily provider envelope help identify persistent cloud cover and provider biases, improving solar MAE by at least one live dev MDE and translating into a daylight PnL gain.
 - **Protocol:** Add daily attenuation and provider disagreement, plus centered three-hour local attenuation and disagreement, to the existing physical solar ridge. All inputs are in each gate's delivery-day outlook. Fit to the pre-gate archive with the existing ridge penalty. Gate direct MAE on the complete early-live truth and PnL on the pooled live briefs against unchanged geometry. Use the existing perfect-daylight-solar run for headroom.
+
+### KILL v2rs-wind-daily-shape (`20261128T215137Z_dev_v2rs_wind_shape_a6fc61`, `20261128T215137Z_dev_v2rs_wind_shape_1b9568`)
+- **Oracle:** Perfect knowledge of the six smooth modes added €2,613.35/day on archive (t 6.26, `20261128T215110Z_dev_v2rb_solar_geometry_5cf048`), about 72% of the previously measured full hourly-shape oracle gain on the same baseline. The six modes have trading headroom.
+- **Forecast:** Hourly MAE worsened by 5.35 MW in full-year 2024 (WORSE, `20261128T215036Z_dev_wind_shape_forecast_319108`) and 1.43 MW in the matched March–April 2025 replay (NOISE, `20261128T215036Z_dev_wind_shape_forecast_58490b`). Both preserved mean bias. The largest archive accuracy losses were at UTC hours 21–23.
+- **Trading:** Archive lost €314.12/day (WORSE, t −2.36 vs 1.65). The 52 later live dates gained €74.64/day in shadow (NOISE, t 0.47 vs 1.68). Removing the five best days turned the shadow result into a €217.17/day loss. All candidate runs passed causality and the flag-off later replay was IDENTICAL (`20261128T215036Z_dev_v2rs_wind_shape_8dcd6c`).
+- **Decision:** End this fixed cross-mode ridge. Smooth errors matter with perfect information, but this mapping from available forecasts worsens archive errors and does not transfer reliably.
+
+### HYPOTHESIS v2rs-wind-daily-level-analogs · Explore
+- **Expected:** Similar daily wind regimes share a bias in the native daily mean. Matching on capacity factor, intra-day range and provider disagreement can reduce daily level error without learning the timing of individual hours.
+- **Protocol:** Keep UTC daily shape fixed in the spread calculation. Use only complete, already-settled archive days with month-block out-of-sample residuals. Match on the four providers' daily consensus capacity factor, consensus range and disagreement in daily means. Freeze 30 nearest days with shrinkage equivalent to 30 zero-error days before scoring the same direct wind and trading panels. Reuse the perfect daily-level oracle for headroom.
 
 ### KILL v2rs-solar-day-context (`20261128T215258Z_dev_v2rs_solar_day_context_aab4e3`)
 - **Got:** Pooled live shadow PnL moved by −€0.42/day (−€56.72 total) against geometry. The dev gate failed with NOISE (t −0.00 vs 1.66). The early live daylight MAE fell from 1,004.62 to 994.78 MW, a 9.85 MW gain (t 1.20 vs 1.67, NOISE, `20261128T215252Z_dev_solar_day_context_forecast_b1454a`). Both passed causality. The trading flag-off comparison was IDENTICAL.
@@ -366,9 +380,15 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Expected:** The positive geometry forecast bias measured on early live days persists. A one-parameter live calibration of generation scale can improve PnL by one dev MDE in later daylight hours by correcting a systematic error in forecast level.
 - **Protocol:** Fit one least-squares multiplier through the origin to geometry's forecast capacity factors on settled Jan 1–Mar 1 live generation. Freeze it before the Mar 3 delivery day's gate, apply it only from Mar 3 onward and keep the early orders identical. Score all 134 days on the same live market panel. The preexisting perfect-daylight-solar result supplies oracle headroom. A missing calibration panel leaves the original geometry unchanged.
 
+### Validation v2rs-wind-daily-level-analogs · Later untouched dates
+- Freeze the candidate after the Mar 3–Apr 23 replay and compare it with flag off on Apr 24–May 14. Join the prior gate feeds only through Apr 23 to preserve warm-up state. Both books use opening briefs without optional feeds during the newly scored dates. Verify the snapshots agree on the overlap before combining.
+
 ### KILL v2rs-solar-live-scale (`20261128T215446Z_dev_v2rs_solar_live_scale_4d352b`)
 - **Got:** The frozen scale lost €120,482.10 in pooled live shadow PnL (−€899.12/day). Gate FAIL and NOISE (t −1.50 vs 1.66). Both runs passed causality and flag off was IDENTICAL.
 - **Why:** Losses concentrated on weekdays, especially in Q2, while Q2 weekends gained. A winter fit applied uniformly to later delivery days did not improve trading. The calibration uses the first 60 dates of the prior pinned `solar-live-2025-03-02.json` release file and the matching early briefs from the pooled snapshot. The source contains no March 3 onward solar truth for a forward MW-error comparison.
+
+### Validation v2rs-wind-daily-level-analogs · Pooled live and full archive
+- Keep the recipe fixed. Pool the March 3–May 14 shadow scores against flag off and expand archive trading to the full available walk-forward one-order 20 MW panel. Use these dev runs to check whether the separate live gains survive pooling and whether the original archive window missed a benefit elsewhere.
 
 ### KILL calendar-seven-day · v2rs final spread ridge
 - **Archive:** 365 days from 2024-01-01 through 2024-12-30. The flag lost €177.89/day, t −1.22 vs 1.65, boot p5 −€435.08/day, MDE €363.47/day, NOISE and gate FAIL. Baseline `20261128T214921Z_dev_v2rs_calendar_56d196`, variant `20261128T214950Z_dev_v2rs_calendar_524b0a`.
@@ -387,3 +407,22 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### Validation calendar-combined · Both flags
 - **Archive:** Both flags together lost €211.11/day, t −1.39 vs 1.65, boot p5 −€442.71/day, NOISE and gate FAIL. Run `20261128T215402Z_dev_v2rs_calendar_3a189a`.
 - **Live:** Both flags together lost €8.59/day, t −0.06 vs 1.66, boot p5 −€256.46/day, NOISE and gate FAIL. Run `20261128T214753Z_dev_v2rs_calendar_0ac474`.
+
+### Validation v2rs-wind-daily-level-analogs · Unconditional calibration control
+- Compare the frozen analog rule with a constant daily correction estimated from the mean of all eligible past daily residuals. Apply the same half-shrinkage and unchanged v2rs execution on the same 73-date pooled live panel. This tests whether matching a forecast regime adds trading value beyond a systematic level shift.
+
+### Validation v2rs-wind-daily-level-analogs · All settled live dates
+- Score the same frozen rule and matched-feed control on the entire Jan 1–May 14 live snapshot, including the early dates used only to warm the other replays. This checks sensitivity to the March starting date.
+
+### Validation v2rs-wind-daily-level-analogs · Live replay results
+- The four wind result bullets in the preceding concurrent solar section belong to this wind experiment.
+- **Separate later windows:** March 3–April 23 gained €540.01/day (PASS, t 1.78 with LIKELY WINNER'S CURSE, `20261128T215351Z_dev_v2rs_wind_daily_level_9183f6`). April 24–May 14 gained €2,008.38/day (PASS, t 2.07, `20261128T215557Z_dev_v2rs_wind_daily_level_5ae090`). The later gain fell to €180.14/day after removing its five best days.
+- **Combined March–May:** 73 days, +€962.41/day (+€70,256.29 total), PASS, t 2.65 vs 1.67. Both halves gained. Dropping the five best days leaves +€215.68/day. Control `20261128T215706Z_dev_v2rs_wind_daily_level_5fbd1b`, candidate `20261128T215714Z_dev_v2rs_wind_daily_level_701d34`.
+- **All live:** 134 days, +€577.31/day (+€77,359.09 total), PASS, t 1.95 vs 1.66 with LIKELY WINNER'S CURSE. Dropping the five best days leaves +€79.06/day. Control `20261128T215938Z_dev_v2rs_wind_daily_level_c36483`, candidate `20261128T215954Z_dev_v2rs_wind_daily_level_9a2d75`. Both passed causality.
+- **Unconditional control:** +€438.22/day against the original book, PASS, t 2.87 (`20261128T215825Z_dev_v2rs_wind_daily_mean_452553`). The analog incremental gain of €524.19/day fell to −€40.22/day after its best five dates were removed. The result provides weak evidence that matching similar days, specifically, drove the gain. Flag off was IDENTICAL (`20261128T215832Z_dev_v2rs_wind_daily_mean_32f4c4`).
+
+### HOLD v2rs-wind-daily-level-analogs (`20261128T215940Z_dev_v2rs_wind_daily_level_f056d7`, `20261128T215954Z_dev_v2rs_wind_daily_level_9a2d75`)
+- **Forecast:** The analog rule increased daily-mean MAE by 7.46 MW in 2024 and 26.81 MW on March–April live wind truth, both NOISE (`20261128T215530Z_dev_wind_daily_level_forecast_de8496`, `20261128T215441Z_dev_wind_daily_level_forecast_0bce25`). Hourly MAE increased 13.12 MW on archive (WORSE) and 13.09 MW on live (NOISE, `20261128T215351Z_dev_wind_daily_level_forecast_7a5083`, `20261128T215351Z_dev_wind_daily_level_forecast_91e8f6`).
+- **Historical trading:** April–September 2024 +€35.08/day (NOISE, `20261128T215351Z_dev_v2rs_wind_daily_level_b85b0b`). The full 549-day walk-forward archive from July 2023 through December 2024 lost €136.51/day (FAIL, t −1.00 vs 1.65, NOISE). Control `20261128T215706Z_dev_v2rs_wind_daily_level_5f380d`. Both full archive evaluations passed causality.
+- **Decision:** Retain for research as a live spread calibration candidate only. Cross-panel accuracy worsened and archival PnL failed. The live gain survives pooling, but the extra gain over constant daily bias depends on a few dates. Original live replay flag-off was IDENTICAL (`20261128T215351Z_dev_v2rs_wind_daily_level_64c880`).
+- **Reproduce:** Use `sf_harness.strategies.wind_shape:V2RSWindDailyLevel` with `{"wind_daily_level":true}`, or `WindDailyLevelForecast` for direct wind scoring. For the extended live replay use `calendar-live-2025-05-14.json` with `gate_features` from `wind-revision-r0-through-2025-04-23.json` joined by UTC product. Keep all 134 days in the replay and slice daily scores for later-window comparisons. The merged snapshots `wind-level-r0-through-2025-05-14.json` and `wind-level-r0-pooled-through-2025-05-14.json` have SHA-256 digests `fcb1fbad1bd3ba8a747a528a7ad95b5b17153683a6761ec5f595449042257684` and `cd5611484843708b9032b98ccb3931f56c463f9a592fc19f72be2327128cb802`, respectively. Wind truth was available through April 23 for direct scoring.
