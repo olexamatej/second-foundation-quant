@@ -14,17 +14,18 @@ import json
 import mimetypes
 import os
 import sys
+from datetime import timedelta
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 REPO = Path(__file__).resolve().parents[1]
 if __package__:
-    from .market import indexed_market, market_days
+    from .market import delivery_date, indexed_market, market_days, market_range
 else:
     sys.path.insert(0, str(REPO))
-    from market import indexed_market, market_days
+    from market import delivery_date, indexed_market, market_days, market_range
 
 DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
@@ -129,10 +130,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        parts = [unquote(p) for p in urlparse(self.path).path.split("/") if p]
+        url = urlparse(self.path)
+        parts = [unquote(p) for p in url.path.split("/") if p]
         try:
             if parts[:1] != ["api"]:
-                return self.send_static(urlparse(self.path).path)
+                return self.send_static(url.path)
             if parts == ["api", "runs"]:
                 return self.send_json({"runs": list_runs(self.runs_dir)})
             if len(parts) == 3 and parts[1] == "runs":
@@ -141,10 +143,37 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["api", "market", "days"]:
                 archived = market_days(self.history_dirs)
                 live_days = indexed_market(self.market_db)
-                return self.send_json({"days": sorted(set(archived).union(live_days)), "live_days": live_days})
+                return self.send_json({
+                    "days": sorted(set(archived).union(live_days)),
+                    "archive_days": list(archived),
+                    "live_days": live_days,
+                })
+            if parts == ["api", "market", "range"]:
+                try:
+                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
+                    [source], [end], [days] = (params[key] for key in ("source", "end", "days"))
+                    if source not in ("live", "archive") or not days.isascii() or not days.isdecimal() or len(days) > 2:
+                        raise ValueError
+                    count = int(days)
+                    if not 1 <= count <= 30:
+                        raise ValueError
+                    end_date = delivery_date(end)
+                    start = end_date - timedelta(days=count - 1)
+                    stop = end_date + timedelta(days=1)
+                except (KeyError, ValueError, OverflowError):
+                    return self.send_json(
+                        {"error": "Expected source=live|archive, end=YYYY-MM-DD and days=1..30"},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                return self.send_json(market_range(self.market_db, self.history_dirs, source, start, stop))
             if len(parts) == 4 and parts[:3] == ["api", "market", "days"]:
                 day = parts[3]
-                rows = indexed_market(self.market_db, day)
+                try:
+                    start = delivery_date(day)
+                    stop = start + timedelta(days=1)
+                except (ValueError, OverflowError):
+                    return self.send_json({"error": "Unknown delivery day"}, HTTPStatus.NOT_FOUND)
+                rows = indexed_market(self.market_db, (start, stop))
                 if rows:
                     return self.send_json({"day": day, "rows": rows, "source": "live"})
                 rows = market_days(self.history_dirs).get(day)
