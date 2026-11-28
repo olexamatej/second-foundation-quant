@@ -11,6 +11,7 @@ from scipy.optimize import minimize
 from scipy.special import expit
 
 from bot import strategy_v2rd
+from bot.features import PROVIDERS
 from sf_harness import cli
 from sf_harness.core import DatasetSplit
 from sf_harness.evaluator import perturb_future
@@ -21,6 +22,10 @@ FEATURES = ["base_limit", "signed_mw", "d_hat", "s_hat", *LIMITS]
 WIDTH = 10.0
 MIN_EDGE = 1.0
 RIDGE = 20.0
+RESIDUAL_LOAD_FEATURES = [
+    *(f"{tech}_{provider}" for tech in ("load", "wind", "solar") for provider in PROVIDERS),
+    "load_da", "wind_da", "solar_da", "thermal_announced_mw",
+]
 
 
 @cache
@@ -62,8 +67,10 @@ def reference(frame):
     return limits, signed_mw, side, shifted
 
 
-def marginal_outcomes(frame):
+def marginal_outcomes(frame, new_limits=None):
     limits, signed_mw, side, shifted = reference(frame)
+    if new_limits is not None:
+        shifted = new_limits
     da = frame[DA].to_numpy()
     band = (signed_mw != 0) & (side * (da - limits) > 0) & (side * (da - shifted) <= 0)
     return band, side * (frame[TARGET].to_numpy() - da)
@@ -102,11 +109,13 @@ class SelectiveExecution:
     def fit_predict(self, split, params):
         frame = split.test_df
         limit, signed, _, moved = reference(frame)
-        chosen = self.choose(split, params)
         result = np.zeros((len(frame), 2 * MAX_ORDERS_PER_SIDE, 2))
-        result[:, 0, 0] = np.where(chosen, moved, limit)
+        result[:, 0, 0] = self.quote_limits(split, params, limit, moved)
         result[:, 0, 1] = signed
         return result
+
+    def quote_limits(self, split, params, limit, moved):
+        return np.where(self.choose(split, params), moved, limit)
 
     def choose(self, split, params):
         if not params["selective_limits"]:
@@ -129,9 +138,10 @@ class CalmTargetedExecution(SelectiveExecution):
 class MarginalDirectionExecution(SelectiveExecution):
     name = "calm_marginal_direction"
     DEFAULTS = {"marginal_direction": False}
+    flag = "marginal_direction"
 
     def choose(self, split, params):
-        if not params["marginal_direction"]:
+        if not params[self.flag]:
             return np.zeros(len(split.test_df), dtype=bool)
         train = split.train_df
         band, markout = marginal_outcomes(train)
@@ -141,7 +151,7 @@ class MarginalDirectionExecution(SelectiveExecution):
         won = returns > 0
         if not won.any() or won.all():
             raise ValueError("Direction fit requires both wins and losses")
-        fit_features = design(train)[fit_rows]
+        fit_features = self.design(train)[fit_rows]
         center = fit_features.mean(axis=0)
         scale = fit_features.std(axis=0)
         scale[scale < 1e-8] = 1.0
@@ -162,9 +172,72 @@ class MarginalDirectionExecution(SelectiveExecution):
         win = np.average(returns[won], weights=volume[won])
         loss_size = np.average(-returns[~won], weights=volume[~won])
         threshold = max(0.5, loss_size / (win + loss_size)) + 0.05
-        test_inputs = (design(split.test_df) - center) / scale
+        test_inputs = (self.design(split.test_df) - center) / scale
         predicted_win = expit(optimized.x[0] + test_inputs @ optimized.x[1:])
         return predicted_win > threshold
+
+    def design(self, frame):
+        return design(frame)
+
+
+def residual_load_design(frame):
+    load, wind, solar = (
+        frame[[f"{tech}_{provider}" for provider in PROVIDERS]].to_numpy()
+        for tech in ("load", "wind", "solar")
+    )
+    provider_net_load = load - wind - solar
+    net_load = pd.Series(provider_net_load.mean(axis=1), index=frame.index)
+    da_net_load = frame["load_da"] - frame["wind_da"] - frame["solar_da"]
+    ramp = net_load.groupby(frame[TIME].dt.floor("D")).diff().fillna(0.0)
+    side = np.sign(frame["signed_mw"])
+    return np.column_stack((
+        design(frame),
+        side * (net_load - da_net_load),
+        side * (net_load - frame["thermal_announced_mw"]),
+        side * ramp,
+        provider_net_load.std(axis=1),
+    ))
+
+
+class ResidualLoadDirection(MarginalDirectionExecution):
+    name = "calm_residual_load_direction"
+    DEFAULTS = {"residual_load_direction": False}
+    flag = "residual_load_direction"
+
+    def design(self, frame):
+        return residual_load_design(frame)
+
+
+class FairLimitExecution(SelectiveExecution):
+    name = "calm_fair_limit"
+    DEFAULTS = {"fair_limit": False}
+
+    def quote_limits(self, split, params, limit, moved):
+        if not params["fair_limit"]:
+            return limit
+        train = split.train_df
+        train_limit, _, train_side, _ = reference(train)
+        da_error = train[DA].to_numpy() - train_limit
+        spread = train[TARGET].to_numpy() - train[DA].to_numpy()
+        calm_cutoff = np.quantile(np.abs(spread), 0.25)
+        target = train_side * (da_error + np.clip(spread, -calm_cutoff, calm_cutoff))
+        sample_weight = np.exp(-np.abs(da_error) / WIDTH) * (train_side != 0)
+        inputs = residual_load_design(train)
+        center = np.average(inputs, axis=0, weights=sample_weight)
+        scale = np.sqrt(np.average((inputs - center) ** 2, axis=0, weights=sample_weight))
+        scale[scale < 1e-8] = 1.0
+        normalized = (inputs - center) / scale
+        weighted = normalized * sample_weight[:, None]
+        target_mean = np.average(target, weights=sample_weight)
+        coefficients = np.linalg.solve(
+            weighted.T @ normalized + RIDGE * np.eye(inputs.shape[1]),
+            weighted.T @ (target - target_mean),
+        )
+        frame = split.test_df
+        estimate = target_mean + ((residual_load_design(frame) - center) / scale) @ coefficients
+        increase = np.clip(estimate - MIN_EDGE, 0.0, np.abs(moved - limit))
+        side = np.sign(frame["signed_mw"].to_numpy())
+        return np.round(limit + side * increase, 2)
 
 
 class PerfectMarginalFill(SelectiveExecution):
@@ -193,9 +266,8 @@ class CalmMarket(MarketProblem):
         output = super().score(split, orders)
         frame = split.test_df
         prices, signed, _, _ = reference(frame)
-        band, markout = marginal_outcomes(frame)
         changed = (orders[:, 0, 0] != prices) & (signed != 0)
-        extra_fill = band & changed
+        extra_fill, markout = marginal_outcomes(frame, orders[:, 0, 0])
         eligible, _ = marginal_outcomes(split.train_df)
         calm = np.abs(frame[TARGET] - frame[DA]) <= np.quantile(np.abs(frame[TARGET] - frame[DA]), .25)
         incremental = np.abs(signed) * markout
@@ -231,6 +303,35 @@ class FreshCalmMarket(CalmMarket):
         return DatasetSplit(zone, train, test, TARGET, TIME, FEATURES)
 
 
+class LaterOpeningCalmMarket(CalmMarket):
+    def __init__(self):
+        MarketProblem.__init__(self, "market_live_calm_residual_load", None)
+
+    def load_split(self, zone):
+        if zone != "dev":
+            raise ValueError("Dev only")
+        frame = replay()
+        delivery = frame[TIME].dt.strftime("%Y-%m-%d")
+        train = frame[delivery <= "2025-06-06"]
+        test = frame[delivery.between("2025-06-07", "2025-07-11")
+                     & ~delivery.between("2025-06-24", "2025-07-06")]
+        if not test[TIME].is_unique or len(test) != 22 * 24:
+            raise ValueError("Expected all 22 previously unscored opening rounds")
+        if train[TIME].max() + pd.Timedelta(hours=1) > test["gate_utc"].min():
+            # The previous day's late hours have not settled by the first gate.
+            first_gate = test["gate_utc"].min()
+            train = train[train[TIME].dt.floor("D") + pd.Timedelta(days=1) <= first_gate]
+        return DatasetSplit(zone, train, test, TARGET, TIME, FEATURES + RESIDUAL_LOAD_FEATURES)
+
+
+def load_market(_name):
+    if os.getenv("SF_CALM_LATER_OPENING"):
+        return LaterOpeningCalmMarket()
+    if os.getenv("SF_CALM_FRESH_BOOK"):
+        return FreshCalmMarket()
+    return CalmMarket()
+
+
 if __name__ == "__main__":
-    cli.get_problem = lambda name: FreshCalmMarket() if os.getenv("SF_CALM_FRESH_BOOK") else CalmMarket()
+    cli.get_problem = load_market
     raise SystemExit(cli.main())
