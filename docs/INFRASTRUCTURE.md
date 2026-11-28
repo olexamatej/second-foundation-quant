@@ -14,7 +14,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data and execution logs under `runs/live` and attaches to `eval-hub_default` (`SF_EVAL_HUB_URL=http://eval-hub:8768`) for optional manual MetaCentrum replay offload. It evaluates each eligible settled day on the VM. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
 | Eval Hub + Cloudflare Tunnel | [Eval Hub API](http://10.77.42.1/eval-hub/healthz) over WireGuard (team submissions) and ephemeral `https://<id>.trycloudflare.com` (Bearer-authenticated worker API only) | Docker Compose project `eval-hub` runs `eval-hub` as `metju:hackathon` (`127.0.0.1:8768` team API, `127.0.0.1:8769` worker API) alongside `cloudflared` (`--protocol http2 --url http://eval-hub:8769`). Stack config and SQLite queue live at `/srv/hackathon/apps/eval-hub`. Writes completed dev runs into `/srv/hackathon/apps/second-foundation-quant/runs/`. | [Remote MetaCentrum Eval Hub](#remote-metacentrum-eval-hub) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
-| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Enabled with the daily wind-level correction by default. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl` and `runs/live/fuel_anchor.json`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
+| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Enabled with the daily wind-level and nuclear thermal-merit corrections by default. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl` and `runs/live/fuel_anchor.json`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Enabled. Writes `runs/live/pnl.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 
 ### Keep the service inventory current
@@ -430,13 +430,20 @@ for line in sys.stdin:
 '
 ```
 
-**Wind level.** The default `v2rs-fuel-trailing-kguard-nosolar-wind-level`
+**Wind level.** The default `v2rs-fuel-trailing-kguard-nosolar-wind-level-thermal-nuc`
 adds a gate-time daily wind offset before building either fuel-aware or base
 limits. The adjustment uses complete settled archive days and the opening
 brief's provider trajectories. The running bot label is in
 `runs/live/bot.jsonl`. To roll the wind change back, set `WIND_LEVEL = False`
 in `bot/strategy.py` and confirm the next accepted round drops the
 `-wind-level` suffix. The selector reloads on the next round.
+
+**Thermal merit (nuclear).** `bot/thermal_merit.py` adds a post-drift residual
+merit-order adjustment (`+4.07 EUR/MWh` per GW when `extras=True`, `+8.20` when
+`extras=False`) on hours with gate-known returning nuclear (`NUC*`) outages, and
+exact `0.0` on all other hours. To roll it back without restarting, set
+`THERMAL_MERIT = False` in `bot/strategy.py` and confirm the next accepted round
+drops the `-thermal-nuc` suffix.
 
 **Watch the fuel-aware limits.** `v2rs-fuel-trailing` uses gate-eligible
 gas, coal and carbon quotes. It selects the fuel anchor independently for

@@ -9,18 +9,21 @@ from typing import Any
 
 import pandas as pd
 
-from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rs, wind_level
+from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rs, thermal_merit, wind_level
 
 FUEL_LIMITS = True
 WIND_LEVEL = True
+THERMAL_MERIT = True
 # The old process can reload this selector while its imported modules await restart.
 _wind_active = WIND_LEVEL and hasattr(strategy_v2rb, "wind_level") and strategy_v2rb.K != 0.0
+_thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and strategy_v2rb.K != 0.0
 # -kguard: strategy_v2rb honours SF_V2RB_K=0 as a kill switch again (85af36f, research/drift_fix/parity.py),
 # so a round logged under this name had a working brake on the drift shift and the solar term.
 # Derived from the flags themselves, so a log row can never claim an overlay the book did not get.
 NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("" if strategy_v2rb.SOLAR else "-nosolar")
-        + ("-wind-level" if _wind_active else ""))
+        + ("-wind-level" if _wind_active else "")
+        + ("-thermal-nuc" if _thermal_active else ""))
 _active = False
 
 
@@ -30,7 +33,12 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         return strategy_v0.decide(brief, spreads)
     _active = True
     try:
-        return strategy_v2rs.decide(brief, spreads, wind=True) if _wind_active else strategy_v2rs.decide(brief, spreads)
+        kw: dict[str, bool] = {}
+        if _wind_active:
+            kw["wind"] = True
+        if _thermal_active:
+            kw["thermal"] = True
+        return strategy_v2rs.decide(brief, spreads, **kw)
     finally:
         _active = False
 
@@ -42,4 +50,6 @@ def warm() -> str:
         fuel_live.warm()
     if _wind_active:
         wind_level.warm()
+    if _thermal_active:
+        thermal_merit.warm()
     return NAME

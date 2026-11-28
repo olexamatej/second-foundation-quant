@@ -23,7 +23,7 @@ import pandas as pd
 
 from bot import _v1_core as v1
 from bot import _v2rb_core as core_b
-from bot import _v2_core as core, fuel_live, solar_geometry, wind_level
+from bot import _v2_core as core, fuel_live, solar_geometry, thermal_merit, wind_level
 from bot import strategy_v2 as v2
 from bot import strategy_v2r as v2r
 from bot import strategy_v2rd as v2rd
@@ -54,7 +54,9 @@ def drift_shift(brief: dict[str, Any], spreads: pd.DataFrame, pred: pd.DataFrame
     return core_b.shift(sp, core_b.store(), day, K if k is None else k, HALF_LIFE, MIN_DAYS, CAP)
 
 
-def decide(brief: dict[str, Any], spreads: pd.DataFrame, *, wind: bool = False) -> list[dict[str, Any]]:
+def decide(
+    brief: dict[str, Any], spreads: pd.DataFrame, *, wind: bool = False, thermal: bool = False
+) -> list[dict[str, Any]]:
     try:
         if not v2rd._loaded:
             v2rd.load()
@@ -73,6 +75,11 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame, *, wind: bool = False) 
         if wind:
             try:
                 spread = spread + wind_level.spread_adjustment(brief, spreads)
+            except (KeyError, TypeError, ValueError, np.linalg.LinAlgError):
+                pass  # A calibration failure leaves the underlying book usable.
+        if thermal:
+            try:
+                spread = spread + thermal_merit.spread_adjustment(brief, spreads)
             except (KeyError, TypeError, ValueError, np.linalg.LinAlgError):
                 pass  # A calibration failure leaves the underlying book usable.
         pred = pred.assign(s_hat=spread)
