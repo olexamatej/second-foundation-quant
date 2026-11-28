@@ -14,7 +14,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data and execution logs under `runs/live` and attaches to `eval-hub_default` (`SF_EVAL_HUB_URL=http://eval-hub:8768`) for optional manual MetaCentrum replay offload. It evaluates each eligible settled day on the VM. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
 | Eval Hub + Cloudflare Tunnel | [Eval Hub API](http://10.77.42.1/eval-hub/healthz) over WireGuard (team submissions) and ephemeral `https://<id>.trycloudflare.com` (Bearer-authenticated worker API only) | Docker Compose project `eval-hub` runs `eval-hub` as `metju:hackathon` (`127.0.0.1:8768` team API, `127.0.0.1:8769` worker API) alongside `cloudflared` (`--protocol http2 --url http://eval-hub:8769`). Stack config and SQLite queue live at `/srv/hackathon/apps/eval-hub`. Writes completed dev runs into `/srv/hackathon/apps/second-foundation-quant/runs/`. | [Remote MetaCentrum Eval Hub](#remote-metacentrum-eval-hub) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
-| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Enabled with the daily wind-level and nuclear thermal-merit corrections by default. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl` and `runs/live/fuel_anchor.json`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
+| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Enabled with the daily wind-level and nuclear thermal-merit corrections by default. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl`, `runs/live/fuel_anchor.json`, and read-only day-ahead forecasts in `runs/live/nuclear_day_ahead.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Enabled. Writes `runs/live/pnl.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 
 ### Keep the service inventory current
@@ -444,6 +444,26 @@ merit-order adjustment (`+4.07 EUR/MWh` per GW when `extras=True`, `+8.20` when
 exact `0.0` on all other hours. To roll it back without restarting, set
 `THERMAL_MERIT = False` in `bot/strategy.py` and confirm the next accepted round
 drops the `-thermal-nuc` suffix.
+
+**Nuclear day-ahead forecast.** The live selector queues the opening outlook,
+outage notices, and prior spreads for a background forecast. The worker waits
+for the accepted book in `runs/live/bot.jsonl` before fitting, then writes an
+hourly comparison to `runs/live/nuclear_day_ahead.jsonl`. It has no order
+submission client. Each row includes the round, receipt revision, strategy
+label, and either hourly forecasts or a `forecast_error`. The worker drops
+pending forecasts if it is behind so it can keep up with the round cadence.
+
+For the initial activation, install `bot/nuclear_day_ahead.py` and
+`bot/nuclear_forecast_shadow.py` before updating the selector. These modules
+are imported lazily after it reloads, so the first activation requires no
+service restart. To verify, match a forecast row's round and revision to the
+accepted order log and check that it contains a full set of delivery hours.
+
+```sh
+app=/srv/hackathon/apps/second-foundation-quant
+sudo systemctl is-active second-foundation-bot
+sudo -u metju tail -n 1 "$app/runs/live/nuclear_day_ahead.jsonl"
+```
 
 **Watch the fuel-aware limits.** `v2rs-fuel-trailing` uses gate-eligible
 gas, coal and carbon quotes. It selects the fuel anchor independently for

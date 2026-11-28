@@ -5,6 +5,8 @@ v2's fallback is v1, and v1's last resort calls bot.strategy.decide, which is th
 re-entry to v0 instead of recursing back into v2rs.
 """
 
+from pathlib import Path
+import sys
 from typing import Any
 
 import pandas as pd
@@ -27,6 +29,22 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
 _active = False
 
 
+# Only the single market writer publishes forecast telemetry.
+_runner = getattr(sys.modules.get("__main__"), "__file__", None)
+_live_writer = bool(_runner and Path(_runner).resolve() == Path(__file__).with_name("run.py").resolve())
+
+
+def _record_day_ahead_forecast(brief: dict[str, Any], spreads: pd.DataFrame) -> None:
+    if not _live_writer:
+        return
+    try:
+        from bot.nuclear_forecast_shadow import enqueue
+
+        enqueue(brief, spreads)
+    except Exception as error:
+        print(f"nuclear price forecast queue: {type(error).__name__}", flush=True)
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     global _active
     if _active:
@@ -38,7 +56,9 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             kw["wind"] = True
         if _thermal_active:
             kw["thermal"] = True
-        return strategy_v2rs.decide(brief, spreads, **kw)
+        orders = strategy_v2rs.decide(brief, spreads, **kw)
+        _record_day_ahead_forecast(brief, spreads)
+        return orders
     finally:
         _active = False
 
