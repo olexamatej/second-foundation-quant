@@ -485,3 +485,115 @@ export interface OraclePartsResponse {
   live: OracleLivePayload | null;
   historical_reports: OracleHistoricalReport[];
 }
+
+export type WeatherTech = "wind" | "solar" | "load";
+export type WeatherComponent = WeatherTech | "thermal";
+export type WeatherForecasterKey = "forecaster_1" | "forecaster_2" | "forecaster_3" | "forecaster_4";
+
+export interface WeatherTechHour {
+  forecasters: [number | null, number | null, number | null, number | null];
+  da_view: number | null;
+  realised: number | null;
+  error_mw: number | null;
+  implied_eur: number | null;
+}
+
+export interface WeatherThermalHour {
+  announced: number | null;
+  available: number | null;
+  error_mw: number | null;
+  implied_eur: number | null;
+}
+
+export interface WeatherHour {
+  delivery_utc: string;
+  day: string;
+  hour: number;
+  wind: WeatherTechHour;
+  solar: WeatherTechHour;
+  load: WeatherTechHour;
+  thermal: WeatherThermalHour;
+  implied_total_eur: number | null;
+  spread_eur_mwh: number | null;
+}
+
+export interface WeatherImpliedBreakdown {
+  wind: number | null;
+  solar: number | null;
+  load: number | null;
+  thermal: number | null;
+  total: number | null;
+}
+
+export interface WeatherDaily {
+  day: string;
+  outlook_hours: number;
+  realised_hours: number;
+  mean_error_mw: Record<WeatherComponent, number | null>;
+  implied_eur: WeatherImpliedBreakdown;
+  rolling_7d_implied_eur: WeatherImpliedBreakdown;
+  mean_spread_eur_mwh: number | null;
+}
+
+export interface WeatherTechMae {
+  forecaster_1: number | null;
+  forecaster_2: number | null;
+  forecaster_3: number | null;
+  forecaster_4: number | null;
+  da_view: number | null;
+  hours: number;
+}
+
+export interface WeatherPredictionTechHour {
+  da_view: number | null;
+  bias_mw: number | null;
+  estimate_mw: number | null;
+  implied_eur: number | null;
+}
+
+export interface WeatherPredictionThermalHour {
+  announced: number | null;
+  bias_mw: number | null;
+  estimate_mw: number | null;
+  implied_eur: number | null;
+}
+
+export interface WeatherPredictionHour {
+  delivery_utc: string;
+  hour: number;
+  wind: WeatherPredictionTechHour;
+  solar: WeatherPredictionTechHour;
+  load: WeatherPredictionTechHour;
+  thermal: WeatherPredictionThermalHour;
+  implied_total_eur: number | null;
+}
+
+export interface WeatherPredictionSummary {
+  mean_da_view_mw: Record<WeatherComponent, number | null>;
+  mean_estimate_mw: Record<WeatherComponent, number | null>;
+  mean_bias_mw: Record<WeatherComponent, number | null>;
+  mean_implied_eur: WeatherImpliedBreakdown;
+}
+
+export interface WeatherPrediction {
+  day: string;
+  gate_utc: string | null;
+  basis_days: string[];
+  summary: WeatherPredictionSummary;
+  hours: WeatherPredictionHour[];
+}
+
+export interface WeatherResponse {
+  source: MarketSource;
+  start: string;
+  end: string;
+  days_requested: number;
+  constants: {
+    da_weights: Record<WeatherTech, [number, number, number, number]>;
+    spread_per_mw: Record<WeatherComponent, number>;
+  };
+  hours: WeatherHour[];
+  daily: WeatherDaily[];
+  provider_mae: Record<WeatherTech, WeatherTechMae>;
+  prediction: WeatherPrediction | null;
+}

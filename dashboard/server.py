@@ -27,6 +27,7 @@ if __package__:
     from .market import delivery_date, find_history, indexed_market, market_days, market_range
     from .oracle_parts import oracle_parts_payload
     from .replay import ReplayJobs
+    from .weather import weather_range
     from .teams_analysis import teams_day_detail, teams_overview
 else:
     sys.path.insert(0, str(REPO))
@@ -34,6 +35,7 @@ else:
     from market import delivery_date, find_history, indexed_market, market_days, market_range
     from oracle_parts import oracle_parts_payload
     from replay import ReplayJobs
+    from weather import weather_range
     from teams_analysis import teams_day_detail, teams_overview
 
 DIST = Path(__file__).resolve().parent / "web" / "dist"
@@ -328,6 +330,24 @@ class Handler(BaseHTTPRequestHandler):
                 payload = market_range(self.market_db, self.history_dirs, source, start, stop)
                 payload["eval_bots"] = read_market_bot_range(self.runs_dir, start.isoformat(), stop.isoformat())
                 return self.send_json(payload)
+            if parts == ["api", "weather"]:
+                try:
+                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
+                    [source], [end], [days] = (params[key] for key in ("source", "end", "days"))
+                    if source not in ("live", "archive") or not days.isascii() or not days.isdecimal() or len(days) > 2:
+                        raise ValueError
+                    count = int(days)
+                    if not 1 <= count <= 60:
+                        raise ValueError
+                    end_date = delivery_date(end)
+                    start = end_date - timedelta(days=count - 1)
+                    stop = end_date + timedelta(days=1)
+                except (KeyError, ValueError, OverflowError):
+                    return self.send_json(
+                        {"error": "Expected source=live|archive, end=YYYY-MM-DD and days=1..60"},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                return self.send_json(weather_range(self.market_db, self.history_dirs, source, start, stop))
             if len(parts) == 4 and parts[:3] == ["api", "market", "days"]:
                 day = parts[3]
                 try:

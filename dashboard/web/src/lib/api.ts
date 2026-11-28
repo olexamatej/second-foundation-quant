@@ -10,6 +10,7 @@ import type {
   TeamsDayDetail,
   TeamsOverview,
   TeamsSpan,
+  WeatherResponse,
 } from "./types";
 
 type State<T> = { data?: T; error?: string };
@@ -130,4 +131,9 @@ export function useTeamsDay(day?: string) {
 
 export function useOracleParts() {
   return useJson<OraclePartsResponse>("api/oracle/parts", true);
+}
+
+export function useWeather(source: MarketSource, end: string, days: number) {
+  const params = new URLSearchParams({ source, end, days: String(days) });
+  return useJson<WeatherResponse>(`api/weather?${params}`, source === "live");
 }
