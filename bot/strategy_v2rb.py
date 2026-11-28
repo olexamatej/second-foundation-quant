@@ -18,11 +18,13 @@ import pandas as pd
 
 from bot import _v1_core as v1
 from bot import _v2rb_core as core_b
+from bot import _v2_core as core, solar_seasonality
 from bot import strategy_v2 as v2
 from bot import strategy_v2r as v2r
 from bot import strategy_v2rd as v2rd
 
 K = float(os.environ.get("SF_V2RB_K", "0.5"))
+SEASONAL_SOLAR = os.environ.get("SF_V2RB_SOLAR_SEASONALITY") == "1"
 HALF_LIFE = 10.0  # days
 MIN_DAYS = 5
 CAP = 15.0  # EUR/MWh
@@ -31,6 +33,10 @@ CAP = 15.0  # EUR/MWh
 def warm() -> None:
     v2rd.warm()
     core_b.store()
+    if SEASONAL_SOLAR:
+        cutoff = int(core.training_arrays()["t"].max()) + 1
+        for extras in (True, False):
+            solar_seasonality.fitted(cutoff, extras, v2.LAM)
 
 
 def drift_shift(brief: dict[str, Any], spreads: pd.DataFrame, pred: pd.DataFrame, k: float | None = None) -> float | None:
@@ -45,17 +51,17 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
     try:
         if not v2rd._loaded:
             v2rd.load()
-        pred = v2r.predict(brief, spreads)
+        pred = v2r.predict(brief, spreads, seasonal_solar=SEASONAL_SOLAR)
         if pred is None:
             return v2rd.decide(brief, spreads)
         s = drift_shift(brief, spreads, pred)
-        if s is None or s == 0.0:
+        if (s is None or s == 0.0) and not SEASONAL_SOLAR:
             return v2rd.decide(brief, spreads)
         gate = v2._gate(brief)
         b, n = v2rd.bias(spreads, gate, v2rd._DHAT)
         v2rd.remember(pred, gate)
         if n < v2rd.MIN_HOURS or not np.isfinite(b) or abs(b) > v2rd.MAX_ABS_BIAS:
             b = 0.0  # v2rd would trade plain v2r: D̂ unadjusted
-        return v2rd.book(brief, pred.assign(s_hat=pred["s_hat"] + s), b)
+        return v2rd.book(brief, pred.assign(s_hat=pred["s_hat"] + (s or 0.0) + pred.get("solar_adjustment", 0.0)), b)
     except Exception:
         return v2rd.decide(brief, spreads)

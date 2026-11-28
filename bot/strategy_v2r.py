@@ -13,7 +13,7 @@ import pandas as pd
 
 from bot import _v1_core as v1
 from bot import _v2_core as core
-from bot import _v2r_core as core_r
+from bot import _v2r_core as core_r, solar_seasonality
 from bot import strategy_v2 as v2
 
 
@@ -24,7 +24,7 @@ def warm() -> None:
         core_r.fitted(t_end, extras, v2.LAM)
 
 
-def predict(brief: dict[str, Any], spreads: pd.DataFrame) -> pd.DataFrame | None:
+def predict(brief: dict[str, Any], spreads: pd.DataFrame, *, seasonal_solar: bool = False) -> pd.DataFrame | None:
     day = v2.day_frame(brief, spreads)
     if day is None:
         return None
@@ -38,8 +38,11 @@ def predict(brief: dict[str, Any], spreads: pd.DataFrame) -> pd.DataFrame | None
     extras = all(c in day.columns and day[c].notna().all() for c in core.EXTRA_COLS)
     model = core_r.fitted(cutoff, extras, v2.LAM)
     s_hat, d_hat = core.predict(model["base"], day)
-    return pd.DataFrame({"delivery_utc": day["delivery_utc"], "s_hat": s_hat + core_r.overlay(model, lag),
-                         "d_hat": d_hat, "s_v2": s_hat})
+    prediction = pd.DataFrame({"delivery_utc": day["delivery_utc"], "s_hat": s_hat + core_r.overlay(model, lag),
+                               "d_hat": d_hat, "s_v2": s_hat})
+    if seasonal_solar:
+        prediction["solar_adjustment"] = solar_seasonality.spread_adjustment(day, cutoff, extras, v2.LAM)
+    return prediction
 
 
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:

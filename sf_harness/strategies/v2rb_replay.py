@@ -34,6 +34,9 @@ class V2RBReplay:
     name = "v2rb_replay"
     DEFAULTS = {"hourly_da_bias": False}
 
+    def adjust_spread(self, split, params, day, spread, cutoff, extras):
+        return spread
+
     def fit_predict(self, split: DatasetSplit, params: dict) -> np.ndarray:
         test = split.test_df
         train = split.train_df
@@ -102,6 +105,8 @@ class V2RBReplay:
             da_store.update(zip(day[TIME], da))
             if day[TIME].iloc[0] not in index_by_stamp:
                 continue
+            if has_morning:
+                spread = self.adjust_spread(split, params, day, spread, cutoff, extras)
             limits = day.iloc[0][list(LIMITS)].to_dict()
             products = day[TIME].tolist()
             brief = {"products": products, "order_constraints": limits}
