@@ -9,12 +9,8 @@ from src.problems.epf_de import EPFBatteryProblem, EPFDEProblem
 
 def _build_registry() -> dict[str, Problem]:
     return {
-        "epf_de": EPFDEProblem(market="DE", synthetic=False),
-        "epf_np": EPFDEProblem(market="NP", synthetic=False),
-        "epf_fr": EPFDEProblem(market="FR", synthetic=False),
-        "epf_de_synth": EPFDEProblem(market="DE", synthetic=True),
-        "epf_battery": EPFBatteryProblem(market="DE", synthetic=False),
-        "epf_battery_synth": EPFBatteryProblem(market="DE", synthetic=True),
+        "epf_de_synth": EPFDEProblem(),
+        "epf_battery_synth": EPFBatteryProblem(),
         "auction_sim": AuctionSimProblem(),
     }
 

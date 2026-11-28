@@ -1,14 +1,6 @@
-"""EPFtoolbox electricity price forecasting & feasible battery arbitrage problem adapters.
-
-Downloads official Lago et al. (Applied Energy 2021) CSVs directly from Zenodo
-(no legacy `epftoolbox` PyPI dependency) and provides a deterministic synthetic mode
-for offline testing.
-"""
+"""Synthetic electricity price forecasting & feasible battery arbitrage practice problems."""
 
 from __future__ import annotations
-
-import urllib.request
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -18,15 +10,7 @@ from src.core import (
     EvaluationOutput,
     SplitZone,
     compute_data_fingerprint,
-    harness_home,
 )
-
-ZENODO_URLS = {
-    "DE": "https://zenodo.org/record/4624805/files/DE.csv?download=1",
-    "NP": "https://zenodo.org/record/4624805/files/NP.csv?download=1",
-    "FR": "https://zenodo.org/record/4624805/files/FR.csv?download=1",
-}
-
 
 def _generate_synthetic_epf(n_days: int = 900, seed: int = 7) -> pd.DataFrame:
     """Realistic hourly electricity dataset with diurnal/weekly cycles, spikes, negatives & drift."""
@@ -88,35 +72,9 @@ def _validate_hourly_grid(df: pd.DataFrame) -> pd.DataFrame:
     return df.iloc[: n_days * 24].reset_index(drop=True)
 
 
-def load_epf_dataframe(
-    market: str = "DE",
-    *,
-    synthetic: bool = False,
-    data_dir: Path | None = None,
-) -> pd.DataFrame:
-    """Load EPF dataset from local cache or download from Zenodo."""
-    if synthetic:
-        return _validate_hourly_grid(_generate_synthetic_epf())
-
-    cache_dir = data_dir or (harness_home() / "data")
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = cache_dir / f"{market}.csv"
-
-    if not csv_path.exists():
-        url = ZENODO_URLS[market]
-        try:
-            urllib.request.urlretrieve(url, csv_path)
-        except Exception as exc:
-            raise RuntimeError(
-                f"Failed to download {market}.csv from {url}. "
-                f"Use `--problem epf_de_synth` for offline testing, or place {csv_path} manually."
-            ) from exc
-
-    df = pd.read_csv(csv_path)
-    df.columns = ["Date", "Price", "Exogenous 1", "Exogenous 2"][: len(df.columns)]
-    df["Date"] = pd.to_datetime(df["Date"])
-    df = df.sort_values("Date").reset_index(drop=True)
-    return _validate_hourly_grid(df)
+def load_epf_dataframe() -> pd.DataFrame:
+    """Deterministic synthetic hourly EPF dataset (offline, same data on every machine)."""
+    return _validate_hourly_grid(_generate_synthetic_epf())
 
 
 def _naive_predictions(split: DatasetSplit) -> np.ndarray:
@@ -156,14 +114,10 @@ class EPFDEProblem:
     metric_name = "daily_MAE"
     higher_is_better = False
 
-    def __init__(self, market: str = "DE", synthetic: bool = False) -> None:
-        self.market = market
-        self.synthetic = synthetic
-        suffix = "_synth" if synthetic else ""
-        self.name = f"epf_{market.lower()}{suffix}"
+    name = "epf_de_synth"
 
     def _config_dict(self) -> dict[str, object]:
-        return {"market": self.market, "synthetic": self.synthetic}
+        return {}
 
     def _split_bounds(self, n_days: int) -> tuple[int, int, int]:
         holdout_days = max(60, int(0.20 * n_days))
@@ -176,7 +130,7 @@ class EPFDEProblem:
 
     def load_full_data(self, allow_holdout: bool = False) -> pd.DataFrame:
         """Return train+search data for discovery (select & holdout excluded by default)."""
-        df = load_epf_dataframe(self.market, synthetic=self.synthetic)
+        df = load_epf_dataframe()
         if allow_holdout:
             return df
         n_days = len(df) // 24
@@ -184,7 +138,7 @@ class EPFDEProblem:
         return df.iloc[: s_end * 24].copy()
 
     def load_split(self, zone: SplitZone) -> DatasetSplit:
-        df = load_epf_dataframe(self.market, synthetic=self.synthetic)
+        df = load_epf_dataframe()
         n_days = len(df) // 24
         s_start, s_end, sel_end = self._split_bounds(n_days)
 
@@ -272,14 +226,10 @@ class EPFBatteryProblem(EPFDEProblem):
 
     def __init__(
         self,
-        market: str = "DE",
-        synthetic: bool = False,
         efficiency: float = 0.85,
         cycle_hours: int = 4,
     ) -> None:
-        super().__init__(market=market, synthetic=synthetic)
-        suffix = "_synth" if synthetic else ""
-        self.name = f"epf_battery{suffix}"
+        self.name = "epf_battery_synth"
         self.efficiency = efficiency
         self.cycle_hours = cycle_hours
 

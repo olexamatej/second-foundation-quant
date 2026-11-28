@@ -5,7 +5,7 @@ Minimalist quant / forecasting research harness: hard guardrails on evaluation, 
 ## Layout
 
 - `src/` — generic core (`eval`, `ablate`, `diagnose`, `doctor`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck`)
-- `src/problems/` — thin problem adapters (`epf_de.py`, `auction_sim.py`, `template.py` for Saturday's task)
+- `src/problems/` — thin problem adapters (`epf_de.py` synthetic EPF + battery, `auction_sim.py`, `template.py` for Saturday's task)
 - `src/strategies/` — baselines & candidates (`zero`, `naive`, `oracle` = ceiling, search only, or load dynamically via `pkg.module:Class`)
 - `skills/` — decision playbooks: `decide` (always), `explore`, `debug`, `robustness`
 - `runs/summary/` — compact (~3 KB) per-run JSON summaries (conflict-free in git, portable baselines across machines)
@@ -46,9 +46,4 @@ uv run sf-harness doctor --problem epf_de_synth --strategy pkg.mod:MyStrategy # 
 
 # 7. Ceiling: oracle reads the truth (search only, off the leaderboard)
 uv run sf-harness eval --problem epf_de_synth --strategy oracle --params '{"noise_sd": 8}'
-```
-
-For real German day-ahead electricity prices (EPFtoolbox EPEX-DE, cached to `data/DE.csv` from Zenodo):
-```bash
-uv run sf-harness eval --problem epf_de --strategy naive --zone search
 ```
