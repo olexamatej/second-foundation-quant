@@ -1,0 +1,128 @@
+days evaluated 158 (2025-03-29..2025-09-03), hours 3792; DA lag 1 d
+  skipped 2025-06-01: fuel active ['buy'], no record
+  skipped 2025-09-04: no curve (book reproduction only)
+  skipped 2025-09-05: no curve (book reproduction only)
+  skipped 2025-09-06: no curve (book reproduction only)
+  skipped 2025-09-07: no curve (book reproduction only)
+  skipped 2025-09-08: no curve (book reproduction only)
+  skipped 2025-09-09: no curve (book reproduction only)
+  skipped 2025-09-10: no curve (book reproduction only)
+  skipped 2025-09-11: no curve (book reproduction only)
+  skipped 2025-09-12: no curve (book reproduction only)
+  skipped 2025-09-13: no curve (book reproduction only)
+  skipped 2025-09-14: no curve (book reproduction only)
+  skipped 2025-09-15: no curve (book reproduction only)
+  skipped 2025-09-16: no curve (book reproduction only)
+  skipped 2025-09-17: no curve (book reproduction only)
+  skipped 2025-09-18: no curve (book reproduction only)
+  skipped 2025-09-19: no curve (book reproduction only)
+  skipped 2025-09-20: no curve (book reproduction only)
+  skipped 2025-09-21: no curve (book reproduction only)
+  skipped 2025-09-22: no curve (book reproduction only)
+
+== reproduction of the live A book ==
+re-clear with live tranches put back: max|DA−logged| 0.0000  max|fill−logged| 0.0008 MW (hours 4248)
+uncapped hours: rebuilt D̂+bias vs ref implied by live limits: n 239  max|Δ| 0.105  median 0.002  share ≤0.03 € 0.921
+A vs live, 20 MW/1: hours 2952  side 1.000  tranches equal 1.000  max|MW Δ| 0.000  limit max|Δ| 0.000  mean 0.000
+A vs live, 60 MW/10: hours 1296  side 1.000  tranches equal 1.000  max|MW Δ| 0.000  limit max|Δ| 0.010  mean 0.000
+
+== paired daily Δ(X − A), €/day ==
+    setting      K cand  days  A_eur_d  delta_eur_d     t  drop_top5  months_pos  months_neg
+ actual20x1 0.0087   T6   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0087  T13   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0087  H13   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0087   W2   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0087   W5   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0087   P5   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0087  P10   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0195   T6   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0195  T13   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0195  H13   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0195   W2   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0195   W5   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0195   P5   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0195  P10   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0280   T6   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0280  T13   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0280  H13   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0280   W2   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0280   W5   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0280   P5   123   4432.0          0.0   NaN        0.0           0           0
+ actual20x1 0.0280  P10   123   4432.0          0.0   NaN        0.0           0           0
+actual60x10 0.0087   T6    35   3444.0         46.0  0.14     -387.0           1           1
+actual60x10 0.0087  T13    35   3444.0        597.0  1.07     -258.0           3           0
+actual60x10 0.0087  H13    35   3444.0        560.0  1.46      -56.0           3           0
+actual60x10 0.0087   W2    35   3444.0        213.0  0.54     -437.0           2           1
+actual60x10 0.0087   W5    35   3444.0        145.0  0.17    -1264.0           2           1
+actual60x10 0.0087   P5    35   3444.0        -12.0 -0.02     -897.0           2           1
+actual60x10 0.0087  P10    35   3444.0         26.0  0.03    -1433.0           2           1
+actual60x10 0.0195   T6    35   3444.0         47.0  0.14     -386.0           1           1
+actual60x10 0.0195  T13    35   3444.0        599.0  1.08     -256.0           3           0
+actual60x10 0.0195  H13    35   3444.0        561.0  1.46      -55.0           3           0
+actual60x10 0.0195   W2    35   3444.0        235.0  0.59     -415.0           2           1
+actual60x10 0.0195   W5    35   3444.0        197.0  0.23    -1214.0           2           1
+actual60x10 0.0195   P5    35   3444.0          7.0  0.01     -879.0           2           1
+actual60x10 0.0195  P10    35   3444.0         65.0  0.07    -1394.0           2           1
+actual60x10 0.0280   T6    35   3444.0         47.0  0.14     -386.0           1           1
+actual60x10 0.0280  T13    35   3444.0        601.0  1.08     -254.0           3           0
+actual60x10 0.0280  H13    35   3444.0        561.0  1.46      -55.0           3           0
+actual60x10 0.0280   W2    35   3444.0        253.0  0.64     -398.0           2           1
+actual60x10 0.0280   W5    35   3444.0        238.0  0.27    -1174.0           2           1
+actual60x10 0.0280   P5    35   3444.0         23.0  0.05     -864.0           2           1
+actual60x10 0.0280  P10    35   3444.0         96.0  0.10    -1363.0           2           1
+        p60 0.0087   T6   158  10459.0        -52.0 -0.33     -230.0           4           3
+        p60 0.0087  T13   158  10459.0        191.0  0.68     -155.0           3           4
+        p60 0.0087  H13   158  10459.0        294.0  1.91       92.0           4           2
+        p60 0.0087   W2   158  10459.0        -82.0 -0.54     -270.0           2           5
+        p60 0.0087   W5   158  10459.0       -549.0 -1.63     -928.0           2           5
+        p60 0.0087   P5   158  10459.0       -238.0 -1.29     -461.0           2           5
+        p60 0.0087  P10   158  10459.0       -353.0 -0.97     -783.0           2           5
+        p60 0.0195   T6   158  10082.0        -39.0 -0.25     -217.0           4           3
+        p60 0.0195  T13   158  10082.0        219.0  0.78     -128.0           3           4
+        p60 0.0195  H13   158  10082.0        303.0  1.97      100.0           4           2
+        p60 0.0195   W2   158  10082.0        -48.0 -0.32     -237.0           2           5
+        p60 0.0195   W5   158  10082.0       -456.0 -1.35     -835.0           2           5
+        p60 0.0195   P5   158  10082.0       -203.0 -1.11     -427.0           2           5
+        p60 0.0195  P10   158  10082.0       -279.0 -0.77     -710.0           3           4
+        p60 0.0280   T6   158   9786.0        -28.0 -0.18     -208.0           4           3
+        p60 0.0280  T13   158   9786.0        241.0  0.86     -106.0           3           4
+        p60 0.0280  H13   158   9786.0        310.0  2.01      107.0           5           1
+        p60 0.0280   W2   158   9786.0        -22.0 -0.14     -211.0           2           5
+        p60 0.0280   W5   158   9786.0       -383.0 -1.14     -762.0           2           5
+        p60 0.0280   P5   158   9786.0       -176.0 -0.96     -400.0           2           5
+        p60 0.0280  P10   158   9786.0       -221.0 -0.61     -652.0           3           4
+       p180 0.0087   T6   158  25493.0       -205.0 -0.81     -455.0           3           4
+       p180 0.0087  T13   158  25493.0        600.0  0.78     -405.0           3           4
+       p180 0.0087  H13   158  25493.0        895.0  2.36      339.0           5           2
+       p180 0.0087   W2   158  25493.0        129.0  0.30     -377.0           3           4
+       p180 0.0087   W5   158  25493.0      -1037.0 -1.03    -2178.0           2           5
+       p180 0.0087   P5   158  25493.0        221.0  0.40     -399.0           3           4
+       p180 0.0087  P10   158  25493.0       -313.0 -0.30    -1590.0           2           5
+       p180 0.0195   T6   158  20877.0       -157.0 -0.62     -409.0           4           3
+       p180 0.0195  T13   158  20877.0        886.0  1.15     -125.0           3           4
+       p180 0.0195  H13   158  20877.0        966.0  2.54      407.0           5           2
+       p180 0.0195   W2   158  20877.0        475.0  1.11      -37.0           3           4
+       p180 0.0195   W5   158  20877.0        -88.0 -0.09    -1240.0           3           4
+       p180 0.0195   P5   158  20877.0        578.0  1.05      -50.0           3           4
+       p180 0.0195  P10   158  20877.0        483.0  0.46     -805.0           4           3
+       p180 0.0280   T6   158  17245.0       -118.0 -0.47     -373.0           4           3
+       p180 0.0280  T13   158  17245.0       1111.0  1.44       96.0           4           3
+       p180 0.0280  H13   158  17245.0       1022.0  2.69      461.0           5           2
+       p180 0.0280   W2   158  17245.0        748.0  1.74      228.0           4           3
+       p180 0.0280   W5   158  17245.0        658.0  0.66     -502.0           3           4
+       p180 0.0280   P5   158  17245.0        859.0  1.56      225.0           3           4
+       p180 0.0280  P10   158  17245.0       1109.0  1.05     -186.0           4           3
+
+== pre-registered rule ==
+B: t≥2.5 & Δ>0 all 6 cells True; drop-top-5 >0 True; actual≥10d not negative True (cells: 0) -> SWITCH-candidate  min t nan
+C: t≥2.5 & Δ>0 all 6 cells True; drop-top-5 >0 True; actual≥10d not negative True (cells: 0) -> SWITCH-candidate  min t nan
+D: t≥2.5 & Δ>0 all 6 cells True; drop-top-5 >0 True; actual≥10d not negative True (cells: 0) -> SWITCH-candidate  min t nan
+
+== actual 60 MW/10 days 35 (2025-07-31..2025-09-03): Δ vs A €/day (t), drop-top-5 ==
+T6    K0.0087:      46 ( 0.14) dt5   -387  K0.0195:      47 ( 0.14) dt5   -386  K0.028:      47 ( 0.14) dt5   -386
+T13   K0.0087:     597 ( 1.07) dt5   -258  K0.0195:     599 ( 1.08) dt5   -256  K0.028:     601 ( 1.08) dt5   -254
+H13   K0.0087:     560 ( 1.46) dt5    -56  K0.0195:     561 ( 1.46) dt5    -55  K0.028:     561 ( 1.46) dt5    -55
+W2    K0.0087:     213 ( 0.54) dt5   -437  K0.0195:     235 ( 0.59) dt5   -415  K0.028:     253 ( 0.64) dt5   -398
+W5    K0.0087:     145 ( 0.17) dt5  -1264  K0.0195:     197 ( 0.23) dt5  -1214  K0.028:     238 ( 0.27) dt5  -1174
+P5    K0.0087:     -12 (-0.02) dt5   -897  K0.0195:       7 ( 0.01) dt5   -879  K0.028:      23 ( 0.05) dt5   -864
+P10   K0.0087:      26 ( 0.03) dt5  -1433  K0.0195:      65 ( 0.07) dt5  -1394  K0.028:      96 ( 0.10) dt5  -1363
