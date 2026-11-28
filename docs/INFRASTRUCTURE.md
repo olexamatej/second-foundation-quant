@@ -400,8 +400,13 @@ require a coordinated restart of the existing unit.
 app=/srv/hackathon/apps/second-foundation-quant
 sudo systemctl is-active second-foundation-bot second-foundation-pnl
 sudo journalctl -u second-foundation-bot -n 10 --no-pager -o cat
-sudo -u metju tail -n 5 "$app/runs/live/bot.jsonl" \
-    | jq '{day, strategy, revision, n_orders, left_s, error, fuel_anchor}'
+sudo -u metju tail -n 5 "$app/runs/live/bot.jsonl" | python3 -c '
+import json, sys
+keys = ("day", "strategy", "revision", "n_orders", "left_s", "error", "fuel_anchor")
+for line in sys.stdin:
+    row = json.loads(line)
+    print(json.dumps({key: row.get(key) for key in keys}))
+'
 ```
 
 **Watch the fuel-aware limits.** `v2rs-fuel-trailing` uses gate-eligible
