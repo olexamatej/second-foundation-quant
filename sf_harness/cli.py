@@ -23,6 +23,7 @@ from sf_harness.evaluator import (
 from sf_harness.freeze import freeze_run
 from sf_harness.leaderboard import format_leaderboard
 from sf_harness.perturb import run_perturbation_check
+from sf_harness.stats import verdict_tag
 from sf_harness.problems import get_problem, list_problems
 from sf_harness.store import load_summary, read_ledger
 from sf_harness.strategies import get_strategy, list_strategies
@@ -209,28 +210,25 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  extras: {extras}")
                 if summary.gate is not None:
                     g = summary.gate
-                    status = "PASS" if g["passed"] else "FAIL"
-                    ident = (
-                        " [IDENTICAL]"
-                        if g["identical"]
-                        else (" [Δ=0 NOT IDENTICAL]" if g["raw_delta"] == 0.0 else "")
-                    )
+                    vtag = verdict_tag(g)
+                    status = "n/a" if vtag == "IDENTICAL" else ("PASS" if g["passed"] else "FAIL")
+                    ident = f" [{vtag}]" if vtag in ("IDENTICAL", "Δ=0 NOT IDENTICAL") else ""
                     tag = "GATE" if summary.zone == "select" else f"GATE[{summary.zone}]"
+                    p_s = f"{g['dm_p']:.4g}" if g["dm_p"] > 0 else "<1e-06"
                     print(
                         f"  {tag}: {status}{ident} vs {g['baseline_run_id']} | "
                         f"raw_Δ={g['raw_delta']:+.4f} | trimmed_Δ={g['trimmed_delta']:+.4f} | "
-                        f"boot_p5={g['bootstrap_p5']:+.4f} | DM(lag={g['dm_lag']}) p={g['dm_p']:.4g} | "
+                        f"boot_p5={g['bootstrap_p5']:+.4f} | DM(lag={g['dm_lag']}) p={p_s} | "
                         f"risk_adj_Δ={g['risk_adj_gain']:+.4f} | tail_Δ={g['paired_tail_gain']:+.4f} | "
                         f"cvar_ok={g['cvar_ok']}(info)"
                     )
-                    if g["t_stat"] <= -g["z_required"]:
-                        verdict = "  <- WORSE: significantly worse than baseline"
-                    elif g["t_stat"] < g["z_required"]:
-                        verdict = "  <- NOISE: t below required, do not chase"
-                    elif g["shrink_delta"] <= 0:
-                        verdict = "  <- LIKELY WINNER'S CURSE: shrink_Δ<=0"
-                    else:
-                        verdict = ""
+                    verdict = {
+                        "IDENTICAL": "  <- IDENTICAL: same score every period (expected for A/A or all flags off)",
+                        "Δ=0 NOT IDENTICAL": "  <- Δ=0 NOT IDENTICAL: same mean, different periods; a flag leaks into the base path",
+                        "WORSE": "  <- WORSE: significantly worse than baseline",
+                        "NOISE": "  <- NOISE: t below required, do not chase",
+                        "LIKELY WINNER'S CURSE": "  <- LIKELY WINNER'S CURSE: shrink_Δ<=0",
+                    }.get(vtag, "")
                     print(
                         f"  VERDICT: t={g['t_stat']:.2f} vs req={g['z_required']:.2f} "
                         f"(deflate n={g['n_trials']}) | shrink_Δ={g['shrink_delta']:+.4f} "
@@ -238,7 +236,8 @@ def main(argv: list[str] | None = None) -> int:
                     )
 
             if summary.gate is not None and not summary.gate["passed"]:
-                return 3
+                # A/A or all flags off on dev is the expected outcome, not a failure.
+                return 0 if summary.zone == "dev" and summary.gate["identical"] else 3
             return 0
 
         if args.command == "ablate":
@@ -322,6 +321,9 @@ def main(argv: list[str] | None = None) -> int:
                                     allow_holdout=args.unlock_holdout)
             print(f"Frozen snapshot verified (parity OK): {final_path}")
             final = json.loads(final_path.read_text(encoding="utf-8"))
+            if not final["source_matches_run"]:
+                print("WARNING: the strategy file changed since the run (scores still match); "
+                      "commit the frozen source, not the run's description of it.")
             if final["submission_refit"]:
                 print(f"Submission: refit on all labelled data {final['submission_refit']} -> {final['submission']}")
             elif final["submission"]:
@@ -357,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
     except EvalTimeoutError as exc:
         print(f"TIMEOUT: {exc}", file=sys.stderr)
         return 4
-    except (HoldoutLockedError, SelectBudgetError, CausalityViolationError) as exc:
+    except (HoldoutLockedError, SelectBudgetError, CausalityViolationError, FileNotFoundError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     except Exception as exc:

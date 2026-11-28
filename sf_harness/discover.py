@@ -79,7 +79,7 @@ def run_discovery(
         plot_names = [p1.name, p2.name, p3.name]
 
     md_lines = [
-        f"# Discovery Report: `{problem.name}` (Train + Search Only; Select & Holdout Excluded)",
+        f"# Discovery Report: `{problem.name}` (Train + Dev Only; Select & Holdout Excluded)",
         "",
         f"- **Rows:** {len(df):,} | **Range:** `{ts.min()}` -> `{ts.max()}`",
         f"- **Target:** `{target}` | **Missing:** {int(y.isna().sum())}",
@@ -87,18 +87,23 @@ def run_discovery(
         f"- **Negative values:** {neg_pct:.2f}% | **Spikes (> {spike_thr:.1f}):** {spike_pct:.2f}%",
         "",
         "## Schema & Missingness",
-        "| Column | Dtype | Missing | Mean | Std | Corr(target) |",
-        "|---|---|---:|---:|---:|---:|",
+        "Known = in the adapter's `feature_cols` (known at gate closure). Any other column is known only "
+        "for earlier periods: a high Corr(target) there is not a usable signal for the same period.",
+        "",
+        "| Column | Known | Dtype | Missing | Mean | Std | Corr(target) |",
+        "|---|---|---|---:|---:|---:|---:|",
     ]
+    known = set(split.feature_cols) | {time_col}
     for c in df.columns:
         miss = int(df[c].isna().sum())
+        k = "yes" if c in known else ("target" if c == target else "past only")
         if pd.api.types.is_numeric_dtype(df[c]):
             corr_s = "1.000" if c == target else f"{corrs.get(c, float('nan')):.3f}"
             md_lines.append(
-                f"| `{c}` | {df[c].dtype} | {miss} | {df[c].mean():.3f} | {df[c].std():.3f} | {corr_s} |"
+                f"| `{c}` | {k} | {df[c].dtype} | {miss} | {df[c].mean():.3f} | {df[c].std():.3f} | {corr_s} |"
             )
         else:
-            md_lines.append(f"| `{c}` | {df[c].dtype} | {miss} | - | - | - |")
+            md_lines.append(f"| `{c}` | {k} | {df[c].dtype} | {miss} | - | - | - |")
 
     md_lines += [
         "",

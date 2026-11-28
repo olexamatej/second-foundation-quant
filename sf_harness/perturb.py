@@ -21,7 +21,7 @@ def run_perturbation_check(
 ) -> str:
     """Jitter every non-zero numeric param in strategy.DEFAULTS + overrides by ±jitter.
 
-    Search only: 1 + 2K evals would burn the select/holdout budget in one command.
+    Dev only: 1 + 2K evals would burn the select/holdout budget in one command.
     """
     params = resolve_params(strategy, base_params)
     base_summary, base_out = run_evaluation(
@@ -54,7 +54,7 @@ def run_perturbation_check(
         lines.append("No non-zero numeric parameters in strategy defaults/params to perturb.")
         return "\n".join(lines)
 
-    worst_degradation = 0.0
+    worst_degradation, n_tested = 0.0, 0
     for key in numeric_keys:
         orig = params[key]
         for sign in (-1, 1):
@@ -77,6 +77,7 @@ def run_perturbation_check(
                 runs_dir=runs_dir,
                 save=False,
             )
+            n_tested += 1
             delta = (res.mean_score - base_score) if hib else (base_score - res.mean_score)
             degradation = max(0.0, -delta)
             worst_degradation = max(worst_degradation, degradation)
@@ -85,8 +86,11 @@ def run_perturbation_check(
                 f"mean={res.mean_score:.4f} (gain={delta:+.4f}) | cvar10={res.cvar_10:.4f}"
             )
 
+    if not n_tested:
+        lines.append("\nNo parameter could move: nothing tested, no verdict.")
+        return "\n".join(lines)
     std_ratio = worst_degradation / base_std
-    verdict = "STABLE" if std_ratio <= 0.10 else "FRAGILE (>0.10*std drop under ±15% jitter)"
+    verdict = "STABLE" if std_ratio <= 0.10 else f"FRAGILE (>0.10*std drop under ±{jitter:.0%} jitter)"
     lines.append(
         f"\nWorst degradation: {worst_degradation:.4f} ({std_ratio:.3f}x std) -> {verdict}"
     )

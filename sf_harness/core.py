@@ -138,7 +138,7 @@ class Problem(Protocol):
         ...
 
 
-# Param that swaps a strategy's signal for the test truth (oracle waterfall L1). Search only.
+# Param that swaps a strategy's signal for the test truth (oracle waterfall L1). Dev only.
 ORACLE_SIGNAL = "oracle_signal"
 
 
@@ -220,6 +220,8 @@ class RunSummary:
     strategy_sha256: str
     causality_checked: bool = False
     causality_disabled: bool = False
+    oracle: bool = False  # read the test truth (dev only, off the leaderboard and tried #N)
+    code_sha256: str = ""  # whole sf_harness/ + strategy file: key of the causality-probe cache
     reference: bool = False
     note: str = ""
     select_runs_so_far: int | None = None
@@ -236,8 +238,8 @@ def get_git_sha(cwd: Path | None = None) -> str:
             stderr=subprocess.DEVNULL,
             text=True,
         ).strip()
-        status = subprocess.check_output(
-            ["git", "status", "--porcelain"],
+        status = subprocess.check_output(  # the package only: new runs/summary files are not code
+            ["git", "status", "--porcelain", "--", "."],
             cwd=workdir,
             stderr=subprocess.DEVNULL,
             text=True,
@@ -254,6 +256,24 @@ def get_object_source_path(obj: Any) -> Path | None:
         return Path(src).resolve() if src else None
     except Exception:
         return None
+
+
+def get_code_sha256(obj: Any) -> str:
+    """Hash every `.py` file of the `sf_harness/` package plus the strategy's own file.
+
+    The causality probe is cached on this, so an edit to a helper module, a problem adapter or the
+    harness itself re-probes; `get_object_sha256` (the strategy file only) keys `tried #N`.
+    """
+    pkg = Path(__file__).resolve().parent
+    files = sorted(pkg.rglob("*.py"))
+    src = get_object_source_path(obj)
+    if src is not None and src.exists() and not src.is_relative_to(pkg):
+        files.append(src)
+    h = hashlib.sha256()
+    for f in files:
+        h.update(f.relative_to(pkg).as_posix().encode() if f.is_relative_to(pkg) else f.name.encode())
+        h.update(b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()[:12]
 
 
 def get_object_sha256(obj: Any) -> str:

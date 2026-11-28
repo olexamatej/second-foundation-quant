@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 from scipy import stats
 
@@ -110,9 +112,11 @@ def evaluate_promote_gate(
 
     Informational: CVaR10 of both arms, `paired_tail_gain` (mean gain on the baseline's worst
     10% periods) and `cvar_ok`. Not a check: vs an abstaining `zero` baseline (CVaR 0) any
-    trading strategy would fail it. `mde` = (z_req + 0.84) * SE is the smallest gain detectable at 80% power
-    (gains below it cannot be seen with this sample). `shrink_delta` = raw_delta minus the
-    expected best-of-`n_tried` noise inflation sqrt(2 ln N) * SE (winner's-curse estimate).
+    trading strategy would fail it. `mde` = (z_req + 0.84) * SE is the true gain this pair of runs
+    detects with 80% power; a smaller true gain mostly reads as NOISE (SE, and so MDE, is specific
+    to this candidate/baseline pair). `shrink_delta` = raw_delta minus sqrt(2 ln N) * SE, a
+    conservative (upper-bound) estimate of the best-of-`n_tried` noise inflation: it over-discounts
+    at small N (at N = 5 the expected maximum of 5 iid normals is 1.16, sqrt(2 ln 5) = 1.79).
     """
     base = np.asarray(base_scores, dtype=float)
     cand = np.asarray(cand_scores, dtype=float)
@@ -182,3 +186,18 @@ def evaluate_promote_gate(
         shrink_delta=shrink_delta,
         risk_adj_gain=risk_adj_gain,
     )
+
+
+def verdict_tag(gate: dict[str, Any]) -> str:
+    """The one tag of a gate dict, first match wins; "" when none applies."""
+    if gate["identical"]:
+        return "IDENTICAL"
+    if gate["raw_delta"] == 0.0:
+        return "Δ=0 NOT IDENTICAL"
+    if gate["t_stat"] <= -gate["z_required"]:
+        return "WORSE"
+    if gate["t_stat"] < gate["z_required"]:
+        return "NOISE"
+    if gate["shrink_delta"] <= 0:
+        return "LIKELY WINNER'S CURSE"
+    return ""

@@ -9,14 +9,23 @@ from typing import Any
 from sf_harness.evaluator import HOLDOUT_BUDGET, SELECT_BUDGET
 from sf_harness.store import consumes_budget, is_research_run, list_summaries
 
+MAX_ROWS = 15
+
 
 def _derive_champion_id(runs: list[dict[str, Any]]) -> str | None:
-    """Champion = latest research `select` run with GATE: PASS; none until one passes."""
-    passed = [
-        r for r in runs
-        if r["zone"] == "select" and is_research_run(r) and (r.get("gate") or {}).get("passed")
-    ]
-    return passed[-1]["run_id"] if passed else None
+    """Champion chain on select, oldest first: the first `GATE: PASS` against a free baseline, then each
+    PASS against the current champion. A PASS against anything else (an older run, the free baseline
+    once a champion exists) does not take over. None until one passes."""
+    by_id = {r["run_id"]: r for r in runs}
+    champ: str | None = None
+    for r in sorted(runs, key=lambda r: (r.get("timestamp_utc", ""), r["run_id"])):
+        gate = r.get("gate") or {}
+        if r["zone"] != "select" or not is_research_run(r) or not gate.get("passed"):
+            continue
+        base = gate.get("baseline_run_id")
+        if base == champ or (champ is None and by_id.get(base, {}).get("reference")):
+            champ = r["run_id"]
+    return champ
 
 
 def format_leaderboard(
@@ -57,22 +66,26 @@ def format_leaderboard(
             z_runs.sort(key=lambda r: r["mean_score"], reverse=hib)
             direction = "↑" if hib else "↓"
             lines.append(f"  [{z}] ({z_runs[0]['metric_name']} {direction})")
-            shown = z_runs[:15]
+            shown = z_runs[:MAX_ROWS]
             w_id = max(36, *(len(r["run_id"]) for r in shown))
             w_st = max(14, *(len(r["strategy"]) for r in shown))
             lines.append(
                 f"  {'':2s}{'run_id':{w_id}s} {'strategy':{w_st}s} {'mean':>9s} "
-                f"{'cvar10':>9s} {'risk_adj':>9s} {'gate':>6s} {'sha':>8s}"
+                f"{'cvar10':>9s} {'risk_adj':>9s} {'gate':>6s} {'sha':>8s}  (* champion, sha+ = uncommitted code)"
             )
             for r in shown:
                 star = "*" if r["run_id"] == champ_id else " "
                 gate_str = "-"
                 if r.get("gate") is not None:
-                    gate_str = "PASS" if r["gate"]["passed"] else "FAIL"
+                    gate_str = "same" if r["gate"].get("identical") else ("PASS" if r["gate"]["passed"] else "FAIL")
+                sha = r["git_sha"].removesuffix("-dirty")[:7] + ("+" if r["git_sha"].endswith("-dirty") else "")
+                tags = " [no-probe]" if r.get("causality_disabled") else ""
                 lines.append(
                     f"  {star} {r['run_id']:{w_id}s} {r['strategy']:{w_st}s} "
                     f"{r['mean_score']:9.4f} {r['cvar_10']:9.4f} {r.get('risk_adj', float('nan')):9.4f} {gate_str:>6s} "
-                    f"{r['git_sha'][:8]:>8s}  {r.get('note', '')}"
+                    f"{sha:>8s}  {r.get('note', '')}{tags}"
                 )
+            if len(z_runs) > MAX_ROWS:
+                lines.append(f"  ... {len(z_runs) - MAX_ROWS} more runs not shown (best {MAX_ROWS} by mean)")
 
     return "\n".join(lines)

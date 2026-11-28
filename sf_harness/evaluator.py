@@ -22,6 +22,7 @@ from sf_harness.core import (
     RunSummary,
     SplitZone,
     Strategy,
+    get_code_sha256,
     get_git_sha,
     get_object_sha256,
     resolve_params,
@@ -54,8 +55,12 @@ class CausalityViolationError(RuntimeError):
     """Raised when a strategy leaks future targets or future features."""
 
 
-class EvalTimeoutError(TimeoutError):
-    """Raised when a strategy exceeds the per-eval wall-clock timeout."""
+class EvalTimeoutError(BaseException):
+    """Raised when a strategy exceeds the per-eval wall-clock timeout.
+
+    A BaseException, so a strategy's own `try/except Exception` cannot swallow it and carry on
+    (a swallowed timeout inside the probe would read as a causality failure).
+    """
 
 
 @contextmanager
@@ -120,19 +125,38 @@ def check_period_alignment(split: DatasetSplit) -> None:
         )
 
 
+def perturb_future(split: DatasetSplit, cutoff: int, seed: int) -> DatasetSplit:
+    """Copy of `split` whose test rows from `cutoff` on carry independent noise in every numeric column.
+
+    `feature_cols` are known at gate closure for the whole period, so they move from the next
+    period on. Every other numeric column (target, scoring columns such as a clearing price) is
+    unknown until it happens, so it moves from the current period on. The noise is drawn per
+    column and per row, so a leak through a difference (`Price - Clearing`) or a row-to-row change
+    moves too; one shared shift would cancel there.
+    """
+    rng = np.random.default_rng(seed)
+    n_rows, block = len(split.test_df), int(split.rows_per_period)
+    known = set(split.feature_cols)
+    test = split.test_df.copy()
+    for col in test.columns:
+        if col == split.time_col or not pd.api.types.is_numeric_dtype(test[col]):
+            continue
+        start = min(cutoff + block, n_rows) if col in known else cutoff
+        values = test[col].to_numpy(dtype=float, copy=True)
+        values[start:] += rng.uniform(1e3, 1e4, n_rows - start)
+        test[col] = values
+    return replace(split, test_df=test)
+
+
 def verify_causality(
     strategy: Strategy,
     split: DatasetSplit,
     params: dict[str, Any],
     nominal_pred: np.ndarray,
 ) -> None:
-    """Assert (1) train/test have zero time overlap, (2) perturbing the future does not alter
-    earlier/same-period predictions.
-
-    `feature_cols` are known at gate closure for the whole period, so they move from the next
-    period on. Every other numeric column (target, scoring columns such as a clearing price)
-    is unknown until it happens, so it moves from the current period on: a strategy may read
-    it only for earlier periods.
+    """Assert (1) train/test have zero time overlap, (2) perturbing the future (`perturb_future`)
+    at a cutoff one third and two thirds into the test set does not alter the predictions before
+    the cutoff or in its own period. Non-numeric columns are not perturbed.
     """
     tr_max = pd.to_datetime(split.train_df[split.time_col]).max()
     te_min = pd.to_datetime(split.test_df[split.time_col]).min()
@@ -141,33 +165,23 @@ def verify_causality(
             f"Train/test timestamp overlap: train max ({tr_max}) >= test min ({te_min})."
         )
 
-    block_size = int(split.rows_per_period)
+    block = int(split.rows_per_period)
     n_rows = len(split.test_df)
-    if n_rows < 2 * block_size:
+    n_periods = n_rows // block
+    if n_periods < 2:
         return
-    mid_day = (n_rows // block_size) // 2
-    cutoff = mid_day * block_size
-
-    feat_cutoff = min(cutoff + block_size, n_rows)
-    known = set(split.feature_cols)
-    perturbed_test = split.test_df.copy()
-    for col in perturbed_test.columns:
-        if col == split.time_col or not pd.api.types.is_numeric_dtype(perturbed_test[col]):
-            continue
-        start = feat_cutoff if col in known else cutoff
-        values = perturbed_test[col].astype(float)
-        values.iloc[start:] += 1e4
-        perturbed_test[col] = values
-
-    perturbed_split = replace(split, test_df=perturbed_test)
-    perturbed_pred = np.asarray(strategy.fit_predict(perturbed_split, params), dtype=float)
-    check_end = min(cutoff + block_size, n_rows)
-    max_diff = float(np.max(np.abs(nominal_pred[:check_end] - perturbed_pred[:check_end])))
-    if max_diff > 1e-6:
-        raise CausalityViolationError(
-            f"Strategy '{strategy.name}' failed causality probe: perturbing future targets/features "
-            f"changed earlier/same-day predictions by max {max_diff:.4g}."
-        )
+    for k, period in enumerate(sorted({max(1, n_periods // 3), max(1, 2 * n_periods // 3)})):
+        cutoff = period * block
+        perturbed = perturb_future(split, cutoff, seed=k)
+        perturbed_pred = np.asarray(strategy.fit_predict(perturbed, params), dtype=float)
+        check_end = min(cutoff + block, n_rows)
+        max_diff = float(np.nanmax(np.abs(nominal_pred[:check_end] - perturbed_pred[:check_end]), initial=0.0))
+        nan_moved = bool((np.isnan(nominal_pred[:check_end]) != np.isnan(perturbed_pred[:check_end])).any())
+        if max_diff > 1e-6 or nan_moved:
+            raise CausalityViolationError(
+                f"Strategy '{strategy.name}' failed causality probe: perturbing the future from test "
+                f"row {cutoff} changed earlier/same-period predictions by max {max_diff:.4g}."
+            )
 
 
 def run_evaluation(
@@ -216,7 +230,16 @@ def run_evaluation(
     must_save = save or zone in ("select", "holdout")
     effective_params = resolve_params(strategy, params)
     is_reference = _is_reference(strategy, params, baseline_run_id, kind)
+    is_oracle = is_oracle_run(strategy, params)
+    # A bad `--baseline` fails before the run is spent.
+    base_sum = load_summary(baseline_run_id, runs_dir=runs_dir) if baseline_run_id is not None else None
+    if base_sum is not None and (base_sum["problem"] != problem.name or base_sum["zone"] != zone):
+        raise ValueError(
+            f"Baseline mismatch: baseline is ({base_sum['problem']}, {base_sum['zone']}), "
+            f"current run is ({problem.name}, {zone})."
+        )
     strat_sha = get_object_sha256(strategy)
+    code_sha = get_code_sha256(strategy)
     git_sha = get_git_sha()
     run_id = make_run_id(zone, strategy.name)
     ts_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -228,7 +251,7 @@ def run_evaluation(
             and (
                 zone in ("select", "holdout")
                 or not has_verified_causality(
-                    problem.name, strat_sha, effective_params, runs_dir=runs_dir
+                    problem.name, code_sha, effective_params, runs_dir=runs_dir
                 )
             )
         )
@@ -244,7 +267,13 @@ def run_evaluation(
             if do_causality:
                 verify_causality(strategy, split, effective_params, y_pred)
         eval_out = problem.score(split, y_pred)
-    except EvalTimeoutError as exc:
+    except (Exception, EvalTimeoutError) as exc:
+        if isinstance(exc, EvalTimeoutError):
+            status, error = "timeout", str(exc)
+        elif isinstance(exc, CausalityViolationError):
+            status, error = "causality_fail", str(exc)
+        else:
+            status, error = "crash", f"{type(exc).__name__}: {exc}"
         append_ledger(
             {
                 "run_id": run_id,
@@ -252,48 +281,13 @@ def run_evaluation(
                 "problem": problem.name,
                 "zone": zone,
                 "strategy": strategy.name,
-                "status": "timeout",
+                "status": status,
+                "reference": is_reference,  # a failed select/holdout query still costs budget
                 "wall_seconds": round(time.monotonic() - t0, 3),
                 "params": effective_params,
                 "git_sha": git_sha,
                 "strategy_sha256": strat_sha,
-                "error": str(exc),
-            },
-            runs_dir=runs_dir,
-        )
-        raise
-    except CausalityViolationError as exc:
-        append_ledger(
-            {
-                "run_id": run_id,
-                "timestamp_utc": ts_utc,
-                "problem": problem.name,
-                "zone": zone,
-                "strategy": strategy.name,
-                "status": "causality_fail",
-                "wall_seconds": round(time.monotonic() - t0, 3),
-                "params": effective_params,
-                "git_sha": git_sha,
-                "strategy_sha256": strat_sha,
-                "error": str(exc),
-            },
-            runs_dir=runs_dir,
-        )
-        raise
-    except Exception as exc:
-        append_ledger(
-            {
-                "run_id": run_id,
-                "timestamp_utc": ts_utc,
-                "problem": problem.name,
-                "zone": zone,
-                "strategy": strategy.name,
-                "status": "crash",
-                "wall_seconds": round(time.monotonic() - t0, 3),
-                "params": effective_params,
-                "git_sha": git_sha,
-                "strategy_sha256": strat_sha,
-                "error": f"{type(exc).__name__}: {exc}",
+                "error": error,
             },
             runs_dir=runs_dir,
         )
@@ -308,13 +302,7 @@ def run_evaluation(
     risk_adj = mean_score - 0.5 * sd if eval_out.higher_is_better else mean_score + 0.5 * sd
 
     gate_dict: dict[str, Any] | None = None
-    if baseline_run_id is not None:
-        base_sum = load_summary(baseline_run_id, runs_dir=runs_dir)
-        if base_sum["problem"] != problem.name or base_sum["zone"] != zone:
-            raise ValueError(
-                f"Baseline mismatch: baseline is ({base_sum['problem']}, {base_sum['zone']}), "
-                f"current run is ({problem.name}, {zone})."
-            )
+    if base_sum is not None:
         if base_sum.get("data_fingerprint") != eval_out.data_fingerprint:
             raise ValueError(
                 f"Data fingerprint mismatch vs baseline '{base_sum['run_id']}': "
@@ -324,7 +312,7 @@ def run_evaluation(
             raise ValueError("period_ids mismatch between baseline and candidate.")
 
         base_scores = np.asarray(base_sum["period_scores"], dtype=float)
-        # Search: fixed screen, winner's curse shown via shrink_Δ over distinct configs tried.
+        # Dev: fixed screen, winner's curse shown via shrink_Δ over distinct configs tried.
         # Select/holdout: Bonferroni over every query spent in that zone, ungated ones and this
         # one included (dev shrinkage is already paid out-of-sample).
         if zone == "dev":
@@ -375,6 +363,8 @@ def run_evaluation(
         strategy_sha256=strat_sha,
         causality_checked=do_causality,
         causality_disabled=check_causality is False and kind == "eval",
+        oracle=is_oracle,
+        code_sha256=code_sha,
         reference=is_reference,
         note=note,
         select_runs_so_far=select_count,
