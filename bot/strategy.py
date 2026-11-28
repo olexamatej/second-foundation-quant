@@ -9,12 +9,14 @@ from typing import Any
 
 import pandas as pd
 
-from bot import fuel_live, strategy_v0, strategy_v2rs
+from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rs
 
 FUEL_LIMITS = True
 # -kguard: strategy_v2rb honours SF_V2RB_K=0 as a kill switch again (85af36f, research/drift_fix/parity.py),
 # so a round logged under this name had a working brake on the drift shift and the solar term.
-NAME = ("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
+# Derived from the flags themselves, so a log row can never claim an overlay the book did not get.
+NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
+        + ("" if strategy_v2rb.SOLAR else "-nosolar"))
 _active = False
 
 

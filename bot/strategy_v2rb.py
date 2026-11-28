@@ -4,8 +4,8 @@
 Limits are then priced exactly as v2rd: off D̂ + bias (v2rd.bias / v2rd.remember / v2rd.book, unchanged), or off
 D̂ when v2rd itself would trade plain v2r. The shift moves side and size; v2rd's bias moves the limits.
 
-Without enough residual history, apply only the solar adjustment. Fall back to strategy_v2rd.decide
-on exception or when v2r cannot produce a forecast.
+Without enough residual history, apply only the solar adjustment (SOLAR=False: nothing). Fall back to
+strategy_v2rd.decide on exception or when v2r cannot produce a forecast.
 
 SF_V2RB_K=0 is the kill switch: it returns strategy_v2rd.decide unchanged, dropping both the drift shift
 and the solar adjustment. research/drift_fix/parity.py asserts that equality order by order. The guard is
@@ -29,6 +29,10 @@ from bot import strategy_v2r as v2r
 from bot import strategy_v2rd as v2rd
 
 K = float(os.environ.get("SF_V2RB_K", "0.5"))
+# Solar off by default: live the geometry term carries no information (research/solar_live_eval, 013ab27 —
+# corr(adjustment, residual) -0.002, flip-hour hit rate 36.6 % on 134 h p 0.001, +-2h placebo as negative).
+# SF_V2RB_SOLAR=1 puts it back without a code change; bot/solar_geometry.py stays in the tree.
+SOLAR = os.environ.get("SF_V2RB_SOLAR", "0") == "1"
 HALF_LIFE = 10.0  # days
 MIN_DAYS = 5
 CAP = 15.0  # EUR/MWh
@@ -54,7 +58,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
     try:
         if not v2rd._loaded:
             v2rd.load()
-        pred = v2r.predict(brief, spreads, physical_solar=True)
+        pred = v2r.predict(brief, spreads, physical_solar=SOLAR)
         if pred is None:
             return v2rd.decide(brief, spreads)
         s = drift_shift(brief, spreads, pred)
@@ -65,7 +69,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         v2rd.remember(pred, gate)
         if n < v2rd.MIN_HOURS or not np.isfinite(b) or abs(b) > v2rd.MAX_ABS_BIAS:
             b = 0.0  # v2rd would trade plain v2r: D̂ unadjusted
-        spread = pred["s_hat"] + (s or 0.0) + pred["solar_adjustment"]
+        spread = pred["s_hat"] + (s or 0.0) + (pred["solar_adjustment"] if SOLAR else 0.0)
         pred = pred.assign(s_hat=spread)
         base = v2rd.book(brief, pred, b)
         if "_fuel_status" in brief:
