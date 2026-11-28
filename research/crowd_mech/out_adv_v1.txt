@@ -1,0 +1,12 @@
+live: does the zero-team model mis-scale? rS ~ pred: [-0.0444  2.9393]
+rS ~ Fc + lag + pred               n=185 Fc -0.0366±0.0052  lag_sign -0.2667±0.4453  lag_rS +0.1741±0.0706  pred -0.0172±0.0118
+rS ~ Fc + lag + pred + sgn(pred)   n=185 Fc -0.0367±0.0050  lag_sign -0.3692±0.4479  lag_rS +0.1763±0.0707  pred -0.0345±0.0196  sgn_pred +0.8852±0.7402
+rS ~ Fc + lag + spread_D (bad ctrl) n=185 Fc -0.0388±0.0055  lag_sign -0.4308±0.4533  lag_rS +0.1919±0.0710  spread +0.0084±0.0138
+rS ~ Fc + lag  [2025-01-01..2025-03-01) n= 58 Fc -0.0356±0.0113  lag_sign -0.1418±0.8058  lag_rS +0.1580±0.1106
+rS ~ Fc + lag  [2025-03-01..2025-04-15) n= 45 Fc -0.0258±0.0090  lag_sign -1.5086±0.6546  lag_rS +0.1275±0.1113
+rS ~ Fc + lag  [2025-04-15..2025-07-01) n= 77 Fc -0.0394±0.0105  lag_sign +0.4475±0.7769  lag_rS +0.1493±0.1326
+rS ~ Fc  | lag_sign=-1             n=101 Fc -0.0375±0.0064  lag_rS +0.0965±0.0898
+rS ~ Fc  | lag_sign=+1             n= 84 Fc -0.0444±0.0158  lag_rS +0.2793±0.0803
+bot residual spread−Ŝ ~ Fc + lag   n=113 Fc -0.0367±0.0462  lag_sign -2.7375±3.1259
+rS ~ Fc + lag sign/level/D−2 + lag_rS n=183 Fc -0.0349±0.0058  lag_sign +0.1208±0.5872  lag_spread -0.0174±0.0161  lag2_spread -0.0077±0.0134  lag_rS +0.1814±0.0758
+rS ~ n_fs + n_fb + lag level (EUR/team) n=183 n_fs +0.6235±0.1457  n_fb -0.9886±0.3745  lag_spread -0.0148±0.0125  lag2_spread -0.0058±0.0131  lag_rS +0.1897±0.0724
