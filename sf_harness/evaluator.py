@@ -324,11 +324,15 @@ def run_evaluation(
             raise ValueError("period_ids mismatch between baseline and candidate.")
 
         base_scores = np.asarray(base_sum["period_scores"], dtype=float)
-        # Search: fixed screen, winner's curse shown via shrink_Δ. Select/holdout: Bonferroni
-        # over gated queries in that zone (dev shrinkage is already paid out-of-sample).
-        n_tried = count_trials(
-            problem.name, zone, runs_dir=runs_dir, including=(strat_sha, effective_params)
-        )
+        # Search: fixed screen, winner's curse shown via shrink_Δ over distinct configs tried.
+        # Select/holdout: Bonferroni over every query spent in that zone, ungated ones and this
+        # one included (dev shrinkage is already paid out-of-sample).
+        if zone == "dev":
+            n_tried = count_trials(
+                problem.name, zone, runs_dir=runs_dir, including=(strat_sha, effective_params)
+            )
+        else:
+            n_tried = count_zone_runs(problem.name, zone, runs_dir=runs_dir) + 1
         gate_res = evaluate_promote_gate(
             base_scores=base_scores,
             cand_scores=scores,
