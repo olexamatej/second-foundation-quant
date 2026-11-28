@@ -37,6 +37,9 @@ class V2RBReplay:
     def adjust_spread(self, split, params, day, spread, cutoff, extras):
         return spread
 
+    def adjust_day_ahead(self, split, params, day, da, cutoff):
+        return da
+
     def fit_predict(self, split: DatasetSplit, params: dict) -> np.ndarray:
         test = split.test_df
         train = split.train_df
@@ -77,6 +80,7 @@ class V2RBReplay:
             extras = all(c in day and day[c].notna().all() for c in v2.EXTRA_COLS)
             model = v2r.fitted(cutoff, extras, strategy_v2.LAM)
             spread, da = v2.predict(model["base"], day)
+            da = self.adjust_day_ahead(split, params, day, da, cutoff)
             lag = day[list(v2r.LAG1_COLS)].to_numpy()
             has_morning = np.isfinite(lag).all()
             if has_morning:
