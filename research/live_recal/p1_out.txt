@@ -1,0 +1,15 @@
+live hours with outlook+curves: 1032  days 43  2025-01-01..2025-02-12
+
+[supply<=0 vs HISTORY blend]
+  resid mean 33.4 MW, sd 40.2, rmse 52.2, max|r| 199.9, R2 0.999865
+  early: rmse 30.5 MW (n=576)
+  late: rmse 70.7 MW (n=456)
+
+[refit, no intercept] solar [0.3461 0.0737 0.3729 0.2085]  wind [0.6549 0.2131 0.0613 0.0764]
+  history          solar (0.366, 0.069, 0.377, 0.188)  wind (0.664, 0.212, 0.054, 0.07)
+  refit rmse 32.85 MW, R2 0.999910
+  with intercept: intercept 12.22 MW
+
+[min demand vs equal-weight load]  resid mean 51.9, sd 61.4, rmse 80.3
+  refit load weights [0.2406 0.2564 0.2673 0.2386]  rmse 56.7
+  F3 alone rmse 508.8
