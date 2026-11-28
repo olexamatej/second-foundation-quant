@@ -514,3 +514,21 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Forecast:** Daily-energy MAE rose from 18,237.48 to 19,013.64 MWh (FAIL, t −1.37 vs 1.65, `20261128T221441Z_dev_solar_conditional_energy_forecast_f3a995`). The archive-only tuning available before the first gate selected the same 63-day half-life. The result does not validate the June live gain.
 - **Verification:** Both archive variants passed causality, flag off was IDENTICAL, and the revised candidate replayed the prior Jan–May live results identically (`20261128T221423Z_dev_v2rs_solar_conditional_energy_fc656a`).
 - **Reproduce:** Evaluate `V2RSSolarConditionalEnergy` with `{"solar_conditional_energy":true}` on `market_archive_20`; `SolarConditionalEnergyForecast` on `solar_daily_energy_archive` via `python -m research.scripts.solar_energy_eval` measures direct MWh error.
+
+### HYPOTHESIS v2rs-wind-daily-level-production-shadow · Eval
+- **Expected:** The frozen similar-day wind correction still improves PnL after adding it to the running fuel-aware v2rs strategy on fresh settled rounds.
+- **Protocol:** Evaluate the running VM's strategy code in an isolated checkout against itself plus one wind-level flag. Use captured opening briefs, market releases as of each gate, and fresh reconstructions of the three production feeds as of that gate. Keep the order ladder, drift, fuel rule and scoring code common. Warm both fuel ledgers independently with prior days. The VM writer continues serving orders while the replay runs.
+
+### Validation v2rs-wind-daily-level-production-shadow · Updated production
+- The order writer switched to the no-solar fuel-aware variant during the first replay. Repeat the same frozen comparison with that code and the wind offset applied separately from solar, after drift is recorded and before both fuel and base books are built.
+
+### HOLD v2rs-wind-daily-level-production-shadow · Earlier production configuration
+- The 23 settled May 15–June 6 dates passed against `v2rs-fuel-trailing`: +€1,029.21/day, t 1.79 vs 1.72, paired bootstrap p5 +€118.34/day. Removing its five best dates leaves +€50.73/day. Control `20261128T221100Z_dev_production_wind_shadow_6a1eee`, candidate `20261128T221250Z_dev_production_wind_shadow_0c6c7f`. Both passed causality.
+- The isolated replay uses the VM's decision modules and separate in-memory fuel ledgers. It reads the frozen market index and feeds reconstructed at each simulated gate. Previous-morning partial releases are eligible if indexed within two seconds of the opening brief and their products ended by the gate. The two-second allowance restored current-round input missed by the index's write ordering.
+- The VM operator subsequently switched to `v2rs-fuel-trailing-kguard-nosolar`. Continue gating against that configuration.
+
+### KEEP v2rs-wind-daily-level-production-shadow · Current live configuration
+- Same 23 fresh settled dates against `v2rs-fuel-trailing-kguard-nosolar`: +€899.09/day (+€20,678.96 total), GATE[dev] PASS, t 2.77 vs 1.72, bootstrap p5 +€392.90/day. The gain drops to +€53.99/day without the five best dates. Both halves gained. Control `20261128T221501Z_dev_production_nosolar_wind_shadow_bf189c`, candidate `20261128T221622Z_dev_production_nosolar_wind_shadow_49c1e0`. The underlying wind rule was unchanged.
+
+### Deployment v2rs-wind-daily-level-production-shadow · Live verification
+- Released the wind correction as the source default in master `0360066` and updated the service inventory in `b569496`. Restarted the existing single writer after the June 24 base book was accepted. The wind-level writer returned accepted order revisions on June 24 through June 28 with no error or fallback. The VM service was active after the fifth receipt.
