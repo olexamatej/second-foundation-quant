@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --color-accent-line: var(--accent-line);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #f5f6f8;
+  --foreground: #14161a;
+  --card: #ffffff;
+  --card-foreground: #14161a;
+  --popover: #ffffff;
+  --popover-foreground: #14161a;
+  --primary: #1b2333;
+  --primary-foreground: #f6f7f9;
+  --secondary: #eef0f3;
+  --secondary-foreground: #1b2333;
+  --muted: #eef0f3;
+  --muted-foreground: #646a75;
+  --accent: #eef0f3;
+  --accent-foreground: #14161a;
+  --destructive: #cf3a3a;
+  --border: #e3e6eb;
+  --input: #d9dde3;
+  --ring: #2f6fdb;
+  --radius: 0.55rem;
+
+  --accent-line: #2f6fdb;
+  --good: #11875d;
+  --bad: #cf3a3a;
+  --warn: #b26b00;
+  --grid: #eceef2;
+  --axis: #8a909b;
+}
+
+.dark {
+  --background: #0e1013;
+  --foreground: #e9ebef;
+  --card: #16191d;
+  --card-foreground: #e9ebef;
+  --popover: #1c1f24;
+  --popover-foreground: #e9ebef;
+  --primary: #e6e9ee;
+  --primary-foreground: #14161a;
+  --secondary: #21252b;
+  --secondary-foreground: #e9ebef;
+  --muted: #21252b;
+  --muted-foreground: #9aa1ab;
+  --accent: #23272d;
+  --accent-foreground: #e9ebef;
+  --destructive: #ec6a6a;
+  --border: #262a30;
+  --input: #30353c;
+  --ring: #5b93f0;
+
+  --accent-line: #5b93f0;
+  --good: #2fbf86;
+  --bad: #ec6a6a;
+  --warn: #e7a43a;
+  --grid: #1f2328;
+  --axis: #6f7680;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}

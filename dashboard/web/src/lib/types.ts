@@ -1,0 +1,60 @@
+// Mirrors sf_harness.core.RunSummary / GateResult and the ledger rows written by evaluator.py.
+
+export type Zone = "dev" | "select";
+export type RunStatus = "ok" | "crash" | "timeout" | "causality_fail";
+
+/** The four Promote Gate checks (stats.evaluate_promote_gate); absent in older summaries. */
+export interface GateChecks {
+  trimmed_gain_positive: boolean;
+  block_bootstrap_p5_positive: boolean;
+  risk_adj_not_worse: boolean;
+  t_clears_required: boolean;
+}
+
+export interface Gate {
+  passed: boolean;
+  checks?: GateChecks;
+  baseline_run_id: string;
+  identical: boolean;
+  raw_delta: number;
+  t_stat: number;
+  z_required: number;
+  shrink_delta: number;
+  n_tried: number;
+  mde: number;
+}
+
+/** One overview row: a saved summary (status "ok") or a failed ledger attempt. */
+export interface RunRow {
+  run_id: string;
+  timestamp_utc: string;
+  problem: string;
+  strategy: string;
+  zone: Zone;
+  status: RunStatus;
+  kind?: string;
+  metric_name?: string;
+  higher_is_better?: boolean;
+  mean_score?: number;
+  median_score?: number;
+  cvar_10?: number;
+  risk_adj?: number;
+  n_periods?: number;
+  data_fingerprint?: string;
+  params?: Record<string, unknown>;
+  /** Problem-specific scalar summary metrics (e.g. auction_sim capture); keys differ per problem. */
+  extra_metrics?: Record<string, number>;
+  note?: string;
+  gate?: Gate | null;
+  causality_disabled?: boolean;
+  reference?: boolean;
+  error?: string;
+}
+
+/** Dev-only per-period detail (the server refuses other zones). */
+export interface RunDetail {
+  summary: RunRow;
+  period_ids: string[];
+  period_scores: number[];
+  regimes: string[] | null;
+}

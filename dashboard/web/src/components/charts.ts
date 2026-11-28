@@ -1,0 +1,197 @@
+// ECharts option builders (presentation only; numbers come from lib/metrics).
+import type { ChartOption, Palette } from "./EChart";
+import { tooltipBase } from "./EChart";
+import { num, pct } from "@/lib/format";
+import type { RegimeStat } from "@/lib/metrics";
+
+const FONT = "IBM Plex Sans Variable, sans-serif";
+
+function axisCommon(p: Palette) {
+  return {
+    axisLine: { lineStyle: { color: p.border } },
+    axisTick: { show: false },
+    axisLabel: { color: p.axis, fontSize: 11, fontFamily: FONT },
+    splitLine: { lineStyle: { color: p.grid } },
+  };
+}
+
+function alpha(hex: string, a: number): string {
+  const h = hex.replace("#", "");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+/**
+ * Cumulative curve (top) with an optional drawdown pane (bottom) sharing one x axis and one zoom.
+ * `regimes` only feeds the tooltip.
+ */
+export function curveOption(opts: {
+  p: Palette;
+  ids: string[];
+  cum: number[];
+  dd?: number[];
+  regimes?: string[] | null;
+  label: string;
+  signColored?: boolean;
+}): ChartOption {
+  const { p, ids, cum, dd, regimes, label, signColored } = opts;
+  const withDd = !!dd;
+  const xAxisIdx = withDd ? [0, 1] : [0];
+  const grids = withDd
+    ? [
+        { left: 56, right: 20, top: 16, height: "58%" },
+        { left: 56, right: 20, top: "72%", bottom: 56 },
+      ]
+    : [{ left: 56, right: 20, top: 16, bottom: 56 }];
+  const xAxes = grids.map((_, i) => ({
+    type: "category",
+    gridIndex: i,
+    data: ids,
+    boundaryGap: false,
+    ...axisCommon(p),
+    axisLabel: { ...axisCommon(p).axisLabel, show: i === grids.length - 1, hideOverlap: true },
+    splitLine: { show: false },
+    axisPointer: { lineStyle: { color: p.axis, type: "dashed" } },
+  }));
+  const yAxes = grids.map((_, i) => ({
+    type: "value",
+    gridIndex: i,
+    scale: false,
+    splitNumber: i === 0 ? 4 : 2,
+    ...axisCommon(p),
+    axisLine: { show: false },
+    axisLabel: { ...axisCommon(p).axisLabel, formatter: (v: number) => num(v, 0) },
+  }));
+  const main = {
+    name: label,
+    type: "line",
+    data: cum,
+    xAxisIndex: 0,
+    yAxisIndex: 0,
+    showSymbol: false,
+    smooth: false,
+    lineStyle: { width: 2, color: signColored ? p.fg : p.accent },
+    itemStyle: { color: signColored ? p.fg : p.accent },
+    areaStyle: signColored
+      ? undefined
+      : {
+          color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: alpha(p.accent, 0.18) }, { offset: 1, color: alpha(p.accent, 0) }] },
+        },
+    markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: p.axis, type: "solid", width: 1, opacity: 0.5 }, data: [{ yAxis: 0 }] },
+  };
+  const series: object[] = [main];
+  if (signColored) {
+    // Sign-colored fill: green above zero, red below (the line itself stays neutral).
+    const band = (name: string, color: string, f: (v: number) => number) => ({
+      name,
+      type: "line",
+      data: cum.map(f),
+      xAxisIndex: 0,
+      yAxisIndex: 0,
+      showSymbol: false,
+      silent: true,
+      lineStyle: { width: 0 },
+      areaStyle: { color: alpha(color, 0.22), origin: 0 },
+      tooltip: { show: false },
+    });
+    series.push(band("_pos", p.good, (v) => Math.max(0, v)), band("_neg", p.bad, (v) => Math.min(0, v)));
+  }
+  if (withDd)
+    series.push({
+      name: "Drawdown",
+      type: "line",
+      data: dd,
+      xAxisIndex: 1,
+      yAxisIndex: 1,
+      showSymbol: false,
+      lineStyle: { width: 1, color: p.bad },
+      itemStyle: { color: p.bad },
+      areaStyle: { color: alpha(p.bad, 0.16) },
+    });
+  return {
+    animation: false,
+    grid: grids,
+    xAxis: xAxes,
+    yAxis: yAxes,
+    axisPointer: { link: [{ xAxisIndex: "all" }] },
+    tooltip: {
+      ...tooltipBase(p),
+      formatter: (items: { dataIndex: number; seriesName: string; value: number; color: string }[]) => {
+        const i = items[0]?.dataIndex ?? 0;
+        const reg = regimes?.[i] ? ` <span style="color:${p.muted}">· ${regimes[i]}</span>` : "";
+        const rows = items
+          .filter((it) => !it.seriesName.startsWith("_"))
+          .map((it) => `<div style="display:flex;justify-content:space-between;gap:16px"><span>${it.seriesName}</span><b style="font-variant-numeric:tabular-nums">${num(it.value, 2, true)}</b></div>`)
+          .join("");
+        return `<div style="font-weight:600;margin-bottom:4px">${ids[i]}${reg}</div>${rows}`;
+      },
+    },
+    dataZoom: [
+      { type: "inside", xAxisIndex: xAxisIdx },
+      {
+        type: "slider",
+        xAxisIndex: xAxisIdx,
+        height: 18,
+        bottom: 10,
+        borderColor: "transparent",
+        backgroundColor: alpha(p.axis, 0.08),
+        fillerColor: alpha(p.accent, 0.12),
+        dataBackground: { lineStyle: { color: p.axis, opacity: 0.4 }, areaStyle: { color: p.axis, opacity: 0.08 } },
+        selectedDataBackground: { lineStyle: { color: p.accent, opacity: 0.6 }, areaStyle: { color: p.accent, opacity: 0.12 } },
+        handleStyle: { color: p.card, borderColor: p.axis },
+        moveHandleStyle: { color: p.axis, opacity: 0.3 },
+        textStyle: { color: p.axis, fontSize: 10 },
+        labelFormatter: (_: number, v: string) => v,
+      },
+    ],
+    series,
+  };
+}
+
+/** Horizontal bars: mean value per regime, colored by sign. */
+export function regimeOption(p: Palette, stats: RegimeStat[], valueLabel: string): ChartOption {
+  const max = Math.max(1e-9, ...stats.map((s) => Math.abs(s.mean)));
+  return {
+    animation: false,
+    grid: { left: 8, right: 64, top: 8, bottom: 8, containLabel: true },
+    xAxis: { type: "value", min: -max * 1.1, max: max * 1.1, show: false },
+    yAxis: {
+      type: "category",
+      data: stats.map((s) => s.regime),
+      inverse: true,
+      ...axisCommon(p),
+      axisLine: { show: false },
+      axisLabel: {
+        color: p.fg,
+        fontSize: 12,
+        fontFamily: FONT,
+        formatter: (v: string) => {
+          const s = stats.find((x) => x.regime === v)!;
+          return `{b|${v}}\n{m|n=${s.n} · výhra ${pct(s.winRate)}}`;
+        },
+        rich: { b: { color: p.fg, fontSize: 12, fontWeight: 600, lineHeight: 16 }, m: { color: p.muted, fontSize: 10, lineHeight: 14 } },
+      },
+    },
+    tooltip: {
+      ...tooltipBase(p),
+      trigger: "item",
+      formatter: (it: { dataIndex: number }) => {
+        const s = stats[it.dataIndex];
+        return `<b>${s.regime}</b><br/>${valueLabel}: <b>${num(s.mean, 2, true)}</b><br/>součet: ${num(s.total, 1, true)} · n=${s.n} · výhra ${pct(s.winRate)}`;
+      },
+    },
+    series: [
+      {
+        type: "bar",
+        barWidth: 18,
+        data: stats.map((s) => ({
+          value: s.mean,
+          itemStyle: { color: s.mean >= 0 ? p.good : p.bad, borderRadius: s.mean >= 0 ? [0, 4, 4, 0] : [4, 0, 0, 4] },
+          label: { position: s.mean >= 0 ? "right" : "left" },
+        })),
+        label: { show: true, color: p.fg, fontSize: 11, fontFamily: FONT, formatter: (it: { value: number }) => num(it.value, 2, true) },
+        markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: p.axis, type: "solid", opacity: 0.6 }, data: [{ xAxis: 0 }] },
+      },
+    ],
+  };
+}

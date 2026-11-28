@@ -1,0 +1,157 @@
+"""Strategy Lab: read-only dashboard over sf-harness runs (runs/summary, runs/artifacts, runs/ledger.jsonl).
+
+Stdlib only. Serves web/dist and /api on one localhost port and never writes anything.
+Zone rule, enforced here so the data never reaches the browser:
+  dev     -> summary + per-period detail
+  select  -> summary row only (no period scores)
+  holdout -> nothing
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import mimetypes
+import os
+import sys
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+REPO = Path(__file__).resolve().parents[1]
+DIST = Path(__file__).resolve().parent / "web" / "dist"
+VISIBLE_ZONES = ("dev", "select")
+# Per-period fields that must not leave the server for non-dev runs.
+PERIOD_FIELDS = ("period_ids", "period_scores")
+
+
+def default_runs_dir() -> Path:
+    """Same anchor as sf_harness.core.harness_home(): SF_HARNESS_HOME, else this repo."""
+    env = os.environ.get("SF_HARNESS_HOME")
+    return (Path(env).expanduser().resolve() if env else REPO) / "runs"
+
+
+def read_json(path: Path) -> dict | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def summary_row(summary: dict) -> dict:
+    """A summary without per-period arrays (safe for any visible zone)."""
+    return {k: v for k, v in summary.items() if k not in PERIOD_FIELDS}
+
+
+def list_runs(runs_dir: Path) -> list[dict]:
+    """Saved runs (summary) plus failed attempts from the ledger, holdout excluded."""
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for path in sorted((runs_dir / "summary").glob("*.json")):
+        summary = read_json(path)
+        if not summary or summary.get("zone") not in VISIBLE_ZONES:
+            continue
+        rows.append({**summary_row(summary), "status": "ok"})
+        seen.add(summary.get("run_id", ""))
+    ledger = runs_dir / "ledger.jsonl"
+    if ledger.exists():
+        for line in ledger.read_text(encoding="utf-8").splitlines():
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if rec.get("status") == "ok" or rec.get("zone") not in VISIBLE_ZONES or rec.get("run_id") in seen:
+                continue
+            rows.append(rec)
+            seen.add(rec.get("run_id", ""))
+    return rows
+
+
+def run_detail(runs_dir: Path, run_id: str) -> tuple[HTTPStatus, dict]:
+    """Per-period detail for a dev run only."""
+    if "/" in run_id or ".." in run_id:
+        return HTTPStatus.BAD_REQUEST, {"error": "Invalid run id"}
+    summary = read_json(runs_dir / "summary" / f"{run_id}.json")
+    if summary is None or summary.get("zone") not in VISIBLE_ZONES:  # holdout: as if absent
+        return HTTPStatus.NOT_FOUND, {"error": "Unknown run"}
+    if summary.get("zone") != "dev":
+        return HTTPStatus.FORBIDDEN, {"error": "Per-period detail is shown for dev runs only"}
+    artifact = read_json(runs_dir / "artifacts" / f"{run_id}.json") or {}
+    period_ids = summary.get("period_ids") or artifact.get("period_ids") or []
+    regimes = artifact.get("regimes")
+    return HTTPStatus.OK, {
+        "summary": {**summary_row(summary), "status": "ok"},
+        "period_ids": period_ids,
+        "period_scores": summary.get("period_scores") or artifact.get("period_scores") or [],
+        "regimes": regimes if regimes and len(regimes) == len(period_ids) else None,
+    }
+
+
+class Handler(BaseHTTPRequestHandler):
+    runs_dir: Path
+    server_version = "strategy-lab/1"
+
+    def log_message(self, fmt, *args):
+        pass
+
+    def send_json(self, payload, status=HTTPStatus.OK):
+        body = json.dumps(payload, separators=(",", ":")).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_static(self, path: str):
+        relative = unquote(path).lstrip("/") or "index.html"
+        target = (DIST / relative).resolve()
+        if not target.is_relative_to(DIST.resolve()) or not target.is_file():
+            target = DIST / "index.html"
+        if not target.is_file():
+            self.send_error(HTTPStatus.NOT_FOUND, "Frontend not built: run npm run build in dashboard/web")
+            return
+        body = target.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "application/octet-stream")
+        self.send_header("Cache-Control", "public, max-age=31536000, immutable" if "/assets/" in path else "no-cache")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        parts = [unquote(p) for p in urlparse(self.path).path.split("/") if p]
+        try:
+            if parts[:1] != ["api"]:
+                return self.send_static(urlparse(self.path).path)
+            if parts == ["api", "runs"]:
+                return self.send_json({"runs": list_runs(self.runs_dir)})
+            if len(parts) == 3 and parts[1] == "runs":
+                status, payload = run_detail(self.runs_dir, parts[2])
+                return self.send_json(payload, status)
+            return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
+        except (BrokenPipeError, ConnectionResetError):
+            return None
+        except Exception as error:  # report, never crash the server
+            print(f"error serving {self.path}: {error!r}", file=sys.stderr)
+            return self.send_json({"error": str(error)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--runs-dir", type=Path, default=None, help="runs/ directory (default: harness home)")
+    parser.add_argument("--port", type=int, default=8766)
+    args = parser.parse_args()
+    Handler.runs_dir = (args.runs_dir or default_runs_dir()).resolve()
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    print(f"Strategy Lab on http://127.0.0.1:{args.port}  (runs: {Handler.runs_dir})")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
