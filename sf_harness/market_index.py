@@ -114,6 +114,30 @@ CREATE TABLE IF NOT EXISTS briefs (
 );
 """
 
+# Live operator views are additive to schema v1 and are not part of snapshot exports.
+LIVE_DDL = """
+CREATE TABLE IF NOT EXISTS round_status (
+    game_id TEXT PRIMARY KEY REFERENCES games,
+    observed_utc TEXT NOT NULL,
+    payload_json TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS round_windows (
+    game_id TEXT NOT NULL REFERENCES games,
+    round_id TEXT NOT NULL,
+    history_revision INTEGER NOT NULL,
+    payload_json TEXT NOT NULL,
+    PRIMARY KEY (game_id, round_id, history_revision)
+);
+CREATE TABLE IF NOT EXISTS order_books (
+    game_id TEXT NOT NULL REFERENCES games,
+    round_id TEXT NOT NULL,
+    history_revision INTEGER NOT NULL,
+    observed_utc TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    PRIMARY KEY (game_id, round_id, history_revision)
+);
+"""
+
 
 def _json(value) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
@@ -171,6 +195,7 @@ def connect(path: Path, *, write: bool = False):
         if write:
             db.execute("PRAGMA journal_mode = WAL")
             db.execute("PRAGMA foreign_keys = ON")
+            db.executescript(LIVE_DDL)
         yield db
 
 
@@ -181,6 +206,48 @@ def record_game(db: sqlite3.Connection, game_id: str, revision: int) -> None:
             " ON CONFLICT(game_id) DO UPDATE SET history_revision = excluded.history_revision"
             " WHERE excluded.history_revision > games.history_revision",
             (game_id, revision),
+        )
+
+
+def record_round_status(db: sqlite3.Connection, game_id: str, status: dict, seen: datetime) -> None:
+    current = status.get("current_round")
+    fields = ("id", "state", "opened_at", "closed_at", "submission_deadline", "delivery_day", "simulated_gate_at")
+    window = {key: current[key] for key in fields if current.get(key) is not None} if current else None
+    payload = {
+        "game_state": status["game"].get("state"),
+        "server_time": status.get("server_time"),
+        "round": window,
+    }
+    with db:
+        db.execute(
+            "INSERT INTO round_status VALUES (?, ?, ?) ON CONFLICT(game_id) DO UPDATE"
+            " SET observed_utc = excluded.observed_utc, payload_json = excluded.payload_json",
+            (game_id, _utc(seen), _json(payload)),
+        )
+        if window:
+            db.execute(
+                "INSERT INTO round_windows VALUES (?, ?, ?, ?)"
+                " ON CONFLICT(game_id, round_id, history_revision) DO UPDATE"
+                " SET payload_json = json_patch(round_windows.payload_json, excluded.payload_json)"
+                " WHERE round_windows.payload_json <> excluded.payload_json",
+                (game_id, str(window["id"]), status["game"]["history_revision"], _json(window)),
+            )
+
+
+def record_order_book(db: sqlite3.Connection, game_id: str, round_id: str, revision: int,
+                      book: dict, seen: datetime) -> None:
+    payload = {
+        "revision": book["revision"], "accepted_at": book.get("accepted_at"),
+        "orders": [{key: order[key] for key in (
+            "delivery_utc", "side", "price_eur_mwh", "volume_mw",
+        )} for order in book["orders"]],
+    }
+    with db:
+        db.execute(
+            "INSERT INTO order_books VALUES (?, ?, ?, ?, ?)"
+            " ON CONFLICT(game_id, round_id, history_revision) DO UPDATE"
+            " SET observed_utc = excluded.observed_utc, payload_json = excluded.payload_json",
+            (game_id, round_id, revision, _utc(seen), _json(payload)),
         )
 
 

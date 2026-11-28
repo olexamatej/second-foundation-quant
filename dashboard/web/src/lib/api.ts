@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { MarketDay, RunDetail, RunRow } from "./types";
+import type { MarketDay, RoundDetail, RoundFeed, RunDetail, RunRow } from "./types";
 
 type State<T> = { data?: T; error?: string };
 const POLL_MS = 5000;
@@ -94,4 +94,12 @@ export function useMarketDays() {
 
 export function useMarketDay(day: string) {
   return useJson<MarketDay>(`api/market/days/${encodeURIComponent(day)}`, true);
+}
+
+export function useRoundFeed() {
+  return useJson<RoundFeed>("api/rounds", true);
+}
+
+export function useRoundDetail(roundId: string) {
+  return useJson<RoundDetail>(`api/rounds/${encodeURIComponent(roundId)}`, true);
 }

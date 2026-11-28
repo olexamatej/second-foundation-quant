@@ -76,6 +76,8 @@ def check_bot(rows: list[dict], now: datetime) -> dict[str, str]:
 
 
 def check_pnl(rows: list[dict]) -> dict[str, str]:
+    # The monitor also logs partial updates while an auction or settlement is pending.
+    rows = [row for row in rows if row.get("complete", True)]
     pnl = [float(r["pnl_eur"]) for r in rows if r.get("pnl_eur") is not None]
     out: dict[str, str] = {}
     if len(pnl) >= 11:
@@ -145,7 +147,9 @@ def service_states() -> dict[str, str]:
 
 
 def snapshot(now: datetime) -> dict[str, str]:
-    return check(read_jsonl(LIVE / "bot.jsonl", 5), read_jsonl(LIVE / "pnl.jsonl", 40),
+    pnl = read_jsonl(LIVE / "pnl.jsonl")
+    latest = {row["round"]: row for row in pnl if "round" in row}
+    return check(read_jsonl(LIVE / "bot.jsonl", 5), list(latest.values())[-40:],
                  read_jsonl(LIVE / "leaderboard.jsonl", 200), service_states(), now)
 
 

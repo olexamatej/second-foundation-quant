@@ -22,9 +22,11 @@ from urllib.parse import unquote, urlparse
 REPO = Path(__file__).resolve().parents[1]
 if __package__:
     from .market import indexed_market, market_days
+    from .rounds import list_rounds, round_detail
 else:
     sys.path.insert(0, str(REPO))
     from market import indexed_market, market_days
+    from rounds import list_rounds, round_detail
 
 DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
@@ -103,11 +105,11 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
-    def send_json(self, payload, status=HTTPStatus.OK):
+    def send_json(self, payload, status=HTTPStatus.OK, *, cache_control="no-cache"):
         body = json.dumps(payload, separators=(",", ":")).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Cache-Control", cache_control)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -138,6 +140,13 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) == 3 and parts[1] == "runs":
                 status, payload = run_detail(self.runs_dir, parts[2])
                 return self.send_json(payload, status)
+            if parts == ["api", "rounds"]:
+                return self.send_json(list_rounds(self.market_db, self.runs_dir / "live"), cache_control="no-store")
+            if len(parts) == 3 and parts[:2] == ["api", "rounds"]:
+                payload = round_detail(self.market_db, self.runs_dir / "live", parts[2])
+                if payload is None:
+                    return self.send_json({"error": "Kolo nebylo nalezeno"}, HTTPStatus.NOT_FOUND)
+                return self.send_json(payload, cache_control="no-store")
             if parts == ["api", "market", "days"]:
                 archived = market_days(self.history_dirs)
                 live_days = indexed_market(self.market_db)

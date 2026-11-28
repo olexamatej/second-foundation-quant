@@ -72,3 +72,80 @@ export interface MarketDay {
   rows: MarketHour[];
   source: "live" | "archive";
 }
+
+export type ExchangeRound = {
+  id: string;
+  state: string;
+  submission_deadline: string | null;
+  opened_at: string | null;
+  closed_at: string | null;
+};
+
+export type RoundFeed = {
+  current: {
+    game_state: string;
+    server_time: string;
+    observed_utc: string;
+    round: ExchangeRound | null;
+  } | null;
+  rounds: { id: string; day: string | null; voided: boolean }[];
+};
+
+export type TeamOrder = {
+  delivery_utc: string;
+  side: "buy" | "sell";
+  price_eur_mwh: number;
+  volume_mw: number;
+  filled?: number | null;
+  da?: number | null;
+  realised?: number | null;
+  pnl?: number | null;
+};
+
+export type RoundDetail = {
+  id: string;
+  day: string | null;
+  gate_utc?: string;
+  status?: ExchangeRound;
+  voided: boolean;
+  superseded?: boolean;
+  brief?: Record<string, unknown>;
+  brief_seen_utc?: string;
+  book: {
+    revision: number;
+    accepted_at?: string | null;
+    observed_utc?: string | null;
+    orders?: TeamOrder[] | null;
+    source: "index" | "receipt" | "results";
+    strategy_fingerprint?: string | null;
+  } | null;
+  bot: {
+    utc?: string;
+    error?: string;
+    n_orders?: number;
+    decide_s?: number;
+    feeds?: string;
+    revision?: number;
+  } | null;
+  results: { pnl_eur: number | null; traded_mwh: number | null; complete: boolean; logged_utc?: string } | null;
+  release?: {
+    seen_utc: string;
+    complete: boolean;
+    data_version: string | null;
+    market: {
+      delivery_start: string;
+      day_ahead_price_eur_mwh: number | null;
+      settlement_price_eur_mwh: number | null;
+      day_ahead_volume_mw: number | null;
+      realised_available: boolean;
+    }[];
+    own_results: {
+      delivery_start: string;
+      net_energy_mwh: number | null;
+      pnl_eur: number | null;
+      pnl_available: boolean;
+    }[];
+    outlook: Record<string, unknown>[];
+    realised_fundamentals: Record<string, unknown>[];
+  };
+};

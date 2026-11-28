@@ -27,11 +27,14 @@ from sf_harness.market_index import (
     record_brief,
     record_game,
     record_market,
+    record_order_book,
+    record_round_status,
     register_archive,
 )
 
 LOG = logging.getLogger("market-index")
 DAY = timedelta(days=1)
+ORDER_POLL_SECONDS = 5
 DEFAULT_INDEX = ROOT / "data" / "market_index" / "live.sqlite3"
 
 
@@ -89,6 +92,8 @@ class Poller:
         self.game_id = None
         self.archive_start = None
         self.after = None
+        self.book_round = None
+        self.next_book_poll = 0.0
 
     def poll(self, status: dict) -> None:
         game = status.get("game")
@@ -106,6 +111,7 @@ class Poller:
             LOG.info("Capturing published data for game %s", game_id)
         self.game_id = game_id
         record_game(self.db, game_id, revision)
+        record_round_status(self.db, game_id, status, datetime.now(timezone.utc))
         current = status.get("current_round")
         if current and current["state"] == "open":
             round_id = str(current["id"])
@@ -126,6 +132,32 @@ class Poller:
             response = self.client.get_round_data(delivery_from=start, delivery_to=stop)
             self.record_response(game_id, revision, response)
             self.after = stop
+
+        target = (game_id, str(current["id"]), revision) if current and current["state"] == "open" else None
+        previous = self.book_round
+        if target:
+            self.poll_book(target)
+        else:
+            self.book_round = None
+        if previous and previous != target and previous[0] == game_id and previous[2] == revision:
+            self.capture_book(previous)
+
+    def poll_book(self, target: tuple[str, str, int]) -> None:
+        now = time.monotonic()
+        if target == self.book_round and now < self.next_book_poll:
+            return
+        self.book_round = target
+        self.next_book_poll = now + ORDER_POLL_SECONDS
+        self.capture_book(target)
+
+    def capture_book(self, target: tuple[str, str, int]) -> None:
+        try:
+            book = self.client.get_orders(target[1])
+        except APIError as error:
+            if error.retry_after is not None or error.status_code not in (404, 409):
+                raise
+        else:
+            record_order_book(self.db, *target, book, datetime.now(timezone.utc))
 
     def record_response(self, game_id: str, revision: int, response: dict) -> None:
         if response.get("game_id") is not None and str(response["game_id"]) != game_id:

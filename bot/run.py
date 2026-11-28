@@ -10,8 +10,10 @@ round re-imports it (a broken edit keeps the previous version). Log: runs/live/b
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
+import marshal
 import os
 import signal
 import sys
@@ -143,6 +145,9 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
         strategy = importlib.reload(strategy)
     except Exception as exc:
         row["error"] += f"reload kept old strategy: {exc}; "
+    code = getattr(strategy.decide, "__code__", None)
+    if code is not None:
+        row["strategy_fingerprint"] = hashlib.sha256(marshal.dumps(code)).hexdigest()[:12]
     orders: tuple[Order, ...] = ()
     budget = max(1, int(left() - SAFETY_S - 2))
     signal.alarm(budget)
@@ -168,6 +173,8 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
         try:
             receipt = client.submit_orders(rnd["id"], req)
             row["revision"] = receipt.get("revision")
+            row["accepted_at"] = receipt.get("accepted_at")
+            row["orders"] = [order.to_json() for order in orders]
             break
         except APIError as exc:
             row["error"] += f"submit {exc.status_code} {exc.code}; "

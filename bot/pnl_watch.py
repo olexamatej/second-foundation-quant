@@ -1,9 +1,9 @@
-"""Read-only PnL monitor: one row per settled round in runs/live/pnl.jsonl, leaderboard snapshots every ~2 min.
+"""Read-only PnL monitor: changed round results in runs/live/pnl.jsonl, leaderboard snapshots every ~2 min.
 
   systemd-run --user --unit=sf-pnl ... uv run python -u bot/pnl_watch.py
 
-Only GET calls, at most ~1 per second, so the bot keeps the rate-limit headroom. Round ids come from
-runs/live/bot.jsonl (the rounds the bot submitted); a round is logged once its team results are complete.
+Round IDs come from the bot log and the live index. Set SF_MARKET_DB if the
+indexer runs in another checkout. Only GET calls, at most ~1 per second.
 """
 
 from __future__ import annotations
@@ -17,12 +17,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "kit"))
+sys.path.insert(0, str(ROOT))
 
 from sf_hackathon_client import APIError, GameClient  # noqa: E402
+from sf_harness.market_index import connect  # noqa: E402
 
 LIVE = ROOT / "runs" / "live"
 BOT, PNL, BOARD = LIVE / "bot.jsonl", LIVE / "pnl.jsonl", LIVE / "leaderboard.jsonl"
-SWAP_UTC = "2026-11-28T19:33:00"  # bot/strategy.py -> strategy_v2 from this round on
+MARKET_DB = Path(os.environ.get("SF_MARKET_DB", ROOT / "data" / "market_index" / "live.sqlite3"))
 GAP_S, LOOP_S, BOARD_S = 1.0, 20.0, 120.0
 
 
@@ -31,33 +33,55 @@ def now() -> str:
 
 
 def submitted_rounds() -> dict[str, dict]:
-    """Last bot row per round (the accepted book)."""
+    """Latest observed order revision per round, including books submitted outside the bot."""
     out: dict[str, dict] = {}
     for line in BOT.read_text().splitlines() if BOT.exists() else []:
         r = json.loads(line)
         if r.get("revision") is not None and not r.get("dry_run"):
             out[r["round"]] = r
+    if not MARKET_DB.is_file():
+        return out
+    with connect(MARKET_DB) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name = 'order_books'").fetchone():
+            return out
+        for row in db.execute(
+            "SELECT b.round_id, json_extract(b.payload_json, '$.revision') AS revision,"
+            " json_extract(b.payload_json, '$.accepted_at') AS accepted_at,"
+            " COALESCE(json_extract(w.payload_json, '$.delivery_day'), f.delivery_day,"
+            " substr(json_extract(b.payload_json, '$.orders[0].delivery_utc'), 1, 10)) AS day"
+            " FROM order_books b JOIN games g USING (game_id, history_revision)"
+            " LEFT JOIN round_windows w USING (game_id, round_id, history_revision)"
+            " LEFT JOIN briefs f USING (game_id, round_id, history_revision)"
+            " WHERE json_extract(b.payload_json, '$.revision') > 0"
+        ):
+            bot = out.get(row["round_id"], {})
+            if row["revision"] > bot.get("revision", 0):
+                out[row["round_id"]] = {
+                    "revision": row["revision"], "day": row["day"] or bot.get("day"), "utc": row["accepted_at"],
+                }
     return out
 
 
-def logged_rounds() -> set[str]:
-    return {json.loads(x)["round"] for x in PNL.read_text().splitlines()} if PNL.exists() else set()
+def logged_rounds() -> dict[str, dict]:
+    rows = (json.loads(line) for line in PNL.read_text().splitlines()) if PNL.exists() else ()
+    return {row["round"]: row for row in rows}
 
 
 def round_row(tr: dict, bot_row: dict) -> dict:
     s = tr["score"]
     return {
         "round": tr["round_id"], "day": bot_row.get("day"), "submitted_utc": bot_row.get("utc"),
-        "strategy": "v2" if bot_row.get("utc", "") >= SWAP_UTC else "v0", "revision": tr.get("revision"),
+        "strategy_fingerprint": bot_row.get("strategy_fingerprint") if tr.get("revision") == bot_row.get("revision") else None,
+        "revision": tr.get("revision"), "complete": bool(s.get("pnl_complete")),
         "pnl_eur": s.get("pnl_eur"), "traded_mwh": s.get("traded_mwh"), "hit_rate": s.get("hit_rate"),
         "fill_rate": s.get("fill_rate"), "n_orders": s.get("n_orders"), "voided_by": tr.get("voided_by"),
         "hours": [
-            {"hour": str(o["delivery_utc"])[11:13], "side": o["side"], "price": o["price_eur_mwh"],
+            {"hour": str(o["delivery_utc"])[11:13], "delivery_utc": str(o["delivery_utc"]),
+             "side": o["side"], "price": o["price_eur_mwh"],
              "mw": o["volume_mw"], "filled": o.get("filled_mw"), "da": o.get("day_ahead_price_eur_mwh"),
              "realised": o.get("realised_price_eur_mwh"), "pnl": o.get("pnl_eur")}
             for o in tr.get("orders", [])
         ],
-        "logged_utc": now(),
     }
 
 
@@ -75,7 +99,10 @@ def main() -> None:
             try:
                 done = logged_rounds()
                 for rid, bot_row in submitted_rounds().items():
-                    if rid in done:
+                    previous = done.get(rid)
+                    if previous and (previous.get("complete", True) or previous.get("voided_by")) and (
+                        previous.get("revision") or 0
+                    ) >= bot_row["revision"]:
                         continue
                     time.sleep(GAP_S)
                     try:
@@ -83,11 +110,13 @@ def main() -> None:
                     except APIError as exc:
                         print(f"{now()} {rid[:8]} not ready: {exc.status_code} {exc.code}")
                         continue
-                    if not tr.get("score", {}).get("pnl_complete"):
+                    if not tr.get("score"):
                         continue
                     row = round_row(tr, bot_row)
-                    append(PNL, row)
-                    print(f"{now()} {row['day']} {row['strategy']} pnl={row['pnl_eur']:+.2f}")
+                    if previous and row == {key: value for key, value in previous.items() if key != "logged_utc"}:
+                        continue
+                    append(PNL, {**row, "logged_utc": now()})
+                    print(f"{now()} {row['day']} complete={row['complete']} pnl={row['pnl_eur']}")
                 if time.monotonic() - last_board >= BOARD_S:
                     time.sleep(GAP_S)
                     s = c.get_score()

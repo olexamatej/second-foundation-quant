@@ -11,7 +11,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | --- | --- | --- | --- |
 | VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
 | Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
-| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market days API](http://10.77.42.1/dashboard/api/market/days) and [GitHub deployment](#github-deployment) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market days API](http://10.77.42.1/dashboard/api/market/days), [round inspector](#round-inspector) and [GitHub deployment](#github-deployment) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
@@ -247,6 +247,24 @@ sudo setfacl -m u:metju:r-- "$db" "$db-wal" "$db-shm"
 ```
 
 The API's `live_days` array lists the indexed days available to the dashboard.
+
+#### Round inspector
+
+Keep the dashboard route on the team VPN. Its round detail includes our current
+accepted order book, limits and execution details. The indexer adds live round
+status and order books to the existing SQLite database at startup. It checks the
+open round's book when the round changes and at most once every five seconds
+while it stays open. It also rechecks the previous book when the round closes.
+Snapshot exports omit the order books. Update the indexer, bot and
+PnL monitor for live status, immediate receipts and partial per-order results.
+The dashboard also reads existing briefs, market releases and older logs.
+Set `SF_MARKET_DB=/srv/hackathon/apps/market-index/data/live.sqlite3` in the
+PnL monitor's environment to collect fills for books submitted outside the bot.
+
+Open **Kola** during an open round and compare the round ID, deadline and book
+revision with the organizer. After results are released, check that fills and
+hourly settlement populate on the same round. The dashboard reads the existing
+`runs/live` mount and uses no organizer credential.
 
 #### GitHub deployment
 

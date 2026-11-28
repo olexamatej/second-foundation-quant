@@ -28,6 +28,13 @@ delivery day. It follows the latest live day and refreshes every five seconds
 while visible. Choose a date to keep it open as its hourly values update.
 **Přehled** and **Srovnání** show harness runs.
 
+**Kola** follows the current exchange round. Select a delivery day to pin and
+inspect that round while the view continues to refresh. The tab shows the
+captured brief, submission deadline, our current accepted order book and
+revision, and fills and settlement as they are released. The indexer captures
+exchange status, books and hourly releases. The bot and PnL monitor supply
+submission receipts and per-order execution details from `runs/live`.
+
 The dashboard reads `data/market_index/live.sqlite3` by default. To use
 another index, pass `--market-db /path/to/live.sqlite3` or set `SF_MARKET_DB`.
 
