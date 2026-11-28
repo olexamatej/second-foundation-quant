@@ -32,6 +32,9 @@ SPREAD_PER_MW: dict[str, float] = {
 }
 
 ROLLING_DAYS = 7
+# Thermal shortfall (available - announced) is a steady bias with an hourly shape; 7 samples per hour
+# are too noisy for it, so the estimate averages each hour over the last THERMAL_DAYS realised days.
+THERMAL_DAYS = 60
 
 
 def _finite(value: Any) -> float | None:
@@ -320,7 +323,8 @@ def _compute_provider_mae(
 def _live_prediction(path: Path) -> dict[str, Any] | None:
     """Estimate the latest upcoming live day (outlook present, no realised data yet).
 
-    Uses DA view + trailing 7-day mean error per tech per hour-of-day bucket from realised days only.
+    Uses DA view + trailing mean error per tech per hour-of-day bucket from realised days only:
+    the last ROLLING_DAYS days for wind/solar/load, the last THERMAL_DAYS days for thermal.
     """
     if not path.is_file():
         return None
@@ -400,14 +404,13 @@ def _live_prediction(path: Path) -> dict[str, Any] | None:
             ]
             if len(reals) >= 24:
                 full_realised.append(day_str)
-                if len(full_realised) >= ROLLING_DAYS:
+                if len(full_realised) >= THERMAL_DAYS:
                     break
             elif reals:
                 partial_realised.append(day_str)
 
-        basis_days = sorted(full_realised[:ROLLING_DAYS])
-        if not basis_days:
-            basis_days = sorted(partial_realised[:ROLLING_DAYS])
+        thermal_days = sorted(full_realised[:THERMAL_DAYS]) or sorted(partial_realised[:THERMAL_DAYS])
+        basis_days = thermal_days[-ROLLING_DAYS:]
         if not basis_days:
             return None
 
@@ -415,7 +418,8 @@ def _live_prediction(path: Path) -> dict[str, Any] | None:
         hourly_errors: dict[str, list[list[float]]] = {
             comp: [[] for _ in range(24)] for comp in COMPONENTS
         }
-        for day_str in basis_days:
+        recent = set(basis_days)
+        for day_str in thermal_days:
             rel_payload = releases_by_day[day_str]
             out_by_h = brief_outlook_by_day.get(day_str) or _by_hour(rel_payload.get("outlook") or [])
             real_by_h = _by_hour([
@@ -428,7 +432,7 @@ def _live_prediction(path: Path) -> dict[str, Any] | None:
                 real = real_by_h.get(ts)
                 if not out or not real:
                     continue
-                for tech in TECHS:
+                for tech in TECHS if day_str in recent else ():
                     _, da_val = _da_blend(out, tech)
                     real_val = _finite(real.get(TRUTH_COLS[tech]))
                     if da_val is not None and real_val is not None:
@@ -506,6 +510,7 @@ def _live_prediction(path: Path) -> dict[str, Any] | None:
         "day": target_day,
         "gate_utc": target_gate,
         "basis_days": basis_days,
+        "thermal_basis_days": len(thermal_days),
         "summary": {
             "mean_da_view_mw": {c: _round_opt(_mean(da_acc[c]), 1) for c in COMPONENTS},
             "mean_estimate_mw": {c: _round_opt(_mean(est_acc[c]), 1) for c in COMPONENTS},

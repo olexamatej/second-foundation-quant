@@ -254,7 +254,7 @@ function PredictionPanel({ prediction }: { prediction: WeatherPrediction }) {
   return (
     <Panel
       title={`Upcoming round · ${prediction.day}`}
-      subtitle={`Bias-corrected estimate from trailing ${prediction.basis_days.length}-day hourly errors (${basisLabel})`}
+      subtitle={`Bias-corrected estimate from trailing ${prediction.basis_days.length}-day hourly errors (${basisLabel}), thermal from ${prediction.thermal_basis_days} days`}
       action={<Pill tone="warn">Estimate</Pill>}
     >
       <div className="space-y-4 px-2 pt-2">

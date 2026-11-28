@@ -579,6 +579,8 @@ export interface WeatherPrediction {
   day: string;
   gate_utc: string | null;
   basis_days: string[];
+  /** Realised days averaged per hour for the thermal estimate (longer than basis_days). */
+  thermal_basis_days: number;
   summary: WeatherPredictionSummary;
   hours: WeatherPredictionHour[];
 }
