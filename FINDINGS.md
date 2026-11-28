@@ -344,3 +344,11 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### KILL v2rs-solar-day-context (`20261128T215258Z_dev_v2rs_solar_day_context_aab4e3`)
 - **Got:** Pooled live shadow PnL moved by −€0.42/day (−€56.72 total) against geometry. The dev gate failed with NOISE (t −0.00 vs 1.66). The early live daylight MAE fell from 1,004.62 to 994.78 MW, a 9.85 MW gain (t 1.20 vs 1.67, NOISE, `20261128T215252Z_dev_solar_day_context_forecast_b1454a`). Both passed causality. The trading flag-off comparison was IDENTICAL.
 - **Why / next:** The daily and neighboring-hour features improved forecast error slightly at this ridge penalty without a corresponding PnL gain. Test whether the translation of solar imbalance into spread is the limiting step.
+
+### HYPOTHESIS v2rs-solar-tightness · Eval
+- **Expected:** A geometry-predicted solar imbalance has a larger price effect under tight thermal headroom. Letting the solar price slope vary with headroom should improve live shadow PnL by one dev MDE, primarily in daylight hours with low thermal headroom.
+- **Protocol:** Use v1's gate-known thermal-margin tightness, and estimate a partial solar slope with a tightness interaction for every realised imbalance channel on pre-gate archive rows. Apply only the incremental solar slope to the geometry-predicted imbalance, holding the other channels, fitted geometry, and execution fixed. Gate on the same 134 settled live rounds. Use the existing perfect-daylight-solar headroom result.
+
+### KILL v2rs-solar-tightness (`20261128T215341Z_dev_v2rs_solar_tightness_844975`)
+- **Got:** Pooled live shadow PnL moved by +€0.40/day (+€53.87 total). Gate FAIL, t 0.57 vs 1.66, NOISE. The trimmed delta was zero. Both runs passed causality and flag off was IDENTICAL.
+- **Why / next:** The headroom interaction barely changed the replay book. Stop adjusting the archive-only price translation. Test whether the early live generation bias transfers into later rounds.
