@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from sf_harness.core import DatasetSplit, EvaluationOutput, compute_data_fingerprint, harness_home
-from sf_harness.problems.market import DA, TIME, MarketProblem
+from sf_harness.problems.market import DA, TARGET, TIME, MarketProblem
 
 FUEL_COLUMNS = ["gas_px", "coal_px", "co2_px"]
 
@@ -92,3 +92,15 @@ class DayAheadPriceProblem(MarketProblem):
             regimes=["weekend" if day.dayofweek >= 5 else "weekday" for day in losses.index],
             extra_metrics=extras,
         )
+
+
+class FuelMarketProblem(MarketProblem):
+    """Score trades on the live price-forecast panels with their gate-known fuel inputs."""
+
+    def __init__(self, name):
+        super().__init__(name, None)
+
+    def load_split(self, zone):
+        forecast_panel = self.name.replace("fuel_market", "da_price", 1)
+        split = DayAheadPriceProblem(forecast_panel).load_split(zone)
+        return replace(split, target_col=TARGET)
