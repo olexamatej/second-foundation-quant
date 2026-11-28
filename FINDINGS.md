@@ -369,3 +369,21 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### KILL v2rs-solar-live-scale (`20261128T215446Z_dev_v2rs_solar_live_scale_4d352b`)
 - **Got:** The frozen scale lost €120,482.10 in pooled live shadow PnL (−€899.12/day). Gate FAIL and NOISE (t −1.50 vs 1.66). Both runs passed causality and flag off was IDENTICAL.
 - **Why:** Losses concentrated on weekdays, especially in Q2, while Q2 weekends gained. A winter fit applied uniformly to later delivery days did not improve trading. The calibration uses the first 60 dates of the prior pinned `solar-live-2025-03-02.json` release file and the matching early briefs from the pooled snapshot. The source contains no March 3 onward solar truth for a forward MW-error comparison.
+
+### KILL calendar-seven-day · v2rs final spread ridge
+- **Archive:** 365 days from 2024-01-01 through 2024-12-30. The flag lost €177.89/day, t −1.22 vs 1.65, boot p5 −€435.08/day, MDE €363.47/day, NOISE and gate FAIL. Baseline `20261128T214921Z_dev_v2rs_calendar_56d196`, variant `20261128T214950Z_dev_v2rs_calendar_524b0a`.
+- **Live:** 134 days from 2025-01-01 through 2025-05-14. The flag added €30.55/day, t 0.21 vs 1.66, boot p5 −€207.31/day, MDE €354.97/day, NOISE and gate FAIL. Dropping its best five days changed the delta to −€203.94/day. Baseline `20261128T214721Z_dev_v2rs_solar_5b26da`, variant `20261128T214814Z_dev_v2rs_calendar_35ab92`.
+- **Why:** The archive lost in the second half and in six weekday buckets. Saturday lost the most per day. The live delta was small and concentrated in a handful of days. The result applies to a six-hour-block calendar overlay in the solar-enabled one-order v2rs spread ridge. The flag-off archive run `20261128T214835Z_dev_v2rs_calendar_85b65c` and live run `20261128T214733Z_dev_v2rs_calendar_703792` were IDENTICAL.
+
+### KILL calendar-country-holidays · Country selection from retrospective associations
+- **Got:** Across 250 canonical calendars, 246 had usable date variation in each panel. There were 235 eligible unique calendars in the archive and 68 live. Comparing day-ahead price and settlement spread with weekday and year-month controls, zero archive associations passed Bonferroni adjustment. The live screen flagged Taiwan's spread (−€51.66/MWh, partial r −0.333, nine dates) and The Gambia's day-ahead price (−€11.47/MWh, partial r −0.159, eight dates). The corresponding archive estimates were −€14.63/MWh and −€3.80/MWh, with adjusted p-values of 1.00. Shared holiday dates and short live coverage limit geographic interpretation.
+- **Evidence:** Archive `20261128T214837Z_dev_v2rs_solar_e7335c` and live `20261128T214837Z_dev_v2rs_solar_f22468`. Daily and hourly weekday profiles and all code-level estimates are in [research/calendar](research/calendar/README.md). Simulated delivery dates use UTC. The calendar release is retrospective and has no historical publication timestamps.
+
+### KILL calendar-world-holiday-load · v2rs final spread ridge
+- **Archive:** The global prevalence feature lost €59.77/day, t −1.05 vs 1.65, boot p5 −€120.51/day, MDE €141.25/day, NOISE and gate FAIL. Baseline `20261128T214921Z_dev_v2rs_calendar_56d196`, variant `20261128T215200Z_dev_v2rs_calendar_ea8d7d`.
+- **Live:** It lost €19.17/day, t −0.27 vs 1.66, boot p5 −€95.09/day, MDE €176.04/day, NOISE and gate FAIL. Baseline `20261128T214721Z_dev_v2rs_solar_5b26da`, variant `20261128T214823Z_dev_v2rs_calendar_4b9164`.
+- **Why:** The archive lost in both halves and the live effect changed sign. The tested exposure is an equal-weight public-holiday share across 250 calendars. First runs for both flags passed the harness causality perturbations on both panels. Calendar publication timestamps were unavailable. See [reproduction steps](research/calendar/README.md).
+
+### Validation calendar-combined · Both flags
+- **Archive:** Both flags together lost €211.11/day, t −1.39 vs 1.65, boot p5 −€442.71/day, NOISE and gate FAIL. Run `20261128T215402Z_dev_v2rs_calendar_3a189a`.
+- **Live:** Both flags together lost €8.59/day, t −0.06 vs 1.66, boot p5 −€256.46/day, NOISE and gate FAIL. Run `20261128T214753Z_dev_v2rs_calendar_0ac474`.
