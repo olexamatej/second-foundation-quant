@@ -64,12 +64,12 @@ def warm() -> None:
     v2rb.warm()
 
 
-def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
+def decide(brief: dict[str, Any], spreads: pd.DataFrame, *, wind: bool = False) -> list[dict[str, Any]]:
     try:
         v2.ladder = ladder
-        return v2rb.decide(brief, spreads)
+        return v2rb.decide(brief, spreads, wind=True) if wind else v2rb.decide(brief, spreads)
     except Exception:
         v2.ladder = _base_ladder
-        return v2rb.decide(brief, spreads)
+        return v2rb.decide(brief, spreads, wind=True) if wind else v2rb.decide(brief, spreads)
     finally:
         v2.ladder = _base_ladder

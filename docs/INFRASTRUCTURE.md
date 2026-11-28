@@ -415,6 +415,14 @@ for line in sys.stdin:
 '
 ```
 
+**Wind level.** The default `v2rs-fuel-trailing-kguard-nosolar-wind-level`
+adds a gate-time daily wind offset before building either fuel-aware or base
+limits. The adjustment uses complete settled archive days and the opening
+brief's provider trajectories. The running bot label is in
+`runs/live/bot.jsonl`. To roll the wind change back, set `WIND_LEVEL = False`
+in `bot/strategy.py` and confirm the next accepted round drops the
+`-wind-level` suffix. The selector reloads on the next round.
+
 **Watch the fuel-aware limits.** `v2rs-fuel-trailing` uses gate-eligible
 gas, coal and carbon quotes. It selects the fuel anchor independently for
 buys and sells when that side's incremental shadow P&L is positive over
