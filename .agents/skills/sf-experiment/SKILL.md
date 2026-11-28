@@ -30,7 +30,7 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
 5. **Record.** Append the decision entry with the same slug: *Got* and *Why / next*. Go to 1.
    Exit: the decision entry is appended.
 
-**Stop the line** (AGENTS.md *Incumbent trap*): 2–3 oracle-backed hypotheses in a row come back `NOISE` on Exploit → stop patching it and take the Explore hat.
+**Stop the line** (AGENTS.md *Exploit trap*): 2–3 oracle-backed hypotheses in a row come back `NOISE` on Exploit → stop patching it and take the Explore hat.
 
 **Select candidate** (Eval line only, see `sf-robustness`): `GATE[dev]: PASS` on dev with no verdict tag, `sf-robustness` steps 1–3 clean. Select req is Bonferroni over the select queries spent, this one included.
 

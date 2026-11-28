@@ -13,7 +13,7 @@ Goal: know **what is in the data, when each column is known, and where the struc
    Exit: every column has a row.
 3. **Regimes.** Look for breaks the scorer should know about: weekday / weekend, holidays, DST (23/25-row days → check `rows_per_period`), level shifts, missing blocks, price caps. Each one either becomes a `regimes` label in the adapter's `score` (one label per period, a few coarse buckets rather than every combination) or is written down as absent.
    Exit: regime list, each marked *labelled* or *absent*.
-4. **Generator** (synthetic data only, hard box 90 min): guess the period, the regime switch, the noise distribution and how the target depends on features. Write the guess as a formula; a correct guess is the largest lever there is. It becomes the first `HYPOTHESIS` entry, tested through `sf-experiment` once the adapter passes `selfcheck`.
+4. **Generator** (synthetic data only, hard box ≈ 10% of the total time): guess the period, the regime switch, the noise distribution and how the target depends on features. Write the guess as a formula; a correct guess is the largest lever there is. It becomes the first `HYPOTHESIS` entry, tested through `sf-experiment` once the adapter passes `selfcheck`.
    Exit: formula, or "box hit" with what was ruled out.
 5. **Hypotheses.** Append three `HYPOTHESIS` entries to FINDINGS, each `mechanism · expected Δ (in MDEs once sf-setup has one, else rough size) · regime it wins in, or "global" for a structural change`. Neither = micro-tweak; replace it.
    Exit: three `HYPOTHESIS` entries appended.

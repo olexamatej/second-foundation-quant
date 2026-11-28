@@ -1,6 +1,6 @@
 ---
 name: sf-robustness
-description: "Make the select candidate survivable: freeze parity, stress, plateau check, select, holdout, live rounds. Use before any select query and from hour 9:00."
+description: "Make the select candidate survivable: freeze parity, stress, plateau check, select, holdout, live rounds. Use before any select query and in the last quarter of the time."
 ---
 
 # sf-robustness
@@ -9,7 +9,7 @@ No new mechanics; only make the candidate survivable. Order = cheapest catastrop
 
 1. **`freeze <run_id>`** on the dev best → `parity_ok: true` (clean-subprocess replay). FAIL = hidden state or a non-copied module; fix before anything else.
 2. **`stress --problem <p> --strategy <s> --params …`**: NaN target/features, ×50 sd outlier, zeroed features, partial last day, unlabelled test (the submission split) → all OK. FAIL → start `fit_predict` with `causal_fill(split)` (`sf_harness/strategies/robust.py`), always return `len(test_df)` predictions, then clip or fall back to `naive`.
-3. **Plateau vs needle** (time box 45 min):
+3. **Plateau vs needle** (time box ≈ 5% of the total time):
    - `ablate --from <run_id>` (drop mode): remove every flag with t > −1; fewer flags = less overfit selection. Dropping several: one `eval` of the pruned config `--baseline <run_id>` must not be `WORSE` (two redundant flags each look droppable alone).
    - `perturb` (±15% on every non-zero numeric param in `DEFAULTS`/`--params`; a constant hard-coded in `fit_predict` is never tested, so expose tuned thresholds and windows in `DEFAULTS`) → STABLE. FRAGILE → move to the centre of the plateau; no plateau → it was a needle, revert.
    - `diagnose` Half-split not `UNSTABLE`, Drop-top-5 not `FRAGILE`.

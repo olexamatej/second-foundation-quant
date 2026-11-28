@@ -1,4 +1,4 @@
-"""Saturday template: copy this file to `sf_2026.py` and register in `problems/__init__.py`."""
+"""Problem template: copy this file to `<problem>.py` and register it in `problems/__init__.py`."""
 
 from __future__ import annotations
 

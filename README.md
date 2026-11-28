@@ -5,7 +5,7 @@ Minimalist quant / forecasting research harness: hard guardrails on evaluation, 
 ## Layout
 
 - `sf_harness/` — generic core (`eval`, `ablate`, `diagnose`, `stress`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck --problem <p>`)
-- `sf_harness/problems/` — thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for Saturday's task)
+- `sf_harness/problems/` — thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for a new problem)
 - `sf_harness/strategies/` — baselines (`zero`, `naive`, `oracle` = ceiling, dev only), `template.py` (signal/act + flags), `robust.py` (`walk_forward`, `causal_fill`). Put your strategies here (`sf_harness.strategies.mine:MyStrategy`): `uv run` does not add the cwd to `sys.path`, and `freeze` snapshots `sf_harness/`.
 - `.agents/skills/` — Agent Skills (`<name>/SKILL.md`): `sf-discover`, `sf-setup`, `sf-experiment`, `sf-debug`, `sf-swarm`, `sf-robustness`. `.claude/skills` and `CLAUDE.md` are symlinks to `.agents/skills` and `AGENTS.md`.
 - `runs/`, `data/` — anchored to the main git checkout, so every `git worktree` shares one ledger and one budget (`SF_HARNESS_HOME` overrides).
