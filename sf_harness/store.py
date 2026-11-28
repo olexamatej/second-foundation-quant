@@ -116,7 +116,7 @@ def count_zone_runs(
     zone: str,
     runs_dir: Path | None = None,
 ) -> int:
-    """Budget-consuming runs (eval + perturb, minus free reference baselines) for (problem, zone)."""
+    """Budget-consuming runs (eval + perturb, minus free baselines) for (problem, zone)."""
     return sum(
         1
         for r in list_summaries(runs_dir=runs_dir)

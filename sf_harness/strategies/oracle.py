@@ -1,6 +1,6 @@
-"""Truth as the signal, for the ceiling waterfall (see the sf-explore skill).
+"""Truth as the signal, for the ceiling waterfall (see the sf-setup skill).
 
-Reads the test target, so every oracle run is search-only, skips the causality probe, and stays
+Reads the test target, so every oracle run is dev-only, skips the causality probe, and stays
 out of the leaderboard and `tried #N` (`sf_harness.evaluator.is_oracle_run`).
 """
 

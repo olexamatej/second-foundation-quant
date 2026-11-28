@@ -106,7 +106,7 @@ def evaluate_promote_gate(
     Checks: trimmed gain > 0, block-bootstrap p5 > 0, risk-adjusted score (mean -/+ 0.5*sd,
     the objective prior winners optimised) not worse than the baseline's, and the HLN-adjusted
     Newey-West DM t-stat >= `z_required` (one-sided, Bonferroni over `n_trials` competing
-    configs; callers pass 1 on search and the number of gated select queries on select).
+    configs; callers pass 1 on dev and the number of gated select queries on select).
 
     Informational: CVaR10 of both arms, `paired_tail_gain` (mean gain on the baseline's worst
     10% periods) and `cvar_ok`. Not a check: vs an abstaining `zero` baseline (CVaR 0) any

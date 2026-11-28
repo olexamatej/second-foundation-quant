@@ -1,4 +1,4 @@
-"""One-call flag ablation on search -> gain table vs a shared base run.
+"""One-call flag ablation on dev -> gain table vs a shared base run.
 
 Modes:
   add  (default): base = flags off; each row turns ONE flag on (+ ALL on).   Δ>0 => flag helps.
@@ -35,7 +35,7 @@ def run_ablation(
         return "No boolean flags to ablate."
 
     base = {**params, **{f: drop for f in flags}}  # drop: all on; add: all off
-    base_sum, _ = run_evaluation(problem, strategy, zone="search", params=base, note="ablate:base", runs_dir=runs_dir)
+    base_sum, _ = run_evaluation(problem, strategy, zone="dev", params=base, note="ablate:base", runs_dir=runs_dir)
 
     variants = [(f, {**base, f: not drop}) for f in flags]
     if len(flags) > 1 and not drop:
@@ -43,14 +43,14 @@ def run_ablation(
     rows = []
     for label, p in variants:
         s, _ = run_evaluation(
-            problem, strategy, zone="search", params=p, baseline_run_id=base_sum.run_id,
+            problem, strategy, zone="dev", params=p, baseline_run_id=base_sum.run_id,
             note=f"ablate:{'-' if drop else '+'}{label}", runs_dir=runs_dir,
         )
         rows.append((label, s))
 
     mode = "DROP (row = flag removed; Δ<0 => flag helps)" if drop else "ADD (row = flag added; Δ>0 => flag helps)"
     lines = [
-        f"=== ABLATE {mode} | {strategy.name} on {problem.name} [search] | base {base_sum.run_id} "
+        f"=== ABLATE {mode} | {strategy.name} on {problem.name} [dev] | base {base_sum.run_id} "
         f"{base_sum.metric_name}={base_sum.mean_score:.4f} ===",
         f"  {'flag':22s} {'Δ':>9s} {'t':>6s} {'shrink_Δ':>9s} {'MDE':>8s} {'boot_p5':>9s} {'tail_Δ':>8s}  run_id",
     ]

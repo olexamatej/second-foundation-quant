@@ -51,10 +51,10 @@ class AuctionSimProblem:
                 "IsNull": 0,
             }
         )
-        split = DatasetSplit("search", test.iloc[:0], test, "Price", "Date", ["Signal"])
+        split = DatasetSplit("dev", test.iloc[:0], test, "Price", "Date", ["Signal"])
         x = AuctionSimProblem(fee_eur_mwh=1.0).score(split, bids).extra_metrics
         part = AuctionSimProblem(fee_eur_mwh=1.0).score(
-            DatasetSplit("search", test.iloc[:0], pd.concat([test, test.iloc[:5]]), "Price", "Date", ["Signal"]),
+            DatasetSplit("dev", test.iloc[:0], pd.concat([test, test.iloc[:5]]), "Price", "Date", ["Signal"]),
             np.r_[bids, np.full(5, 55.0)],
         )
         checks = [
@@ -105,7 +105,7 @@ class AuctionSimProblem:
     def load_split(self, zone: SplitZone) -> DatasetSplit:
         df = self._build_df()
         s_start, s_end, sel_end = self._bounds()
-        if zone == "search":
+        if zone == "dev":
             tr, te = df.iloc[: s_start * 24], df.iloc[s_start * 24 : s_end * 24]
         elif zone == "select":
             tr, te = df.iloc[: s_end * 24], df.iloc[s_end * 24 : sel_end * 24]

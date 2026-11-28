@@ -1,4 +1,4 @@
-"""Fast dataset discovery profiler (train+search only) -> DISCOVERY.md + optional PNGs."""
+"""Fast dataset discovery profiler (train+dev only) -> DISCOVERY.md + optional PNGs."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def run_discovery(
     dest = out_dir or (harness_home() / "runs" / "discovery" / problem.name)
     dest.mkdir(parents=True, exist_ok=True)
 
-    split = problem.load_split("search")
+    split = problem.load_split("dev")
     target = split.target_col
     time_col = split.time_col
     ts = pd.to_datetime(df[time_col])
@@ -48,7 +48,7 @@ def run_discovery(
         fig, ax = plt.subplots(figsize=(10, 3.2))
         ax.plot(ts, y, linewidth=0.5, alpha=0.65, label=target)
         ax.plot(ts, y.rolling(7 * p, min_periods=p).mean(), linewidth=1.3, label="7d rolling mean")
-        ax.set_title(f"{problem.name}: {target} (train + search only)")
+        ax.set_title(f"{problem.name}: {target} (train + dev only)")
         ax.legend(loc="upper right")
         fig.tight_layout()
         p1 = dest / "01_series.png"

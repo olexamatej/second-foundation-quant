@@ -7,7 +7,7 @@ Run directly without editing strategies/__init__.py:
 for the truth and keep our execution:
   L0  --params '{}'                                      ours
   L1  --params '{"oracle_signal": true}'                 perfect signal + our `act`
-  L1n --params '{"oracle_signal": true, "noise_sd": <our MAE>}'
+  L1+noise --params '{"oracle_signal": true, "noise_sd": <our RMSE>}'
 """
 
 from __future__ import annotations
@@ -27,12 +27,12 @@ class CandidateStrategy:
     name = "candidate"
     DEFAULTS: dict[str, Any] = {
         "use_new_mechanic": False,
-        ORACLE_SIGNAL: False,  # search only; `ablate` never flips it
+        ORACLE_SIGNAL: False,  # dev only; `ablate` never flips it
         "noise_sd": 0.0,  # oracle_signal noise; add "day_shift_sd" for level vs shape
     }
 
     def fit_predict(self, split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:
-        split = causal_fill(split)  # past-only gap fill; keeps `doctor` green
+        split = causal_fill(split)  # past-only gap fill; keeps `stress` green
         sig = truth(split, params) if params[ORACLE_SIGNAL] else self.signal(split, params)
         return self.act(sig, split, params)
 

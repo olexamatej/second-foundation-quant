@@ -1,0 +1,40 @@
+# GLOSSARY.md
+
+One line per term. AGENTS.md, the skills and the CLI output use each word in exactly this sense.
+
+## Zones
+- **dev**: train + walk-forward test, free and unlimited; every experiment runs here (`eval` default).
+- **select**: validation, 10 queries per problem; used to choose, never to tune.
+- **holdout**: test, 2 queries, locked (`--unlock-holdout` + explicit user approval). Optional: with too little data the adapter has none, and select is the last offline check.
+- **baseline**: the run id passed as `--baseline`; every Δ is candidate − baseline, paired per period.
+- **free baseline**: a built-in strategy (`zero`, `naive`) at defaults without `--baseline`; costs no budget. The first baseline on select, the baseline on holdout.
+
+## Gate output (`eval --baseline`)
+- **gate**: 4 checks: trimmed Δ > 0, block-bootstrap p5 > 0, `mean − 0.5·sd` not worse, Newey-West t ≥ req. `GATE` on select is binding; `GATE[dev]` / `GATE[holdout]` informs.
+- **VERDICT:** the line `t vs req | shrink_Δ (tried #N) | MDE`, tagged `NOISE`, `WORSE` or `LIKELY WINNER'S CURSE` when one applies.
+- **req**: the t to clear: fixed on dev, Bonferroni over the gated select queries on select.
+- **tried #N**: distinct gated configs on (problem, zone), summed over all strategies and workers.
+- **shrink_Δ**: Δ discounted for best-of-N selection; ≤ 0 = the gain may be luck (winner's curse).
+- **MDE**: minimum detectable effect at this noise; smaller gains are invisible on dev.
+- **[IDENTICAL]**: candidate equals baseline in every period; all flags off must print it. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path.
+
+## Runs and data
+- **champion `*`**: the latest select run with `GATE: PASS` (`leaderboard`). None until one passes.
+- **flag**: one boolean in `strategy.DEFAULTS` for one mechanic; its default reproduces the base.
+- **oracle ladder**: L0 ours · L1 perfect signal, our `act` · L1+noise · L2 perfect actions (`sf-setup`). Oracle runs are dev-only and count in neither the leaderboard nor tried #N.
+- **regime**: a per-period label (weekday, holiday, spike, …) the adapter's `score` returns; `diagnose` splits Δ by it.
+- **as-of**: when a column becomes known; `feature_cols` = exactly the columns known at gate closure.
+- **gate closure**: the market's bid deadline for a period (domain term, unrelated to our gate).
+
+## Lines of work
+Lines are hats, not people: anyone, person or agent, takes one and can hand it on.
+- **Eval**: adapter, scorer parity, the one machine that runs select and holdout, submissions, the 7:00 blend.
+- **Data**: `sf-discover`, then hypotheses and `sf-debug` probes for both research lines.
+- **Exploit**: flags on the current best strategy.
+- **Explore**: a different paradigm as a clean core, gated against Exploit's clean core.
+
+## Decisions (FINDINGS.md)
+- **HYPOTHESIS**: logged before the run: mechanism · expected Δ in MDEs · regime, or "global".
+- **KEEP**: `GATE[dev]: PASS` with no VERDICT tag; flag on, new baseline.
+- **KILL**: the flag stays off. A new paradigm worth more time becomes a `HYPOTHESIS` for Explore.
+- **PROMOTE**: select `GATE: PASS`; the run is the new champion `*`.

@@ -40,15 +40,15 @@ def format_leaderboard(
     for prob_name in sorted(by_problem):
         prob_runs = by_problem[prob_name]
         champ_id = _derive_champion_id(prob_runs)
-        n_search = sum(1 for r in prob_runs if r["zone"] == "search")
+        n_dev = sum(1 for r in prob_runs if r["zone"] == "dev")
         n_select = sum(1 for r in prob_runs if r["zone"] == "select" and consumes_budget(r))
         n_holdout = sum(1 for r in prob_runs if r["zone"] == "holdout" and consumes_budget(r))
         lines.append(
-            f"\n## {prob_name} | budget: search={n_search} | "
+            f"\n## {prob_name} | budget: dev={n_dev} | "
             f"select={n_select}/{SELECT_BUDGET} | holdout={n_holdout}/{HOLDOUT_BUDGET}"
         )
 
-        zones_present = [z for z in ("select", "search", "holdout") if (zone is None or z == zone)]
+        zones_present = [z for z in ("select", "dev", "holdout") if (zone is None or z == zone)]
         for z in zones_present:
             z_runs = [r for r in prob_runs if r["zone"] == z and is_research_run(r)]
             if not z_runs:

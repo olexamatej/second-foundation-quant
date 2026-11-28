@@ -86,7 +86,7 @@ def is_oracle_run(strategy: Strategy, params: dict[str, Any] | None) -> bool:
 def _is_reference(
     strategy: Strategy, params: dict[str, Any] | None, baseline_run_id: str | None, kind: str
 ) -> bool:
-    """Registry built-in (`zero`, `naive`) at its defaults, ungated: a free reference baseline.
+    """Registry built-in (`zero`, `naive`) at its defaults, ungated: a free baseline.
 
     Only registry classes qualify: a user strategy run at tuned DEFAULTS would otherwise get
     unlimited free select queries.
@@ -155,7 +155,7 @@ def run_evaluation(
     strategy: Strategy,
     *,
     strategy_spec: str | None = None,
-    zone: SplitZone = "search",
+    zone: SplitZone = "dev",
     params: dict[str, Any] | None = None,
     baseline_run_id: str | None = None,
     kind: RunKind = "eval",
@@ -168,10 +168,10 @@ def run_evaluation(
 ) -> tuple[RunSummary, EvaluationOutput]:
     """Execute strategy on zone with budgets, timeout/crash ledger, smart causality probe & gate."""
     if is_oracle_run(strategy, params):
-        if zone != "search":
-            raise ValueError("Oracle runs read the truth: search zone only.")
+        if zone != "dev":
+            raise ValueError("Oracle runs read the truth: dev zone only.")
         check_causality = False  # it reads the test target by design
-    if check_causality is False and zone != "search":
+    if check_causality is False and zone != "dev":
         raise ValueError("The causality probe cannot be disabled on select/holdout.")
     if zone in ("select", "holdout"):
         # Budgeted zones always live in the canonical runs dir, so `--runs-dir` cannot reset budgets.
@@ -201,7 +201,7 @@ def run_evaluation(
     run_id = make_run_id(zone, strategy.name)
     ts_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    # Smart causality schedule: always on select/holdout, and on first search eval of a new strategy hash
+    # Smart causality schedule: always on select/holdout, and on first dev eval of a new strategy hash
     if check_causality is None:
         do_causality = (
             kind == "eval"
@@ -304,7 +304,7 @@ def run_evaluation(
 
         base_scores = np.asarray(base_sum["period_scores"], dtype=float)
         # Search: fixed screen, winner's curse shown via shrink_Δ. Select/holdout: Bonferroni
-        # over gated queries in that zone (search shrinkage is already paid out-of-sample).
+        # over gated queries in that zone (dev shrinkage is already paid out-of-sample).
         n_tried = count_trials(
             problem.name, zone, runs_dir=runs_dir, including=(strat_sha, effective_params)
         )
@@ -313,7 +313,7 @@ def run_evaluation(
             cand_scores=scores,
             higher_is_better=eval_out.higher_is_better,
             baseline_run_id=base_sum["run_id"],
-            n_trials=1 if zone == "search" else n_tried,
+            n_trials=1 if zone == "dev" else n_tried,
             n_tried=n_tried,
         )
         gate_dict = gate_res.to_dict()

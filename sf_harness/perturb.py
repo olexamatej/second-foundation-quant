@@ -1,4 +1,4 @@
-"""±15% parameter perturbation & robustness check (search only, runs not saved)."""
+"""±15% parameter perturbation & robustness check (dev only, runs not saved)."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def run_perturbation_check(
     base_summary, base_out = run_evaluation(
         problem,
         strategy,
-        zone="search",
+        zone="dev",
         params=params,
         kind="perturb",
         check_causality=False,
@@ -40,7 +40,7 @@ def run_perturbation_check(
 
     lines = [
         f"=== PERTURBATION CHECK (±{int(jitter * 100)}%) ===",
-        f"Problem: {problem.name} | Strategy: {strategy.name} | Zone: search",
+        f"Problem: {problem.name} | Strategy: {strategy.name} | Zone: dev",
         f"Nominal ({params}): mean={base_score:.4f} | std={base_std:.4f} | cvar10={base_summary.cvar_10:.4f}",
         "",
     ]
@@ -64,7 +64,7 @@ def run_perturbation_check(
             res, _ = run_evaluation(
                 problem,
                 strategy,
-                zone="search",
+                zone="dev",
                 params=p_mut,
                 kind="perturb",
                 check_causality=False,

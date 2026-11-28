@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # sf-swarm
 
-The lead frames, workers measure on search, the lead verifies and decides. Workers run locally in the main checkout and share its `runs/`, so the ledger and budgets are global. Every worker's gated run also raises `tried #N` for the whole problem: a wide swarm buys coverage with shrink_Δ, so stay at 2–4 workers.
+The lead frames, workers measure on dev, the lead verifies and decides. Workers run locally in the main checkout and share its `runs/`, so the ledger and budgets are global. Every worker's gated run also raises `tried #N` for the whole problem: a wide swarm buys coverage with shrink_Δ, so stay at 2–4 workers.
 
 Open a todo list with one entry per phase before spawning: Frame, Fan out, Verify, Decide.
 
@@ -18,18 +18,18 @@ Open a todo list with one entry per phase before spawning: Frame, Fan out, Verif
    |---|---|---|---|
    | **Partition** | different open hypotheses | its own new `sf_harness/strategies/<idea>.py` | ≥ 2 independent hypotheses |
    | **Race** | the same hypothesis, different implementations | its own new file | one idea, several plausible model families |
-   | **Probe** | one `sf-debug` question each (measurement, regime, residuals, execution, premise) | nothing (read + search evals) | a surprise with several possible causes |
+   | **Probe** | one `sf-debug` question each (measurement, regime, residuals, execution, premise) | nothing (read + dev evals) | a surprise with several possible causes |
 
-   For a Race, declare the selection rule before spawning: best shrink_Δ among `GATE(info): PASS`, ties to the simpler file.
+   For a Race, declare the selection rule before spawning: best shrink_Δ among `GATE[dev]: PASS`, ties to the simpler file.
 3. **Isolation.** Default: each worker owns one new file in the main checkout; disjoint files need no worktree. A worktree only when a brief must edit shared code (adapter, `sf_harness/` core, an existing strategy): `git worktree add ../sf-wt/<idea> -b sf/<idea>`, at most 3 open (check `git worktree list` first).
 4. **Brief**, one per worker, standing alone:
    - hypothesis · expected Δ in MDEs · regime it wins in
    - problem, base run id, base strategy spec
    - the one path it may write (or "read only"), and its worktree if any
-   - allowed: `eval --zone search`, `ablate`, `diagnose`, `doctor`; ≤ 5 gated runs
+   - allowed: `eval --zone dev`, `ablate`, `diagnose`, `stress`; ≤ 5 gated runs
    - off limits: every other file (FINDINGS too), `git commit` in the main checkout, select / holdout, spawning subagents or worktrees
    - follow `sf-experiment` steps 2–4 (the brief is the hypothesis), then report one status:
-     `PASS` (`GATE(info):` + `SIGNAL:` lines verbatim + run id + path) · `ISSUES` (those lines + every problem they show) · `BLOCKED` (what stopped it)
+     `PASS` (`GATE[dev]:` + `VERDICT:` lines verbatim + run id + path) · `ISSUES` (those lines + every problem they show) · `BLOCKED` (what stopped it)
 
 Exit: every brief names one writable path or "read only", and no two briefs share a path.
 

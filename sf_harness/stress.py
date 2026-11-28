@@ -1,4 +1,4 @@
-"""`doctor`: does the strategy survive dirty data? Mangles the search split and checks the output.
+"""`stress`: does the strategy survive dirty data? Mangles the dev split and checks the output.
 
 A crash or NaN on submission day costs the whole round; this costs one command.
 """
@@ -52,11 +52,11 @@ def mangled_splits(split: DatasetSplit, seed: int = 0) -> dict[str, DatasetSplit
     return cases
 
 
-def run_doctor(problem: Problem, strategy: Strategy, base_params: dict[str, Any] | None = None) -> tuple[str, bool]:
+def run_stress(problem: Problem, strategy: Strategy, base_params: dict[str, Any] | None = None) -> tuple[str, bool]:
     """Search split only. OK = no exception, len(pred) == len(test_df), every prediction finite."""
     params = resolve_params(strategy, base_params)
-    split = problem.load_split("search")
-    lines = [f"=== DOCTOR: {strategy.name} on {problem.name} [search] ===", f"Params: {params}"]
+    split = problem.load_split("dev")
+    lines = [f"=== STRESS: {strategy.name} on {problem.name} [dev] ===", f"Params: {params}"]
     all_ok = True
     for name, case in mangled_splits(split).items():
         t0 = time.perf_counter()
@@ -73,5 +73,5 @@ def run_doctor(problem: Problem, strategy: Strategy, base_params: dict[str, Any]
             verdict = f"FAIL crash {type(exc).__name__}: {' '.join(str(exc).split())[:80]}"
         all_ok = all_ok and verdict == "OK"
         lines.append(f"  {name:18s} {verdict}  ({time.perf_counter() - t0:.1f}s)")
-    lines.append("Doctor: " + ("PASS" if all_ok else "FAIL -> add a fallback (ffill / clip / naive) inside fit_predict"))
+    lines.append("Stress: " + ("PASS" if all_ok else "FAIL -> add a fallback (ffill / clip / naive) inside fit_predict"))
     return "\n".join(lines), all_ok

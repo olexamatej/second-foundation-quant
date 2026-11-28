@@ -1,4 +1,4 @@
-"""Causal building blocks: gap fill (see `doctor`), walk-forward refit, as-of join."""
+"""Causal building blocks: gap fill (see `stress`), walk-forward refit, as-of join."""
 
 from __future__ import annotations
 

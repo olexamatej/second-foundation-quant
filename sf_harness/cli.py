@@ -1,4 +1,4 @@
-"""Unified CLI: `sf-harness {discover,eval,ablate,diagnose,doctor,leaderboard,perturb,freeze,ledger,selfcheck}`."""
+"""Unified CLI: `sf-harness {discover,eval,ablate,diagnose,stress,leaderboard,perturb,freeze,ledger,selfcheck}`."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from sf_harness.ablate import run_ablation
-from sf_harness.doctor import run_doctor
+from sf_harness.stress import run_stress
 from sf_harness.diagnose import diagnose_runs
 from sf_harness.discover import run_discovery
 from sf_harness.evaluator import (
@@ -45,7 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     # discover
-    p_disc = sub.add_parser("discover", help="Profile train+search data -> DISCOVERY.md + PNGs")
+    p_disc = sub.add_parser("discover", help="Profile train+dev data -> DISCOVERY.md + PNGs")
     p_disc.add_argument("--problem", required=True, choices=list_problems())
     p_disc.add_argument("--out-dir", type=Path, default=None)
     p_disc.add_argument("--no-plots", action="store_true", help="Skip PNG generation")
@@ -58,7 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help=f"Built-in ({', '.join(list_strategies())}) or `module.path:ClassName`",
     )
-    p_eval.add_argument("--zone", default="search", choices=["search", "select", "holdout"])
+    p_eval.add_argument("--zone", default="dev", choices=["dev", "select", "holdout"])
     p_eval.add_argument("--params", default=None, help="JSON dict of strategy params/flags")
     p_eval.add_argument("--baseline", default=None, help="Baseline run_id for Promote Gate")
     p_eval.add_argument("--unlock-holdout", action="store_true")
@@ -69,7 +69,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--runs-dir", type=Path, default=None)
 
     # ablate
-    p_abl = sub.add_parser("ablate", help="Base + each boolean flag alone (+ all) -> gain table (search only)")
+    p_abl = sub.add_parser("ablate", help="Base + each boolean flag alone (+ all) -> gain table (dev only)")
     p_abl.add_argument("--from", dest="from_run", default=None,
                        help="Take problem/strategy/params from this run_id; implies --drop")
     p_abl.add_argument("--problem", default=None, choices=list_problems())
@@ -85,8 +85,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_diag.add_argument("run_b", help="Candidate run_id (or unique substring)")
     p_diag.add_argument("--runs-dir", type=Path, default=None)
 
-    # doctor
-    p_doc = sub.add_parser("doctor", help="Dirty-data crash test: NaN, outlier, zero features, partial day")
+    # stress
+    p_doc = sub.add_parser("stress", help="Dirty-data crash test: NaN, outlier, zero features, partial day")
     p_doc.add_argument("--problem", required=True, choices=list_problems())
     p_doc.add_argument("--strategy", required=True)
     p_doc.add_argument("--params", default=None)
@@ -98,7 +98,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lb.add_argument("--runs-dir", type=Path, default=None)
 
     # perturb
-    p_pert = sub.add_parser("perturb", help="+-15%% parameter perturbation stress test (search only)")
+    p_pert = sub.add_parser("perturb", help="+-15%% parameter sensitivity test (dev only)")
     p_pert.add_argument("--problem", required=True, choices=list_problems())
     p_pert.add_argument(
         "--strategy",
@@ -201,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
                         if g["identical"]
                         else (" [Δ=0 NOT IDENTICAL]" if g["raw_delta"] == 0.0 else "")
                     )
-                    tag = "GATE" if summary.zone == "select" else "GATE(info)"
+                    tag = "GATE" if summary.zone == "select" else f"GATE[{summary.zone}]"
                     print(
                         f"  {tag}: {status}{ident} vs {g['baseline_run_id']} | "
                         f"raw_Δ={g['raw_delta']:+.4f} | trimmed_Δ={g['trimmed_delta']:+.4f} | "
@@ -218,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
                     else:
                         verdict = ""
                     print(
-                        f"  SIGNAL: t={g['t_stat']:.2f} vs req={g['z_required']:.2f} "
+                        f"  VERDICT: t={g['t_stat']:.2f} vs req={g['z_required']:.2f} "
                         f"(deflate n={g['n_trials']}) | shrink_Δ={g['shrink_delta']:+.4f} "
                         f"(tried #{g['n_tried']}) | MDE={g['mde']:.4f}{verdict}"
                     )
@@ -252,8 +252,8 @@ def main(argv: list[str] | None = None) -> int:
             print(diagnose_runs(args.run_a, args.run_b, runs_dir=args.runs_dir))
             return 0
 
-        if args.command == "doctor":
-            report, ok = run_doctor(
+        if args.command == "stress":
+            report, ok = run_stress(
                 get_problem(args.problem), get_strategy(args.strategy), _parse_params(args.params)
             )
             print(report)

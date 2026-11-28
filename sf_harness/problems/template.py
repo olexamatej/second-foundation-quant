@@ -25,7 +25,8 @@ class TemplateProblem:
             "Return strictly chronological DatasetSplit(zone, train, test, rows_per_period=<rows per "
             "gate closure: 24 hourly, 96 for 15-min>, feature_cols=<EVERY column known at gate closure>; "
             "the causality probe treats all other numeric columns as unknown). Fresh state per fold "
-            "(sim: inventory=0 + uncounted warm-up; ML: purge >= label horizon). See the sf-explore skill."
+            "(sim: inventory=0 + uncounted warm-up; ML: purge >= label horizon). Data too short for a holdout: raise ValueError for zone "
+            "'holdout'; select is then the last offline check. See the sf-setup skill."
         )
 
     def score(self, split: DatasetSplit, y_pred: np.ndarray) -> EvaluationOutput:

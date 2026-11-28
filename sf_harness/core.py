@@ -15,7 +15,7 @@ from typing import Any, Literal, Protocol
 import numpy as np
 import pandas as pd
 
-SplitZone = Literal["search", "select", "holdout"]
+SplitZone = Literal["dev", "select", "holdout"]
 RunKind = Literal["eval", "perturb"]
 
 
@@ -126,7 +126,7 @@ class Problem(Protocol):
     higher_is_better: bool
 
     def load_full_data(self, allow_holdout: bool = False) -> pd.DataFrame:
-        """Return dataset for discovery (train+search only unless allow_holdout=True)."""
+        """Return dataset for discovery (train+dev only unless allow_holdout=True)."""
         ...
 
     def load_split(self, zone: SplitZone) -> DatasetSplit:
