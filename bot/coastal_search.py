@@ -71,12 +71,11 @@ def fitted(recipe: Recipe, cutoff: int, extras: bool) -> tuple[np.ndarray, np.nd
 
 
 @lru_cache(maxsize=2)
-def choose(extras: bool) -> tuple[Recipe, tuple[Recipe, ...]]:
-    """Tune within expanding 2023 folds. Repeated winners carry more ensemble weight."""
+def validation_blocks(extras: bool) -> list[tuple[int, slice, np.ndarray]]:
+    """Archived wind residuals on blocked 2023 validation dates."""
     payload = v2.training_arrays()
     times = payload["t"]
     truth = payload["E"][:, wind_power.WIND]
-    capacity = archive_capacity()
     validation = []
     for begin in coastal_wind.SITE_FOLDS:
         start = pd.Timestamp(begin, tz="UTC")
@@ -85,7 +84,14 @@ def choose(extras: bool) -> tuple[Recipe, tuple[Recipe, ...]]:
         model = v2.fitted(start.value, extras, wind_power.PENALTY)
         native = coastal_wind.native_forecast_rows(model, window)
         validation.append((start.value, window, truth[window] - native))
+    return validation
 
+
+@lru_cache(maxsize=2)
+def choose(extras: bool) -> tuple[Recipe, tuple[Recipe, ...]]:
+    """Tune within expanding 2023 folds. Repeated winners carry more ensemble weight."""
+    validation = validation_blocks(extras)
+    capacity = archive_capacity()
     losses = {}
     for recipe in GRID:
         features = training_features(recipe)
