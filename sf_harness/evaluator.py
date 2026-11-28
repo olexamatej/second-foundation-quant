@@ -13,7 +13,7 @@ from typing import Any, Iterator
 import numpy as np
 import pandas as pd
 
-from src.core import (
+from sf_harness.core import (
     ORACLE_SIGNAL,
     DatasetSplit,
     EvaluationOutput,
@@ -26,9 +26,9 @@ from src.core import (
     get_object_sha256,
     resolve_params,
 )
-from src.stats import cvar_tail, evaluate_promote_gate
-from src.strategies import is_builtin
-from src.store import (
+from sf_harness.stats import cvar_tail, evaluate_promote_gate
+from sf_harness.strategies import is_builtin
+from sf_harness.store import (
     append_ledger,
     count_trials,
     count_zone_runs,

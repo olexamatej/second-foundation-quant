@@ -6,8 +6,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from src.evaluator import HOLDOUT_BUDGET, SELECT_BUDGET
-from src.store import consumes_budget, is_research_run, list_summaries
+from sf_harness.evaluator import HOLDOUT_BUDGET, SELECT_BUDGET
+from sf_harness.store import consumes_budget, is_research_run, list_summaries
 
 
 def _derive_champion_id(runs: list[dict[str, Any]]) -> str | None:

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import importlib
 
-from src.core import Strategy
-from src.strategies.baselines import NaiveStrategy, ZeroStrategy
-from src.strategies.oracle import OracleStrategy
+from sf_harness.core import Strategy
+from sf_harness.strategies.baselines import NaiveStrategy, ZeroStrategy
+from sf_harness.strategies.oracle import OracleStrategy
 
 
 def _build_registry() -> dict[str, Strategy]:

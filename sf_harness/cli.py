@@ -9,23 +9,23 @@ import traceback
 from pathlib import Path
 from typing import Any
 
-from src.ablate import run_ablation
-from src.doctor import run_doctor
-from src.diagnose import diagnose_runs
-from src.discover import run_discovery
-from src.evaluator import (
+from sf_harness.ablate import run_ablation
+from sf_harness.doctor import run_doctor
+from sf_harness.diagnose import diagnose_runs
+from sf_harness.discover import run_discovery
+from sf_harness.evaluator import (
     CausalityViolationError,
     EvalTimeoutError,
     HoldoutLockedError,
     SelectBudgetError,
     run_evaluation,
 )
-from src.freeze import freeze_run
-from src.leaderboard import format_leaderboard
-from src.perturb import run_perturbation_check
-from src.problems import get_problem, list_problems
-from src.store import load_summary, read_ledger
-from src.strategies import get_strategy, list_strategies
+from sf_harness.freeze import freeze_run
+from sf_harness.leaderboard import format_leaderboard
+from sf_harness.perturb import run_perturbation_check
+from sf_harness.problems import get_problem, list_problems
+from sf_harness.store import load_summary, read_ledger
+from sf_harness.strategies import get_strategy, list_strategies
 
 
 def _parse_params(raw: str | None) -> dict[str, Any]:

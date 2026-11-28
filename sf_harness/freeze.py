@@ -1,7 +1,7 @@
 """Immutable snapshot & clean-subprocess replay parity (`sf-harness freeze <run_id>`).
 
-final/<run_id>/ holds a copy of the whole `src/` package (plus the strategy file when it lives
-outside src/), and the replay imports ONLY from that copy. Any other module that the strategy
+final/<run_id>/ holds a copy of the whole `sf_harness/` package (plus the strategy file when it lives
+outside sf_harness/), and the replay imports ONLY from that copy. Any other module that the strategy
 imports and that was not copied makes freeze fail loudly.
 """
 
@@ -19,23 +19,23 @@ from typing import Any
 
 import numpy as np
 
-import src
-from src.core import get_object_source_path, harness_home
-from src.store import load_summary
-from src.strategies import get_strategy
+import sf_harness
+from sf_harness.core import get_object_source_path, harness_home
+from sf_harness.store import load_summary
+from sf_harness.strategies import get_strategy
 
 # Runs inside final/<run_id>/: argv = snapshot, spec, problem, zone, params.json
 _REPLAY_CODE = """\
 import inspect, json, sys
 from pathlib import Path
 import numpy as np
-import src
-from src.problems import get_problem
-from src.strategies import get_strategy
+import sf_harness
+from sf_harness.problems import get_problem
+from sf_harness.strategies import get_strategy
 
 snap = Path(sys.argv[1]).resolve()
 strat = get_strategy(sys.argv[2])
-loaded = {"src": src.__file__, "strategy": inspect.getsourcefile(type(strat))}
+loaded = {"sf_harness": sf_harness.__file__, "strategy": inspect.getsourcefile(type(strat))}
 for what, f in loaded.items():
     if f is None or not Path(f).resolve().is_relative_to(snap):
         sys.exit(f"replay imported {what} from {f}, outside the snapshot {snap}")
@@ -52,12 +52,12 @@ print(json.dumps({"data_fingerprint": out.data_fingerprint,
 
 
 def snapshot_sources(strategy_src: Path, module: str, dest: Path) -> Path:
-    """Copy the `src/` package and (if outside it) the strategy file into dest; return the frozen strategy path."""
-    pkg = Path(src.__file__).resolve().parent
-    shutil.rmtree(dest / "src", ignore_errors=True)
-    shutil.copytree(pkg, dest / "src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    """Copy the `sf_harness/` package and (if outside it) the strategy file into dest; return the frozen strategy path."""
+    pkg = Path(sf_harness.__file__).resolve().parent
+    shutil.rmtree(dest / "sf_harness", ignore_errors=True)
+    shutil.copytree(pkg, dest / "sf_harness", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     if strategy_src.is_relative_to(pkg):
-        return dest / "src" / strategy_src.relative_to(pkg)
+        return dest / "sf_harness" / strategy_src.relative_to(pkg)
     frozen = dest / Path(*module.split(".")).with_suffix(".py")
     frozen.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(strategy_src, frozen)
@@ -70,7 +70,7 @@ def freeze_run(
     runs_dir: Path | None = None,
     final_root: Path | None = None,
 ) -> Path:
-    """Snapshot src/ + strategy + params into final/<run_id>/, replay from the snapshot in a clean
+    """Snapshot sf_harness/ + strategy + params into final/<run_id>/, replay from the snapshot in a clean
     subprocess, assert exact score parity, write the submission (if the problem defines
     `write_submission`) and FINAL.json.
     """

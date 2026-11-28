@@ -13,7 +13,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from src.core import DatasetSplit, Problem, Strategy, resolve_params
+from sf_harness.core import DatasetSplit, Problem, Strategy, resolve_params
 
 
 def _with(split: DatasetSplit, train: pd.DataFrame | None = None, test: pd.DataFrame | None = None) -> DatasetSplit:

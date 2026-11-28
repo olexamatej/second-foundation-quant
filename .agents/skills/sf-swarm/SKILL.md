@@ -16,12 +16,12 @@ Open a todo list with one entry per phase before spawning: Frame, Fan out, Verif
 
    | Shape | Workers get | Each writes | Use when |
    |---|---|---|---|
-   | **Partition** | different Queue rows | its own new `src/strategies/<idea>.py` | ≥ 2 independent hypotheses |
+   | **Partition** | different Queue rows | its own new `sf_harness/strategies/<idea>.py` | ≥ 2 independent hypotheses |
    | **Race** | the same hypothesis, different implementations | its own new file | one idea, several plausible model families |
    | **Probe** | one `sf-debug` question each (measurement, regime, residuals, execution, premise) | nothing (read + search evals) | a surprise with several possible causes |
 
    For a Race, declare the selection rule before spawning: best shrink_Δ with t ≥ req, ties to the simpler file.
-3. **Isolation.** Default: each worker owns one new file in the main checkout; disjoint files need no worktree. A worktree only when a brief must edit shared code (adapter, `src/` core, an existing strategy): `git worktree add ../sf-wt/<idea> -b sf/<idea>`, at most 3 open (check `git worktree list` first).
+3. **Isolation.** Default: each worker owns one new file in the main checkout; disjoint files need no worktree. A worktree only when a brief must edit shared code (adapter, `sf_harness/` core, an existing strategy): `git worktree add ../sf-wt/<idea> -b sf/<idea>`, at most 3 open (check `git worktree list` first).
 4. **Brief**, one per worker, standing alone:
    - hypothesis · expected Δ in MDEs · regime it wins in
    - problem, base run id, base strategy spec

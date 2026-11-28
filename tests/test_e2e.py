@@ -1,4 +1,4 @@
-"""End-to-end README Quickstart on auction_sim, driven through `src.cli.main` like a user would.
+"""End-to-end README Quickstart on auction_sim, driven through `sf_harness.cli.main` like a user would.
 
 Run from the sf-harness root: `uv run --frozen python -m unittest discover -s tests -t .`
 """
@@ -17,14 +17,14 @@ import textwrap
 import unittest
 from pathlib import Path
 
-from src.cli import main
+from sf_harness.cli import main
 
 CANDIDATE = textwrap.dedent(
     '''
     import numpy as np
 
-    from src.strategies.robust import walk_forward
-    from src.strategies.template import CandidateStrategy
+    from sf_harness.strategies.robust import walk_forward
+    from sf_harness.strategies.template import CandidateStrategy
 
     FEE = 1.0  # auction_sim default fee
 

@@ -7,9 +7,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.problems import get_problem
-from src.stats import evaluate_promote_gate
-from src.store import load_artifact, load_summary
+from sf_harness.problems import get_problem
+from sf_harness.stats import evaluate_promote_gate
+from sf_harness.store import load_artifact, load_summary
 
 
 def diagnose_runs(

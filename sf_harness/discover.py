@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.core import Problem, harness_home
+from sf_harness.core import Problem, harness_home
 
 
 def run_discovery(

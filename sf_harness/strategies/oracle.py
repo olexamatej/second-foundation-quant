@@ -1,7 +1,7 @@
 """Truth as the signal, for the ceiling waterfall (see the sf-explore skill).
 
 Reads the test target, so every oracle run is search-only, skips the causality probe, and stays
-out of the leaderboard and `tried #N` (`src.evaluator.is_oracle_run`).
+out of the leaderboard and `tried #N` (`sf_harness.evaluator.is_oracle_run`).
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from typing import Any
 
 import numpy as np
 
-from src.core import DatasetSplit
+from sf_harness.core import DatasetSplit
 
 
 def truth(split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:

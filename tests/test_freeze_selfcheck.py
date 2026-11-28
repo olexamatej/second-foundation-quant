@@ -13,11 +13,11 @@ import unittest
 import uuid
 from pathlib import Path
 
-from src.cli import main
-from src.evaluator import run_evaluation
-from src.freeze import freeze_run
-from src.problems import get_problem
-from src.strategies import get_strategy
+from sf_harness.cli import main
+from sf_harness.evaluator import run_evaluation
+from sf_harness.freeze import freeze_run
+from sf_harness.problems import get_problem
+from sf_harness.strategies import get_strategy
 
 _STRATEGY = """\
 import numpy as np
@@ -49,7 +49,7 @@ class HarnessTest(unittest.TestCase):
             os.environ["SF_HARNESS_HOME"] = self._old_home
 
     def external_strategy(self, *, with_helper: bool) -> str:
-        """Write a strategy module outside src/ (optionally importing a sibling helper); return its spec."""
+        """Write a strategy module outside sf_harness/ (optionally importing a sibling helper); return its spec."""
         d = self.home / "ext"
         d.mkdir(exist_ok=True)
         tag = uuid.uuid4().hex[:8]
@@ -79,8 +79,8 @@ class FreezeTest(HarnessTest):
         final = json.loads(freeze_run(run_id).read_text())
         dest = self.home / "final" / run_id
         self.assertTrue(final["parity_ok"])
-        self.assertTrue((dest / "src" / "core.py").exists())
-        self.assertEqual(final["frozen_source"], "src/strategies/baselines.py")
+        self.assertTrue((dest / "sf_harness" / "core.py").exists())
+        self.assertEqual(final["frozen_source"], "sf_harness/strategies/baselines.py")
         self.assertEqual(final["submission"], "submission.csv")
         lines = (dest / "submission.csv").read_text().strip().splitlines()
         n_test = len(get_problem("auction_sim").load_split("search").test_df)

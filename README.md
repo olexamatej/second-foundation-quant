@@ -4,21 +4,21 @@ Minimalist quant / forecasting research harness: hard guardrails on evaluation, 
 
 ## Layout
 
-- `src/` — generic core (`eval`, `ablate`, `diagnose`, `doctor`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck --problem <p>`)
-- `src/problems/` — thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for Saturday's task)
-- `src/strategies/` — baselines (`zero`, `naive`, `oracle` = ceiling, search only), `template.py` (signal/act + flags), `robust.py` (`walk_forward`, `causal_fill`). Put your strategies here (`src.strategies.mine:MyStrategy`): `uv run` does not add the cwd to `sys.path`, and `freeze` snapshots `src/`.
+- `sf_harness/` — generic core (`eval`, `ablate`, `diagnose`, `doctor`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck --problem <p>`)
+- `sf_harness/problems/` — thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for Saturday's task)
+- `sf_harness/strategies/` — baselines (`zero`, `naive`, `oracle` = ceiling, search only), `template.py` (signal/act + flags), `robust.py` (`walk_forward`, `causal_fill`). Put your strategies here (`sf_harness.strategies.mine:MyStrategy`): `uv run` does not add the cwd to `sys.path`, and `freeze` snapshots `sf_harness/`.
 - `.agents/skills/` — Agent Skills (`<name>/SKILL.md`): `sf-discover`, `sf-explore`, `sf-experiment`, `sf-debug`, `sf-swarm`, `sf-robustness`. `.claude/skills` and `CLAUDE.md` are symlinks to `.agents/skills` and `AGENTS.md`.
 - `runs/`, `data/` — anchored to the main git checkout, so every `git worktree` shares one ledger and one budget (`SF_HARNESS_HOME` overrides).
 - `runs/summary/` — compact (~3 KB) per-run JSON summaries (conflict-free in git, portable baselines across machines)
 - `runs/artifacts/` — gitignored granular predictions/timestamps used by `diagnose`
-- `final/<run_id>/` — `freeze` output: copy of `src/`, params, `FINAL.json`, `submission.<ext>`
+- `final/<run_id>/` — `freeze` output: copy of `sf_harness/`, params, `FINAL.json`, `submission.<ext>`
 
 ## Quickstart
 
 ```bash
 cd sf-harness
 uv sync
-S=src.strategies.mine:MyStrategy   # cp src/strategies/template.py src/strategies/mine.py
+S=sf_harness.strategies.mine:MyStrategy   # cp sf_harness/strategies/template.py sf_harness/strategies/mine.py
 
 # 0. Scorer parity: the adapter's known-answer checks (organisers' example PnL to the cent)
 uv run sf-harness selfcheck --problem auction_sim
@@ -51,7 +51,7 @@ uv run sf-harness eval --problem auction_sim --strategy naive --zone select
 uv run sf-harness eval --problem auction_sim --strategy $S --zone select --baseline <select_naive_id>
 uv run sf-harness leaderboard                                    # grouped by (problem, zone) + budgets
 
-# 7. Freeze: replays from final/<run_id>/src only, asserts score parity, writes submission.<ext>
+# 7. Freeze: replays from final/<run_id>/sf_harness only, asserts score parity, writes submission.<ext>
 uv run sf-harness freeze <champion_run_id>
 ```
 

@@ -7,8 +7,8 @@ from typing import Any
 
 import numpy as np
 
-from src.core import Problem, Strategy, resolve_params
-from src.evaluator import run_evaluation
+from sf_harness.core import Problem, Strategy, resolve_params
+from sf_harness.evaluator import run_evaluation
 
 
 def run_perturbation_check(

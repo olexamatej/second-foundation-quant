@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from src.core import Problem
-from src.problems.auction_sim import AuctionSimProblem
+from sf_harness.core import Problem
+from sf_harness.problems.auction_sim import AuctionSimProblem
 
 
 def _build_registry() -> dict[str, Problem]:

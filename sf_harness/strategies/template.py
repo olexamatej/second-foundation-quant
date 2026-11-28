@@ -1,7 +1,7 @@
 """Template for a 1-mechanic = 1-flag candidate strategy.
 
 Run directly without editing strategies/__init__.py:
-  sf-harness eval --problem auction_sim --strategy src.strategies.template:CandidateStrategy
+  sf-harness eval --problem auction_sim --strategy sf_harness.strategies.template:CandidateStrategy
 
 `signal` (forecast) and `act` (execution) are separate so the oracle waterfall can swap the signal
 for the truth and keep our execution:
@@ -16,9 +16,9 @@ from typing import Any
 
 import numpy as np
 
-from src.core import ORACLE_SIGNAL, DatasetSplit
-from src.strategies.oracle import truth
-from src.strategies.robust import causal_fill
+from sf_harness.core import ORACLE_SIGNAL, DatasetSplit
+from sf_harness.strategies.oracle import truth
+from sf_harness.strategies.robust import causal_fill
 
 
 class CandidateStrategy:
@@ -39,7 +39,7 @@ class CandidateStrategy:
     def signal(self, split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:
         """Strictly causal forecast of the target for every test row (fit on train_df only).
 
-        Day-ahead refit each period on everything known so far (`src.strategies.robust`):
+        Day-ahead refit each period on everything known so far (`sf_harness.strategies.robust`):
             X = lambda df: np.c_[np.ones(len(df)), df["Signal"]]  # lstsq survives zero features
             fit = lambda known: np.linalg.lstsq(X(known), known[split.target_col], rcond=None)[0]
             predict = lambda beta, block: X(block) @ beta

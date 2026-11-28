@@ -14,9 +14,9 @@ from typing import Any
 
 import numpy as np
 
-from src.cli import main
-from src.core import DatasetSplit
-from src.evaluator import (
+from sf_harness.cli import main
+from sf_harness.core import DatasetSplit
+from sf_harness.evaluator import (
     HOLDOUT_BUDGET,
     SELECT_BUDGET,
     CausalityViolationError,
@@ -24,9 +24,9 @@ from src.evaluator import (
     SelectBudgetError,
     run_evaluation,
 )
-from src.problems import get_problem
-from src.strategies import get_strategy
-from src.strategies.template import CandidateStrategy
+from sf_harness.problems import get_problem
+from sf_harness.strategies import get_strategy
+from sf_harness.strategies.template import CandidateStrategy
 
 
 class _Strat:
@@ -83,7 +83,7 @@ class LegitLagged(_Strat):
 
 
 class OwnChampion(CandidateStrategy):
-    """A user's strategy saved under src/strategies/, run at its (tuned) DEFAULTS."""
+    """A user's strategy saved under sf_harness/strategies/, run at its (tuned) DEFAULTS."""
 
     name = "own_champion"
 
@@ -91,7 +91,7 @@ class OwnChampion(CandidateStrategy):
         return np.full(len(split.test_df), float(split.train_df[split.target_col].mean()))
 
 
-OwnChampion.__module__ = "src.strategies.own_champion"
+OwnChampion.__module__ = "sf_harness.strategies.own_champion"
 
 
 def _quiet_main(argv: list[str]) -> tuple[int, str]:

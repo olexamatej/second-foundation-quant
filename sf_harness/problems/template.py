@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.core import DatasetSplit, EvaluationOutput, SplitZone
+from sf_harness.core import DatasetSplit, EvaluationOutput, SplitZone
 
 
 class TemplateProblem:

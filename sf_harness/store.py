@@ -11,7 +11,7 @@ from typing import Any
 
 import numpy as np
 
-from src.core import EvaluationOutput, RunSummary, harness_home
+from sf_harness.core import EvaluationOutput, RunSummary, harness_home
 
 
 def default_runs_dir(root: Path | None = None) -> Path:

@@ -7,8 +7,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from src.core import DatasetSplit
-from src.strategies.robust import causal_fill
+from sf_harness.core import DatasetSplit
+from sf_harness.strategies.robust import causal_fill
 
 
 class ZeroStrategy:

@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import stats
 
-from src.core import GateResult
+from sf_harness.core import GateResult
 
 
 def cvar_tail(scores: np.ndarray, higher_is_better: bool, alpha: float = 0.10) -> float:

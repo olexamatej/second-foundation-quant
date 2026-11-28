@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from src.core import DatasetSplit
+from sf_harness.core import DatasetSplit
 
 
 def causal_fill(split: DatasetSplit) -> DatasetSplit:
