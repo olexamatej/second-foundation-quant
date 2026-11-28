@@ -15,6 +15,23 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 - `runs/artifacts/`: gitignored granular predictions and timestamps used by `diagnose`.
 - `final/<run_id>/`: `freeze` output (copy of `sf_harness/`, params, `FINAL.json`, `submission.<ext>`).
 
+## Nuclear-aware day-ahead forecast
+
+Generate hourly day-ahead price forecasts for an archived delivery day.
+
+```bash
+uv run python -m bot.nuclear_day_ahead --archive-day 2024-06-01
+```
+
+The command prints CSV with the baseline price, nuclear-aware price, and
+announced available nuclear MW for each delivery hour. For a captured live
+round, use `--brief opening-brief.json --spreads settled-spreads.csv`. Supply the
+opening outlook and the gate-time outage feed in the brief's `_notices` list.
+The spreads CSV needs `delivery_utc` and `spread` columns. The command uses
+only spreads settled by the brief's gate and requires the historical archive
+under `data/history` to fit the model. This command produces forecasts for
+analysis only.
+
 ## Strategy Lab dashboard
 
 ```bash
