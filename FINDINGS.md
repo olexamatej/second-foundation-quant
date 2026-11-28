@@ -29,3 +29,72 @@ Open hypotheses = `HYPOTHESIS` slugs with no decision entry yet: `grep -E '^### 
 ### [20:45] PROMOTE struct-all-v2 @20 MW (`bot/_v2_backtest.py` vs v0)
 - **Got:** gate @20 MW: v2 bez feeds 30 d 27,1k / 90 d 449k / Sharpe 6,7 vs v0 21,9k / 113k / 3,6; v2 s feeds 54,0k / 559k / 8,4. Live od 20:33 CET: +95,6k za 9 sim. dní (2 ztrátové), rank 2/21. Detail: research/strategies.md.
 - **Why / next:** gate z 20:25 splněn (beats v0 i na 90 d). Další: feeds patch run.py (c90498d0), gate 60/180 MW se žebříčkem a v3 kalendářem (fanout:1), REALISED_K ze živého testu, rollback pravidlo (research/live_monitor.md).
+
+### [20:28] HYPOTHESIS swarm-calendar · agent 1
+- **Expected:** +1 MDE on recurring winter and weekend patterns through a calendar-aware spread correction.
+
+### [20:28] HYPOTHESIS swarm-robust · agent 2
+- **Expected:** +1 MDE across volatile price days through a robust time-causal spread correction.
+
+### [20:28] HYPOTHESIS swarm-weather · agent 3
+- **Expected:** +2 MDE on high disagreement and low headroom days through nonlinear residual-load forecast interactions.
+
+### [20:28] HYPOTHESIS swarm-joint · agent 4
+- **Expected:** +2 MDE on tight hours through joint calibration of DA and settlement forecasts for limit orders.
+
+### [20:28] HYPOTHESIS swarm-adaptive · agent 5
+- **Expected:** +1 MDE after regime shifts through a partially pooled recent spread correction.
+
+### [20:28] HYPOTHESIS swarm-scenarios · agent 6
+- **Expected:** +2 MDE near clearing thresholds through training-residual scenarios that optimize executable order volume and price.
+
+### [20:28] HYPOTHESIS swarm-two-sided · agent 7
+- **Expected:** +1 MDE on uncertain DA days through conditional orders on both sides of the forecast clearing price.
+
+### [20:28] HYPOTHESIS swarm-impact · agent 8
+- **Expected:** +1 MDE at elevated MW caps through conservative execution sizing and price-impact-aware order placement.
+
+### [20:32] KILL swarm-robust (`20261128T203129Z_dev_swarm_robust_df0a4c` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** Historical Δ −€1,990/day, t −1.77 vs 1.65, shrink Δ −€3,308/day (tried #2), WORSE. VM shadow `20261128T203221Z_dev_swarm_robust_e5dd9c` Δ +€96/day, t 0.32 vs 1.67, NOISE.
+- **Why / next:** Weekday losses outweighed tail improvements. The positive result on the shorter overlapping live slice attenuated when expanded to the pinned VM panel. Decision applies to the tested 50/50 blend.
+
+### [20:32] KILL swarm-calendar (`20261128T203124Z_dev_swarm_calendar_22f3e5` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** Historical Δ −€232/day, t −0.08 vs 1.65, shrink Δ −€4,737/day (tried #3), NOISE. VM shadow `20261128T203221Z_dev_swarm_calendar_5be1b6` Δ −€283/day, t −0.40 vs 1.67, NOISE.
+- **Why / next:** The weekday and annual Fourier correction did not improve either paired panel.
+
+### [20:32] KILL swarm-weather (`20261128T203144Z_dev_swarm_weather_896e2f` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** Historical Δ −€1,386/day, t −1.15 vs 1.65, shrink Δ −€3,386/day (tried #4), NOISE. VM shadow `20261128T203221Z_dev_swarm_weather_c85ae8` Δ +€60/day, t 0.19 vs 1.67, NOISE.
+- **Why / next:** The nonlinear weather correction lost in both historical halves, primarily on weekdays.
+
+### [20:33] KILL swarm-joint (`20261128T203320Z_dev_swarm_joint_ac7da5` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** Historical Δ +€197/day, t 0.13 vs 1.65, shrink Δ −€2,554/day (tried #5), NOISE. VM shadow `20261128T203319Z_dev_swarm_joint_2f964d` Δ +€178/day, t 0.77 vs 1.67, NOISE.
+- **Why / next:** The shared merit-order price correction generated small gains with negative bootstrap lower bounds in both panels and worsened the historical downside tail.
+
+### [20:34] KILL swarm-adaptive (`20261128T203405Z_dev_swarm_adaptive_58aedc` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** Historical Δ +€1,522/day, t 0.60 vs 1.65, shrink Δ −€3,260/day (tried #6), NOISE. VM shadow `20261128T203405Z_dev_swarm_adaptive_7e3188` Δ +€400/day, t 0.90 vs 1.67, NOISE.
+- **Why / next:** Removing the five best VM days reverses the gain, and the second half loses money against v2. Decision applies to the tested pooled recency correction.
+
+### [20:35] KILL swarm-scenarios (`20261128T203416Z_dev_swarm_scenarios_35cca0` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** Historical Δ −€2,347/day, t −1.27 vs 1.65, shrink Δ −€5,970/day (tried #7), NOISE. VM shadow `20261128T203420Z_dev_swarm_scenarios_18d2c3` Δ +€582/day, t 0.85 vs 1.67, NOISE.
+- **Why / next:** The single-side optimizer lost in both historical halves. Five live days carried the positive VM mean. Check the two highest raw VM gains at matched historical 20 MW limits.
+
+### [20:35] HYPOTHESIS swarm-matched-cap · Eval
+- **Expected:** A matched 20 MW historical cap should distinguish whether the recency and scenario overlays' positive VM means travel across market periods at the same cap. Look for a consistent positive sign and at least one MDE before considering follow-up.
+
+### [20:36] KILL swarm-impact (`20261128T203530Z_dev_swarm_impact_de14da` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** Historical Δ −€1,270/day, t −2.58 vs 1.65, shrink Δ −€2,299/day (tried #9), WORSE. VM shadow `20261128T203537Z_dev_swarm_impact_22e38f` Δ −€14/day, t −0.54 vs 1.67, NOISE.
+- **Why / next:** Nonlinear, residual-load-conditioned impact sizing cut fills and lost in both historical halves.
+
+### [20:36] KILL swarm-matched-cap (`20261128T203516Z_dev_swarm_adaptive_963419`, `20261128T203516Z_dev_swarm_scenarios_c9d2b4` vs `20261128T203038Z_dev_market_v2_235964`)
+- **Got:** At historical 20 MW, adaptive gained €171/day (t 0.52 vs 1.65, NOISE) and scenarios lost €319/day (t −1.97 vs 1.65, WORSE).
+- **Why / next:** Matching the live cap did not reproduce a gated advantage for either overlay.
+
+### [20:37] KEEP swarm-two-sided (`20261128T203602Z_dev_swarm_two_sided_00144f` vs `20261128T203038Z_dev_market_v2_35b09b`)
+- **Got:** The fixed-impact variant passed historical 180 MW at +€1,311/day, t 1.89 vs 1.65, shrink Δ −€170/day (tried #10), LIKELY WINNER'S CURSE. Lead rerun `20261128T203641Z_dev_swarm_two_sided_0c24f1` reproduced the result. Matched historical 20 MW `20261128T203607Z_dev_swarm_two_sided_474ae5` passed at +€331/day, t 1.88 vs 1.65, shrink Δ +€71/day (tried #3).
+- **Why / next:** Retain the challenger for dev research. The overlay improved both halves at both historical caps. The five best days accounted for 93% of the 180 MW gain and 88% of the 20 MW gain. The initial screen used an impact profile fitted on overlapping years, so the decision uses the reruns with a fixed impact assumption.
+
+### [20:37] HOLD swarm-two-sided (`20261128T203602Z_dev_swarm_two_sided_a80683` vs `20261128T203150Z_dev_market_v2_c464cc`)
+- **Got:** VM shadow Δ +€163/day, t 0.46 vs 1.67, shrink Δ −€671/day (tried #17), NOISE. The replay lost €291/day relative to v2 after removing the best five periods.
+- **Why / next:** V2 remains the live choice. The two-sided challenger needs an independently supported conditional fill edge across more live regimes.
+
+The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-09-30 against archived DA curves with modelled settlement impact. The live shadow panel used 61 fully settled delivery days from 2025-01-01 through 2025-03-02, observed clearing and settlement prices, and the indexed 20 MW gate briefs. Shadow fills use the published clearing prices and infer fills from limit crossings. Gate briefs provide outlook but omit supplemental forecast and notice feeds. The VM snapshot was captured read-only and saved locally as `data/market_index/swarm-r0-2025-03-04.json` (SHA-256 `9ba89744009b3b915af8df5af819fb09e8280900c7eaef905ef21fd60c133676`). Set `SF_SWARM_LIVE` to that file to reproduce the pinned panel.
