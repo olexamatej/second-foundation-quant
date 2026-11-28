@@ -1,0 +1,200 @@
+"""Discovery and live-market diagnostics for Strategy Lab analysis clients."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from datetime import date, timedelta
+from math import fsum
+from pathlib import Path
+
+from sf_harness.oracle_core import DEFAULT_LIVE_CAP_MW, K_TOTAL_DEFAULT
+
+if __package__:
+    from .market import indexed_market
+else:
+    from market import indexed_market
+
+
+def catalog() -> dict:
+    return {
+        "version": 1,
+        "method": "GET",
+        "path_base": "Dashboard root, e.g. http://10.77.42.1/dashboard/",
+        "time": "UTC delivery dates. end is inclusive.",
+        "units": {"pnl": "EUR", "prices_and_spread": "EUR/MWh", "energy": "MWh", "power": "MW"},
+        "missing": "null or omitted means unavailable. Check coverage and stale fields before comparing.",
+        "sources": {
+            "teams": "Published leaderboard PnL. Rivals' hourly positions and strategies are not published.",
+            "live": "Indexed releases for the current game, with actual team results where published.",
+            "oracle_gap": "Impact-aware hindsight ceiling, paired with published team PnL on the same hours.",
+            "oracle_parts": "Live hindsight attribution and saved historical research scorecards.",
+            "runs": "Saved harness metrics and gates. Selected runs expose aggregate summaries only. Holdout is excluded.",
+            "replays": "Saved dev harness simulations on captured live briefs, with a fixed-price fill model.",
+        },
+        "endpoints": {
+            "teams": {
+                "path": "api/agent/v1/teams",
+                "query": {"days": ["1", "7", "14", "30", "all"], "end": "optional YYYY-MM-DD from available_days"},
+                "description": "All teams, every published daily PnL in the window, rankings, benchmarks and regime losses.",
+            },
+            "team_day": {
+                "path": "api/teams/day",
+                "query": {"day": "optional YYYY-MM-DD; defaults to latest leaderboard day"},
+                "description": "All daily team ranks/PnL, frictionless benchmarks, strategy proxies and hourly gaps for our team.",
+            },
+            "oracle_gap": {
+                "path": "api/agent/v1/oracle-gap",
+                "query": {"days": "1..30; default 7", "end": "optional YYYY-MM-DD; defaults to latest complete indexed day"},
+                "description": "Matched Oracle capture and gap in EUR by day, UTC hour, spread side and size, driver and fill status.",
+            },
+            "oracle_parts": {
+                "path": "api/oracle/parts",
+                "description": "Live lacks, component contribution and standalone ceilings, tails, hour blocks, volatility quartiles, and saved historical reports.",
+            },
+            "market_days": {
+                "path": "api/market/days",
+                "description": "Available live and archive dates, latest settlement, deployed strategy labels and saved bot IDs.",
+            },
+            "market_range": {
+                "path": "api/market/range",
+                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..30"},
+                "description": "Hourly market prices, volume, spread, team results, impact-aware Oracle and pre-evaluated bots.",
+            },
+            "market_day": {
+                "path": "api/market/days/{day}",
+                "path_parameters": {"day": "YYYY-MM-DD"},
+                "description": "Prices, spreads, Oracle and published own results for a single date.",
+            },
+            "day_analysis": {
+                "path": "api/market/analysis",
+                "query": {"day": "optional YYYY-MM-DD; defaults to latest day with settlement if available"},
+                "description": "Round and gate metadata, order constraints, hourly fills and spread decomposition.",
+            },
+            "weather": {
+                "path": "api/weather",
+                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..60"},
+                "description": "Hourly provider forecasts, realised fundamentals, error metrics and live next-day estimate.",
+            },
+            "runs": {
+                "path": "api/runs",
+                "description": "Dev/select run summaries, fingerprints, parameters, metrics, gate/baseline and failed attempts.",
+            },
+            "run_detail": {
+                "path": "api/runs/{run_id}",
+                "path_parameters": {"run_id": "ID from runs; dev only"},
+                "description": "Harness summary, per-period scores and regimes when saved.",
+            },
+            "replay_settings": {
+                "path": "api/market/replay/settings",
+                "description": "Configured bots and latest saved replay job, if any.",
+            },
+            "replay": {
+                "path": "api/market/replay/{job}",
+                "path_parameters": {"job": "job ID or window_YYYY-MM-DD_N for a saved N-day window (1..30)"},
+                "description": "Saved replay status, run IDs, actual paired totals where available, and simulated hourly results including Oracle.",
+            },
+        },
+    }
+
+
+def _hour_gap(row: dict) -> dict:
+    oracle = row["oracle_result"]
+    team = row.get("team_result", {})
+    pnl = team.get("pnl_eur")
+    position = team.get("net_energy_mwh")
+    spread = row["spread_eur_mwh"]
+    side = "buy" if spread > 0 else ("sell" if spread < 0 else "flat")
+    size = "<20" if abs(spread) < 20 else ("20_to_<60" if abs(spread) < 60 else ">=60")
+    components = oracle.get("components_eur")
+    driver = max(components, key=lambda name: abs(components[name])) if components else "unknown"
+
+    if pnl is None:
+        status = "unpaired"
+    elif position is None:
+        status = "unknown_position"
+    elif side == "flat":
+        status = "zero_spread"
+    elif abs(position) < 1e-6:
+        status = "flat"
+    elif position * spread < 0:
+        status = "wrong_side"
+    elif abs(position) < abs(oracle["net_energy_mwh"]) - 0.001:
+        status = "below_oracle_size"
+    else:
+        status = "at_or_above_oracle_size"
+    return {
+        "delivery_utc": row["delivery_utc"],
+        "round_id": row["round_id"],
+        "history_revision": row["history_revision"],
+        "data_version": row["data_version"],
+        "first_seen_utc": row["first_seen_utc"],
+        "spread_eur_mwh": spread,
+        "spread_side": side,
+        "abs_spread_bucket": size,
+        "dominant_driver": driver,
+        "fill_status": status,
+        "oracle_pnl_eur": oracle["pnl_eur"],
+        "frictionless_pnl_eur": oracle["frictionless_pnl_eur"],
+        "oracle_net_energy_mwh": oracle["net_energy_mwh"],
+        "oracle_cap_mw": oracle["cap_mw"],
+        "oracle_impact_tax_eur": oracle["impact_tax_eur"],
+        "oracle_components_eur": components,
+        "team_pnl_eur": pnl,
+        "team_net_energy_mwh": position,
+        "strategy": team.get("strategy"),
+        "gap_eur": round(oracle["pnl_eur"] - pnl, 2) if pnl is not None else None,
+    }
+
+
+def _gap_totals(hours: list[dict]) -> dict:
+    paired = [h for h in hours if h["team_pnl_eur"] is not None]
+    oracle = fsum(h["oracle_pnl_eur"] for h in paired)
+    frictionless = fsum(h["frictionless_pnl_eur"] for h in paired)
+    team = fsum(h["team_pnl_eur"] for h in paired)
+    return {
+        "settled_hours": len(hours),
+        "paired_hours": len(paired),
+        "position_hours": sum(h["team_net_energy_mwh"] is not None for h in paired),
+        "oracle_pnl_all_settled_eur": round(fsum(h["oracle_pnl_eur"] for h in hours), 2) if hours else None,
+        "oracle_pnl_eur": round(oracle, 2) if paired else None,
+        "frictionless_pnl_eur": round(frictionless, 2) if paired else None,
+        "team_pnl_eur": round(team, 2) if paired else None,
+        "gap_eur": round(oracle - team, 2) if paired else None,
+        "frictionless_gap_eur": round(frictionless - team, 2) if paired else None,
+        "capture_pct": round(100 * team / oracle, 2) if oracle > 0 else None,
+    }
+
+
+def oracle_gap(market_db: Path, start: date, stop: date) -> dict:
+    """Compare an indexed UTC window with both ceilings on identical published hours."""
+    rows = indexed_market(market_db, (start, stop), with_team=True, with_oracle=True)
+    hours = [_hour_gap(row) for row in rows if row.get("oracle_result") is not None]
+    days = {(start + timedelta(days=i)).isoformat(): [] for i in range((stop - start).days)}
+    dimensions = ("spread_side", "abs_spread_bucket", "dominant_driver", "fill_status")
+    groups = {key: defaultdict(list) for key in ("hour_utc", *dimensions)}
+    for hour in hours:
+        delivery = hour["delivery_utc"]
+        days[delivery[:10]].append(hour)
+        groups["hour_utc"][int(delivery[11:13])].append(hour)
+        for key in dimensions:
+            groups[key][hour[key]].append(hour)
+    return {
+        "source": "live",
+        "window": {"start": str(start), "end": str(stop - timedelta(days=1)), "days": len(days)},
+        "oracle_model": {
+            "name": "impact_aware",
+            "impact_eur_per_mwh_per_mw": K_TOTAL_DEFAULT,
+            "fallback_cap_mw": DEFAULT_LIVE_CAP_MW,
+        },
+        "summary": {
+            "indexed_hours": len(rows),
+            "expected_hours": len(days) * 24,
+            **_gap_totals(hours),
+        },
+        "daily": [{"day": day, **_gap_totals(group)} for day, group in days.items()],
+        "breakdowns": {
+            key: [{key: value, **_gap_totals(group)} for value, group in sorted(buckets.items())]
+            for key, buckets in groups.items()
+        },
+        "hours": hours,
+    }

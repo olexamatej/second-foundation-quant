@@ -554,6 +554,7 @@ def teams_overview(
     *,
     span: str = "7",
     end_day: str | None = None,
+    include_daily_pnl: bool = False,
 ) -> dict[str, Any]:
     """Build multi-day (1/7/14/30/all) team comparison vs our team with diagnostics."""
     url = _screen_url()
@@ -565,6 +566,8 @@ def teams_overview(
         raise RuntimeError("Veřejný žebříček zatím neobsahuje žádná uzavřená kola.")
 
     all_days = [r["delivery_day"] for r in raw_rounds]
+    if include_daily_pnl and end_day is not None and end_day not in all_days:
+        raise KeyError(end_day)
     # Load all live market days covering the screen rounds (needed for team detection + selected window)
     if end_day and end_day in all_days:
         end_idx = all_days.index(end_day)
@@ -715,6 +718,14 @@ def teams_overview(
                 "diff_summary": _short_diff_summary(ours, best_val, best_name, best_match, len(beating), bench),
             }
         )
+        if include_daily_pnl:
+            daily_rows[-1].update(
+                published_pnl_eur=cash,
+                complete=bool((market_by_day.get(day_str) or {}).get("complete", False)),
+                wrong_side_hours=bench["wrong_side_hours"],
+                wrong_side_cost_eur=bench["wrong_side_cost_eur"] if bench["our_net_mwh"] is not None else None,
+                underfill_cost_eur=bench["underfill_cost_eur"] if bench["our_net_mwh"] is not None else None,
+            )
 
     our_window_pnl = sum(our_series)
     oracle_total = bench_totals["oracle_eur"] if has_bench_days else 0.0
@@ -933,6 +944,13 @@ def teams_overview(
             "days_positive_us": sum(1 for v in our_series if v > 0),
             "benchmarks": bench_totals if has_bench_days else None,
             "insights": insights,
+            **({
+                "leader_gap_by_regime": [
+                    {"regime": regime, "days": gap_days_by_regime[regime], "gap_eur": gap}
+                    for regime, gap in sorted(gap_by_regime.items())
+                ],
+                "leader_gap_by_driver_eur": dict(gap_by_driver),
+            } if include_daily_pnl else {}),
         },
         "teams": teams_table,
         "daily": daily_rows,
