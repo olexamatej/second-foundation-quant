@@ -65,6 +65,12 @@ export interface MarketHour {
   realised_price_eur_mwh: number | null;
   spread_eur_mwh: number | null;
   day_ahead_volume_mw: number | null;
+  team_result?: BotHour;
+}
+
+export interface BotHour {
+  pnl_eur: number;
+  net_energy_mwh?: number | null;
 }
 
 export interface MarketDay {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Message, Panel } from "@/components/common";
 import { EChart } from "@/components/EChart";
@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useMarketDays, useMarketRange } from "@/lib/api";
 import { num } from "@/lib/format";
+import { TEAM_BOT_ID, dailyBotPnl, hourKey, teamBot, type MarketBot } from "@/lib/market-bots";
 import type { MarketDay, MarketHour, MarketSource } from "@/lib/types";
+import { BotPeriodSummary, MarketBots, pnlClass } from "./MarketBots";
 
 const sourceLabels = { live: "Živá data", archive: "Archiv bez týmů" };
 const spans = [{ days: 1, label: "1 den" }, { days: 7, label: "7 dní" }, { days: 14, label: "14 dní" }, { days: 30, label: "30 dní" }];
@@ -15,10 +17,25 @@ const spans = [{ days: 1, label: "1 den" }, { days: 7, label: "7 dní" }, { days
 export function MarketHistory() {
   const { data, error } = useMarketDays();
   const [selectedSource, setSource] = useState<MarketSource>();
+  const [imports, setImports] = useState<MarketBot[]>([]);
+  const [checked, setChecked] = useState(new Set([TEAM_BOT_ID]));
   const live = data?.live_days ?? [];
   const archive = data?.archive_days ?? [];
   const source = selectedSource ?? (live.length ? "live" : "archive");
   const availableDays = source === "live" ? live : archive;
+  const selected = imports.filter(({ id }) => checked.has(id));
+  function toggleBot(id: string) {
+    setChecked((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+  function importBots(bots: MarketBot[]) {
+    setImports((previous) => [...new Map([...previous, ...bots].map((bot) => [bot.id, bot])).values()]);
+    setChecked((previous) => new Set([...previous, ...bots.map(({ id }) => id)]));
+  }
 
   return (
     <div className="space-y-5">
@@ -41,7 +58,9 @@ export function MarketHistory() {
       </header>
       {error && <Message tone="bad">{error}</Message>}
       {availableDays.length ? (
-        <MarketPeriod key={source} source={source} availableDays={availableDays} />
+        <MarketPeriod key={source} source={source} availableDays={availableDays}
+          bots={selected} showTeam={source === "live" && checked.has(TEAM_BOT_ID)}
+          botControls={<MarketBots source={source} imports={imports} checked={checked} onToggle={toggleBot} onImport={importBots} />} />
       ) : data ? (
         <Message>Čekám na data trhu.</Message>
       ) : !error && (
@@ -51,7 +70,9 @@ export function MarketHistory() {
   );
 }
 
-function MarketPeriod({ source, availableDays }: { source: MarketSource; availableDays: string[] }) {
+function MarketPeriod({ source, availableDays, bots, showTeam, botControls }: {
+  source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; botControls: ReactNode;
+}) {
   const [span, setSpan] = useState(7);
   const [selectedEnd, setEnd] = useState("");
   const latest = availableDays.at(-1)!;
@@ -83,16 +104,20 @@ function MarketPeriod({ source, availableDays }: { source: MarketSource; availab
           </Button>
         </div>
       </div>
-      <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} />
+      {botControls}
+      <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots} showTeam={showTeam} />
     </>
   );
 }
 
-function MarketWindow({ source, end, span }: { source: MarketSource; end: string; span: number }) {
+function MarketWindow({ source, end, span, bots, showTeam }: {
+  source: MarketSource; end: string; span: number; bots: MarketBot[]; showTeam: boolean;
+}) {
   const { data, error } = useMarketRange(source, end, span);
   const [detail, setDetail] = useState<string>();
   if (!data) return error ? <Message tone="bad">{error}</Message> : <Message>Načítám data období…</Message>;
 
+  const activeBots = showTeam ? [teamBot(data.days), ...bots] : bots;
   const selected = data.days.find(({ day }) => day === detail);
   if (selected || span === 1) {
     const day = selected ?? data.days[0];
@@ -100,13 +125,14 @@ function MarketWindow({ source, end, span }: { source: MarketSource; end: string
       <>
         {error && <Message tone="bad">{error}</Message>}
         {selected && <Button variant="outline" onClick={() => setDetail(undefined)}><ChevronLeft /> Zpět na období</Button>}
-        <DeliveryDay day={day} source={source} />
+        {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={[day]} />}
+        <DeliveryDay day={day} source={source} bots={activeBots} />
       </>
     );
   }
 
   const rows = data.days.flatMap((day) => day.rows);
-  if (!rows.length) return <Message>Pro toto období nejsou dostupná žádná data.</Message>;
+  if (!rows.length && !activeBots.length) return <Message>Pro toto období nejsou dostupná žádná data.</Message>;
   const spread = values(rows, "spread_eur_mwh");
   const profile = Array.from({ length: 24 }, (_, hour) => {
     const observed = values(rows.filter((row) => Number(row.delivery_utc.slice(11, 13)) === hour), "spread_eur_mwh");
@@ -122,11 +148,12 @@ function MarketWindow({ source, end, span }: { source: MarketSource; end: string
         <MarketMetric label="Průměrný spread (EUR/MWh)" value={num(average(spread), 2, true)} />
         <MarketMetric label="Průměrný |spread| (EUR/MWh)" value={num(average(spread.map(Math.abs)))} />
       </div>
-      <Timeline days={data.days} subtitle="Hodinové hodnoty · Posuvník přibližuje všechny tři grafy současně." />
+      {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={data.days} />}
+      <Timeline days={data.days} bots={activeBots} subtitle="Hodinové hodnoty · Posuvník přibližuje všechny grafy současně." />
       <Panel title="Spread podle hodiny dodávky" subtitle="Průměr vypořádání − denní aukce pro každou hodinu UTC napříč obdobím. Chybějící hodnoty se do průměru nepočítají.">
         <EChart build={(p) => spreadProfileOption(p, profile)} height={220} deps={[data]} />
       </Panel>
-      <DailySummary days={data.days} onOpen={(day) => {
+      <DailySummary days={data.days} bots={activeBots} onOpen={(day) => {
         setDetail(day);
         document.getElementById("market-timeline")?.scrollIntoView({ block: "start" });
       }} />
@@ -143,7 +170,7 @@ function MarketMetric({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Timeline({ days, subtitle }: { days: MarketDay[]; subtitle: string }) {
+function Timeline({ days, subtitle, bots }: { days: MarketDay[]; subtitle: string; bots: MarketBot[] }) {
   return (
     <div id="market-timeline" className="scroll-mt-28">
       <Panel title="Ceny, spread a objem" subtitle={subtitle}>
@@ -151,7 +178,8 @@ function Timeline({ days, subtitle }: { days: MarketDay[]; subtitle: string }) {
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-accent-line" />Denní aukce</span>
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-good" />Vypořádání</span>
         </div>
-        <EChart key={days.length} build={(p) => marketOption(p, days)} height={days.length > 1 ? 430 : 398} deps={[days]} preserveZoom />
+        <EChart key={JSON.stringify(bots.map(({ id }) => id))} build={(p) => marketOption(p, days, bots)}
+          height={(days.length > 1 ? 430 : 398) + (bots.length ? 115 : 0)} deps={[days, bots]} preserveZoom />
       </Panel>
     </div>
   );
@@ -165,9 +193,9 @@ function average(values: number[]): number | null {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 }
 
-function DailySummary({ days, onOpen }: { days: MarketDay[]; onOpen: (day: string) => void }) {
+function DailySummary({ days, bots, onOpen }: { days: MarketDay[]; bots: MarketBot[]; onOpen: (day: string) => void }) {
   return (
-    <Panel title="Denní přehled" subtitle="Ceny a spready v EUR/MWh, objem v MW. Kliknutím na datum otevřete hodinový detail.">
+    <Panel title="Denní přehled" subtitle="Ceny a spready v EUR/MWh, objem v MW. PnL je součet dostupných hodin. Kliknutím na datum otevřete hodinový detail.">
       <Table>
         <TableHeader>
           <TableRow>
@@ -178,15 +206,17 @@ function DailySummary({ days, onOpen }: { days: MarketDay[]; onOpen: (day: strin
             <TableHead className="text-right">Prům. spread</TableHead>
             <TableHead className="text-right">Min / max spread</TableHead>
             <TableHead className="text-right">Prům. objem</TableHead>
+            <BotHeaders bots={bots} />
           </TableRow>
         </TableHeader>
         <TableBody>
           {days.toReversed().map(({ day, rows }) => {
             const spread = values(rows, "spread_eur_mwh");
+            const botPnl = bots.map((bot) => dailyBotPnl(bot, day));
             return (
               <TableRow key={day}>
                 <TableCell className="font-mono tnum">
-                  {rows.length ? (
+                  {rows.length || botPnl.some((value) => value !== null) ? (
                     <Button className="h-auto px-0 font-mono" variant="link" onClick={() => onOpen(day)}>{day}</Button>
                   ) : day}
                 </TableCell>
@@ -198,6 +228,7 @@ function DailySummary({ days, onOpen }: { days: MarketDay[]; onOpen: (day: strin
                   {spread.length ? `${num(Math.min(...spread), 2, true)} / ${num(Math.max(...spread), 2, true)}` : "–"}
                 </TableCell>
                 <TableCell className="text-right font-mono tnum">{num(average(values(rows, "day_ahead_volume_mw")), 0)}</TableCell>
+                {bots.map((bot, index) => <BotCell key={bot.id} pnl={botPnl[index]} />)}
               </TableRow>
             );
           })}
@@ -207,30 +238,56 @@ function DailySummary({ days, onOpen }: { days: MarketDay[]; onOpen: (day: strin
   );
 }
 
-function DeliveryDay({ day, source }: { day: MarketDay; source: MarketSource }) {
-  if (!day.rows.length) return <Message>Pro tento den nejsou dostupná žádná data.</Message>;
+function DeliveryDay({ day, source, bots }: { day: MarketDay; source: MarketSource; bots: MarketBot[] }) {
+  if (!day.rows.length && bots.every((bot) => dailyBotPnl(bot, day.day) === null)) {
+    return <Message>Pro tento den nejsou dostupná žádná data.</Message>;
+  }
+  const market = new Map(day.rows.map((row) => [hourKey(row.delivery_utc), row]));
 
   return (
     <>
-      <Timeline days={[day]} subtitle={`${day.day} UTC · ${sourceLabels[source]}`} />
+      <Timeline days={[day]} bots={bots} subtitle={`${day.day} UTC · ${sourceLabels[source]}`} />
       <Panel title="Hodinové hodnoty" subtitle="Pomlčka označuje chybějící hodnotu.">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Dodávka (UTC)</TableHead>
               {marketSeries.map(({ key, label, unit }) => <TableHead key={key} className="text-right">{label} ({unit})</TableHead>)}
+              <BotHeaders bots={bots} />
             </TableRow>
           </TableHeader>
           <TableBody>
-            {day.rows.map((row) => (
-              <TableRow key={row.delivery_utc}>
-                <TableCell className="font-mono tnum">{row.delivery_utc.slice(11, 16)}</TableCell>
-                {marketSeries.map(({ key }) => <TableCell key={key} className="text-right font-mono tnum">{num(row[key])}</TableCell>)}
-              </TableRow>
-            ))}
+            {Array.from({ length: 24 }, (_, index) => {
+              const hour = `${String(index).padStart(2, "0")}:00`;
+              const time = `${day.day} ${hour}`;
+              const row = market.get(time);
+              return (
+                <TableRow key={time}>
+                  <TableCell className="font-mono tnum">{hour}</TableCell>
+                  {marketSeries.map(({ key }) => <TableCell key={key} className="text-right font-mono tnum">{num(row?.[key])}</TableCell>)}
+                  {bots.map((bot) => {
+                    const result = bot.hours.get(time);
+                    return <BotCell key={bot.id} pnl={result?.pnl_eur ?? null} energy={result?.net_energy_mwh} />;
+                  })}
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </Panel>
     </>
+  );
+}
+
+function BotHeaders({ bots }: { bots: MarketBot[] }) {
+  return bots.map((bot) => <TableHead key={bot.id} className="text-right">{bot.name} · PnL (EUR)</TableHead>);
+}
+
+function BotCell({ pnl, energy }: { pnl: number | null; energy?: number | null }) {
+  return (
+    <TableCell className="text-right font-mono tnum">
+      <span className={pnlClass(pnl)}>{num(pnl, 2, true)}</span>
+      {energy != null && <span className="block text-xs text-muted-foreground">{num(energy, 1, true)} MWh</span>}
+    </TableCell>
   );
 }
