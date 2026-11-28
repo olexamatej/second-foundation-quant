@@ -9,6 +9,7 @@ Before the first real model, verify that the measurement is right, find the ceil
 
 ## 1. Mechanics (exit: cent parity, blind scorer match, one valid submit)
 - `selfcheck --problem <p>` must PASS. Put the organisers' example PnL to the cent into the adapter's `selfcheck()`, and their file format into `write_submission()`. If it is off by 1 cent, the scorer is wrong; stop.
+- **A/A test.** Run `eval` of `naive` twice on dev, the second with `--baseline <first_id>`; the gate must say `IDENTICAL`. Anything else means unseeded randomness or state carried between runs, and every later gate would measure it. For a stochastic model, the Δ between two seeds is the noise floor; a gain below it is not real.
 - `feature_cols` = every column known at gate closure. The causality probe treats every other numeric column as unknown, so a missing one fails as a false leak; an extra one hides a real leak.
 - For a bidding or trading problem, the strategy returns actions (bid, volume, 0 = abstain) instead of a forecast alone. Otherwise the L1/L2 split below collapses and abstain/sizing are inexpressible. For pure forecasting, `act` is identity.
 - **Adapter boundaries.** Every fold starts fresh. In a simulator, rebuild the book, set `inventory=0` and run a warm-up whose PnL is not counted; never slice one continuous run. In ML, leave a purge gap ≥ the label horizon and fit scalers and encoders on train only. The causality probe catches reads of future data, not state carried across folds.
