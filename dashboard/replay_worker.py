@@ -10,7 +10,9 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from dashboard.replay_cache import cache_entry, cached_run, replay_key
 from sf_harness.cli import main as harness
+from sf_harness.problems import get_problem
 from sf_harness.store import load_artifact, load_summary
 from sf_harness.strategies.live_bots import STRATEGIES
 
@@ -19,6 +21,54 @@ def write_status(path: Path, status: dict) -> None:
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(status, allow_nan=False), encoding="utf-8")
     temp.replace(path)
+
+
+def result_for_run(runs: Path, version: str, run_id: str, *, cached: bool) -> dict:
+    summary = load_summary(run_id, runs_dir=runs)
+    artifact = load_artifact(run_id, runs_dir=runs)
+    expected = STRATEGIES[version].name
+    if any(
+        row["run_id"] != run_id or row["strategy"] != expected
+        or row["problem"] != "live_market" or row["zone"] != "dev"
+        for row in (summary, artifact)
+    ):
+        raise ValueError("Replay run does not match the requested bot")
+    hourly = artifact["hourly_results"]
+    return {
+        "bot": version, "run_id": run_id, "days": summary["n_periods"], "cached": cached,
+        "total": summary["extra_metrics"]["total_PnL"],
+        "hours": [
+            {"delivery_utc": hour, "pnl_eur": pnl, "net_energy_mwh": energy}
+            for hour, pnl, energy in zip(artifact["timestamps"], hourly["pnl_eur"], hourly["net_energy_mwh"], strict=True)
+        ],
+    }
+
+
+def evaluate(runs: Path, version: str, job: str, entry: Path) -> dict:
+    run_id = cached_run(entry)
+    if run_id:
+        try:
+            return result_for_run(runs, version, run_id, cached=True)
+        except (OSError, ValueError, KeyError, TypeError):
+            pass  # A removed or damaged run can be regenerated on demand.
+
+    captured = io.StringIO()
+    with contextlib.redirect_stdout(captured):
+        code = harness([
+            "eval", "--problem", "live_market", "--strategy", f"sf_harness.strategies.live_bots:{version}",
+            "--zone", "dev", "--runs-dir", str(runs), "--timeout", "90", "--causality-check", "--json",
+            "--note", f"dashboard-live-replay {job}",
+        ])
+    if code:
+        raise RuntimeError(f"sf-harness exited with {code}")
+    run_id = json.loads(captured.getvalue().splitlines()[-1])["run_id"]
+    result = result_for_run(runs, version, run_id, cached=False)
+    try:
+        entry.parent.mkdir(parents=True, exist_ok=True)
+        write_status(entry, {"run_id": run_id})
+    except OSError as error:
+        print(f"Could not cache live replay {version}: {error}", file=sys.stderr)
+    return result
 
 
 def main():
@@ -36,38 +86,18 @@ def main():
     status = {"job": job, "start": str(start), "end": end, "state": "running",
               "bots": versions, "results": [], "failures": {}}
     write_status(status_path, status)
-    from sf_harness.problems import get_problem
-
     try:
-        get_problem("live_market").load_split("dev")
+        problem = get_problem("live_market")
+        split = problem.load_split("dev")
+        key = replay_key(split, problem.snapshot, Path(history))
     except (OSError, ValueError, SystemExit) as error:
         print(f"Live replay input unavailable: {error}", file=sys.stderr)
         status.update(state="failed", error="V období nejsou vypořádaná kola s uloženými vstupy nebo chybí archiv.")
         write_status(status_path, status)
         return
     for version in versions:
-        captured = io.StringIO()
         try:
-            with contextlib.redirect_stdout(captured):
-                code = harness([
-                    "eval", "--problem", "live_market", "--strategy", f"sf_harness.strategies.live_bots:{version}",
-                    "--zone", "dev", "--runs-dir", str(runs), "--timeout", "90", "--causality-check", "--json",
-                    "--note", f"dashboard-live-replay {job}",
-                ])
-            if code:
-                raise RuntimeError(f"sf-harness exited with {code}")
-            run_id = json.loads(captured.getvalue().splitlines()[-1])["run_id"]
-            summary = load_summary(run_id, runs_dir=runs)
-            artifact = load_artifact(run_id, runs_dir=runs)
-            hourly = artifact["hourly_results"]
-            status["results"].append({
-                "bot": version, "run_id": run_id, "days": summary["n_periods"],
-                "total": summary["extra_metrics"]["total_PnL"],
-                "hours": [
-                    {"delivery_utc": hour, "pnl_eur": pnl, "net_energy_mwh": energy}
-                    for hour, pnl, energy in zip(artifact["timestamps"], hourly["pnl_eur"], hourly["net_energy_mwh"], strict=True)
-                ],
-            })
+            status["results"].append(evaluate(runs, version, job, cache_entry(runs, key, version)))
         except Exception as error:
             print(f"Live replay {version}: {error}", file=sys.stderr)
             status["failures"][version] = "Výpočet se nezdařil."

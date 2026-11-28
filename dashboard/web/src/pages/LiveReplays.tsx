@@ -10,6 +10,7 @@ import type { BotHour } from "@/lib/types";
 type ReplayResult = {
   bot: string;
   run_id: string;
+  cached?: boolean;
   days: number;
   total: number;
   hours: (BotHour & { delivery_utc: string })[];
@@ -193,7 +194,10 @@ export function LiveReplays({ end, span, onShow }: {
             {results.map((result) => (
               <TableRow key={result.run_id}>
                 <TableCell className="font-medium">{result.bot === "oracle" ? "Oracle · teoretické maximum" : botLabel(result.bot)}</TableCell>
-                <TableCell className="font-mono text-xs text-muted-foreground">{result.run_id}</TableCell>
+                <TableCell className="text-xs text-muted-foreground">
+                  <span className="font-mono">{result.run_id}</span>
+                  {result.cached && <span className="block">Uložený výsledek</span>}
+                </TableCell>
                 <TableCell className="text-right">{result.days}</TableCell>
                 <TableCell className={`text-right font-mono ${result.total < 0 ? "text-bad" : result.total > 0 ? "text-good" : ""}`}>
                   {num(result.total, 2, true)}

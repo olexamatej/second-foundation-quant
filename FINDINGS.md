@@ -65,3 +65,7 @@ The blind fill fixture and offline VM replay passed. All bot summaries used the 
 ### HYPOTHESIS `live-dashboard-replay-cache`
 
 A cached replay of the same effective inputs can reuse the original dev run. Verify on a VM snapshot that the same bot keeps its run ID, a newly selected bot adds its own run, and a corrected settlement price invalidates the cache. This checks repeatability of the dashboard, with no strategy decision.
+
+### HOLD `live-dashboard-replay-cache` (strategy selection)
+
+The VM replay reused the original run IDs with no new ledger entries for identical inputs. Selecting an extra bot evaluated only that bot. Editing a settlement price in the test snapshot caused a cache miss and fresh dev runs. The cache preserves the original evaluation evidence and does not change any strategy verdict.

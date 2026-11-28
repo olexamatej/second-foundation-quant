@@ -288,13 +288,19 @@ the VM and reused when each new delivery day settles. The replay always
 includes Oracle. Turn off the automatic checkbox to keep manual replays only.
 
 The container runs `sf-harness eval --problem live_market --zone dev` for each
-selected version and saves the run IDs, summaries and hourly artifacts in
+selected version that needs a new result and saves the run IDs, summaries and hourly artifacts in
 `runs/live/dashboard-replays`. All bots use the same SQLite read snapshot. A
 day needs a complete published price series and the brief for its active round.
 The strategy sees the captured brief and prices available by the simulated
 gate and observed by the watcher before that brief. Separate forecast and
 outage feeds are unavailable in the brief index. Stateful bots warm up on
 earlier captured rounds.
+
+Manual and automatic replays share a persistent cache for matching inputs.
+Each cache entry points to the original harness run. Changing the selection
+reuses results for bots already evaluated on that snapshot. Changes to the
+prices, gate or warm-up inputs, training archive, evaluation code, or bot
+settings invalidate the cached result.
 
 The simulator fills eligible limit orders at recorded day-ahead prices.
 It assumes the price and available liquidity stay fixed when a different bot
