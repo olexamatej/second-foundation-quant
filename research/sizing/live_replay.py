@@ -33,6 +33,7 @@ def main() -> None:
     ap.add_argument("--max-orders", type=int, default=10)
     ap.add_argument("--kreal", type=float, default=KREAL)
     ap.add_argument("--kda", type=float, default=KDA)
+    ap.add_argument("--no-dhat", action="store_true")  # limits off plain D̂ (runs/rehearsal/strategy_v2rb_no_dhat.py)
     ap.add_argument("--out", type=Path, default=Path("runs/research/sizing/live"))
     a = ap.parse_args()
     P = pd.read_parquet(ROOT / "research/drift_fix/shat_v2r_live.parquet")
@@ -48,7 +49,7 @@ def main() -> None:
         g = P[P["day"] == d].set_index("delivery_utc")
         if d not in sb.index or len(g) < 24 or len(r["hours"]) < 24:
             continue
-        sh, b = sb.loc[d, "shift"], sb.loc[d, "bias"]
+        sh, b = sb.loc[d, "shift"], 0.0 if a.no_dhat else sb.loc[d, "bias"]
         for h in r["hours"]:
             if h.get("realised") is None or h.get("da") is None:
                 continue
