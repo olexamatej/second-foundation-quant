@@ -1,6 +1,6 @@
 # SF hackathon: co víme (rozcestník)
 
-Stav k 28. 11. 2026, 20:30 CET. Data: zero-team historie `data/history/bf318d54…/`, 2023-01-01 až 2024-12-31 UTC (731 dní).
+Stav k 28. 11. 2026, 20:45 CET. Data: zero-team historie `data/history/bf318d54…/`, 2023-01-01 až 2024-12-31 UTC (731 dní).
 Podrobnosti: [discovery.md](discovery.md) (jak trh funguje, signály), [impact.md](impact.md) (náš vliv na cenu, sizing),
 [pitfalls.md](pitfalls.md) (pasti v provozu a v číslech). Rozhodnutí o strategiích: [../FINDINGS.md](../FINDINGS.md).
 
@@ -50,15 +50,18 @@ Funkce: `bot/impact.py` → `optimal_volume`, `limit_price`, `impact_mw`.
 
 ## 4. Strategie a stav nasazení
 
+Podrobně (gate tabulka, live PnL po dnech): [strategies.md](strategies.md).
+
 | Verze | Co dělá | Ověřeno na | Stav |
 |---|---|---|---|
-| v0 (`bot/strategy.py`) | znaménko 60denního hodinového průměru spreadu, \|t\| ≥ 3, plný limit, cap/floor ceny | backtest 2023–24 @20 MW, selfcheck PnL, dry-run, živé úvodní kolo | **live** přes službu `sf-bot` (revize 4 přijata 20:19 CET) |
-| v1 (`bot/strategy_v1.py`, `_v1_*`) | forecast spreadu z feedů | walk-forward ~5× v0, posledních 30 dní záporných | nenasazeno |
-| v2 (`bot/strategy_v2.py`, `_v2_*`) | v1 + struct model + `optimal_volume` + limitní ceny | backtest se self-impactem rozpracovaný | WIP, přepnout až po gate |
-| Hetzner `spread_blend` | obchoduje skoro každou hodinu | nic, kód není v repu | nepoužívat; požadavek v note `hetzner-request-spread-blend` |
+| v0 (`bot/strategy_v0.py`) | znaménko 60denního hodinového průměru spreadu, \|t\| ≥ 3, plný limit, cap/floor ceny | gate @20 MW: 30 d 21,9k, Sharpe 3,6 | live 20:19–20:33 CET, +1 848 za 4 sim. dny; záloha pro rollback |
+| v1 (`bot/strategy_v1.py`, `_v1_*`) | forecast spreadu z feedů | gate: Sharpe 6,1, ale 30 d jen 8,9k | nenasazeno |
+| **v2** (`bot/strategy_v2.py`, `_v2_*`) | v1 + strukturální model + sizing \|Ŝ\|/(2k) + limitní ceny | gate @20 MW prošlo: bez feeds Sharpe 6,7, s feeds 8,4 | **live od 20:33 CET bez feeds**, +95,6k za 9 sim. dní, rank 2/21 |
+| v3 (`bot/strategy_v3.py`, `_v3_core.py`) | v2 + víkend×hodina a den v týdnu | gate 60/180 MW běží | necommitnuto |
+| Hetzner `spread_blend` | obchoduje skoro každou hodinu | nic, kód není v repu | nepoužívat |
 
-Harmonogram limitů: do 00:00 CET 60s kola / 20 MW, 00:00 30s / 60 MW, 04:00 20s / 180 MW. **v0 s plným limitem při 180 MW podle
-modelu nákladů prodělává; do 00:00 přejít na sizing a limitní ceny.**
+Harmonogram limitů: do 00:00 CET 60s kola / 20 MW, 00:00 30s / 60 MW, 04:00 20s / 180 MW. Live DA impact je 0,0041 €/MWh na MW
+(diag C), tedy polovina historických 0,0087. Ostatní týmy posílají hrubé knihy a na našich hodinách se neherduje.
 
 ## 5. Otevřené otázky pro live data
 
@@ -70,6 +73,6 @@ modelu nákladů prodělává; do 00:00 přejít na sizing a limitní ceny.**
 
 ## Skripty
 
-`scripts/discovery/` a `scripts/impact/` jsou archivované analytické skripty, původně v `/tmp/sfd` a `/tmp/impact`.
+`scripts/discovery/`, `scripts/impact/` a `scripts/diag/` (diagnostika živého úvodního kola a impactu, původně `/tmp/diag_*`) jsou archivované analytické skripty, původně v `/tmp/sfd` a `/tmp/impact`.
 Čtou a zapisují mezivýsledky (`*.parquet`) v `/tmp/...`, které v repu nejsou; pro reprodukci nejdřív spusť `discovery/build.py`
 a upravte cesty. Znovupoužitelná logika je v `bot/features.py`, `bot/impact.py` a `bot/backtest.py`.
