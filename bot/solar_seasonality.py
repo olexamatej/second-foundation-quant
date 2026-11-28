@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 
 from bot import _v1_core as v1, _v2_core as v2
+from bot.solar_geometry import SOLAR, price_per_gw
 
-SOLAR = tuple(v2.TARGETS).index("solar")
 DAYLIGHT_MIN_MW = 1.0
 MIN_OBSERVATIONS = 30
 
@@ -51,12 +51,6 @@ def fitted(cutoff: int, extras: bool, penalty: float) -> tuple[np.ndarray, np.nd
         centers[h] = features.mean(axis=0)
         coefficients[h], *_ = np.linalg.lstsq(features - centers[h], error[mask] - error[mask].mean(), rcond=None)
     return coefficients, centers
-
-
-def price_per_gw(model: dict) -> float:
-    """Sensitivity of the final spread to the structural solar imbalance, in EUR/MWh per GW."""
-    coefficients, _, scale = model["final"]
-    return float(coefficients[-1] / scale[-1] * model["c"][SOLAR + 1])
 
 
 def spread_adjustment(day: pd.DataFrame, cutoff: int, extras: bool, penalty: float) -> np.ndarray:

@@ -13,7 +13,7 @@ import pandas as pd
 
 from bot import _v1_core as v1
 from bot import _v2_core as core
-from bot import _v2r_core as core_r, solar_geometry, solar_seasonality
+from bot import _v2r_core as core_r, solar_geometry
 from bot import strategy_v2 as v2
 
 
@@ -24,9 +24,7 @@ def warm() -> None:
         core_r.fitted(t_end, extras, v2.LAM)
 
 
-def predict(
-    brief: dict[str, Any], spreads: pd.DataFrame, *, seasonal_solar: bool = False, physical_solar: bool = False,
-) -> pd.DataFrame | None:
+def predict(brief: dict[str, Any], spreads: pd.DataFrame, *, physical_solar: bool = False) -> pd.DataFrame | None:
     day = v2.day_frame(brief, spreads)
     if day is None:
         return None
@@ -44,8 +42,6 @@ def predict(
                                "d_hat": d_hat, "s_v2": s_hat})
     if physical_solar:
         prediction["solar_adjustment"] = solar_geometry.spread_adjustment(day, cutoff, extras, v2.LAM)
-    elif seasonal_solar:
-        prediction["solar_adjustment"] = solar_seasonality.spread_adjustment(day, cutoff, extras, v2.LAM)
     return prediction
 
 

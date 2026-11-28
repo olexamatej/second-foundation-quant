@@ -7,13 +7,14 @@ from functools import lru_cache
 
 import numpy as np
 import pandas as pd
-from bot import _v1_core as v1, _v2_core as v2, solar_seasonality
+from bot import _v1_core as v1, _v2_core as v2
 from bot.features import PROVIDERS, load_category
 
 # Roughly one full seasonal cycle predates the first scored archive fold.
 GEOMETRY_TRAIN_END = pd.Timestamp("2024-01-01", tz="UTC").value
 SUBHOUR_MINUTES = (7.5, 22.5, 37.5, 52.5)
 PROVIDER_COLS = [f"solar_{provider}" for provider in PROVIDERS]
+SOLAR = tuple(v2.TARGETS).index("solar")
 
 
 def solar_minutes(timestamps: Sequence, offsets: tuple[float, ...]) -> tuple[np.ndarray, np.ndarray]:
@@ -151,12 +152,18 @@ def v2_forecast_mw(day: pd.DataFrame, model: dict) -> np.ndarray:
     day = v2.with_da_view(day)
     extras = [name for name in v2.EXTRA_COLS if name in model["I_names"]]
     features = v2.imbalance_features(day, extras)[model["I_names"]].to_numpy()
-    imbalance = v1.ridge_predict(model["imb"][solar_seasonality.SOLAR], features)
+    imbalance = v1.ridge_predict(model["imb"][SOLAR], features)
     return day["solar_da"].to_numpy() + 1000.0 * imbalance
+
+
+def price_per_gw(model: dict) -> float:
+    """Sensitivity of the final spread to the structural solar imbalance."""
+    coefficients, _, scale = model["final"]
+    return float(coefficients[-1] / scale[-1] * model["c"][SOLAR + 1])
 
 
 def spread_adjustment(day: pd.DataFrame, cutoff: int, extras: bool, penalty: float) -> np.ndarray:
     model = v2.fitted(cutoff, extras, penalty)
     proposed = forecast_mw(day, cutoff, extras)
     old = v2_forecast_mw(day, model)
-    return (proposed - old) / 1000.0 * solar_seasonality.price_per_gw(model)
+    return (proposed - old) / 1000.0 * price_per_gw(model)
