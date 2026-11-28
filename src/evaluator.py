@@ -27,6 +27,7 @@ from src.core import (
     resolve_params,
 )
 from src.stats import cvar_tail, evaluate_promote_gate
+from src.strategies import is_builtin
 from src.store import (
     append_ledger,
     count_trials,
@@ -85,12 +86,16 @@ def is_oracle_run(strategy: Strategy, params: dict[str, Any] | None) -> bool:
 def _is_reference(
     strategy: Strategy, params: dict[str, Any] | None, baseline_run_id: str | None, kind: str
 ) -> bool:
-    """Built-in strategy at its defaults, ungated: a fixed reference baseline, free of zone budgets."""
+    """Registry built-in (`zero`, `naive`) at its defaults, ungated: a free reference baseline.
+
+    Only registry classes qualify: a user strategy run at tuned DEFAULTS would otherwise get
+    unlimited free select queries.
+    """
     return (
         kind == "eval"
         and not is_oracle_run(strategy, params)
         and baseline_run_id is None
-        and type(strategy).__module__.startswith("src.strategies.")
+        and is_builtin(strategy)
         and resolve_params(strategy, params) == resolve_params(strategy, None)
     )
 
@@ -101,8 +106,13 @@ def verify_causality(
     params: dict[str, Any],
     nominal_pred: np.ndarray,
 ) -> None:
-    """Assert (1) train/test have zero time overlap, (2) perturbing future targets & features
-    does not alter earlier/same-day predictions.
+    """Assert (1) train/test have zero time overlap, (2) perturbing the future does not alter
+    earlier/same-period predictions.
+
+    `feature_cols` are known at gate closure for the whole period, so they move from the next
+    period on. Every other numeric column (target, scoring columns such as a clearing price)
+    is unknown until it happens, so it moves from the current period on: a strategy may read
+    it only for earlier periods.
     """
     tr_max = pd.to_datetime(split.train_df[split.time_col]).max()
     te_min = pd.to_datetime(split.test_df[split.time_col]).min()
@@ -118,19 +128,16 @@ def verify_causality(
     mid_day = (n_rows // block_size) // 2
     cutoff = mid_day * block_size
 
-    perturbed_test = split.test_df.copy()
-    # Perturb target from day `mid_day` onward (day `mid_day` predictions must not see day `mid_day` target)
-    perturbed_test.iloc[cutoff:, perturbed_test.columns.get_loc(split.target_col)] = (
-        perturbed_test.iloc[cutoff:][split.target_col].astype(float) + 1e4
-    )
-    # Perturb day-ahead features strictly AFTER day `mid_day` (day `mid_day` features are known at decision time)
     feat_cutoff = min(cutoff + block_size, n_rows)
-    if feat_cutoff < n_rows:
-        for col in split.feature_cols:
-            if col in perturbed_test.columns and pd.api.types.is_numeric_dtype(perturbed_test[col]):
-                perturbed_test.iloc[feat_cutoff:, perturbed_test.columns.get_loc(col)] = (
-                    perturbed_test.iloc[feat_cutoff:][col].astype(float) + 1e4
-                )
+    known = set(split.feature_cols)
+    perturbed_test = split.test_df.copy()
+    for col in perturbed_test.columns:
+        if col == split.time_col or not pd.api.types.is_numeric_dtype(perturbed_test[col]):
+            continue
+        start = feat_cutoff if col in known else cutoff
+        values = perturbed_test[col].astype(float)
+        values.iloc[start:] += 1e4
+        perturbed_test[col] = values
 
     perturbed_split = replace(split, test_df=perturbed_test)
     perturbed_pred = np.asarray(strategy.fit_predict(perturbed_split, params), dtype=float)
@@ -164,6 +171,8 @@ def run_evaluation(
         if zone != "search":
             raise ValueError("Oracle runs read the truth: search zone only.")
         check_causality = False  # it reads the test target by design
+    if check_causality is False and zone != "search":
+        raise ValueError("The causality probe cannot be disabled on select/holdout.")
     if zone in ("select", "holdout"):
         # Budgeted zones always live in the canonical runs dir, so `--runs-dir` cannot reset budgets.
         runs_dir = None

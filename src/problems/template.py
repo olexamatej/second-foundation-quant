@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -21,7 +23,8 @@ class TemplateProblem:
     def load_split(self, zone: SplitZone) -> DatasetSplit:
         raise NotImplementedError(
             "Return strictly chronological DatasetSplit(zone, train, test, rows_per_period=<rows per "
-            "gate closure: 24 hourly, 96 for 15-min>). Fresh state per fold "
+            "gate closure: 24 hourly, 96 for 15-min>, feature_cols=<EVERY column known at gate closure>; "
+            "the causality probe treats all other numeric columns as unknown). Fresh state per fold "
             "(sim: inventory=0 + uncounted warm-up; ML: purge >= label horizon). See the sf-explore skill."
         )
 
@@ -29,4 +32,17 @@ class TemplateProblem:
         raise NotImplementedError(
             "Return per-period scores + optional regimes/timestamps. Bidding problems: add extras "
             "oracle_PnL (perfect actions, L2) and capture = PnL / oracle_PnL (see auction_sim)."
+        )
+
+    def selfcheck(self) -> list[tuple[str, bool, str]]:
+        raise NotImplementedError(
+            "Return [(name, ok, detail)] known-answer checks for `sf-harness selfcheck`: reproduce the "
+            "organisers' example PnL to the cent here (see AuctionSimProblem.selfcheck)."
+        )
+
+    def write_submission(self, split: DatasetSplit, y_pred: np.ndarray, path: Path) -> Path:
+        raise NotImplementedError(
+            "Write the organisers' exact submission file format (columns, order, header, decimals) for "
+            "split.test_df + y_pred to `path` with the right suffix, and return that path. "
+            "`freeze` calls it -> final/<run_id>/submission.<ext>."
         )

@@ -37,7 +37,14 @@ class CandidateStrategy:
         return self.act(sig, split, params)
 
     def signal(self, split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:
-        """Strictly causal forecast of the target for every test row (fit on train_df only)."""
+        """Strictly causal forecast of the target for every test row (fit on train_df only).
+
+        Day-ahead refit each period on everything known so far (`src.strategies.robust`):
+            X = lambda df: np.c_[np.ones(len(df)), df["Signal"]]  # lstsq survives zero features
+            fit = lambda known: np.linalg.lstsq(X(known), known[split.target_col], rcond=None)[0]
+            predict = lambda beta, block: X(block) @ beta
+            return walk_forward(split, fit, predict)
+        """
         _ = bool(params["use_new_mechanic"])
         raise NotImplementedError("Implement strictly causal fit on train_df -> forecast test_df.")
 

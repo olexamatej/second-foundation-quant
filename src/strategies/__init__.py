@@ -17,6 +17,11 @@ def _build_registry() -> dict[str, Strategy]:
     }
 
 
+def is_builtin(strategy: Strategy) -> bool:
+    """True for an instance of a registry class (`zero`, `naive`, `oracle`), not a user strategy."""
+    return type(strategy) in {type(s) for s in _build_registry().values()}
+
+
 def list_strategies() -> list[str]:
     return sorted(_build_registry().keys())
 

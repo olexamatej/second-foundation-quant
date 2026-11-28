@@ -11,16 +11,12 @@ from src.store import consumes_budget, is_research_run, list_summaries
 
 
 def _derive_champion_id(runs: list[dict[str, Any]]) -> str | None:
-    """Champion = latest `select` eval run with GATE: PASS (or earliest baseline if none passed)."""
-    select_evals = [
-        r for r in runs if r["zone"] == "select" and r.get("kind", "eval") == "eval"
+    """Champion = latest research `select` run with GATE: PASS; none until one passes."""
+    passed = [
+        r for r in runs
+        if r["zone"] == "select" and is_research_run(r) and (r.get("gate") or {}).get("passed")
     ]
-    passed = [r for r in select_evals if r.get("gate") and r["gate"].get("passed")]
-    if passed:
-        return passed[-1]["run_id"]
-    if select_evals:
-        return select_evals[0]["run_id"]
-    return None
+    return passed[-1]["run_id"] if passed else None
 
 
 def format_leaderboard(
@@ -61,17 +57,20 @@ def format_leaderboard(
             z_runs.sort(key=lambda r: r["mean_score"], reverse=hib)
             direction = "↑" if hib else "↓"
             lines.append(f"  [{z}] ({z_runs[0]['metric_name']} {direction})")
+            shown = z_runs[:15]
+            w_id = max(36, *(len(r["run_id"]) for r in shown))
+            w_st = max(14, *(len(r["strategy"]) for r in shown))
             lines.append(
-                f"  {'':2s}{'run_id':36s} {'strategy':14s} {'mean':>9s} "
+                f"  {'':2s}{'run_id':{w_id}s} {'strategy':{w_st}s} {'mean':>9s} "
                 f"{'cvar10':>9s} {'risk_adj':>9s} {'gate':>6s} {'sha':>8s}"
             )
-            for r in z_runs[:15]:
+            for r in shown:
                 star = "*" if r["run_id"] == champ_id else " "
                 gate_str = "-"
                 if r.get("gate") is not None:
                     gate_str = "PASS" if r["gate"]["passed"] else "FAIL"
                 lines.append(
-                    f"  {star} {r['run_id']:36s} {r['strategy']:14s} "
+                    f"  {star} {r['run_id']:{w_id}s} {r['strategy']:{w_st}s} "
                     f"{r['mean_score']:9.4f} {r['cvar_10']:9.4f} {r.get('risk_adj', float('nan')):9.4f} {gate_str:>6s} "
                     f"{r['git_sha'][:8]:>8s}"
                 )

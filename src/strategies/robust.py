@@ -1,9 +1,12 @@
-"""Input fallbacks every submitted strategy should call first (see `doctor`)."""
+"""Input fallbacks every submitted strategy should call first (see `doctor`) + walk-forward refit."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import replace
+from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from src.core import DatasetSplit
@@ -25,3 +28,26 @@ def causal_fill(split: DatasetSplit) -> DatasetSplit:
         train_df=full.iloc[:n].reset_index(drop=True),
         test_df=full.iloc[n:].reset_index(drop=True),
     )
+
+
+def walk_forward(
+    split: DatasetSplit,
+    fit: Callable[[pd.DataFrame], Any],
+    predict: Callable[[Any, pd.DataFrame], np.ndarray],
+    every: int | None = None,
+) -> np.ndarray:
+    """Day-ahead refit: `predict(fit(known), block)` for each block of `every` test rows.
+
+    `known` = train + every test row strictly before the block; `every` defaults to
+    `rows_per_period`. `predict` may read the block's features, never its target. Both frames are
+    row slices of one concatenation, so build lag features once on the full frame before calling.
+    """
+    step = int(every or split.rows_per_period)
+    full = pd.concat([split.train_df, split.test_df], ignore_index=True)
+    n_train, n_test = len(split.train_df), len(split.test_df)
+    preds = np.empty(n_test, dtype=float)
+    for start in range(0, n_test, step):
+        end = min(start + step, n_test)
+        model = fit(full.iloc[: n_train + start])
+        preds[start:end] = np.asarray(predict(model, full.iloc[n_train + start : n_train + end]), dtype=float)
+    return preds

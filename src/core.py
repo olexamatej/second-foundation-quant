@@ -46,12 +46,12 @@ def _main_checkout_root(root: Path) -> Path | None:
             stderr=subprocess.DEVNULL,
             text=True,
         ).split("\n")
+        top, common = Path(out[0]).resolve(), Path(out[1]).resolve()
+        if common.name != ".git":  # bare repo or unusual layout: stay local
+            return None
+        return common.parent / root.relative_to(top)
     except Exception:
         return None
-    top, common = Path(out[0]), Path(out[1])
-    if common.name != ".git":  # bare repo or unusual layout: stay local
-        return None
-    return common.parent / root.relative_to(top)
 
 
 def compute_data_fingerprint(

@@ -1,13 +1,13 @@
 ---
 name: sf-debug
-description: "Ordered triage when a result surprises you: measurement, where it loses, what the forecast misses, execution. Use on an unexpected Δ, `[Δ=0 NOT IDENTICAL]`, or `FRAGILE` / `UNSTABLE` in `diagnose`."
+description: "Ordered triage when a result surprises you: measurement, where it loses, what the forecast misses, execution, then the premise. Use on an unexpected Δ, `[Δ=0 NOT IDENTICAL]`, or `FRAGILE` / `UNSTABLE` in `diagnose`."
 ---
 
 # sf-debug
 
-Order matters: a wrong measurement makes every later step fiction.
+Order matters: a wrong measurement makes every later step fiction. Stop at the first step that explains the surprise.
 
-1. **Measurement.** Did the number change because the scorer, data or split changed? `selfcheck` PASS; data fingerprint equal (`diagnose` refuses otherwise); all flags off prints `[IDENTICAL]`. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path.
+1. **Measurement.** Did the number change because the scorer, data or split changed? `selfcheck` PASS; data fingerprint equal (`diagnose` refuses otherwise); all flags off prints `[IDENTICAL]`. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path. `ledger` shows crashes and timeouts the leaderboard hides.
 2. **Where we lose:** `diagnose <base> <cand>`.
 
    | Line | Pattern | Means |
@@ -23,7 +23,7 @@ Order matters: a wrong measurement makes every later step fiction.
    | Signal | Fix |
    |---|---|
    | `bias` ≠ 0, or one dow/hour far from 0 | missing dow/hour term, or level drift → shorter calibration |
-   | `|ACF period|` or `|ACF week|` > 0.2 | daily/weekly structure unmodelled → lag d-1/d-7 |
+   | `|ACF period|` or `|ACF week|` > 0.2 | daily/weekly structure unmodelled → lag one period / one week |
    | ACF1 high | normal for day-ahead (one fit per day), not a bug |
    | `corr(resid, feature)` > 0.1 | feature under-used → nonlinearity / interaction with hour |
 
@@ -37,4 +37,8 @@ Order matters: a wrong measurement makes every later step fiction.
    | `capture` ≈ L1 capture (`oracle_signal`) | signal is not the bottleneck | work on execution (L1 → L2 gap) |
    | gain only in `regime=null` | fewer losses, not alpha | fine, label it an abstain flag |
 
-Write the cause and the fix as one FINDINGS line, then one flag + `ablate`.
+5. **Attack the premise.** Steps 1–4 clean and still surprised → the hypothesis was wrong, not the code. Name the assumption it rested on (the regime exists, the feature is known in time, the scorer rewards this) and test that assumption directly with one `eval` or one `discover` look.
+
+Exit: one cause, backed by a line of harness output.
+
+**Reply:** cause · the output line that shows it · fix as one flag (then `sf-experiment`), or KILL.

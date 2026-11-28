@@ -1,9 +1,15 @@
-"""Immutable snapshot & clean-subprocess replay parity (`sf-harness freeze <run_id>`)."""
+"""Immutable snapshot & clean-subprocess replay parity (`sf-harness freeze <run_id>`).
+
+final/<run_id>/ holds a copy of the whole `src/` package (plus the strategy file when it lives
+outside src/), and the replay imports ONLY from that copy. Any other module that the strategy
+imports and that was not copied makes freeze fail loudly.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -13,9 +19,49 @@ from typing import Any
 
 import numpy as np
 
+import src
 from src.core import get_object_source_path, harness_home
 from src.store import load_summary
 from src.strategies import get_strategy
+
+# Runs inside final/<run_id>/: argv = snapshot, spec, problem, zone, params.json
+_REPLAY_CODE = """\
+import inspect, json, sys
+from pathlib import Path
+import numpy as np
+import src
+from src.problems import get_problem
+from src.strategies import get_strategy
+
+snap = Path(sys.argv[1]).resolve()
+strat = get_strategy(sys.argv[2])
+loaded = {"src": src.__file__, "strategy": inspect.getsourcefile(type(strat))}
+for what, f in loaded.items():
+    if f is None or not Path(f).resolve().is_relative_to(snap):
+        sys.exit(f"replay imported {what} from {f}, outside the snapshot {snap}")
+prob = get_problem(sys.argv[3])
+split = prob.load_split(sys.argv[4])
+params = json.loads(Path(sys.argv[5]).read_text())
+y_pred = np.asarray(strat.fit_predict(split, params), dtype=float)
+out = prob.score(split, y_pred)
+sub = prob.write_submission(split, y_pred, snap / "submission") if hasattr(prob, "write_submission") else None
+print(json.dumps({"data_fingerprint": out.data_fingerprint,
+                  "period_scores": [float(x) for x in out.period_scores],
+                  "submission": Path(sub).name if sub else None}))
+"""
+
+
+def snapshot_sources(strategy_src: Path, module: str, dest: Path) -> Path:
+    """Copy the `src/` package and (if outside it) the strategy file into dest; return the frozen strategy path."""
+    pkg = Path(src.__file__).resolve().parent
+    shutil.rmtree(dest / "src", ignore_errors=True)
+    shutil.copytree(pkg, dest / "src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    if strategy_src.is_relative_to(pkg):
+        return dest / "src" / strategy_src.relative_to(pkg)
+    frozen = dest / Path(*module.split(".")).with_suffix(".py")
+    frozen.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(strategy_src, frozen)
+    return frozen
 
 
 def freeze_run(
@@ -24,8 +70,9 @@ def freeze_run(
     runs_dir: Path | None = None,
     final_root: Path | None = None,
 ) -> Path:
-    """Snapshot strategy source + params into final/<run_id>/, replay in a clean subprocess,
-    assert exact score parity, and write FINAL.json.
+    """Snapshot src/ + strategy + params into final/<run_id>/, replay from the snapshot in a clean
+    subprocess, assert exact score parity, write the submission (if the problem defines
+    `write_submission`) and FINAL.json.
     """
     summary = load_summary(run_id, runs_dir=runs_dir)
     actual_id = summary["run_id"]
@@ -35,53 +82,34 @@ def freeze_run(
     if src_path is None or not src_path.exists():
         raise FileNotFoundError(f"Could not locate source file for strategy '{spec}'.")
 
-    dest = (final_root or (harness_home() / "final")) / actual_id
+    dest = ((final_root or (harness_home() / "final")) / actual_id).resolve()
     dest.mkdir(parents=True, exist_ok=True)
-
-    frozen_src = dest / src_path.name
-    shutil.copy2(src_path, frozen_src)
+    frozen_src = snapshot_sources(src_path, type(strat).__module__, dest)
     frozen_sha = hashlib.sha256(frozen_src.read_bytes()).hexdigest()[:12]
 
     params_path = dest / "params.json"
     params_path.write_text(json.dumps(summary["params"], indent=2) + "\n", encoding="utf-8")
 
-    # Replay in a clean subprocess loading the frozen source file directly
-    cls_name = type(strat).__qualname__
-    replay_code = (
-        "import importlib.util, json, sys, numpy as np\n"
-        "from src.problems import get_problem\n"
-        "spec = importlib.util.spec_from_file_location('frozen_strat', sys.argv[1])\n"
-        "mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)\n"
-        "strat = getattr(mod, sys.argv[2])()\n"
-        "prob = get_problem(sys.argv[3])\n"
-        "split = prob.load_split(sys.argv[4])\n"
-        "params = json.loads(open(sys.argv[5]).read())\n"
-        "y_pred = strat.fit_predict(split, params)\n"
-        "out = prob.score(split, np.asarray(y_pred, dtype=float))\n"
-        "print(json.dumps({'data_fingerprint': out.data_fingerprint, "
-        "'period_scores': [float(x) for x in out.period_scores]}))\n"
-    )
+    # cwd + PYTHONPATH = snapshot only; data/ and runs/ stay anchored to the live harness home.
+    env = {**os.environ, "PYTHONPATH": str(dest), "SF_HARNESS_HOME": str(harness_home())}
     proc = subprocess.run(
-        [
-            sys.executable,
-            "-c",
-            replay_code,
-            str(frozen_src),
-            cls_name,
-            summary["problem"],
-            summary["zone"],
-            str(params_path),
-        ],
+        [sys.executable, "-c", _REPLAY_CODE, str(dest), spec, summary["problem"], summary["zone"], str(params_path)],
+        cwd=dest,
+        env=env,
         capture_output=True,
         text=True,
         check=False,
     )
     if proc.returncode != 0:
-        raise RuntimeError(f"Clean-subprocess replay failed:\n{proc.stderr}")
+        raise RuntimeError(
+            f"Clean-subprocess replay from {dest} failed (hidden state or a non-copied module?):\n{proc.stderr}"
+        )
 
     replayed: dict[str, Any] = json.loads(proc.stdout.strip().splitlines()[-1])
     rec_scores = np.asarray(summary["period_scores"], dtype=float)
     rep_scores = np.asarray(replayed["period_scores"], dtype=float)
+    if rec_scores.shape != rep_scores.shape:
+        raise RuntimeError(f"Freeze parity FAILED for {actual_id}: {rec_scores.shape} vs {rep_scores.shape} periods")
     max_diff = float(np.max(np.abs(rec_scores - rep_scores)))
     fp_match = replayed["data_fingerprint"] == summary["data_fingerprint"]
 
@@ -96,8 +124,8 @@ def freeze_run(
         "problem": summary["problem"],
         "zone": summary["zone"],
         "strategy": summary["strategy"],
-        "strategy_class": cls_name,
-        "frozen_source": frozen_src.name,
+        "strategy_class": type(strat).__qualname__,
+        "frozen_source": frozen_src.relative_to(dest).as_posix(),
         "frozen_source_sha256": frozen_sha,
         "recorded_strategy_sha256": summary["strategy_sha256"],
         "git_sha": summary["git_sha"],
@@ -107,6 +135,7 @@ def freeze_run(
         "params": summary["params"],
         "parity_ok": True,
         "replay_max_diff": max_diff,
+        "submission": replayed["submission"],
     }
     final_path = dest / "FINAL.json"
     final_path.write_text(json.dumps(final_payload, indent=2) + "\n", encoding="utf-8")

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -177,74 +178,6 @@ def battery_2step_oracle(
     return max(0.0, grid_out * p1 - grid_in * p0)
 
 
-def run_selfcheck() -> list[tuple[str, bool, str]]:
-    """Run known-answer accounting & mechanism checks from problem-set #1-5 and #7 (#6 is prose-only)."""
-    results: list[tuple[str, bool, str]] = []
-
-    # #1 Clearing & payment rules (uniform vs seller pay-as-bid)
-    buyers = [Order("B1", 1.0, 100.0), Order("B2", 2.0, 70.0)]
-    sellers = [Order("S1", 2.0, 40.0), Order("S2", 2.0, 60.0)]
-    u = clear_double_auction(buyers, sellers, pay_as_bid_sellers=False)
-    pab = clear_double_auction(buyers, sellers, pay_as_bid_sellers=True)
-    ok1 = (
-        abs(u.clearing_price - 60.0) < 1e-9
-        and abs(u.buyer_payments - 180.0) < 1e-9
-        and abs(u.total_surplus - 100.0) < 1e-9
-        and abs(pab.seller_revenues["S1"] - 80.0) < 1e-9
-        and abs(pab.seller_revenues["S2"] - 60.0) < 1e-9
-        and abs(pab.auctioneer_cash - 40.0) < 1e-9
-        and abs(pab.total_surplus - 100.0) < 1e-9
-    )
-    results.append(
-        ("#1 Clearing (60/180/100 + PAB 80/60/40)", ok1, f"P={u.clearing_price}, S={u.total_surplus}")
-    )
-
-    # #2 MW vs MWh and negative buy price (28 EUR, not 112)
-    s2 = settle_trade(power_mw=4.0, duration_h=0.25, buy_price_eur_mwh=-20.0, sell_price_eur_mwh=10.0, fee_eur_mwh=1.0)
-    ok2 = abs(s2["energy_mwh"] - 1.0) < 1e-9 and abs(s2["net_pnl"] - 28.0) < 1e-9
-    results.append(("#2 MW/MWh & negative price (28 EUR)", ok2, f"net_pnl={s2['net_pnl']}"))
-
-    # #3 Joint (C, V) bid profiles: uniform [0,15,12,2], PAB [0,15,2,-24]
-    scens = [(0.5, 40.0, 70.0), (0.3, 60.0, 50.0), (0.2, 80.0, 30.0)]
-    bids = [0.0, 40.0, 60.0, 80.0]
-    u_prof = [round(expected_bid_pnl(b, scens, pay_as_bid=False), 6) for b in bids]
-    p_prof = [round(expected_bid_pnl(b, scens, pay_as_bid=True), 6) for b in bids]
-    ok3 = u_prof == [0.0, 15.0, 12.0, 2.0] and p_prof == [0.0, 15.0, 2.0, -24.0]
-    results.append(("#3 Joint (C,V) profiles (uniform/PAB)", ok3, f"u={u_prof} pab={p_prof}"))
-
-    # #4 Better MAE can yield worse PnL (A: MAE=26.5 PnL=-1 vs B: MAE=44.5 PnL=+50)
-    v_true = np.array([49.0, 100.0])
-    c_known = 50.0
-    pred_a = np.array([51.0, 49.0])
-    pred_b = np.array([0.0, 60.0])
-    mae_a = float(np.mean(np.abs(v_true - pred_a)))
-    mae_b = float(np.mean(np.abs(v_true - pred_b)))
-    pnl_a = float(np.sum(np.where(pred_a > c_known, v_true - c_known, 0.0)))
-    pnl_b = float(np.sum(np.where(pred_b > c_known, v_true - c_known, 0.0)))
-    ok4 = abs(mae_a - 26.5) < 1e-9 and abs(mae_b - 44.5) < 1e-9 and pnl_a == -1.0 and pnl_b == 50.0
-    results.append(("#4 Forecast MAE vs Decision PnL (-1 vs +50)", ok4, f"A={pnl_a}, B={pnl_b}"))
-
-    # #5 As-of join: decision at 10:00 sees 09:00 forecast (100), NOT 10:05 revision (130)
-    dec = pd.DataFrame({"product": ["P1"], "decision_at": pd.to_datetime(["2026-01-01 10:00"])})
-    fc = pd.DataFrame(
-        {
-            "product": ["P1", "P1"],
-            "published_at": pd.to_datetime(["2026-01-01 09:00", "2026-01-01 10:05"]),
-            "forecast": [100.0, 130.0],
-        }
-    )
-    joined = as_of_join(dec, fc)
-    ok5 = float(joined["forecast"].iloc[0]) == 100.0
-    results.append(("#5 As-of join (published_at <= decision_at)", ok5, f"seen={joined['forecast'].iloc[0]}"))
-
-    # #7 Battery 2-step oracle: 70 EUR (not 80, not 77.78)
-    b7 = battery_2step_oracle(20.0, 100.0, cap_mwh=1.0, max_mw=1.0, eta_chg=0.9, eta_dis=1.0)
-    ok7 = abs(b7 - 70.0) < 1e-9
-    results.append(("#7 Battery 2-step oracle (70 EUR)", ok7, f"profit={b7}"))
-
-    return results
-
-
 class AuctionSimProblem:
     """Synthetic sealed-bid day-ahead vs intraday auction problem scored by daily ledger PnL.
 
@@ -261,6 +194,73 @@ class AuctionSimProblem:
         self.fee = fee_eur_mwh
         self.n_days = n_days
         self.seed = seed
+
+    def selfcheck(self) -> list[tuple[str, bool, str]]:
+        """Run known-answer accounting & mechanism checks from problem-set #1-5 and #7 (#6 is prose-only)."""
+        results: list[tuple[str, bool, str]] = []
+
+        # #1 Clearing & payment rules (uniform vs seller pay-as-bid)
+        buyers = [Order("B1", 1.0, 100.0), Order("B2", 2.0, 70.0)]
+        sellers = [Order("S1", 2.0, 40.0), Order("S2", 2.0, 60.0)]
+        u = clear_double_auction(buyers, sellers, pay_as_bid_sellers=False)
+        pab = clear_double_auction(buyers, sellers, pay_as_bid_sellers=True)
+        ok1 = (
+            abs(u.clearing_price - 60.0) < 1e-9
+            and abs(u.buyer_payments - 180.0) < 1e-9
+            and abs(u.total_surplus - 100.0) < 1e-9
+            and abs(pab.seller_revenues["S1"] - 80.0) < 1e-9
+            and abs(pab.seller_revenues["S2"] - 60.0) < 1e-9
+            and abs(pab.auctioneer_cash - 40.0) < 1e-9
+            and abs(pab.total_surplus - 100.0) < 1e-9
+        )
+        results.append(
+            ("#1 Clearing (60/180/100 + PAB 80/60/40)", ok1, f"P={u.clearing_price}, S={u.total_surplus}")
+        )
+
+        # #2 MW vs MWh and negative buy price (28 EUR, not 112)
+        s2 = settle_trade(power_mw=4.0, duration_h=0.25, buy_price_eur_mwh=-20.0, sell_price_eur_mwh=10.0, fee_eur_mwh=1.0)
+        ok2 = abs(s2["energy_mwh"] - 1.0) < 1e-9 and abs(s2["net_pnl"] - 28.0) < 1e-9
+        results.append(("#2 MW/MWh & negative price (28 EUR)", ok2, f"net_pnl={s2['net_pnl']}"))
+
+        # #3 Joint (C, V) bid profiles: uniform [0,15,12,2], PAB [0,15,2,-24]
+        scens = [(0.5, 40.0, 70.0), (0.3, 60.0, 50.0), (0.2, 80.0, 30.0)]
+        bids = [0.0, 40.0, 60.0, 80.0]
+        u_prof = [round(expected_bid_pnl(b, scens, pay_as_bid=False), 6) for b in bids]
+        p_prof = [round(expected_bid_pnl(b, scens, pay_as_bid=True), 6) for b in bids]
+        ok3 = u_prof == [0.0, 15.0, 12.0, 2.0] and p_prof == [0.0, 15.0, 2.0, -24.0]
+        results.append(("#3 Joint (C,V) profiles (uniform/PAB)", ok3, f"u={u_prof} pab={p_prof}"))
+
+        # #4 Better MAE can yield worse PnL (A: MAE=26.5 PnL=-1 vs B: MAE=44.5 PnL=+50)
+        v_true = np.array([49.0, 100.0])
+        c_known = 50.0
+        pred_a = np.array([51.0, 49.0])
+        pred_b = np.array([0.0, 60.0])
+        mae_a = float(np.mean(np.abs(v_true - pred_a)))
+        mae_b = float(np.mean(np.abs(v_true - pred_b)))
+        pnl_a = float(np.sum(np.where(pred_a > c_known, v_true - c_known, 0.0)))
+        pnl_b = float(np.sum(np.where(pred_b > c_known, v_true - c_known, 0.0)))
+        ok4 = abs(mae_a - 26.5) < 1e-9 and abs(mae_b - 44.5) < 1e-9 and pnl_a == -1.0 and pnl_b == 50.0
+        results.append(("#4 Forecast MAE vs Decision PnL (-1 vs +50)", ok4, f"A={pnl_a}, B={pnl_b}"))
+
+        # #5 As-of join: decision at 10:00 sees 09:00 forecast (100), NOT 10:05 revision (130)
+        dec = pd.DataFrame({"product": ["P1"], "decision_at": pd.to_datetime(["2026-01-01 10:00"])})
+        fc = pd.DataFrame(
+            {
+                "product": ["P1", "P1"],
+                "published_at": pd.to_datetime(["2026-01-01 09:00", "2026-01-01 10:05"]),
+                "forecast": [100.0, 130.0],
+            }
+        )
+        joined = as_of_join(dec, fc)
+        ok5 = float(joined["forecast"].iloc[0]) == 100.0
+        results.append(("#5 As-of join (published_at <= decision_at)", ok5, f"seen={joined['forecast'].iloc[0]}"))
+
+        # #7 Battery 2-step oracle: 70 EUR (not 80, not 77.78)
+        b7 = battery_2step_oracle(20.0, 100.0, cap_mwh=1.0, max_mw=1.0, eta_chg=0.9, eta_dis=1.0)
+        ok7 = abs(b7 - 70.0) < 1e-9
+        results.append(("#7 Battery 2-step oracle (70 EUR)", ok7, f"profit={b7}"))
+
+        return results
 
     def _build_df(self) -> pd.DataFrame:
         rng = np.random.default_rng(self.seed)
@@ -362,3 +362,9 @@ class AuctionSimProblem:
                 "missed_edge": float(np.sum(np.maximum(net, 0.0)[~filled])),
             },
         )
+
+    def write_submission(self, split: DatasetSplit, y_pred: np.ndarray, path: Path) -> Path:
+        """Write one row per test hour: Date, bid (CSV)."""
+        out = Path(path).with_suffix(".csv")
+        pd.DataFrame({"Date": split.test_df["Date"], "bid": np.asarray(y_pred, dtype=float)}).to_csv(out, index=False)
+        return out

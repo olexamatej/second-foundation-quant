@@ -1,10 +1,26 @@
 # AGENTS.md — hard rules
 
-Zones: `search` = train/walk-forward (free) · `select` = validation (10 queries/problem) · `holdout` = test (2, locked).
+Zones: `search` = train/walk-forward (free) · `select` = validation (10 queries/problem) · `holdout` = test (2, locked). A built-in strategy at defaults without `--baseline` is a **free reference**: gate select/holdout against it.
 
 1. **Holdout is locked.** Read, slice, plot or run `--zone holdout` only with explicit user approval in the current turn.
-2. **Single source of truth.** Every reported number comes from `sf-harness eval|ablate`. The causality probe and the budgets are automatic.
+2. **Single source of truth.** Every reported number comes from `sf-harness eval|ablate`. The causality probe and the budgets are automatic; the adapter's `feature_cols` must list every column known at gate closure, and `--no-causality-check` works on search only.
 3. **One mechanic = one flag** in `strategy.DEFAULTS`; defaults reproduce the base, so all flags off prints `[IDENTICAL]`.
 4. **Gate** (4 checks): trimmed Δ > 0, block-bootstrap p5 > 0, `mean − 0.5·sd` not worse, Newey-West t ≥ req. Champion `*` = latest select GATE PASS. `ablate`/`perturb` run on search only.
 5. **FINDINGS.md holds decisions** (kill / promote / switch line) in its template, plus the top-5 idea queue. The ledger already holds every run.
-6. **Skills** (`.agents/skills/`): `sf-decide` after every gated `eval` or `ablate` · `sf-explore` on new data (first ~2 h) · `sf-debug` when a result surprises you · `sf-robustness` before any select query and from 9:00.
+6. **One writer per checkout, no worktrees by default.** Extra subagents only read or run search evals in the main checkout. A worktree is created only through `sf-swarm`, only when the user asks for it, ≤ 3 open at once; all worktrees share the main checkout's `runs/` and `data/`. Only the lead, in the main checkout, runs select or holdout, and only on **one machine** (Infra/Eval's): budgets count local `runs/summary/`, so 4 laptops would each get their own 10.
+7. **Skills** (`.agents/skills/`): `sf-discover` when data arrives · `sf-explore` on a new problem (first ~2 h) · `sf-experiment` for every change and after every gated run · `sf-debug` when a result surprises you · `sf-swarm` only when the user asks for it · `sf-robustness` before any select query and from 9:00.
+
+## Clock (12 h, 4 people)
+Roles: **Infra/Eval** (adapter, scorer parity, submits) · **Data Detective** (`sf-discover`) · **Champion** (flags on the current best) · **Incubator** (a different paradigm as a clean core).
+
+| Time | Phase | Exit |
+|---|---|---|
+| 0:00–2:00 | `sf-discover` ∥ `sf-explore` | cent parity, valid submit, ceiling, Queue of 3+ |
+| 2:00–9:00 | Champion ∥ Incubator, `sf-experiment` loop | ≤ 3 select queries spent |
+| 9:00–12:00 | `sf-robustness` | freeze parity, select PASS, holdout 1× |
+
+## Incumbent trap
+- The Incubator is gated against the Champion's clean core (no overlays), time box ≥ 2 h.
+- **Stall trigger:** 2–3 oracle-backed hypotheses in a row on the Champion come back `NOISE` → stop patching it; that person moves to the Incubator.
+- **Blend at 7:00**: 50/50, gated against each; beats both at t ≥ req → new Champion. Correlation doesn't predict it (0.945, blend still won at t=2.29).
+- ~80% of pre-freeze time goes to structural leaps, not flags.

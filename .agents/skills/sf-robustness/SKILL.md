@@ -5,7 +5,7 @@ description: "Make the champion survivable: freeze parity, doctor, plateau check
 
 # sf-robustness
 
-No new mechanics; only make the champion survivable. Order = cheapest catastrophe first.
+No new mechanics; only make the champion survivable. Order = cheapest catastrophe first. Run from the main checkout: select and holdout are lead-only.
 
 1. **`freeze <run_id>`** on the search champion → `parity_ok: true` (clean-subprocess replay). FAIL = hidden state or a non-copied module; fix before anything else.
 2. **`doctor --problem <p> --strategy <s> --params …`**: NaN target/features, ×50 sd outlier, zeroed features, partial last day → all OK. FAIL → start `fit_predict` with `causal_fill(split)` (`src/strategies/robust.py`), always return `len(test_df)` predictions, then clip or fall back to `naive`.
@@ -16,8 +16,12 @@ No new mechanics; only make the champion survivable. Order = cheapest catastroph
    - Simulator: stress the environment, not only the params (+latency, worse slippage or queue position, input noise). Δ must keep its sign.
    - Seeds (3) only if the model is stochastic (GBM subsample, NN). Spread across seeds > Δ → not real.
 4. **Select:** `eval --zone select --baseline <free reference>` → GATE PASS. FAIL → previous champion; never tune on select.
-5. **`freeze <select_run_id>`** → final snapshot.
+5. **`freeze <select_run_id>`** → `final/<run_id>/` (copy of `src/`, replay parity) + `submission.<ext>`: check its rows and columns against the organisers' spec.
 6. **Holdout** (explicit user approval): `eval --zone holdout --unlock-holdout --baseline <ref>`. A big drop vs select = overfit selection: report it, never fix it.
+
+Exit: steps 1–5 green, or the step that failed and the champion you fell back to.
 
 ## Live rounds
 Offline zones stay frozen. Live data feeds only the monitor (sim vs server PnL, drift, fill rate). Refit the frozen recipe on all data; never choose a new one. Sim vs server off beyond noise → `sf-explore` step 1.
+
+**Reply:** freeze parity · doctor · plateau verdict (flags dropped, perturb, half-split) · select GATE line · frozen id · select budget left.

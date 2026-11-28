@@ -1,4 +1,4 @@
-"""±15% parameter perturbation & robustness check (logged against zone budgets)."""
+"""±15% parameter perturbation & robustness check (search only, runs not saved)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Any
 
 import numpy as np
 
-from src.core import Problem, SplitZone, Strategy, resolve_params
+from src.core import Problem, Strategy, resolve_params
 from src.evaluator import run_evaluation
 
 
@@ -15,30 +15,24 @@ def run_perturbation_check(
     problem: Problem,
     strategy: Strategy,
     *,
-    zone: SplitZone = "search",
     base_params: dict[str, Any] | None = None,
     jitter: float = 0.15,
-    unlock_holdout: bool = False,
     runs_dir: Path | None = None,
 ) -> str:
     """Jitter every non-zero numeric param in strategy.DEFAULTS + overrides by ±jitter.
 
     Search only: 1 + 2K evals would burn the select/holdout budget in one command.
     """
-    if zone != "search":
-        raise ValueError("perturb runs on search only; plateau checks are exploration, not selection.")
     params = resolve_params(strategy, base_params)
-    log_runs = zone in ("select", "holdout")
     base_summary, base_out = run_evaluation(
         problem,
         strategy,
-        zone=zone,
+        zone="search",
         params=params,
         kind="perturb",
-        unlock_holdout=unlock_holdout,
         check_causality=False,
         runs_dir=runs_dir,
-        save=log_runs,
+        save=False,
     )
     base_score = base_summary.mean_score
     base_std = max(float(np.std(base_out.period_scores)), 1e-6)
@@ -46,7 +40,7 @@ def run_perturbation_check(
 
     lines = [
         f"=== PERTURBATION CHECK (±{int(jitter * 100)}%) ===",
-        f"Problem: {problem.name} | Strategy: {strategy.name} | Zone: {zone}",
+        f"Problem: {problem.name} | Strategy: {strategy.name} | Zone: search",
         f"Nominal ({params}): mean={base_score:.4f} | std={base_std:.4f} | cvar10={base_summary.cvar_10:.4f}",
         "",
     ]
@@ -70,13 +64,12 @@ def run_perturbation_check(
             res, _ = run_evaluation(
                 problem,
                 strategy,
-                zone=zone,
+                zone="search",
                 params=p_mut,
                 kind="perturb",
-                unlock_holdout=unlock_holdout,
                 check_causality=False,
                 runs_dir=runs_dir,
-                save=log_runs,
+                save=False,
             )
             delta = (res.mean_score - base_score) if hib else (base_score - res.mean_score)
             degradation = max(0.0, -delta)

@@ -24,7 +24,6 @@ from src.freeze import freeze_run
 from src.leaderboard import format_leaderboard
 from src.perturb import run_perturbation_check
 from src.problems import get_problem, list_problems
-from src.problems.auction_sim import run_selfcheck
 from src.store import load_summary, read_ledger
 from src.strategies import get_strategy, list_strategies
 
@@ -122,7 +121,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_led.add_argument("--runs-dir", type=Path, default=None)
 
     # selfcheck
-    sub.add_parser("selfcheck", help="Run known-answer auction/accounting/battery self-checks")
+    p_sc = sub.add_parser("selfcheck", help="Run the problem adapter's known-answer self-checks")
+    p_sc.add_argument("--problem", default="auction_sim", choices=list_problems())
 
     return parser
 
@@ -302,7 +302,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if args.command == "selfcheck":
-            checks = run_selfcheck()
+            prob = get_problem(args.problem)
+            if not hasattr(prob, "selfcheck"):
+                print(f"Problem '{args.problem}' has no selfcheck(); add one to its adapter.", file=sys.stderr)
+                return 1
+            checks = prob.selfcheck()
             all_ok = True
             for name, ok, detail in checks:
                 all_ok = all_ok and ok
