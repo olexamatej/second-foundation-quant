@@ -340,9 +340,9 @@ curl -fsS http://10.77.42.1/dashboard/api/market/replay/settings
 
 #### GitHub deployment
 
-Open a PR against `master` to edit the dashboard. GitHub Actions builds and
-checks the container on dashboard changes. A matching push to `master`
-publishes the image to GHCR with tags for the commit SHA and `production`.
+Push dashboard changes directly to `master`. GitHub Actions builds and
+checks the container, then publishes the image to GHCR with tags for the
+commit SHA and `production`.
 The VM's existing deploy timer checks `production` about every two minutes.
 
 To provision the VM, install [the dashboard Compose file](../deploy/dashboard.compose.yaml)

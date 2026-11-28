@@ -10,6 +10,7 @@ See `GLOSSARY.md` for terms (zones, gate, VERDICT, tried #N, lines, decisions). 
 6. **Own path, no worktrees by default.** Parallel agents share the main checkout; each writes only its own new file (`sf_harness/strategies/<idea>.py`) or nothing, and only the lead commits. Use a worktree only when an agent must edit shared code, through `sf-swarm`, with ≤ 3 open. Worktrees share the main checkout's `runs/` and `data/`.
 7. **Tests are temporary.** Verify a change with a throwaway check (a script in `/tmp`, a CLI run), then delete it; never commit a test. `selfcheck --problem <p>` is the only standing check.
 8. **Conventional Commits.** Use `type(scope): imperative summary`, one logical change per commit. Types: `feat` `fix` `perf` `refactor` `docs` `chore`. Scope = the strategy, problem or module (`feat(ridge): add hour-of-day flag`). A kept experiment puts its evidence in the body: run id, `VERDICT:` line.
+9. **Push directly to `master`.** Rebase on the latest `origin/master` and push with `git push origin HEAD:master`. Do not create pull requests for this repository.
 
 ## Phases (T = total time)
 Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
