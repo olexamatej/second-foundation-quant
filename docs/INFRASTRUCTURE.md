@@ -11,7 +11,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | --- | --- | --- | --- |
 | VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
 | Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
-| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market days API](http://10.77.42.1/dashboard/api/market/days) and [GitHub deployment](#github-deployment) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl) and [GitHub deployment](#github-deployment) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
@@ -247,6 +247,24 @@ sudo setfacl -m u:metju:r-- "$db" "$db-wal" "$db-shm"
 ```
 
 The API's `live_days` array lists the indexed days available to the dashboard.
+
+#### Verify market and team PnL
+
+From a WireGuard client, check that the range API serves indexed delivery
+dates and published team PnL. The command prints only the response shape.
+
+```sh
+dashboard=http://10.77.42.1/dashboard
+end=$(curl -fsS "$dashboard/api/market/days" \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["live_days"][-1])')
+curl -fsS "$dashboard/api/market/range?source=live&end=$end&days=7" \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["source"], len(d["days"]), any("team_result" in h for day in d["days"] for h in day["rows"]))'
+```
+
+The last value is true when at least one hour in the window has published PnL.
+In **Trh**, check the **Náš tým · živě** series alongside market prices and
+open a date from the daily table to see hourly PnL and signed filled energy.
+Imported bot result files stay in the browser's market view.
 
 #### GitHub deployment
 
