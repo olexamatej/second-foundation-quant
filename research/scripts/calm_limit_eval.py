@@ -208,6 +208,43 @@ class ResidualLoadDirection(MarginalDirectionExecution):
         return residual_load_design(frame)
 
 
+def forecast_calm_hours(train, test):
+    features = residual_load_design(train)
+    center = features.mean(axis=0)
+    scale = features.std(axis=0)
+    scale[scale < 1e-8] = 1.0
+    features = (features - center) / scale
+    target = np.log1p(np.abs(train[TARGET].to_numpy() - train[DA].to_numpy()))
+    weights = np.linalg.solve(
+        features.T @ features + RIDGE * np.eye(features.shape[1]),
+        features.T @ (target - target.mean()),
+    )
+    forecast = ((residual_load_design(test) - center) / scale) @ weights
+    ranks = pd.Series(forecast, index=test.index).groupby(test[TIME].dt.floor("D")).rank(method="first")
+    return ranks.to_numpy() <= 6
+
+
+class ForecastCalmDirection(ResidualLoadDirection):
+    name = "calm_forecast_mask"
+    DEFAULTS = {"forecast_calm_mask": False}
+    flag = "forecast_calm_mask"
+
+    def choose(self, split, params):
+        selected = super().choose(split, params)
+        if not params[self.flag]:
+            return selected
+        return selected & forecast_calm_hours(split.train_df, split.test_df)
+
+
+class PerfectFillInCalmForecast(SelectiveExecution):
+    name = "calm_forecast_mask_oracle"
+    ORACLE = True
+
+    def choose(self, split, params):
+        band, markout = marginal_outcomes(split.test_df)
+        return band & (markout > 0) & forecast_calm_hours(split.train_df, split.test_df)
+
+
 class FairLimitExecution(SelectiveExecution):
     name = "calm_fair_limit"
     DEFAULTS = {"fair_limit": False}
@@ -324,7 +361,33 @@ class LaterOpeningCalmMarket(CalmMarket):
         return DatasetSplit(zone, train, test, TARGET, TIME, FEATURES + RESIDUAL_LOAD_FEATURES)
 
 
+class CalmPnLMarket(LaterOpeningCalmMarket):
+    metric_name = "daily_calm_PnL"
+
+    def __init__(self):
+        MarketProblem.__init__(self, "market_live_forecast_calm_pnl", None)
+
+    def score(self, split, orders):
+        output = super().score(split, orders)
+        frame = split.test_df
+        da = frame[DA].to_numpy()
+        spread = frame[TARGET].to_numpy() - da
+        calm = np.abs(spread) <= np.quantile(np.abs(spread), 0.25)
+        predicted_calm = forecast_calm_hours(split.train_df, frame)
+        signed = orders[:, 0, 1]
+        fills = np.sign(signed) * (orders[:, 0, 0] - da) >= 0
+        pnl = np.where(calm & fills, signed * spread, 0.0)
+        return replace(output, period_scores=pnl.reshape(-1, 24).sum(axis=1), extra_metrics={
+            **output.extra_metrics,
+            "actual_calm_hours": float(calm.sum()),
+            "forecast_calm_hours": float(predicted_calm.sum()),
+            "correct_calm_hours": float((calm & predicted_calm).sum()),
+        })
+
+
 def load_market(_name):
+    if os.getenv("SF_CALM_PNL"):
+        return CalmPnLMarket()
     if os.getenv("SF_CALM_LATER_OPENING"):
         return LaterOpeningCalmMarket()
     if os.getenv("SF_CALM_FRESH_BOOK"):
