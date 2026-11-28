@@ -334,17 +334,18 @@ def _live_prediction(path: Path) -> dict[str, Any] | None:
             return None
         game_id, revision = active
 
-        # Candidate upcoming days from briefs (most recent first).
+        # Sort after reading so SQLite does not spill large payloads to disk
+        # in the read-only dashboard container.
         brief_rows = db.execute(
             "SELECT b.delivery_day, b.gate_utc, b.payload_json FROM briefs b"
             " JOIN (SELECT delivery_day, MAX(id) AS id FROM briefs"
             "       WHERE game_id = ? AND history_revision = ?"
-            "       GROUP BY delivery_day) latest ON latest.id = b.id"
-            " ORDER BY b.delivery_day DESC",
+            "       GROUP BY delivery_day) latest ON latest.id = b.id",
             (game_id, revision),
         ).fetchall()
         if not brief_rows:
             return None
+        brief_rows.sort(key=lambda row: row["delivery_day"], reverse=True)
 
         # Check latest release per day to see which days have realised fundamentals.
         rel_rows = db.execute(
