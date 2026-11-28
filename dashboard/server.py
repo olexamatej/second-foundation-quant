@@ -21,6 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from urllib.parse import parse_qs, unquote, urlparse
+from uuid import UUID
 
 REPO = Path(__file__).resolve().parents[1]
 if __package__:
@@ -29,6 +30,7 @@ if __package__:
     from .market import delivery_date, find_history, indexed_market, market_days, market_range
     from .oracle_parts import oracle_parts_payload
     from .replay import ReplayJobs
+    from .rounds import round_context, round_execution, rounds_for_day
     from .weather import weather_range
     from .teams_analysis import teams_day_detail, teams_overview
 else:
@@ -38,6 +40,7 @@ else:
     from market import delivery_date, find_history, indexed_market, market_days, market_range
     from oracle_parts import oracle_parts_payload
     from replay import ReplayJobs
+    from rounds import round_context, round_execution, rounds_for_day
     from weather import weather_range
     from teams_analysis import teams_day_detail, teams_overview
 
@@ -269,6 +272,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(catalog())
             if parts == ["api", "agent", "v1", "oracle-gap"]:
                 return self.send_oracle_gap(url.query)
+            if parts[:4] == ["api", "agent", "v1", "rounds"]:
+                return self.send_rounds(parts[4:], url.query)
             if parts == ["api", "runs"]:
                 return self.send_json({"runs": list_runs(self.runs_dir)})
             if len(parts) == 3 and parts[1] == "runs":
@@ -406,6 +411,26 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as error:  # report, never crash the server
             print(f"error serving {self.path}: {error!r}", file=sys.stderr)
             return self.send_json({"error": str(error)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def send_rounds(self, tail: list[str], query: str):
+        if not tail:
+            try:
+                [raw_day] = parse_qs(query, keep_blank_values=True, max_num_fields=1)["day"]
+                day = str(delivery_date(raw_day))
+            except (KeyError, ValueError):
+                return self.send_json({"error": "Expected day=YYYY-MM-DD"}, HTTPStatus.BAD_REQUEST)
+            return self.send_json(rounds_for_day(self.market_db, day))
+        if len(tail) > 1 and tail[1:] != ["execution"]:
+            return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
+        try:
+            round_id = str(UUID(tail[0]))
+        except ValueError:
+            return self.send_json({"error": "Expected a round UUID"}, HTTPStatus.BAD_REQUEST)
+        fetch = round_execution if len(tail) == 2 else round_context
+        payload = fetch(self.market_db, self.runs_dir / "live", round_id)
+        if payload is None:
+            return self.send_json({"error": "Unknown indexed round"}, HTTPStatus.NOT_FOUND)
+        return self.send_json(payload)
 
     def send_oracle_gap(self, query: str):
         try:

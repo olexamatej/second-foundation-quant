@@ -10,7 +10,7 @@ from pathlib import Path
 from sf_harness.market_index import CURRENT_RELEASE_SQL, connect
 
 
-def _records(path: Path):
+def live_log_records(path: Path):
     try:
         with path.open(encoding="utf-8") as source:
             for line in source:
@@ -24,16 +24,22 @@ def _records(path: Path):
         return
 
 
+def logged_strategy(book: dict) -> str | None:
+    if "resubmitting v0 book" in (book.get("error") or ""):
+        return "v0"
+    return book.get("strategy")
+
+
 def settled_bot_results(database: Path, logs: Path, days: list[str], snapshot: dict) -> dict:
     """Require the same round, market release and accepted revision before pairing."""
     submitted = {}
-    for row in _records(logs / "bot.jsonl"):
+    for row in live_log_records(logs / "bot.jsonl"):
         revision = row.get("revision")
         if type(revision) is int and not row.get("dry_run"):
             previous = submitted.get(row["round"])
             if previous is None or revision >= previous["revision"]:
                 submitted[row["round"]] = row
-    settled = {row["round"]: row for row in _records(logs / "pnl.jsonl") if type(row.get("revision")) is int}
+    settled = {row["round"]: row for row in live_log_records(logs / "pnl.jsonl") if type(row.get("revision")) is int}
     replayed = dict(zip(days, snapshot["rounds"], strict=True))
     actual = {}
     with connect(database) as db:
@@ -51,9 +57,7 @@ def settled_bot_results(database: Path, logs: Path, days: list[str], snapshot: d
             book = submitted.get(round_id)
             if book is None or book["revision"] != receipt.get("revision") or receipt.get("voided_by"):
                 continue
-            strategy = book.get("strategy")
-            if "resubmitting v0 book" in (book.get("error") or ""):
-                strategy = "v0"
+            strategy = logged_strategy(book)
             own = json.loads(payload).get("own_results", [])
             values = [h["pnl_eur"] for h in own if h.get("pnl_available") and h.get("pnl_eur") is not None]
             total = math.fsum(values)

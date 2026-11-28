@@ -33,6 +33,7 @@ When adding, changing, moving, or retiring a deployed service, update the [servi
 
 On WireGuard, start at the [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) with `curl -fsS`. Catalog paths are relative to `http://10.77.42.1/dashboard/`.
 
+- To analyze a round, find its ID with `api/agent/v1/rounds?day=YYYY-MM-DD`, open `api/agent/v1/rounds/{round_id}`, then follow `links.execution` for our orders and fills. Check the release and execution status before joining records.
 - For all teams and daily PnL, read `api/agent/v1/teams?days=all`. Join `daily[].published_pnl_eur` to `teams[].team_id`. For a specific day, read `api/teams/day?day=YYYY-MM-DD`.
 - For our gap to Oracle, read `api/agent/v1/oracle-gap?days=7` and sort breakdowns by `gap_eur`. Check `paired_hours` and `position_hours` first. Use `api/oracle/parts` for live `lacks` and historical strategy scorecards, then `api/market/analysis?day=YYYY-MM-DD` or the catalog's market and weather routes for the underlying inputs.
 - Pin `end=YYYY-MM-DD` for reproducible delivery windows. Cite endpoint, UTC window, coverage, Oracle model and run IDs where applicable. Published team PnL and hindsight diagnostics inform hypotheses. Report strategy performance and gate decisions from verified harness runs under rule 2.

@@ -12,6 +12,16 @@ curl -fsS "$lab/api/oracle/parts" \
   | jq '{live_lacks: .live.lacks, historical: [.historical_reports[] | {id, strategies: (.strategies | keys), comparison}]}'
 ```
 
+## Round context and execution
+
+Start with `api/agent/v1/rounds?day=YYYY-MM-DD` to find captured round IDs in the active game. One day may have multiple IDs after a replacement or recovery. `api/agent/v1/rounds/{round_id}` returns the exact round, its captured gate brief and outlook when available, release and history revisions, our logged submission, and related data links. Check `brief.first_seen_utc` when reasoning about availability. The `links` object includes the current indexed market and Oracle views for the round when available. `related_by_delivery_day` links may cover another round on that date. A replay window link returns 404 if no replay has been saved.
+
+Use `api/agent/v1/rounds/{round_id}/execution` for the observed submission revision and the settlement log's per-order limit prices, submitted and filled MW, clearing and realised prices, and PnL. Join by `round_id` and `delivery_utc`. A receipt can have several orders per hour. Submission metadata comes from the bot log, so pre-settlement per-order prices and sizes are unavailable through this API.
+
+- `reconciled` means the logged submission and settlement revisions agree and the receipt PnL matches the complete indexed release within half a cent.
+- `logged_settlement` means a receipt exists with partial verification or a PnL difference. Inspect `matches_submission_revision` and `pnl_matches_index`. Null means the check could not be performed.
+- `revision_mismatch` and `voided` identify records that should be excluded from comparisons with the current round. `submitted` and `unavailable` mean no receipt is available.
+
 ## Team comparison
 
 `api/agent/v1/teams` returns all teams with overall and window ranks, published PnL, differences from our team and style estimates. `daily[].published_pnl_eur` maps each published team ID to its PnL for the round. An absent key means the feed omitted that result. The dashboard's ranking and window aggregates treat omitted values as zero. `days=1|7|14|30|all` counts leaderboard rounds. Pick a known `end` from `available_days`. Check the returned window, `fetched_at_utc`, `stale` and `our_team.detected_by` before drawing conclusions.

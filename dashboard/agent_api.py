@@ -32,6 +32,21 @@ def catalog() -> dict:
             "replays": "Saved dev harness simulations on captured live briefs, with a fixed-price fill model.",
         },
         "endpoints": {
+            "rounds": {
+                "path": "api/agent/v1/rounds",
+                "query": {"day": "required YYYY-MM-DD"},
+                "description": "Find captured round IDs for a delivery day in the active game.",
+            },
+            "round_context": {
+                "path": "api/agent/v1/rounds/{round_id}",
+                "path_parameters": {"round_id": "UUID from rounds or day_analysis"},
+                "description": "Captured gate brief, release/revision provenance, our submission and links to related data.",
+            },
+            "round_execution": {
+                "path": "api/agent/v1/rounds/{round_id}/execution",
+                "path_parameters": {"round_id": "UUID from rounds or day_analysis"},
+                "description": "Our accepted revision and recorded order-level settlement, with PnL reconciliation and coverage.",
+            },
             "teams": {
                 "path": "api/agent/v1/teams",
                 "query": {"days": ["1", "7", "14", "30", "all"], "end": "optional YYYY-MM-DD from available_days"},
