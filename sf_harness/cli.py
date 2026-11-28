@@ -123,7 +123,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # selfcheck
     p_sc = sub.add_parser("selfcheck", help="Run the problem adapter's known-answer self-checks")
-    p_sc.add_argument("--problem", default="auction_sim", choices=list_problems())
+    p_sc.add_argument("--problem", required=True, choices=list_problems())
 
     return parser
 
