@@ -7,12 +7,13 @@ description: "Set up a new problem: scorer parity to the cent, a valid submit, M
 
 Before the first real model, verify that the measurement is right, find the ceiling, and rank which levers move PnL. Silent measurement bugs cost us 10–15%. Data questions (columns, as-of, regimes) belong to `sf-discover`.
 
-## 1. Mechanics (exit: cent parity + one valid submit)
+## 1. Mechanics (exit: cent parity, blind scorer match, one valid submit)
 - `selfcheck --problem <p>` must PASS. Put the organisers' example PnL to the cent into the adapter's `selfcheck()`, and their file format into `write_submission()`. If it is off by 1 cent, the scorer is wrong; stop.
 - `feature_cols` = every column known at gate closure. The causality probe treats every other numeric column as unknown, so a missing one fails as a false leak; an extra one hides a real leak.
 - For a bidding or trading problem, the strategy returns actions (bid, volume, 0 = abstain) instead of a forecast alone. Otherwise the L1/L2 split below collapses and abstain/sizing are inexpressible. For pure forecasting, `act` is identity.
 - **Adapter boundaries.** Every fold starts fresh. In a simulator, rebuild the book, set `inventory=0` and run a warm-up whose PnL is not counted; never slice one continuous run. In ML, leave a purge gap ≥ the label horizon and fit scalers and encoders on train only. The causality probe catches reads of future data, not state carried across folds.
 - Submit something valid end-to-end before the first real model. Wire `load_submission_split` (organisers' test file, target as NaN) and `write_submission`, then run `eval` and `freeze` of `naive`; `freeze` must print `refit on all labelled data`.
+- **Blind scorer.** Spawn one subagent with only the organisers' rules and example, never our `score()`. It writes its own PnL function in `/tmp` and scores the dev predictions of that `naive` run (`y_pred`, `timestamps` in `runs/artifacts/<run_id>.json`) against the raw data. Its total must match our run to the cent. A mismatch means one of the two readings of the rules is wrong; find which before the first real model.
 
 ## 2. Ceiling (exit: MDE + L0/L1/L1+noise/L2 in FINDINGS)
 - Run the ladder on dev from `zero` to `naive` to the simplest model. Read MDE from the gated eval; gains below it are invisible here.

@@ -37,7 +37,7 @@ Spawn all workers in one message, in the background, on the parent model unless 
 Exit: every worker returned a status or is noted as a dropout.
 
 ## 3. Verify
-A worker's number is a claim until the ledger backs it.
+A worker's number is a claim until the ledger backs it (AGENTS.md rule 2).
 - Each run id's `runs/summary/<run_id>.json` (`gate` block) must hold the same numbers; `leaderboard` and `ledger` don't show them. A result without a run id, or with numbers that don't match, gets one respawn; a second miss is a **gap**, and a gap is not a pass.
 - Re-run the best candidate's eval yourself from the main checkout; expect the same Δ.
 - For a probe, each claimed cause needs the harness output line that shows it.

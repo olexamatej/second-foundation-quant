@@ -23,7 +23,8 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
    | `LIKELY WINNER'S CURSE` (shrink_Δ ≤ 0) | **KILL**; a new model family worth more time → a `HYPOTHESIS` for Explore |
    | `risk_adj_Δ < 0 < Δ` | gain bought with variance; size down or **KILL** |
    | `GATE[dev]: FAIL` (trimmed_Δ or boot_p5 ≤ 0) | a few periods carry it → `sf-debug` step 2 or **KILL** |
-   | `GATE[dev]: PASS`, no verdict tag | **KEEP**; flag on in Exploit's best, new baseline |
+   | `GATE[dev]: PASS`, but `diagnose <baseline> <run>` (By Regime) puts the gain outside the predicted regime, or in one regime for a "global" hypothesis | not yet; the mechanism is unproven → `sf-debug` step 2 |
+   | `GATE[dev]: PASS`, no verdict tag, gain where the hypothesis said | **KEEP**; flag on in Exploit's best, new baseline |
 
    Only 3 levers raise `t`: fewer tries (N), less noise (paired Δ, more periods), bigger true Δ (structural, ≥ 2× MDE). Param fiddling pulls none of them.
    Exit: one decision word.
@@ -34,4 +35,4 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
 
 **Select candidate** (Eval line only, see `sf-robustness`). Requires `GATE[dev]: PASS` on dev with no verdict tag and `sf-robustness` steps 1–3 clean. Select req is Bonferroni over the select queries spent, this one included.
 
-**Reply:** hypothesis · `GATE[dev]:` + `VERDICT:` lines verbatim · decision · next hypothesis.
+**Reply:** hypothesis · `GATE[dev]:` + `VERDICT:` lines verbatim · regime the gain came from · decision · next hypothesis.

@@ -3,7 +3,7 @@
 See `GLOSSARY.md` for terms (zones, gate, VERDICT, tried #N, lines, decisions). Zones: `dev` (free) · `select` (10 queries/problem) · `holdout` (2, locked; optional).
 
 1. **Holdout is locked.** Read, slice, plot or run `--zone holdout` only with explicit user approval in the current turn.
-2. **Single source of truth.** Every reported number comes from `sf-harness eval|ablate`. The causality probe and the budgets are automatic. The adapter's `feature_cols` must list every column known at gate closure, and `--no-causality-check` works on dev only.
+2. **Single source of truth.** Every reported number comes from `sf-harness eval|ablate`. The causality probe and the budgets are automatic. The adapter's `feature_cols` must list every column known at gate closure, and `--no-causality-check` works on dev only. A number an agent reports is a claim until its run id's `runs/summary/<run_id>.json` shows the same value.
 3. **One mechanic = one flag** in `strategy.DEFAULTS`; defaults reproduce the base, so all flags off prints `[IDENTICAL]`.
 4. **The gate decides.** KEEP needs `GATE[dev]: PASS` with no VERDICT tag; PROMOTE needs select `GATE: PASS` against the current champion `*` (the free baseline only before the first PASS). `ablate`/`perturb` run on dev only.
 5. **FINDINGS.md is an append-only log.** Write a `HYPOTHESIS` entry before a run and a decision entry (`KEEP` / `KILL` / `PROMOTE`) after it, linked by slug. Append at the end only; parallel appends merge without conflicts. The ledger already holds every run.
@@ -16,7 +16,7 @@ Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
 
 | Phase | Work | Ends when |
 |---|---|---|
-| Setup | `sf-discover` ∥ `sf-setup` | cent parity, valid submit, ceiling, 3+ open hypotheses |
+| Setup | `sf-discover` ∥ `sf-setup` | cent parity, blind scorer and as-of checks agree, valid submit, ceiling, 3+ open hypotheses |
 | Experiment | Exploit ∥ Explore, `sf-experiment` loop | the last ~25% of T starts; ≤ 3 select queries spent |
 | Robustness | `sf-robustness` | freeze parity, select PASS, holdout 1× (if there is one) |
 
