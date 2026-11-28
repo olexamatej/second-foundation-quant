@@ -10,9 +10,8 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | Service | Access | Runtime and configuration | Verification or runbook |
 | --- | --- | --- | --- |
 | VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
-| Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8766`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
-| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | `second-foundation-dashboard.service` runs as `metju` in `/srv/hackathon/apps/second-foundation-quant`. Its `market-index.conf` systemd drop-in points `SF_MARKET_DB` at the watcher database. | [Market days API](http://10.77.42.1/dashboard/api/market/days) and [dashboard runbook](#second-foundation-quant) |
-| Strategy Lab container (staged) | VM loopback at `127.0.0.1:8767` | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. | Live and archived market reads verified on the VM. Registry pull and VPN cutover pending the VM's GHCR login. [GitHub deployment](#github-deployment) |
+| Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market days API](http://10.77.42.1/dashboard/api/market/days) and [GitHub deployment](#github-deployment) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
@@ -222,14 +221,15 @@ sudo docker compose --project-name "$stack" \
 
 ### Second Foundation Quant
 
-The deployment lives in `/srv/hackathon/apps/second-foundation-quant` and runs
-as `metju`. Its Python environment is installed from `uv.lock` and market
-history lives under `data/history` in that directory. The built dashboard is
-served at [Strategy Lab](http://10.77.42.1/dashboard/) over WireGuard. Caddy
-strips `/dashboard/` before forwarding requests to `127.0.0.1:8766`.
+The dashboard runs as `metju` in the `strategy-lab` Compose stack. The
+container mounts market history and harness runs from
+`/srv/hackathon/apps/second-foundation-quant`. Caddy serves
+[Strategy Lab](http://10.77.42.1/dashboard/) over WireGuard and strips
+`/dashboard/` before forwarding requests to `127.0.0.1:8767`.
 
 ```sh
-sudo systemctl status second-foundation-dashboard
+systemctl list-timers hackathon-deploy@strategy-lab.timer
+sudo journalctl -u hackathon-deploy@strategy-lab.service -n 30 --no-pager
 curl -fsS http://10.77.42.1/dashboard/api/market/days
 ```
 
@@ -244,18 +244,9 @@ db="$stack/data/live.sqlite3"
 sudo setfacl -m u:metju:--x "$stack" "$stack/data"
 sudo setfacl -m d:u:metju:r-- "$stack/data"
 sudo setfacl -m u:metju:r-- "$db" "$db-wal" "$db-shm"
-sudo systemctl edit second-foundation-dashboard
 ```
 
-Add the following drop-in and restart `second-foundation-dashboard`. Deploy
-`sf_harness/market_index.py` with the dashboard Python sources and rebuild the
-frontend when updating the dashboard. The API's `live_days` array lists the
-indexed days available to the dashboard.
-
-```ini
-[Service]
-Environment=SF_MARKET_DB=/srv/hackathon/apps/market-index/data/live.sqlite3
-```
+The API's `live_days` array lists the indexed days available to the dashboard.
 
 #### GitHub deployment
 
@@ -279,12 +270,11 @@ sudo systemctl start hackathon-deploy@strategy-lab.service
 curl -fsS http://127.0.0.1:8767/api/market/days
 ```
 
-Once the response includes live days, point the existing Caddy
-`handle_path /dashboard/*` upstream at `127.0.0.1:8767`. Validate and reload
-Caddy, check the VPN URL, then disable the old service and enable polling.
+Once the response includes live days, configure Caddy's
+`handle_path /dashboard/*` upstream as `127.0.0.1:8767`. Validate and reload
+Caddy, check the VPN URL, then enable polling.
 
 ```sh
-sudo systemctl disable --now second-foundation-dashboard.service
 sudo systemctl enable --now hackathon-deploy@strategy-lab.timer
 sudo journalctl -u hackathon-deploy@strategy-lab.service -n 50 --no-pager
 ```
