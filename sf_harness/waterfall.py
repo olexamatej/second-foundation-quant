@@ -2,7 +2,7 @@
 
 One base run (L0) and oracle rows gated against it:
   L1        truth as the signal, our `act`            L1 − L0 = signal loss
-  L1+noise  truth + iid noise at our signal RMSE      headroom left at our accuracy
+  L1+noise  truth degraded to our signal RMSE         best forecast at our accuracy (oracle.truth)
   level     truth + one level shift per period        ≈ L1: level error is free, loss is in the shape
   L2        adapter extra `oracle_PnL` (perfect actions)  L2 − L1 = execution loss
   aspect    any `ORACLE = True` copy of the strategy that swaps ONE input for the truth
@@ -18,10 +18,15 @@ import numpy as np
 
 from sf_harness.core import ORACLE_SIGNAL, Problem, RunSummary, Strategy, resolve_params
 from sf_harness.evaluator import is_oracle_run, run_evaluation
-from sf_harness.strategies import get_strategy
+from sf_harness.strategies import get_strategy, is_builtin
 from sf_harness.strategies.robust import causal_fill
 
 BAN_SHARE = 0.05  # headroom below 5% of the ceiling: stop working there
+
+
+def _z(x: float) -> float:
+    """Round-off to an honest 0: no "-0.0000"."""
+    return 0.0 if abs(x) < 5e-5 else x
 
 
 @dataclass
@@ -66,23 +71,28 @@ def format_waterfall(title: str, l0: RunSummary, rows: list[Row], notes: list[st
         flag = ""
         if r.target and not share >= BAN_SHARE:
             flag = "BAN"
+        elif r.t is not None and r.t <= -r.z_req:
+            flag = "worse"
         elif r.t is not None and r.t < r.z_req:
             flag = "noise"
         t_s = f"{r.t:6.2f}" if r.t is not None else f"{'n/a':>6s}"
         share_s = f"{share:6.0%}" if np.isfinite(share) else f"{'n/a':>6s}"
-        lines.append(f"  {r.label:34s} {r.mean:10.4f} {r.delta:+10.4f} {t_s} {share_s}  {flag:5s}  {r.run_id}")
+        lines.append(f"  {r.label:34s} {r.mean:10.4f} {_z(r.delta):+10.4f} {t_s} {share_s}  {flag:5s}  {r.run_id}")
 
     l1, l2 = by.get("L1"), by.get("L2")
     if l1 is not None and l2 is not None:
-        sig, exe = l1.delta, round(l2.delta - l1.delta, 9) + 0.0  # + 0.0: no "-0.0000"
+        sig, exe = _z(l1.delta), _z(l2.delta - l1.delta)
         where = "signal (work on the forecast)" if sig >= exe else "execution (bidding, sizing, abstain)"
         lines.append(f"  signal loss L1−L0 = {sig:+.4f} | execution loss L2−L1 = {exe:+.4f} -> loss is mostly in {where}")
+    if l1 is not None and l1.t is not None and l1.t <= -l1.z_req:
+        lines.append("  L1 < L0: the perfect signal scores worse through our `act` -> fix execution before the forecast")
     if l1 is not None and l1.delta > 0:
         noisy, level = by.get("L1+noise"), by.get("level")
         if noisy is not None:
             lines.append(
-                f"  L1+noise keeps {noisy.delta / l1.delta:.0%} of the signal headroom at our RMSE "
-                "(≈0% -> only a lower RMSE pays; high -> our errors are structured, reshape the forecast)"
+                f"  L1+noise keeps {noisy.delta / l1.delta:.0%} of the signal headroom: the best forecast at our RMSE "
+                "(≈0% -> only a lower RMSE pays; well above 0% -> same accuracy, better shaped errors pay: "
+                "bias, calibration, which hours/periods carry the error)"
             )
         if level is not None:
             keep = level.delta / l1.delta
@@ -113,6 +123,9 @@ def run_waterfall(
     for spec, s in oracles:  # fail before any run is spent
         if not getattr(s, "ORACLE", False):
             raise ValueError(f"Aspect '{spec}' reads the truth, so its class must set ORACLE = True.")
+        if is_builtin(s):
+            raise ValueError(f"Aspect '{spec}' is the built-in oracle, which is already L2; pass a copy of "
+                             "the strategy that swaps one input for the truth.")
         try:
             resolve_params(s, base_params)
         except ValueError as e:
@@ -153,8 +166,9 @@ def run_waterfall(
     else:
         notes.append("no L2: the adapter's score() emits no `oracle_PnL` extra")
 
-    for spec, s in oracles:
-        rows.append(_row(f"aspect {s.name}", run(f"aspect:{s.name}", s, base_params, l0.run_id), target=True))
+    for spec, s in oracles:  # the class name: an aspect copy usually inherits the strategy's `name`
+        label = type(s).__name__
+        rows.append(_row(f"aspect {label}", run(f"aspect:{label}", s, base_params, l0.run_id), target=True))
 
     title = (f"=== WATERFALL {strategy.name} on {problem.name} [dev] | L0 {l0.run_id} "
              f"{l0.metric_name}={l0.mean_score:.4f} ===")

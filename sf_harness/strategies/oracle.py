@@ -14,13 +14,28 @@ from sf_harness.core import DatasetSplit
 
 
 def truth(split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:
-    """Test target + `noise_sd` iid noise per row + one `day_shift_sd` level shift per period."""
+    """Test target, degraded to RMSE `noise_sd` (calibrated, below) + one `day_shift_sd` level shift per period.
+
+    `noise_sd` > 0 returns the best forecast a noisy reading of the truth allows at that RMSE:
+    s = μ + k·(y + ε − μ), k = σy² / (σy² + σε²), with σε chosen so that RMSE(s, y) = `noise_sd`.
+    Raw `y + ε` would be optimistic: at the same RMSE it correlates with y better than any real
+    forecast can. A `noise_sd` ≥ σy gives the constant μ (RMSE σy).
+    """
     y = split.test_df[split.target_col].to_numpy(dtype=float)
     rng = np.random.default_rng(int(params.get("seed", 0)))
     p = int(split.rows_per_period)
     shift_sd = float(params.get("day_shift_sd", 0.0))
     shift = np.repeat(rng.normal(0.0, shift_sd, len(y) // p + 1), p)[: len(y)]
-    return y + shift + rng.normal(0.0, float(params.get("noise_sd", 0.0)), len(y))
+    r = float(params.get("noise_sd", 0.0))
+    eps = rng.standard_normal(len(y))
+    if r <= 0:
+        return y + shift
+    mu, vy = float(np.nanmean(y)), float(np.nanvar(y))
+    if r * r >= vy:
+        return np.full(len(y), mu) + shift
+    vn = r * r * vy / (vy - r * r)
+    k = vy / (vy + vn)
+    return mu + k * (y + np.sqrt(vn) * eps - mu) + shift
 
 
 class OracleStrategy:

@@ -7,7 +7,7 @@ Run directly without editing strategies/__init__.py:
 for the truth and keep our execution:
   L0  --params '{}'                                      ours
   L1  --params '{"oracle_signal": true}'                 perfect signal + our `act`
-  L1+noise --params '{"oracle_signal": true, "noise_sd": <our RMSE>}'
+  L1+noise --params '{"oracle_signal": true, "noise_sd": <our RMSE>}'   best forecast at our RMSE
 All levels in one call: sf-harness waterfall --problem <p> --strategy <this strategy>
 """
 
@@ -29,7 +29,7 @@ class CandidateStrategy:
     DEFAULTS: dict[str, Any] = {
         "use_new_mechanic": False,
         ORACLE_SIGNAL: False,  # dev only; `ablate` never flips it
-        "noise_sd": 0.0,  # oracle_signal noise (iid per row)
+        "noise_sd": 0.0,  # oracle_signal degraded to this RMSE (calibrated, see oracle.truth)
         "day_shift_sd": 0.0,  # oracle_signal noise (one level shift per period): level vs shape
     }
 
