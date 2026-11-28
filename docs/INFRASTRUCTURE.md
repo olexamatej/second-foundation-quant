@@ -405,6 +405,17 @@ stopped before starting `second-foundation-bot`.
 
 #### Trading bot operations
 
+> **Current state (2025-11-28 CET):** the VM is down. The only order writer
+> now runs **locally on the devbox** as user units `sf-bot` and `sf-pnl`. They
+> have been live since 00:50:37 CET on `master` 4d2bd90, with strategy
+> `v2rs-kguard-nosolar-thermal-nuc` (solar is off; the fuel overlay keeps
+> running). Deploy by updating the local checkout, then hot reload or
+> `systemctl --user restart sf-bot`; do **not** use `vm-sync.sh`. When the VM
+> reconnects, a watcher runs
+> `systemctl disable --now second-foundation-bot second-foundation-pnl` on it
+> so that two writers never run at once. The VM instructions below apply only
+> after the bot moves back there.
+
 The VM runs one order writer as `metju` under
 `second-foundation-bot.service`. The unit takes a nonblocking lock on
 `runs/live/writer.lock`. Any of the four teammates with a private VM access
