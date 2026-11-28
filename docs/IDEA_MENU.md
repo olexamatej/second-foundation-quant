@@ -180,6 +180,8 @@
 
 ## 12. Fast Sanity Checks (Kill Fake Alpha in 5 Minutes)
 
+> In this repo the binding checks are the harness ones: `[IDENTICAL]` (off control), `perturb` ±15% (plateau), `diagnose` Drop-top-5 (outliers), and `sf-robustness` (placebo, stress, worse environment).
+
 - [ ] **Off-control parity:** `FLAG=0` reproduces parent PnL, fills, and orders bit-for-bit.
 - [ ] **Sign-reversal / timing-placebo check:** Flipping signal sign or delaying trigger by `2–5×` horizon MUST hurt PnL.
 - [ ] **Execution cost stress:** Re-run with `1.5×` fees / `2×` latency / worst-case fill assumption — does edge survive?

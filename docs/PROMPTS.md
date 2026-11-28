@@ -12,9 +12,10 @@ Use these prompts directly with coding/research agents to run thorough raw-data 
 You are the [ROLE: e.g. dynamics_regimes | microstructure_flow | cross_asset_structure | anomalies_audit] forensics specialist.
 Read `AGENTS.md`, `docs/ANALYSIS_TEMPLATE.md`, and `FINDINGS.md` first. Strictly NO strategy coding yet.
 
-Goal: Execute the applicable modules of `docs/ANALYSIS_TEMPLATE.md` (Part A) inside `research/forensics/[YOUR_FOLDER]/`, write `AGENT_REPORT.md` + chart-ready JSON/CSV tables (exact numbers, sample sizes, p-values/t-stats), and turn every finding with a trading implication into a `HYPOTHESIS` entry appended to `FINDINGS.md`.
+Goal: Execute the applicable modules of `docs/ANALYSIS_TEMPLATE.md` (Part A) inside `research/forensics/[YOUR_FOLDER]/`, write `AGENT_REPORT.md` + chart-ready JSON/CSV tables (exact numbers, sample sizes, p-values/t-stats), write only inside your folder, and end your reply with at most three hypotheses (`mechanism · expected Δ · regime`) for the lead to append to `FINDINGS.md`; every other fact stays in your README.
 
 Mandatory checks:
+0. Load data only through `problem.load_split("dev")` (its `train_df` + `test_df` are train + dev); never open `data/` directly or read, slice or plot select or holdout rows (AGENTS.md rule 1).
 1. Inspect raw data at finest available resolution (do NOT start by aggregating to coarse bars).
 2. Explicitly test BOTH hypotheses without bias (Real-vs-Synthetic Branch Gate):
    - Are there clean structural/bot/participant patterns (exact timing clocks, size spikes, depth shelves, iceberg refills <20ms after full fills, liquidity droughts before jumps, exact structural/cross-asset parity)?
@@ -31,7 +32,7 @@ Mandatory checks:
 ```text
 Read `docs/ANALYSIS_TEMPLATE.md` (Parts A, B, and C) and `FINDINGS.md`.
 
-Build a fast, read-only local analysis interface over our dataset(s) and backtest logs:
+Build a fast, read-only local analysis interface over our dataset(s) and run results (read through `sf-harness ledger`, `leaderboard` and `diagnose`, never by listing `runs/`). Load data only through `problem.load_split("dev")` (its `train_df` + `test_df` are train + dev); never open `data/` directly or read, slice or plot select or holdout rows (AGENTS.md rule 1).
 - Follow the exact Dual-Output contract: precompute cached JSON/NPZ/Parquet artifacts + compact `AGENT_REPORT.md` so both humans and agents inspect identical numbers.
 - Implement every applicable view from Part B of `docs/ANALYSIS_TEMPLATE.md`:
   1. Overview & Auto-Anomaly Badges (with Branch Gate verdict)
@@ -54,9 +55,9 @@ Build a fast, read-only local analysis interface over our dataset(s) and backtes
 ```text
 Read `AGENTS.md`, `FINDINGS.md`, `.agents/skills/sf-setup/SKILL.md` (step 2, Ceiling), and the KB page `wiki/analyses/oracle-headroom-methodology.md` (`python3 "$KB/kb.py" read ...`, see `README.md`).
 
-Take our current best causal baseline (`[BASELINE_RUN_ID]`). Every number comes from `sf-harness eval --zone dev --baseline <baseline_run_id>`: `oracle` and `oracle_signal` give the truth signal; any other aspect is a dev-only flag in a copy of the baseline under `sf_harness/strategies/`, never in the submission strategy.
+Take our current best causal baseline (`[BASELINE_RUN_ID]`). The harness has two built-in oracle runs, both dev only, without the causality probe and off the leaderboard: `oracle` (truth as the action) and `oracle_signal: true` (truth as our signal, optionally with `noise_sd`); run them with `sf-harness eval --zone dev --baseline <baseline_run_id>`. Any other truth-reading aspect (true regime, true tail event, true move at horizon `h`) is a throwaway copy of the baseline under `sf_harness/strategies/` with the class attribute `ORACLE = True`, which makes it an oracle run too. A relaxed cap, penalty or fee lives in the adapter's `score()`, not in a strategy: compute it under `research/oracles/`, label it `RETROSPECTIVE` (never a run claim), and if it matters, ask Eval to add it to the adapter. The decomposition must sum to the baseline's mean in `sf-harness ledger`.
 
-Deliver two tables in `research/oracles/HEADROOM.md` (with the run ids) and append the top-ranked aspects as `HYPOTHESIS` entries to `FINDINGS.md`:
+Deliver two tables in `research/oracles/HEADROOM.md` (with the run ids, and `RETROSPECTIVE` on research-only rows) and append the top-ranked aspects as `HYPOTHESIS` entries to `FINDINGS.md`:
 1. **Exact PnL Decomposition:** `Net = Entry/Spread + Holding Carry - Fees - Penalties + Terminal`, split by natural regimes, action/send-site, maker/taker, plus the top 5 worst losing windows/events.
 2. **Single-Aspect Oracle Table:** Swap ONE input at a time on the baseline with offline truth (keeping execution, latency, and costs realistic):
    - True current level / fair value
@@ -86,15 +87,15 @@ Rules:
 
 ### Variant B — Clean-Slate Wildcard (ZERO Incumbent Code!)
 ```text
-You are our Clean-Slate Wildcard architect. Do NOT read our existing strategy code (`sf_harness/strategies/*`).
+You are our Clean-Slate Wildcard architect. Do NOT read our existing strategy code (`sf_harness/strategies/*`, except `template.py`, the skeleton to copy).
 Read ONLY:
-1. `AGENTS.md` (rules, costs, constraints, objective)
+1. `AGENTS.md` (rules), `TODO.md` and `sf_harness/problems/<problem>.py` (costs, constraints, objective)
 2. `FINDINGS.md` and `research/forensics/*/README.md` (verified data facts)
 3. `research/oracles/HEADROOM.md` (measured headroom)
 4. `docs/IDEA_MENU.md`
 
 If we started from scratch right now with zero legacy code, what is the cleanest, structurally strongest strategy architecture for this exact market and objective?
-Prototype it as a new file `sf_harness/strategies/<idea>.py`, gate it with `sf-harness eval --zone dev --baseline <incumbent_run_id>`, and report where it beats or complements the incumbent.
+Prototype it as a new file `sf_harness/strategies/<idea>.py`, gate it against Exploit's clean core without overlays (`sf-harness eval --zone dev --baseline <clean_core_run_id>`), and report where it beats or complements the incumbent.
 ```
 
 ---
@@ -107,5 +108,5 @@ Stop tuning existing parameters. Red-team our current strategy (`[FILE]`) ruthle
 1. **Structural mismatch:** Compare our code against `FINDINGS.md` and `docs/IDEA_MENU.md`. What signal or constraint are we distorting by averaging, ignoring, or reacting to too late?
 2. **Payoff & constraint math:** Re-read exact fee, penalty, headroom, and scoring code. Are we treating a soft penalty as a hard wall, leaving headroom unused, or trading a negative-EV regime? Compute exact break-even EV (`gross_edge - penalty - exit_slippage`) numerically — do NOT reject bold ideas qualitatively!
 3. **Worst-loss microscope:** Inspect the 5 worst losing windows/trades at finest resolution. What exact mechanical sequence caused each loss?
-4. Prototype 2 structurally distinct fixes (not threshold nudges) and test the highest-EV one with a clean `off` control.
+4. Prototype 2 structurally distinct fixes (not threshold nudges) and test the highest-EV one through `sf-experiment` (one flag, all off prints `[IDENTICAL]`, one gated dev eval).
 ```

@@ -9,7 +9,7 @@
 
 ## Part A — The Analysis Template (What Every Analysis Script Must Produce)
 
-Whenever you get new data (`data/...`) OR run a strategy (`logs/...`), do NOT dump raw summary statistics (`mean/std/min/max`) and call it EDA. Build a reproducible CLI script that computes **6 targeted modules** (skipping only modules inapplicable to the data schema) and emits **dual outputs**:
+Whenever you get new data (train + dev only, through `problem.load_split("dev")`; never select or holdout) OR run a strategy (`sf-harness eval`), do NOT dump raw summary statistics (`mean/std/min/max`) and call it EDA. Build a reproducible CLI script that computes **6 targeted modules** (skipping only modules inapplicable to the data schema) and emits **dual outputs**:
 - `AGENT_REPORT.md` — bounded Markdown tables + anomaly flags (<400 lines, ready for LLM context)
 - `tables/*.json` + `summary.json` — compact pre-binned arrays feeding the visual interface directly.
 
@@ -66,7 +66,7 @@ Whether you build a quick tabbed Plotly HTML explorer (15 min) or upgrade a Reac
 ### Interface Design Rules (Non-Negotiable)
 - **Synced X-Axis Zoom** across all stacked time-series panels (zooming price zooms PnL, inventory, spread, vol, and activity together).
 - **Click-to-Microscope:** Clicking ANY anomaly badge, jump marker, shock row, or worst-losing block immediately opens that exact narrow window at full raw resolution.
-- **Scope / Causality Badges:** Clearly mark `RETROSPECTIVE DIAGNOSTIC` on regime labels/oracles and show `TRAIN` vs. `FULL PUBLIC` scope in the header.
+- **Scope / Causality Badges:** Clearly mark `RETROSPECTIVE DIAGNOSTIC` on regime labels/oracles and show the `TRAIN+DEV` scope in the header.
 - **One-Click Agent Export:** Button/CLI command producing the exact `AGENT_REPORT.md` matching what you see on screen.
 
 ### Panel-by-Panel Cheat Sheet (What to Add + What to Look At)
@@ -90,11 +90,11 @@ Whether you build a quick tabbed Plotly HTML explorer (15 min) or upgrade a Reac
 ### Option 1: 15-Minute Hackathon MVP (Self-Contained HTML Explorer — Zero Frontend Setup)
 When starting cold on a brand-new 12h hackathon repo without an existing React app:
 - Write ONE vectorized Python script `tools/forensics_report.py` (numpy + pandas + plotly) that computes Modules 1–5, writes `AGENT_REPORT.md` + `summary.json`, and outputs a single self-contained tabbed `forensics.html` (embedded Plotly divs + dark-theme CSS + JS tab switcher).
-- Write ONE companion script `tools/run_report.py` that reads any backtest log(s) and outputs `results.html` (Tab 6 + Tab 7 scorecard + Tab 8 Pareto/Oracle).
+- Write ONE companion script `tools/run_report.py` that reads runs through `sf-harness ledger` and `diagnose` (never by listing `runs/`) and outputs `results.html` (Tab 6 + Tab 7 scorecard + Tab 8 Pareto/Oracle).
 - **Speed rule:** Vectorize with numpy/polars; cache parsed arrays to `.npz`/`.parquet`; downsample full-tape timelines to `≤ 3,000` points (LTTB/1s), keeping full raw resolution strictly inside bounded Microscope slices (`≤ 15 s` / `≤ 20k` rows).
 
 ### Option 2: Full Interactive Dashboard (React + Vite + ECharts + Flask)
-When upgrading an existing web dashboard (like `qminers-templated/dashboard/`):
+When upgrading an existing web dashboard:
 - Precompute artifacts via CLI (`build_forensics` + cached `diagnostics.py`) so every Flask `/api/*` endpoint responds in `< 200 ms` with `< 1.5 MB` JSON.
 - Keep `microscope.py` strictly bounded (`t1 - t0 <= 15s`, `<= 20k` rows) reading an indexed `.npz`/`.parquet` file.
 - See `$KB/second-foundation/05-frontend-upgrade-plan.md` (KB: see `README.md`) for the complete React/Flask file layout, API endpoints, and 4-phase implementation checklist.

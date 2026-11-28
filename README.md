@@ -68,5 +68,8 @@ Curated quant concepts and past post-mortems live in `github.com/olexamatej/my-q
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" search "TOPIC" --scope wiki --limit 6
+PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" search "TOPIC" --scope hackathon --limit 6
 PYTHONDONTWRITEBYTECODE=1 python3 "$KB/kb.py" read wiki/analyses/hackathon-archetypes-and-blindspots.md
 ```
+
+Key pages: `wiki/analyses/hackathon-archetypes-and-blindspots.md` (archetypes, technique catalog), `wiki/concepts/market-forensics-and-regimes.md` (forensics, real-vs-synthetic gate), `wiki/analyses/oracle-headroom-methodology.md` (PnL decomposition, single-aspect oracles), `wiki/concepts/state-space-and-censored-filtering.md` (Kalman and Bayesian filtering), `wiki/concepts/payoff-and-constraint-optimization.md` (soft vs hard caps, penalty break-even).
