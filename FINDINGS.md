@@ -46,3 +46,22 @@ One-click offline replay can compare the existing bot versions over the same set
 ### HOLD `live-dashboard-replay` (strategy selection)
 
 The blind fill fixture and offline VM replay passed. All bot summaries used the same live snapshot, the automatic causality probe ran for each bot, and the saved hourly results matched the summary totals. The daily scheduler reused the saved selection and skipped an already scheduled day. Fixed-price replay is a diagnostic view; keep strategy promotion on the gated evaluation path.
+
+### Oracle Per-Parts Evaluation Suite (`bot/oracle_eval`) — 2026-11-28
+- Built modular 7-part Oracle evaluator (`bot/oracle_eval/`: `waterfall`, `fundamentals`, `volatility`, `time_calendar`, `execution_mm`, `crowd`, `live`) with automated **Ranked Model Lacks Scorecard** and multi-strategy side-by-side comparison (`uv run python -m bot.oracle_eval --strategy ...`).
+- Fixed `bot/oracle.py` (`make_ablation_decide`) to resolve `v2.ladder` for strategies like `strategy_v2r`/`strategy_v3` that delegate ladder construction to `v2`.
+- Side-by-side historical per-parts comparison on `2024-07-01..2024-12-31` (184d, 180 MW, 10 ord/side, Oracle ceiling `154,314 EUR/d`):
+  - `strategy_v2`: `37,136 EUR/d` (`24.1%` capture, Sharpe `7.57`), `s_corr=0.3116`, wind `21.8%`, solar `23.5%`, load `29.3%`, Q1 calm bleed `-304,301 EUR`, weekend `15.6%` vs weekday `27.2%`.
+  - `strategy_v2r`: `40,614 EUR/d` (`26.3%` capture, Sharpe `7.77`, `+3,478/d` vs `v2`), `s_corr=0.3494`, wind `24.3%`, solar `25.8%`, load `29.9%`, weekend jumped `15.6% -> 22.5%`, Dec jumped `5.1% -> 11.0%`.
+- Top remaining lacks on `strategy_v2r` (ranked by EUR/day gap):
+  1. **Wind imbalance** (`51.4%` of ceiling): only `24.3%` capture when wind dominates (`-59,875/d` gap, `corr(net_mw)=0.255`).
+  2. **Direction signal** (`+56,741/d` if true sign at v2r's own sizing).
+  3. **Solar imbalance** (`21.9%` of ceiling): `25.8%` capture, `corr(net_mw)=0.093` (`-26,745/d` gap).
+  4. **Load imbalance** (`19.1%` of ceiling): `29.9%` capture, `corr(net_mw)=0.120` (`-19,993/d` gap).
+  5. **Q1 calm hours bleed**: `-334,087 EUR` (`-33.4%` capture, `-1,816/d`) — over-trading weak-signal hours (`P1_weak_sig` makes only `1.7%` capture at `53.4%` hit rate).
+  6. **Execution / DA price error**: on `v2r`, limit ladder now trails plain taker by `-1,195/d` (`fillH=71.2%`; oracle DA fixes `+1,489/d` at L0), and under heavy herding (`crowd_herd=1000 MW`) taker beats limit ladder by `+3,717/d`.
+  7. **Negative-spread asymmetry**: `pos capture 30.8%` vs `neg capture 21.0%` (`+9.8 pp` gap; `s_hat_bias = -3.38`, `d_hat_bias = +8.70`).
+
+### HYPOTHESIS `live-dashboard-replay-cache`
+
+A cached replay of the same effective inputs can reuse the original dev run. Verify on a VM snapshot that the same bot keeps its run ID, a newly selected bot adds its own run, and a corrected settlement price invalidates the cache. This checks repeatability of the dashboard, with no strategy decision.

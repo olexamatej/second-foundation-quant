@@ -547,6 +547,8 @@ def make_ablation_decide(
         (or replace that fundamental piece with oracle truth).
     """
     ladder_fn = getattr(strategy_mod, "ladder", None)
+    if ladder_fn is None and hasattr(strategy_mod, "v2") and hasattr(strategy_mod.v2, "ladder"):
+        ladder_fn = strategy_mod.v2.ladder
     crowd = crowd_flow or {}
 
     def _default_ladder(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: float):
