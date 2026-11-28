@@ -46,7 +46,8 @@ score plain PnL, this rejects higher-PnL strategies for being more volatile.
 Decision:
 
 ### G2. Significance level `gate_alpha` (default 0.05)
-One-sided level of `t_clears_required`, Bonferroni-split over select queries spent. On auction_sim
+One-sided level of `t_clears_required`, Bonferroni-split over select queries spent, and the
+bootstrap percentile (p5 at 0.05, p10 at 0.10; not split). On auction_sim
 (72 periods) req is 1.70 / 2.05 / 2.46 / 2.76 at query 1 / 2 / 5 / 10. A modest real gain on short
 data fails select and we submit an older champion.
 - 0.10 lowers req (≈1.30 at query 1) at the cost of more false promotions.

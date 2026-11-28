@@ -17,12 +17,17 @@ def causal_fill(split: DatasetSplit) -> DatasetSplit:
 
     Forward-fill runs from train into test, so a value never moves back in time and the causality
     probe stays valid. Gaps before the first observation get the train median (0 if all missing).
+    Target rows after its last label stay NaN: an unlabelled submission test is not filled with
+    invented targets that `walk_forward` would refit on.
     """
     cols = [c for c in (split.target_col, *split.feature_cols) if c in split.train_df.columns]
     full = pd.concat([split.train_df, split.test_df], ignore_index=True)
-    values = full[cols].astype(float)
-    full[cols] = values.ffill().fillna(values.iloc[: len(split.train_df)].median()).fillna(0.0)
     n = len(split.train_df)
+    values = full[cols].astype(float)
+    full[cols] = values.ffill().fillna(values.iloc[:n].median()).fillna(0.0)
+    if split.target_col in cols:
+        last_label = values[split.target_col].last_valid_index()
+        full.loc[(last_label if last_label is not None else -1) + 1 :, split.target_col] = np.nan
     return replace(
         split,
         train_df=full.iloc[:n].reset_index(drop=True),

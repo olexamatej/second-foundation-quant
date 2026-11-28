@@ -5,6 +5,7 @@ __pycache__/
 data/
 runs/artifacts/
 runs/discovery/
+runs/ledger.jsonl
 final/
 *.png
 # Uncomment the next line if running solo and you don't want even tiny run summaries in git:

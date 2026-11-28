@@ -70,8 +70,10 @@ def _moving_block_bootstrap_p5(
     n_bootstrap: int = 2000,
     seed: int = 42,
     block_len: int | None = None,
+    alpha: float = 0.05,
 ) -> float:
-    """5th percentile of moving-block bootstrap mean gain (respects serial correlation)."""
+    """`alpha` percentile (p5 at the default) of moving-block bootstrap mean gain (respects serial
+    correlation)."""
     n = len(gain)
     if n == 0:
         raise ValueError("Cannot bootstrap empty score array.")
@@ -88,7 +90,7 @@ def _moving_block_bootstrap_p5(
     offsets = np.arange(b)[None, None, :]
     idx = (starts[:, :, None] + offsets).reshape(n_bootstrap, -1)[:, :n]
     boot_means = gain[idx].mean(axis=1)
-    return float(np.percentile(boot_means, 5))
+    return float(np.percentile(boot_means, 100.0 * alpha))
 
 
 def evaluate_promote_gate(
@@ -108,7 +110,8 @@ def evaluate_promote_gate(
 ) -> GateResult:
     """4-point correlation-robust Promote Gate.
 
-    Checks: trimmed gain > 0, block-bootstrap p5 > 0, risk-adjusted score (mean -/+ risk_penalty*sd,
+    Checks: trimmed gain > 0, block-bootstrap p5 (the `alpha` percentile) > 0, risk-adjusted score
+    (mean -/+ risk_penalty*sd,
     the objective prior winners optimised) not worse than the baseline's, and the HLN-adjusted
     Newey-West DM t-stat >= `z_required` (one-sided at `alpha`, Bonferroni over `n_trials` competing
     configs; callers pass 1 on dev and the number of select queries spent on select). Only
@@ -135,7 +138,7 @@ def evaluate_promote_gate(
     gain = (cand - base) if higher_is_better else (base - cand)
     raw_delta = float(np.mean(gain))
     trimmed_delta = float(stats.trim_mean(gain, proportiontocut=0.10))
-    bootstrap_p5 = _moving_block_bootstrap_p5(gain, n_bootstrap=n_bootstrap, seed=seed)
+    bootstrap_p5 = _moving_block_bootstrap_p5(gain, n_bootstrap=n_bootstrap, seed=seed, alpha=alpha)
     dm_stat, dm_p, dm_lag = diebold_mariano_gain(gain, h=1)
     n = len(gain)
     nw_var, _ = newey_west_var(gain) if n >= 2 else (0.0, 0)

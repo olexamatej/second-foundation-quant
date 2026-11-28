@@ -30,3 +30,5 @@ Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
 - Each person runs agents only on their own machine.
 - Sync through git. After every decision, and at least every ~30 minutes, commit your strategy file, `runs/summary/` and FINDINGS, then run `git pull --rebase --autostash && git push`. `data/` is not in git, so everyone uses the same files from the shared drive.
 - The adapter is locked once Setup ends. Only Eval changes it and tells the others, who pull. Everyone then re-runs the baselines they gate against, because a change to the data, split or scorer makes old runs incomparable.
+- Select runs on one machine, the Eval line's, one query at a time: `git pull --rebase --autostash` right before `eval --zone select`, then commit and push its summary right after. The budget, `tried #N` and the Bonferroni count see only that machine's runs, and two parallel queries both pass the budget check.
+- Gate against a baseline you ran on your own machine. Artifacts are not in git, so a teammate's run gives `diagnose` no regimes or residuals; re-run their strategy at the same params first.

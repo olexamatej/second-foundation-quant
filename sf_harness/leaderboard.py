@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from sf_harness.evaluator import HOLDOUT_BUDGET, SELECT_BUDGET
-from sf_harness.store import consumes_budget, is_research_run, list_summaries
+from sf_harness.store import count_zone_runs, is_research_run, list_summaries
 
 MAX_ROWS = 15
 
@@ -50,8 +50,8 @@ def format_leaderboard(
         prob_runs = by_problem[prob_name]
         champ_id = _derive_champion_id(prob_runs)
         n_dev = sum(1 for r in prob_runs if r["zone"] == "dev")
-        n_select = sum(1 for r in prob_runs if r["zone"] == "select" and consumes_budget(r))
-        n_holdout = sum(1 for r in prob_runs if r["zone"] == "holdout" and consumes_budget(r))
+        n_select = count_zone_runs(prob_name, "select", runs_dir=runs_dir)  # failed queries count too
+        n_holdout = count_zone_runs(prob_name, "holdout", runs_dir=runs_dir)
         lines.append(
             f"\n## {prob_name} | budget: dev={n_dev} | "
             f"select={n_select}/{SELECT_BUDGET} | holdout={n_holdout}/{HOLDOUT_BUDGET}"

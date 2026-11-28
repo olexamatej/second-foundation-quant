@@ -22,7 +22,10 @@ class ZeroStrategy:
 
 
 class NaiveStrategy:
-    """Seasonal naive: value one week back on Mon/Sat/Sun, one period back otherwise."""
+    """Seasonal naive: value one week back on Mon/Sat/Sun, one period back otherwise.
+
+    Past an unlabelled tail (the submission test), it steps back whole lags to the last labelled one.
+    """
 
     name = "naive"
     DEFAULTS: dict[str, Any] = {}
@@ -41,5 +44,8 @@ class NaiveStrategy:
         for i in range(n_test):
             idx = n_train + i
             lag = 7 * p if dates.iloc[idx].dayofweek in (0, 5, 6) else p
-            preds[i] = prices[idx - lag] if idx >= lag else prices[max(0, idx - p)]
+            j = idx - lag if idx >= lag else max(0, idx - p)
+            while j >= lag and np.isnan(prices[j]):
+                j -= lag
+            preds[i] = prices[j]
         return preds

@@ -74,15 +74,17 @@ def diagnose_runs(
         for k in shared:
             lines.append(f"  {k:14s} {ex_a[k]:12.4f} -> {ex_b[k]:12.4f}  ({ex_b[k] - ex_a[k]:+.4f})")
 
-    # Granular diagnostics from local artifacts (optional if comparing remote teammate summaries)
-    art_a = art_b = None
-    try:
-        art_a = load_artifact(sum_a["run_id"], runs_dir=runs_dir)
-        art_b = load_artifact(sum_b["run_id"], runs_dir=runs_dir)
-    except FileNotFoundError:
-        lines.append("\n(Local artifacts unavailable; showing summary-level period diff only.)")
+    # Granular diagnostics from local artifacts; a teammate's run has none (artifacts are not in git).
+    arts: dict[str, dict | None] = {}
+    for s in (sum_a, sum_b):
+        try:
+            arts[s["run_id"]] = load_artifact(s["run_id"], runs_dir=runs_dir)
+        except FileNotFoundError:
+            arts[s["run_id"]] = None
+            lines.append(f"\n(No local artifact for {s['run_id']}: re-run it on this machine for regimes.)")
+    art_a, art_b = arts[sum_a["run_id"]], arts[sum_b["run_id"]]
 
-    regimes = art_a.get("regimes") if art_a else None
+    regimes = next((a.get("regimes") for a in (art_a, art_b) if a and a.get("regimes")), None)
     if regimes and len(regimes) == len(gain):
         lines.append("\n--- By Regime ---")
         df_reg = pd.DataFrame({"regime": regimes, "a": scores_a, "b": scores_b, "gain": gain})
