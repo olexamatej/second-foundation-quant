@@ -10,6 +10,7 @@ round re-imports it (a broken edit keeps the previous version). Log: runs/live/b
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
 import os
@@ -67,19 +68,25 @@ def merge_pnl_log(spreads: pd.DataFrame, path: Path = ROOT / "runs" / "live" / "
     """Add settled live hours from the PnL monitor's log, so a restart keeps the live trailing spreads.
 
     Round data only covers the last three delivery days; without this, recent_h14/h60 fall back to 0 for weeks."""
-    rows = []
+    rows, bad = [], 0
     try:
-        for line in path.read_text().splitlines():
-            r = json.loads(line)
-            if r.get("voided_by"):
-                continue
-            for x in r.get("hours", []):
-                if x.get("realised") is not None and x.get("da") is not None:
-                    rows.append({"delivery_utc": pd.Timestamp(f"{r['day']} {x['hour']}:00", tz="UTC"),
-                                 "spread": x["realised"] - x["da"], "da": x["da"]})
+        lines = path.read_text().splitlines()
     except Exception as exc:  # the bot still runs on history + round data
         print(f"pnl log not merged: {type(exc).__name__}: {exc}")
         return spreads
+    for line in lines:  # one bad (e.g. half-written) line skips only itself
+        try:
+            r = json.loads(line)
+            if r.get("voided_by"):
+                continue
+            new = [{"delivery_utc": pd.Timestamp(f"{r['day']} {x['hour']}:00", tz="UTC"),
+                    "spread": x["realised"] - x["da"], "da": x["da"]}
+                   for x in r.get("hours", []) if x.get("realised") is not None and x.get("da") is not None]
+            rows += new
+        except Exception:
+            bad += 1
+    if bad:
+        print(f"pnl log: {bad} bad lines skipped")
     if not rows:
         return spreads
     both = pd.concat([spreads, pd.DataFrame(rows)], ignore_index=True)
@@ -145,13 +152,41 @@ def warm_model() -> None:
         for extras in (True, False):  # with feeds and without (feeds failure)
             core.fitted(t_end, extras, strategy_v2.LAM)
         print(f"model warm in {time.monotonic() - t:.1f}s")
-        from bot import strategy as active
-        if hasattr(active, "warm"):
-            t2 = time.monotonic()
-            name = active.warm()
-            print(f"strategy {name} warm in {time.monotonic() - t2:.1f}s")
+        warm_strategy()
     except Exception as exc:  # the round loop still works cold
         print(f"warm-up failed, first round fits cold: {type(exc).__name__}: {exc}")
+
+
+_warmed: tuple[str, str] = ("", "")  # (source hash of bot/strategy.py last warmed, name it returned)
+
+
+def strategy_hash() -> str:
+    try:
+        return hashlib.sha256((ROOT / "bot" / "strategy.py").read_bytes()).hexdigest()[:12]
+    except Exception:
+        return ""
+
+
+def warm_strategy() -> str:
+    """Call strategy.warm() once per distinct bot/strategy.py source (startup and after each hot swap), so a newly
+    imported module fits before decide instead of inside it. Returns the active strategy's name for the log."""
+    global _warmed
+    h = strategy_hash()
+    if h and h == _warmed[0]:
+        return _warmed[1]
+    name = getattr(strategy, "NAME", "") or "?"
+    if hasattr(strategy, "warm"):
+        t = time.monotonic()
+        name = str(strategy.warm() or name)
+        print(f"strategy {name} warm in {time.monotonic() - t:.1f}s")
+    _warmed = (h, name)
+    return name
+
+
+def fallback_book(brief: dict[str, Any], spreads: pd.DataFrame) -> tuple[Order, ...]:
+    """v0's book (never calls bot.strategy), for a resubmit after a rejected main book."""
+    from bot import strategy_v0
+    return clip(strategy_v0.decide(brief, spreads), brief["order_constraints"], set(brief["products"]))
 
 
 def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spreads: pd.DataFrame,
@@ -194,6 +229,10 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
     budget = max(1, int(left() - SAFETY_S - 2))
     signal.alarm(budget)
     try:
+        try:
+            row["strategy"] = warm_strategy()
+        except Exception as exc:  # decide still runs (cold)
+            row["error"] += f"warm: {type(exc).__name__}: {exc}; "
         orders = clip(strategy.decide(brief, spreads), brief["order_constraints"], set(brief["products"]))
     except Late:
         row["error"] += f"strategy over {budget}s, empty book; "
@@ -207,19 +246,35 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
     if dry:
         row["dry_run"] = True
         return spreads, row
-    req = SubmissionRequest(expected_revision=client.get_orders(rnd["id"])["revision"], orders=orders)
+    ts = time.monotonic()
+    row["left_s"] = round(left(), 1)
+    rev = client.get_orders(rnd["id"])["revision"]
+    fell_back = False
     for attempt in range(3):
         if left() < 0.5:
             row["error"] += "deadline passed before submit; "
             break
+        if attempt and left() < 3.0:
+            row["error"] += "no time to retry submit; "
+            break
         try:
-            receipt = client.submit_orders(rnd["id"], req)
+            receipt = client.submit_orders(rnd["id"], SubmissionRequest(expected_revision=rev, orders=orders))
             row["revision"] = receipt.get("revision")
             break
         except APIError as exc:
             row["error"] += f"submit {exc.status_code} {exc.code}; "
+            if exc.status_code == 422 and exc.code != "round_not_ready" and not fell_back:
+                try:
+                    orders, fell_back = fallback_book(brief, spreads), True
+                    row["error"] += f"resubmitting v0 book ({len(orders)}); "
+                    row["n_orders"] = len(orders)
+                    continue
+                except Exception as e2:
+                    row["error"] += f"v0 fallback: {type(e2).__name__}: {e2}; "
+                    break
             if exc.status_code in (409, 422, 429) and exc.code != "round_not_ready":
                 break
+    row["submit_s"] = round(time.monotonic() - ts, 2)
     return spreads, row
 
 

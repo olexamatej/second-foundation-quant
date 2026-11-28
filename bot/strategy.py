@@ -11,6 +11,7 @@ import pandas as pd
 
 from bot import strategy_v0, strategy_v2rb
 
+NAME = "v2rb"
 _active = False
 
 
