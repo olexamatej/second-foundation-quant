@@ -2,6 +2,14 @@
 
 **Containerize new application services by default.** Prefer rootless Podman for bots, dashboards, workers, and their dependencies wherever the workload supports it. See [deployment runtime](#deployment-runtime) before provisioning a service.
 
+## VM outage
+
+**Status as of 2026-11-29 (CET).** The `sf-hackathon` VM is down, and all
+services hosted on it are unavailable. This includes WireGuard and SSH access,
+the Caddy gateway, Strategy Lab, Eval Hub and its worker tunnel, the live market
+indexer, and the VM-hosted trading bot and PnL monitor. See
+[trading bot operations](#trading-bot-operations) for the local devbox setup.
+
 ## Service inventory
 
 This is the entry point for deployed hackathon services. The access column
@@ -405,7 +413,7 @@ stopped before starting `second-foundation-bot`.
 
 #### Trading bot operations
 
-> **Current state (2025-11-28 CET):** the VM is down. The only order writer
+> **During the [VM outage](#vm-outage)**, the only order writer
 > now runs **locally on the devbox** as user units `sf-bot` and `sf-pnl`. They
 > have been live since 00:50:37 CET on `master` 4d2bd90, with strategy
 > `v2rs-kguard-nosolar-thermal-nuc` (solar is off; the fuel overlay keeps
