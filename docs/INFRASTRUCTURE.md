@@ -1,5 +1,7 @@
 # Hackathon infrastructure
 
+**Containerize new application services by default.** Prefer rootless Podman for bots, dashboards, workers, and their dependencies wherever the workload supports it. See [deployment runtime](#deployment-runtime) before provisioning a service.
+
 ## Connect to the VM
 
 Each team member receives one private bundle from the operator. Bundles are named `lufy.tar.gz`, `ramsay.tar.gz`, `metju.tar.gz`, and `padi.tar.gz`. Use the account named by your bundle.
@@ -36,7 +38,13 @@ The health page should say `Hackathon VM is online`. If the SSH host key changes
 
 The four accounts have private home directories and passwordless sudo inside the guest. Use `/srv/hackathon/apps` for shared workloads and `sudo` for Docker and systemd administration. Each team member runs agents on their own workstation and uses SSH to operate services on the VM.
 
-## Deploy a container
+## Deployment runtime
+
+- **Preferred for new workloads** — Build an OCI image from a version-controlled `Containerfile` or `Dockerfile` and run it with rootless Podman where supported. For an always-on service, check `podman --version` on the VM and use a rootless Quadlet under the service owner's account when available. Keep persistent data in volumes or explicit bind mounts and publish HTTP ports on loopback for Caddy. [Podman Quadlet documentation](https://docs.podman.io/en/stable/markdown/podman-systemd.unit.5.html)
+- **Compose fallback** — Use the existing Docker Compose deployment path when a workload depends on Docker-specific behavior or already uses the `hackathon-deploy@` integration. That timer invokes Docker Compose. A Podman workload needs its own deployment unit. If reusing a Compose file with Podman, verify it with the installed Compose provider. [Podman Compose documentation](https://docs.podman.io/en/latest/markdown/podman-compose.1.html)
+- **Host-native exceptions** — Use a host-native service only when containerization is impractical, such as host networking infrastructure or a workload with a concrete host dependency. Record the reason in the service's deployment notes. Migrate existing host-native services as a separate, tested change.
+
+## Deploy with the Docker Compose fallback
 
 Create `/srv/hackathon/apps/<stack>/compose.yaml`. Choose a lowercase stack name made up of letters, digits, hyphens, or underscores, starting with a letter or digit. Use a registry image and publish its application port on loopback for Caddy to reach it. Pick a free host port per app.
 
