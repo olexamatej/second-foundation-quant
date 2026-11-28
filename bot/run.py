@@ -62,6 +62,31 @@ def load_history(root: Path) -> pd.DataFrame:
     return out
 
 
+def merge_pnl_log(spreads: pd.DataFrame, path: Path = ROOT / "runs" / "live" / "pnl.jsonl") -> pd.DataFrame:
+    """Add settled live hours from the PnL monitor's log, so a restart keeps the live trailing spreads.
+
+    Round data only covers the last three delivery days; without this, recent_h14/h60 fall back to 0 for weeks."""
+    rows = []
+    try:
+        for line in path.read_text().splitlines():
+            r = json.loads(line)
+            if r.get("voided_by"):
+                continue
+            for x in r.get("hours", []):
+                if x.get("realised") is not None and x.get("da") is not None:
+                    rows.append({"delivery_utc": pd.Timestamp(f"{r['day']} {x['hour']}:00", tz="UTC"),
+                                 "spread": x["realised"] - x["da"]})
+    except Exception as exc:  # the bot still runs on history + round data
+        print(f"pnl log not merged: {type(exc).__name__}: {exc}")
+        return spreads
+    if not rows:
+        return spreads
+    both = pd.concat([spreads, pd.DataFrame(rows)], ignore_index=True)
+    out = both.drop_duplicates("delivery_utc", keep="last").sort_values("delivery_utc", ignore_index=True)
+    print(f"pnl log: {len(rows)} live hours merged, last {out['delivery_utc'].max()}")
+    return out
+
+
 def merge_live(spreads: pd.DataFrame, data: dict[str, Any]) -> pd.DataFrame:
     """Add released live market rows (settlement - DA) to the spread table, newest value wins."""
     rows = [
@@ -197,6 +222,7 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="Compute books, never submit")
     args = ap.parse_args()
     spreads = load_history(args.history)
+    spreads = merge_pnl_log(spreads)
     warm_model()
     LOG.parent.mkdir(parents=True, exist_ok=True)
     last = None
