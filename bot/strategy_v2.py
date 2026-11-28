@@ -55,7 +55,8 @@ def day_frame(brief: dict[str, Any], spreads: pd.DataFrame) -> pd.DataFrame | No
 
             X = gate_inputs(products, fc, nt or [])
             day = day.join(X[[c for c in X.columns if c not in day.columns]])
-            day = day.join(core.extras_from_feeds(products, day, fc, nt or []))
+            ex = core.extras_from_feeds(products, day, fc, nt or [])
+            day = day.join(ex[[c for c in ex.columns if c not in day.columns]])
     else:
         hist = core.history_frame()
         if not all(p in hist.index for p in products):
@@ -71,7 +72,10 @@ def day_frame(brief: dict[str, Any], spreads: pd.DataFrame) -> pd.DataFrame | No
 
 
 def predict(brief: dict[str, Any], spreads: pd.DataFrame) -> pd.DataFrame | None:
-    day = day_frame(brief, spreads)
+    try:
+        day = day_frame(brief, spreads)
+    except (KeyError, ValueError, TypeError):  # malformed live inputs: fall back to v1
+        return None
     if day is None:
         return None
     t_end = int(core.training_arrays()["t"].max()) + 1
