@@ -1,0 +1,27 @@
+[project]
+name = "sf-harness"
+version = "0.1.0"
+description = "Minimalist quant/forecasting research harness with strict eval, causality probe, and promote gate"
+readme = "README.md"
+authors = [
+    { name = "Dominik Huml", email = "ramsayofbolton@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.0.6",
+    "scikit-learn>=1.6.0",
+    "scipy>=1.15.0",
+]
+
+[project.scripts]
+sf-harness = "src.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.16,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "src"
+module-root = ""

@@ -1,0 +1,35 @@
+# Skill: debug (a result surprised you)
+
+Order matters: a wrong measurement makes every later step fiction.
+
+1. **Measurement.** Did the number change because the scorer, data or split changed? `selfcheck` PASS; data fingerprint equal (`diagnose` refuses otherwise); all flags off prints `[IDENTICAL]`. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path.
+2. **Where we lose:** `diagnose <base> <cand>`.
+
+   | Line | Pattern | Means |
+   |---|---|---|
+   | Drop-top-5 | `FRAGILE` | gain lives in 5 days → reject or explicit regime flag |
+   | Half-split | `UNSTABLE` | sign flips over time → drift; shorter window or regime flag |
+   | By Regime | wins one, loses another | two mechanics → two flags |
+   | `trimmed_Δ < 0 < raw_Δ` | | outliers carry it; not real |
+   | Worst/best 5 | clustered dates | an event (holiday, DST, outage); check the data that day |
+
+3. **What the forecast misses** (Residuals block; only when `y_pred` is a forecast):
+
+   | Signal | Fix |
+   |---|---|
+   | `bias` ≠ 0, or one dow/hour far from 0 | missing dow/hour term, or level drift → shorter calibration |
+   | `|ACF period|` or `|ACF week|` > 0.2 | daily/weekly structure unmodelled → lag d-1/d-7 |
+   | ACF1 high | normal for day-ahead (one fit per day), not a bug |
+   | `corr(resid, feature)` > 0.1 | feature under-used → nonlinearity / interaction with hour |
+
+4. **Execution** (`extras`, bidding problems):
+
+   | Pattern | Means | Action |
+   |---|---|---|
+   | many fills, `edge_per_fill ≤ 0` | trading without edge | bid only where edge > fee + buffer |
+   | `adverse_sel < 0` | fills on worse hours (auction winner's curse) | condition the bid on expected `C`, shade |
+   | `capture` low, `missed_edge` high | edge real, too timid | widen bids/volume on strong signal |
+   | `capture` ≈ L1 oracle capture | execution at ceiling | only the signal is left |
+   | gain only in `regime=null` | fewer losses, not alpha | fine, label it an abstain flag |
+
+Write the cause and the fix as one FINDINGS line, then one flag + `ablate`.

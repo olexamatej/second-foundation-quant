@@ -1,0 +1,18 @@
+# Skill: robustness (from 9:00, or before any select query)
+
+No new mechanics; only make the champion survivable. Order = cheapest catastrophe first.
+
+1. **`freeze <run_id>`** on the search champion → `parity_ok: true` (clean-subprocess replay). FAIL = hidden state or a non-copied module; fix before anything else.
+2. **`doctor --problem <p> --strategy <s> --params …`**: NaN target/features, ×50 sd outlier, zeroed features, partial last day → all OK. FAIL → fallback inside `fit_predict` (ffill, clip, `naive`).
+3. **Plateau vs needle** (time box 45 min):
+   - `ablate --from <run_id>` (drop mode): remove every flag with t > −1; fewer flags = less overfit selection.
+   - `perturb` (±15% on every numeric param) → STABLE. FRAGILE → move to the centre of the plateau; no plateau → it was a needle, revert.
+   - `diagnose` Half-split not `UNSTABLE`, Drop-top-5 not `FRAGILE`.
+   - Simulator: stress the environment, not only the params (+latency, worse slippage or queue position, input noise). Δ must keep its sign.
+   - Seeds (3) only if the model is stochastic (GBM subsample, NN). Spread across seeds > Δ → not real.
+4. **Select:** `eval --zone select --baseline <free reference>` → GATE PASS. FAIL → previous champion; never tune on select.
+5. **`freeze <select_run_id>`** → final snapshot.
+6. **Holdout** (explicit user approval): `eval --zone holdout --unlock-holdout --baseline <ref>`. A big drop vs select = overfit selection: report it, never fix it.
+
+## Live rounds
+Offline zones stay frozen. Live data feeds only the monitor (sim vs server PnL, drift, fill rate). Refit the frozen recipe on all data; never choose a new one. Sim vs server off beyond noise → `explore` step 1.

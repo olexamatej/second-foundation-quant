@@ -1,0 +1,39 @@
+"""Strategy registry + dynamic `module:Class` loader (avoids git conflicts across agents)."""
+
+from __future__ import annotations
+
+import importlib
+
+from src.core import Strategy
+from src.strategies.epf_baselines import LEARStrategy, NaiveEPFStrategy, ZeroStrategy
+from src.strategies.oracle import OracleStrategy
+
+
+def _build_registry() -> dict[str, Strategy]:
+    return {
+        "zero": ZeroStrategy(),
+        "naive": NaiveEPFStrategy(),
+        "lear": LEARStrategy(),
+        "oracle": OracleStrategy(),
+    }
+
+
+def list_strategies() -> list[str]:
+    return sorted(_build_registry().keys())
+
+
+def get_strategy(name: str) -> Strategy:
+    """Resolve a built-in strategy name or dynamic `pkg.module:ClassName` spec."""
+    if ":" in name:
+        mod_path, cls_name = name.split(":", 1)
+        mod = importlib.import_module(mod_path)
+        cls = getattr(mod, cls_name)
+        return cls() if isinstance(cls, type) else cls
+
+    reg = _build_registry()
+    if name not in reg:
+        raise KeyError(
+            f"Unknown strategy '{name}'. Available: {', '.join(sorted(reg))} "
+            "or pass `module.path:ClassName`."
+        )
+    return reg[name]

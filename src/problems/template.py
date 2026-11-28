@@ -1,0 +1,29 @@
+"""Saturday template: copy this file to `sf_2026.py` and register in `problems/__init__.py`."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from src.core import DatasetSplit, EvaluationOutput, SplitZone
+
+
+class TemplateProblem:
+    """Skeleton adapter (~50 lines) to plug any new hackathon dataset into sf-harness."""
+
+    name = "template"
+    metric_name = "score"
+    higher_is_better = True
+
+    def load_full_data(self, allow_holdout: bool = False) -> pd.DataFrame:
+        raise NotImplementedError("Load dataset and strip holdout when allow_holdout=False.")
+
+    def load_split(self, zone: SplitZone) -> DatasetSplit:
+        raise NotImplementedError(
+            "Return strictly chronological DatasetSplit(zone, train, test, rows_per_period=<rows per "
+            "gate closure: 24 hourly, 96 for 15-min>). Fresh state per fold "
+            "(sim: inventory=0 + uncounted warm-up; ML: purge >= label horizon). See skills/explore.md."
+        )
+
+    def score(self, split: DatasetSplit, y_pred: np.ndarray) -> EvaluationOutput:
+        raise NotImplementedError("Return per-period scores + optional regimes/timestamps.")
