@@ -1,6 +1,6 @@
 ---
 name: sf-explore
-description: "First ~2 h on a new problem: scorer parity to the cent, a valid submit, oracle ceiling waterfall, MDE and ranked levers. Use when writing a problem adapter or before the first real model."
+description: "Set up a new problem: scorer parity to the cent, a valid submit, MDE, oracle ceiling waterfall and ranked levers. Use when writing a problem adapter or before the first real model."
 ---
 
 # sf-explore
@@ -10,7 +10,7 @@ Goal: know **the measurement is right**, **where the ceiling is** and **which le
 ## 1. Mechanics (exit: cent parity + one valid submit)
 - `selfcheck --problem <p>` PASS: put the organisers' example PnL **to the cent** into the adapter's `selfcheck()`, and their file format into `write_submission()`. Off by 1 cent → the scorer is wrong; stop.
 - `feature_cols` = every column known at gate closure. The causality probe treats every other numeric column as unknown, so a missing one fails as a false leak; an extra one hides a real leak.
-- Adapter: the strategy returns **actions** (bid, volume, 0 = abstain), not just a forecast. Otherwise the L1/L2 split below collapses and abstain/sizing are inexpressible.
+- Adapter, bidding/trading problem: the strategy returns **actions** (bid, volume, 0 = abstain), not just a forecast. Otherwise the L1/L2 split below collapses and abstain/sizing are inexpressible. Pure forecasting: `act` is identity.
 - Adapter boundaries: every fold starts fresh. In a simulator, rebuild the book, set `inventory=0` and run a warm-up whose PnL is not counted; never slice one continuous run. In ML, leave a purge gap ≥ the label horizon and fit scalers and encoders on train only. The causality probe catches reads of future data, not state carried across folds.
 - Submit something valid end-to-end (`naive`) within the first hour.
 
@@ -22,9 +22,9 @@ Goal: know **the measurement is right**, **where the ceiling is** and **which le
   |---|---|---|
   | L0 ours | `--params '{}'` | |
   | L1 perfect signal, our `act` | `--params '{"oracle_signal": true}'` | L1 − L0 = **signal** loss → work on the forecast |
-  | L1n realistic ceiling | `--params '{"oracle_signal": true, "noise_sd": <our MAE>}'` | L1n ≈ L0 → a better forecast barely pays |
+  | L1n realistic ceiling | `--params '{"oracle_signal": true, "noise_sd": <our RMSE>}'` (RMSE from `diagnose` Residuals; `noise_sd` is a Gaussian sd) | L1n ≈ L0 → a better forecast barely pays |
   | L2 perfect actions | adapter extras `oracle_PnL`, `capture` | L2 − L1 = **execution** loss → bidding, sizing, abstain |
-  | level vs shape | `"day_shift_sd": <our MAE>` instead of `noise_sd` | battery dry run: level costs 0, hourly noise 15% |
+  | level vs shape | `"day_shift_sd": <our RMSE>` instead of `noise_sd` (add `day_shift_sd` to `DEFAULTS` first) | ≈ L1 → period-level error is free; the loss is in the within-period shape |
 
   Before our own strategy exists: `zero` → `naive` → `oracle` (truth used as the action) gives the first ceiling in minutes.
 - Search eval > 60 s → fix speed now.

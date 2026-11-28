@@ -1,13 +1,13 @@
 ---
 name: sf-debug
-description: "Ordered triage when a result surprises you: measurement, where it loses, what the forecast misses, execution, then the premise. Use on an unexpected Δ, `[Δ=0 NOT IDENTICAL]`, or `FRAGILE` / `UNSTABLE` in `diagnose`."
+description: "Triage a surprising result in order: measurement, where it loses, what the forecast misses, execution, then the premise. Use on an unexpected Δ, `[Δ=0 NOT IDENTICAL]`, or `FRAGILE` / `UNSTABLE` in `diagnose`."
 ---
 
 # sf-debug
 
 Order matters: a wrong measurement makes every later step fiction. Stop at the first step that explains the surprise.
 
-1. **Measurement.** Did the number change because the scorer, data or split changed? `selfcheck` PASS; data fingerprint equal (`diagnose` refuses otherwise); all flags off prints `[IDENTICAL]`. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path. `ledger` shows crashes and timeouts the leaderboard hides.
+1. **Measurement.** Did the number change because the scorer, data or split changed? `selfcheck` PASS; data fingerprint equal (`diagnose` refuses otherwise); all flags off prints `[IDENTICAL]`. `[Δ=0 NOT IDENTICAL]` = a flag leaks into the base path. `ledger` shows crashes, timeouts and causality failures the leaderboard hides.
 2. **Where we lose:** `diagnose <base> <cand>`.
 
    | Line | Pattern | Means |
@@ -25,9 +25,9 @@ Order matters: a wrong measurement makes every later step fiction. Stop at the f
    | `bias` ≠ 0, or one dow/hour far from 0 | missing dow/hour term, or level drift → shorter calibration |
    | `|ACF period|` or `|ACF week|` > 0.2 | daily/weekly structure unmodelled → lag one period / one week |
    | ACF1 high | normal for day-ahead (one fit per day), not a bug |
-   | `corr(resid, feature)` > 0.1 | feature under-used → nonlinearity / interaction with hour |
+   | `|corr(resid, feature)|` > 0.1 | feature under-used → wrong lag or scaling, too much regularisation, or a missing nonlinearity / hour interaction |
 
-4. **Execution** (`extras`, bidding problems):
+4. **Execution** (bidding problems; these `extras` exist only if the adapter's `score` emits them, as `auction_sim` does):
 
    | Pattern | Means | Action |
    |---|---|---|

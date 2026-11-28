@@ -10,14 +10,14 @@ No new mechanics; only make the champion survivable. Order = cheapest catastroph
 1. **`freeze <run_id>`** on the search champion → `parity_ok: true` (clean-subprocess replay). FAIL = hidden state or a non-copied module; fix before anything else.
 2. **`doctor --problem <p> --strategy <s> --params …`**: NaN target/features, ×50 sd outlier, zeroed features, partial last day → all OK. FAIL → start `fit_predict` with `causal_fill(split)` (`sf_harness/strategies/robust.py`), always return `len(test_df)` predictions, then clip or fall back to `naive`.
 3. **Plateau vs needle** (time box 45 min):
-   - `ablate --from <run_id>` (drop mode): remove every flag with t > −1; fewer flags = less overfit selection.
-   - `perturb` (±15% on every numeric param) → STABLE. FRAGILE → move to the centre of the plateau; no plateau → it was a needle, revert.
+   - `ablate --from <run_id>` (drop mode): remove every flag with t > −1; fewer flags = less overfit selection. Dropping several: one `eval` of the pruned config `--baseline <run_id>` must not be `WORSE` (two redundant flags each look droppable alone).
+   - `perturb` (±15% on every non-zero numeric param in `DEFAULTS`/`--params`; a constant hard-coded in `fit_predict` is never tested, so expose tuned thresholds and windows in `DEFAULTS`) → STABLE. FRAGILE → move to the centre of the plateau; no plateau → it was a needle, revert.
    - `diagnose` Half-split not `UNSTABLE`, Drop-top-5 not `FRAGILE`.
    - Simulator: stress the environment, not only the params (+latency, worse slippage or queue position, input noise). Δ must keep its sign.
    - Seeds (3) only if the model is stochastic (GBM subsample, NN). Spread across seeds > Δ → not real.
-4. **Select:** `eval --zone select --baseline <free reference>` → GATE PASS. FAIL → previous champion; never tune on select.
+4. **Select:** `eval --zone select --baseline <ref>` → GATE PASS. `<ref>` = the free reference on the first query, then the current champion `*`: `*` is the latest select PASS, so a run gated only against the free reference can replace a better champion. FAIL → previous champion; never tune on select.
 5. **`freeze <select_run_id>`** → `final/<run_id>/` (copy of `sf_harness/`, replay parity) + `submission.<ext>`: check its rows and columns against the organisers' spec.
-6. **Holdout** (explicit user approval): `eval --zone holdout --unlock-holdout --baseline <ref>`. A big drop vs select = overfit selection: report it, never fix it.
+6. **Holdout** (explicit user approval): the baseline must be a holdout run, so first the free reference `eval --zone holdout --unlock-holdout --strategy naive` (no budget), then the champion with `--unlock-holdout --baseline <that run id>`. A big drop vs select = overfit selection: report it, never fix it.
 
 Exit: steps 1–5 green, or the step that failed and the champion you fell back to.
 

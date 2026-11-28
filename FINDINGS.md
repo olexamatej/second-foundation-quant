@@ -1,16 +1,16 @@
 # FINDINGS.md
 
-Decisions only (kill / promote / switch line). The ledger already records every run.
+Append-only decision log (`merge=union` in `.gitattributes`, so parallel appends never conflict). Append new entries at the end; earlier entries stay as written. The ledger already records every run.
 
-## Queue (top 5, ranked by expected Δ in MDEs per hour of effort)
-| # | idea | expected Δ / MDE | wins in regime | effort | owner |
-|---|---|---|---|---|---|
+Open hypotheses = `HYPOTHESIS` slugs with no decision entry yet: `grep -E '^### \[[0-9].* (HYPOTHESIS|KEEP|KILL|INCUBATE|SWITCH|PROMOTE) ' FINDINGS.md`.
 
 ---
 
-<!-- Template:
-### [HH:MM] <decision: KILL|PROMOTE|SWITCH> <line/mechanic> (`<run_id>` vs `<base_id>`)
-- **Expected:** Δ≈... in regime ... because ...
+<!-- Templates (same <slug> links a hypothesis to its decision):
+### [HH:MM] HYPOTHESIS <slug> · <owner>
+- **Expected:** Δ≈... MDE in regime ... because ...
+
+### [HH:MM] <KEEP|KILL|INCUBATE|SWITCH|PROMOTE> <slug> (`<run_id>` vs `<base_id>`)
 - **Got:** zone=... | Δ=... | t=... vs req=... | shrink_Δ=... (tried #N) | risk_adj_Δ=... | drop-top-5=...
-- **Why this decision / next:** ...
+- **Why / next:** ...
 -->
