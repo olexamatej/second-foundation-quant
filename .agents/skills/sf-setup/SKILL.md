@@ -17,6 +17,7 @@ Before the first real model, verify that the measurement is right, find the ceil
 - **Blind scorer.** Spawn one subagent with only the organisers' rules and example, never our `score()`. It writes its own PnL function in `/tmp` and scores the dev predictions of that `naive` run (`y_pred`, `timestamps` in `runs/artifacts/<run_id>.json`) against the raw data. Its total must match our run to the cent. A mismatch means one of the two readings of the rules is wrong; find which before the first real model.
 
 ## 2. Ceiling (exit: MDE + L0/L1/L1+noise/L2 in FINDINGS)
+For more aspects than signal and execution (true regime, true tail event, relaxed cap or fee), use `docs/PROMPTS.md` Prompt 3.
 - Run the ladder on dev from `zero` to `naive` to the simplest model. Read MDE from the gated eval; gains below it are invisible here.
 - Oracle waterfall (dev only; oracle runs are auto-excluded from the leaderboard and `tried #N`). Split the strategy into `signal` + `act` (`sf_harness/strategies/template.py`) so L1 keeps our execution:
 
