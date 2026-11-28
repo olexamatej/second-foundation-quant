@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 from scipy import stats
 
-from sf_harness.core import GATE_CHECKS, GateResult
+from sf_harness.core import DEFAULT_GATE_CHECKS, GateResult
 
 
 def cvar_tail(scores: np.ndarray, higher_is_better: bool, alpha: float = 0.10) -> float:
@@ -104,7 +104,7 @@ def evaluate_promote_gate(
     n_tried: int = 1,
     risk_penalty: float = 0.5,
     alpha: float = 0.05,
-    binding_checks: tuple[str, ...] = GATE_CHECKS,
+    binding_checks: tuple[str, ...] = DEFAULT_GATE_CHECKS,
 ) -> GateResult:
     """4-point correlation-robust Promote Gate.
 

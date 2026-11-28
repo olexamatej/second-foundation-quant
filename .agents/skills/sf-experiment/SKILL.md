@@ -20,11 +20,10 @@ One change, one measurement, one decision. The harness keeps the numbers honest;
    | `[Δ=0 NOT IDENTICAL]` or result you did not expect | stop → `sf-debug` |
    | `WORSE` (t ≤ −req) | **KILL**. If you expected a win, the mechanic is wrong → `sf-debug` |
    | `NOISE` (t < req) | **KILL**, or one structurally different variant. No ±param fiddling |
-   | `LIKELY WINNER'S CURSE` (shrink_Δ ≤ 0) | **KILL**; a new model family worth more time → a `HYPOTHESIS` for Explore |
-   | `risk_adj_Δ < 0 < Δ` | gain bought with variance; size down or **KILL** |
-   | `GATE[dev]: FAIL` (trimmed_Δ or boot_p5 ≤ 0) | a few periods carry it → `sf-debug` step 2 or **KILL** |
+   | `LIKELY WINNER'S CURSE` (shrink_Δ ≤ 0) | no decision on dev: write `curse` into *Got* and read the rows below; a select candidate needs it gone |
+   | `GATE[dev]: FAIL` (a binding check failed; `info, not binding` lists the rest) | a few periods carry it → `sf-debug` step 2 or **KILL** |
    | `GATE[dev]: PASS`, but `diagnose <baseline> <run>` (By Regime) puts the gain outside the predicted regime, or in one regime for a "global" hypothesis | **HOLD**; the mechanism is unproven → `sf-debug` step 2 |
-   | `GATE[dev]: PASS`, no verdict tag, gain where the hypothesis said | **KEEP**; flag on in Exploit's best, new baseline |
+   | `GATE[dev]: PASS`, no `WORSE`/`NOISE` tag, gain where the hypothesis said | **KEEP**; flag on in Exploit's best, new baseline |
 
    Only 2 levers raise `t`: less noise (paired Δ, more periods) and a bigger true Δ (structural, ≥ 2× MDE). Fewer tries (N) lower select req and the shrink penalty instead. Param fiddling pulls none of them.
    Exit: one decision word.

@@ -15,7 +15,7 @@ Order matters because a wrong measurement invalidates every later step. Stop at 
    | Drop-top-5 | `FRAGILE` | gain lives in 5 days → reject or explicit regime flag |
    | Half-split | `UNSTABLE` | sign flips over time → drift; shorter window or regime flag |
    | By Regime | wins one, loses another | two mechanics → two flags |
-   | `trimmed_Δ < 0 < raw_Δ` | | outliers carry it; not real |
+   | `trimmed_Δ < 0 < raw_Δ` | | outliers carry it; real only when the hypothesis predicts rare events (spikes) |
    | Worst/best 5 | clustered dates | an event (holiday, DST, outage); check the data that day |
 
 3. **What the forecast misses** (Residuals block; only when `y_pred` is a forecast):

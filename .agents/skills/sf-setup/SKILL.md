@@ -7,7 +7,8 @@ description: "Set up a new problem: scorer parity to the cent, a valid submit, M
 
 Before the first real model, verify that the measurement is right, find the ceiling, and rank which levers move PnL. Silent measurement bugs cost us 10–15%. Data questions (columns, as-of, regimes) belong to `sf-discover`.
 
-## 1. Mechanics (exit: cent parity, blind scorer match, one valid submit)
+## 1. Mechanics (exit: cent parity, blind scorer match, one valid submit, `SETUP_DECISIONS.md` decided)
+- Decide every `SETUP_DECISIONS.md` item from the organisers' rules first: the metric and as-of set the adapter and which gate checks bind (G1–G3), before any run is gated.
 - `selfcheck --problem <p>` must PASS. Put the organisers' example PnL to the cent into the adapter's `selfcheck()`, and their file format into `write_submission()`. If it is off by 1 cent, the scorer is wrong; stop.
 - **A/A test.** Run `eval` of `naive` twice on dev, the second with `--baseline <first_id>`; the gate must say `IDENTICAL`. Anything else means unseeded randomness or state carried between runs, and every later gate would measure it. For a stochastic model, the Δ between two seeds is the noise floor; a gain below it is not real.
 - `feature_cols` = every column known at gate closure. The causality probe treats every other numeric column as unknown, so a missing one fails as a false leak; an extra one hides a real leak.

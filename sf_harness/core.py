@@ -163,15 +163,19 @@ GATE_CHECKS = (
     "risk_adj_not_worse",
     "t_clears_required",
 )
+# Binding by default: the two significance tests. Trimmed Δ and risk_adj are metric assumptions
+# (rare events, a variance penalty), so they print as info until the adapter opts in (G1, G3).
+DEFAULT_GATE_CHECKS = ("block_bootstrap_p5_positive", "t_clears_required")
 
 
 def gate_settings(problem: Any) -> dict[str, Any]:
     """Gate knobs a problem adapter may set as class attributes (SETUP_DECISIONS.md G1-G3).
 
     `risk_penalty` (k in mean -/+ k*sd), `gate_alpha` (one-sided level before Bonferroni) and
-    `gate_checks` (the checks that decide PASS; the rest are printed as info). Defaults = strict gate.
+    `gate_checks` (the checks that decide PASS; the rest are printed as info). Defaults: k = 0.5 (info
+    only), alpha = 0.05, DEFAULT_GATE_CHECKS.
     """
-    checks = tuple(getattr(problem, "gate_checks", GATE_CHECKS))
+    checks = tuple(getattr(problem, "gate_checks", DEFAULT_GATE_CHECKS))
     unknown = set(checks) - set(GATE_CHECKS)
     if not checks or unknown:
         raise ValueError(f"gate_checks must be a non-empty subset of {GATE_CHECKS}; got {checks}.")
@@ -210,7 +214,7 @@ class GateResult:
     risk_adj_gain: float = 0.0
     risk_penalty: float = 0.5
     alpha: float = 0.05
-    binding_checks: list[str] = field(default_factory=lambda: list(GATE_CHECKS))
+    binding_checks: list[str] = field(default_factory=lambda: list(DEFAULT_GATE_CHECKS))
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)

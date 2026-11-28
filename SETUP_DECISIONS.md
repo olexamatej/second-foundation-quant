@@ -36,8 +36,8 @@ Decision:
 
 ## Gate
 
-### G1. Risk penalty `risk_penalty` (default 0.5)
-Check `risk_adj_not_worse` requires `mean - k*sd` not worse than the baseline's. If the organisers
+### G1. Risk penalty `risk_penalty` (default 0.5, info only)
+Check `risk_adj_not_worse` (not binding by default, see G3) requires `mean - k*sd` not worse than the baseline's. If the organisers
 score plain PnL, this rejects higher-PnL strategies for being more volatile.
 - Plain PnL or a forecast error: `risk_penalty = 0` (the check then equals "mean not worse").
 - Risk-adjusted scoring or a drawdown rule: keep 0.5 or match their formula.
@@ -54,11 +54,14 @@ data fails select and we submit an older champion.
 
 Decision:
 
-### G3. Binding checks `gate_checks` (default all four)
+### G3. Binding checks `gate_checks` (default: bootstrap p5 + t)
 `trimmed_gain_positive`, `block_bootstrap_p5_positive`, `risk_adj_not_worse`, `t_clears_required`.
 PASS needs every binding one; the rest print as `not binding` info. The bootstrap p5 and the t check
 test nearly the same thing twice.
-- Strict: all four (default). Lighter: `("trimmed_gain_positive", "t_clears_required")`.
+- Default: `("block_bootstrap_p5_positive", "t_clears_required")`, the two significance tests; trimmed Δ and
+  risk_adj print as info, because each assumes something about the metric.
+- Bind `trimmed_gain_positive` when the edge must not live in a few periods (not a rare-event problem, G4).
+- Bind `risk_adj_not_worse` when the organisers score risk-adjusted (G1).
 - Applies on every zone, so dev KEEP and select PROMOTE stay consistent.
 
 Decision:
@@ -74,6 +77,15 @@ Decision:
 Only a select PASS against the current champion takes over `*` (GLOSSARY.md). With G2 req rising,
 a third PASS in a row is hard; the alternative is "best select mean among runs that PASS against the
 free baseline", which re-opens winner's curse on select. Not implemented.
+
+Decision:
+
+### G6. Winner's curse on dev
+`shrink_Δ` discounts by sqrt(2 ln N) with N = every gated dev config of the whole team, so the
+effective dev bar rises to t ≈ 2.45 / 2.80 / 3.03 at N = 20 / 50 / 100.
+- Default: `LIKELY WINNER'S CURSE` is a note on dev, not a KILL; a select candidate needs it gone
+  (screen with a nominal test, pay for the search on select, where req is Bonferroni).
+- Stricter: KILL on dev again (sf-experiment step 4).
 
 Decision:
 

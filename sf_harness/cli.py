@@ -224,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     info_only = [c for c in g["checks"] if c not in g.get("binding_checks", g["checks"])]
                     if info_only:
-                        print(f"  not binding (adapter gate_checks): {', '.join(info_only)}")
+                        print(f"  info, not binding (adapter gate_checks): {', '.join(info_only)}")
                     verdict = {
                         "IDENTICAL": "  <- IDENTICAL: same score every period (expected for A/A or all flags off)",
                         "Δ=0 NOT IDENTICAL": "  <- Δ=0 NOT IDENTICAL: same mean, different periods; a flag leaks into the base path",
