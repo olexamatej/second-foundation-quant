@@ -1,0 +1,6 @@
+Apr-Jun h8-16 hit 0.630 proxy +726k t +3.14
+Apr-Jun other hit 0.590 proxy +711k t +3.57
+Jul-Aug h8-16 hit 0.550 proxy +162k t +0.67
+Jul-Aug other hit 0.430 proxy -243k t -1.24
+Sep-Oct h8-16 hit 0.527 proxy -3k t -0.02
+Sep-Oct other hit 0.467 proxy -170k t -1.19
