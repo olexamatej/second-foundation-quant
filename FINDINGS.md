@@ -77,3 +77,8 @@ The apparently conflicting v2rs values use different simulated delivery dates. T
 ### HOLD `live-replay-date-pairing` (strategy selection)
 
 The VM replay matched v2rs to its own accepted revisions on April 5 and April 7, and the paired result reproduced each day's published settlement. Replay scope checks kept different dates and range sizes separate after reloading. These checks address the display mismatch and leave strategy selection to the gate.
+
+### Operator rollout decision · thermal-stack-fuel-trailing-edge
+- **Decision:** Enable the trailing fill-edge rule as an operator-directed live experiment. Retain v2rs's forecast, volumes, sides and ladder. Track baseline and fuel limits at each gate and fall back to the existing limits until seven comparable days have fully settled. The archived backtest remains a failed gate and the pooled shadow result against plain v2 remains dev evidence.
+- **Monitor:** Review accepted books, quote availability, elapsed time, active sides, and incremental settlement P&L, especially the quality of added sell fills. Follow the trading-bot section of the infrastructure runbook for team edits and rollback.
+- **Matched production replay:** On the pinned 52-day March–April screen, the VM's v2rs policy plus this overlay gained €423.22/day versus unchanged v2rs at recorded prices. Gate FAIL and NOISE, t 1.41 vs 1.68. Both passed causality. Control `20261128T214925Z_dev_vm_v2rs_fuel_dc405b`, candidate `20261128T215004Z_dev_vm_v2rs_fuel_3b5671`. This operator rollout is not a promotion from the replay.

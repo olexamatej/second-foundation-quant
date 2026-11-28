@@ -9,9 +9,10 @@ from typing import Any
 
 import pandas as pd
 
-from bot import strategy_v0, strategy_v2rs
+from bot import fuel_live, strategy_v0, strategy_v2rs
 
-NAME = "v2rs"
+FUEL_LIMITS = True
+NAME = "v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs"
 _active = False
 
 
@@ -29,4 +30,6 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
 def warm() -> str:
     """Warm the active strategy's caches (called by run.warm_model). Returns its name for the log."""
     strategy_v2rs.warm()
-    return "v2rs"
+    if FUEL_LIMITS:
+        fuel_live.warm()
+    return NAME

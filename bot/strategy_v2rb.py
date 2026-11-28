@@ -18,7 +18,7 @@ import pandas as pd
 
 from bot import _v1_core as v1
 from bot import _v2rb_core as core_b
-from bot import _v2_core as core, solar_geometry
+from bot import _v2_core as core, fuel_live, solar_geometry
 from bot import strategy_v2 as v2
 from bot import strategy_v2r as v2r
 from bot import strategy_v2rd as v2rd
@@ -59,6 +59,10 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         if n < v2rd.MIN_HOURS or not np.isfinite(b) or abs(b) > v2rd.MAX_ABS_BIAS:
             b = 0.0  # v2rd would trade plain v2r: D̂ unadjusted
         spread = pred["s_hat"] + (s or 0.0) + pred["solar_adjustment"]
-        return v2rd.book(brief, pred.assign(s_hat=spread), b)
+        pred = pred.assign(s_hat=spread)
+        base = v2rd.book(brief, pred, b)
+        if "_fuel_status" in brief:
+            return fuel_live.apply(brief, spreads, pred, base, v2rd.book)
+        return base
     except Exception:
         return v2rd.decide(brief, spreads)

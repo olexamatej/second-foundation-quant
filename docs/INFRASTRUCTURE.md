@@ -14,8 +14,8 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data and attaches to `eval-hub_default` (`SF_EVAL_HUB_URL=http://eval-hub:8768`) for optional MetaCentrum replay offload. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
 | Eval Hub + Cloudflare Tunnel | [Eval Hub API](http://10.77.42.1/eval-hub/healthz) over WireGuard (team submissions) and ephemeral `https://<id>.trycloudflare.com` (Bearer-authenticated worker API only) | Docker Compose project `eval-hub` runs `eval-hub` as `metju:hackathon` (`127.0.0.1:8768` team API, `127.0.0.1:8769` worker API) alongside `cloudflared` (`--protocol http2 --url http://eval-hub:8769`). Stack config and SQLite queue live at `/srv/hackathon/apps/eval-hub`. Writes completed dev runs into `/srv/hackathon/apps/second-foundation-quant/runs/`. | [Remote MetaCentrum Eval Hub](#remote-metacentrum-eval-hub) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
-| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
-| PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
+| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Enabled. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl` and `runs/live/fuel_anchor.json`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
+| PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Enabled. Writes `runs/live/pnl.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 
 ### Keep the service inventory current
 
@@ -380,6 +380,53 @@ The `second-foundation-bot` and `second-foundation-pnl` services use
 `/etc/second-foundation-quant/market.env`. The environment file must be
 owned and readable only by root. Confirm the previous order writer has
 stopped before starting `second-foundation-bot`.
+
+
+#### Trading bot operations
+
+The VM runs one order writer as `metju` under
+`second-foundation-bot.service`. The unit takes a nonblocking lock on
+`runs/live/writer.lock`. Any of the four teammates with a private VM access
+bundle can operate it through their own account and sudo. Push durable
+changes directly to `master`. The VM bot does not pull those commits
+automatically. Deploy as `metju` under
+`/srv/hackathon/apps/second-foundation-quant`. The checkout remains
+service-account writable and team readable. Use
+`sudo -u metju` for an approved edit to the running copy. The next round
+reloads `bot/strategy.py`. Changes to its imported modules or `bot/run.py`
+require a coordinated restart of the existing unit.
+
+```sh
+app=/srv/hackathon/apps/second-foundation-quant
+sudo systemctl is-active second-foundation-bot second-foundation-pnl
+sudo journalctl -u second-foundation-bot -n 10 --no-pager -o cat
+sudo -u metju tail -n 5 "$app/runs/live/bot.jsonl" \
+    | jq '{day, strategy, revision, n_orders, left_s, error, fuel_anchor}'
+```
+
+**Watch the fuel-aware limits.** `v2rs-fuel-trailing` uses gate-eligible
+gas, coal and carbon quotes. It selects the fuel anchor independently for
+buys and sells when that side's incremental shadow P&L is positive over
+the preceding 28 calendar days and at least seven recorded days have
+fully settled. The comparison preserves v2rs's spread, sides, volumes
+and ladder. It simulates fills at the observed clearing price.
+
+Check the next five rounds for a nonempty accepted book, an empty
+`error`, and adequate `left_s`. Read `fuel_anchor.mode`, `settled_days`,
+`sides` and `shadow_edge` in the bot log. Expect `warming` with the
+original limits after rollout or a history revision. `active` reports the
+sides using fuel limits. `baseline` means neither side qualified. Repeated
+`missing_quotes`, `no_forecast`, or `fallback` warrant checking the quote
+feed or state file. Compare each side's trailing shadow contribution with
+settled P&L and fills in the Strategy Lab round inspector. The prior
+research correction passed in the pooled live shadow but did not beat
+plain v2 in the full archive. Keep the early-vs-late sell-fill reversal
+and downside under review.
+
+For immediate rollback, set `FUEL_LIMITS = False` in `bot/strategy.py`
+as `metju`, then check the next accepted round reports `v2rs`. Keep
+`runs/live/fuel_anchor.json` for investigation. Put the corresponding
+edit in Git so the next deployment preserves the rollback.
 
 ### Caddy configuration
 

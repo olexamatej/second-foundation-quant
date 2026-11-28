@@ -225,6 +225,26 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
         strategy = importlib.reload(strategy)
     except Exception as exc:
         row["error"] += f"reload kept old strategy: {exc}; "
+    if getattr(strategy, "FUEL_LIMITS", False):
+        fuel_status = {"mode": "no_forecast"}
+        row["fuel_anchor"] = brief["_fuel_status"] = fuel_status
+        game = status.get("game") or {}
+        brief["_fuel_game"] = [str(game.get("id")), game.get("history_revision")]
+        quote_budget = min(1.0, left() - SAFETY_S - DECIDE_RESERVE_S)
+        if quote_budget >= 0.25:
+            try:
+                signal.setitimer(signal.ITIMER_REAL, quote_budget)
+                delivery = date.fromisoformat(str(brief["delivery_day"]))
+                quotes = client.get_commodity_quotes(delivery_from=delivery, delivery_to=delivery + timedelta(days=1))
+                brief["_fuel_quotes"] = quotes["rows"]
+            except Late:
+                fuel_status["feed"] = "timeout"
+            except Exception as exc:
+                fuel_status["feed"] = type(exc).__name__
+            finally:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+        else:
+            fuel_status["feed"] = "skipped"
     orders: tuple[Order, ...] = ()
     budget = max(1, int(left() - SAFETY_S - 2))
     signal.alarm(budget)
