@@ -31,7 +31,7 @@ spread. The hourly spread profile averages those published values across the
 selected days. Live data refresh every five seconds while the tab is visible.
 **Testy strategií** shows harness runs. Select two tests to compare them.
 
-Under **Boti**, select the team's published live PnL or import one JSON file
+Under **Výsledky botů**, select the team's published live PnL or import one JSON file
 per bot or backtest. Selected results appear alongside the market charts
 and in the daily and hourly tables. Positive and negative hours are counted
 from available results. The team's live series represents the account's
@@ -39,8 +39,8 @@ actual fills across the selected period.
 
 Choose **Dny nasazení** in the live market view to jump to the recorded
 rollout of `bot/strategy_v0.py` and `bot/strategy_v2.py`. Each version shows
-team PnL for the rounds it handled. The run tabs show harness evaluations,
-including the synthetic `auction_sim` problem. To compare alternative bots
+team PnL for the rounds it handled. **Testy strategií** shows harness evaluations.
+Use **Zobrazit ukázkové testy** to see the synthetic `auction_sim` examples. To compare alternative bots
 on the same hours, import their evaluated hourly results using the format below.
 
 ```json
