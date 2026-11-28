@@ -410,10 +410,26 @@ export interface OracleLivePayload {
     end: string;
     days: number;
     settled_hours: number;
+    paired_hours: number;
+    position_hours: number;
+    coverage_pct: number;
+    strategy_filter: string | null;
+    scope: "current" | "mixed_strategies";
+    oracle_model: string;
+    k_eur_per_mwh_per_mw: number;
+    diagnostic_note: string;
     pos_capture_pct: number;
     neg_capture_pct: number;
   };
   summary: Record<string, number | string | null>;
+  execution: {
+    fill_status: string;
+    hours: number;
+    oracle_pnl_eur: number;
+    team_pnl_eur: number;
+    capture_pct: number | null;
+    gap_eur: number;
+  }[];
   fundamentals: OracleLiveFundamentalRow[];
   vol_regimes: {
     bucket: string;

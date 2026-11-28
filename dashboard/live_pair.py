@@ -67,6 +67,60 @@ def settled_bot_results(database: Path, logs: Path, days: list[str], snapshot: d
     return actual
 
 
+def _live_logs_path(market_db: Path) -> Path:
+    """Resolve live logs for repo checkouts and the dashboard container."""
+    candidates = (
+        Path("/runs/live"),
+        market_db.parent / "live",
+        market_db.parent.parent / "live",
+        market_db.parent.parent / "runs" / "live",
+    )
+    return next((p for p in candidates if (p / "bot.jsonl").is_file()), candidates[-1])
+
+
+def settled_strategy_labels(database: Path, logs: Path, days: list[str]) -> dict[str, str]:
+    """Map delivery days to reconciled strategy names, not deployment-name guesses."""
+    submitted = {}
+    for row in live_log_records(logs / "bot.jsonl"):
+        revision = row.get("revision")
+        if type(revision) is int and not row.get("dry_run"):
+            previous = submitted.get(row["round"])
+            if previous is None or revision >= previous["revision"]:
+                submitted[row["round"]] = row
+    settled = {
+        row["round"]: row for row in live_log_records(logs / "pnl.jsonl")
+        if type(row.get("revision")) is int
+    }
+    if not submitted or not settled:
+        return {}
+    result = {}
+    with connect(database) as db:
+        game = db.execute("SELECT game_id FROM releases ORDER BY id DESC LIMIT 1").fetchone()
+        if game is None:
+            return {}
+        for day, round_id, payload in db.execute(
+            f"""SELECT r.delivery_day,r.source_round_id,r.payload_json
+                {CURRENT_RELEASE_SQL}
+                WHERE r.available AND r.complete AND r.voided_by IS NULL""",
+            (game[0], days[0], str(date.fromisoformat(days[-1]) + timedelta(days=1))),
+        ):
+            book = submitted.get(round_id)
+            receipt = settled.get(round_id)
+            if book is None or receipt is None or book["revision"] != receipt["revision"] or receipt.get("voided_by"):
+                continue
+            strategy = logged_strategy(book)
+            values = [
+                h["pnl_eur"] for h in json.loads(payload).get("own_results", [])
+                if h.get("pnl_available") and h.get("pnl_eur") is not None
+            ]
+            reported = receipt.get("pnl_eur")
+            if values and strategy and isinstance(reported, (int, float)) and math.isclose(
+                math.fsum(values), reported, rel_tol=0, abs_tol=0.005
+            ):
+                result[day] = strategy
+    return result
+
+
 def paired_result(result: dict, actual: dict) -> dict | None:
     days = [day for day, (bot, _) in actual.items() if bot == result["bot"]]
     if not days:

@@ -16,9 +16,8 @@ MARKET_COLUMNS = (
 )
 ARCHIVE_HASH = re.compile(r"[0-9a-f]{64}")
 
-# Published deployment history in research/strategies.md. Pin to round IDs
-# so a recovery round or a later game on the same simulated dates cannot
-# inherit a strategy label.
+# Legacy fallback for early rounds without reconciled bot/settlement logs.
+# Current rounds use the actual accepted strategy recorded in live logs.
 DEPLOYED_STRATEGIES = {
     "98cbe524-abcf-425a-b3ca-a075577cfb82": "v0",
     "0f2d5daa-01d5-490c-a438-10a537fc9deb": "v0",
@@ -61,6 +60,12 @@ def indexed_market(
         oracle_hour_result,
     )
 
+    if __package__:
+        from .live_pair import _live_logs_path, settled_strategy_labels
+    else:
+        from live_pair import _live_logs_path, settled_strategy_labels
+    live_logs = _live_logs_path(path)
+
     with connect(path) as db:
         db.execute("BEGIN")
         # A single watcher records releases for one game at a time.
@@ -68,18 +73,24 @@ def indexed_market(
         if game is None:
             return []
         if bounds is None:
+            releases = list(db.execute(
+                "SELECT r.delivery_day, r.source_round_id, r.complete FROM releases r JOIN games g USING (game_id)"
+                " WHERE r.id IN (SELECT MAX(id) FROM releases WHERE game_id = ? GROUP BY delivery_day)"
+                " AND r.history_revision = g.history_revision AND r.available AND r.voided_by IS NULL"
+                " AND r.source_round_id IS NOT NULL"
+                " AND EXISTS (SELECT 1 FROM hourly h WHERE h.release_id = r.id)"
+                " ORDER BY r.delivery_day",
+                (game[0],),
+            ))
+            days = [row["delivery_day"] for row in releases]
+            labels = settled_strategy_labels(path, live_logs, days) if days else {}
             return [
-                (row["delivery_day"], DEPLOYED_STRATEGIES.get(row["source_round_id"]), bool(row["complete"]))
-                for row in db.execute(
-                    "SELECT r.delivery_day, r.source_round_id, r.complete FROM releases r JOIN games g USING (game_id)"
-                    " WHERE r.id IN (SELECT MAX(id) FROM releases WHERE game_id = ? GROUP BY delivery_day)"
-                    " AND r.history_revision = g.history_revision AND r.available AND r.voided_by IS NULL"
-                    " AND r.source_round_id IS NOT NULL"
-                    " AND EXISTS (SELECT 1 FROM hourly h WHERE h.release_id = r.id)"
-                    " ORDER BY r.delivery_day",
-                    (game[0],),
-                )
+                (row["delivery_day"], labels.get(row["delivery_day"]) or DEPLOYED_STRATEGIES.get(row["source_round_id"]), bool(row["complete"]))
+                for row in releases
             ]
+        settled_strategies = settled_strategy_labels(
+            path, live_logs, [(bounds[0] + timedelta(days=i)).isoformat() for i in range((bounds[1] - bounds[0]).days)]
+        ) if with_team else {}
         own = latest_own_results(db, game[0], *bounds) if with_team else {}
         oracle_ctx = latest_oracle_context(db, game[0], *bounds) if with_oracle else None
         rows = []
@@ -100,7 +111,7 @@ def indexed_market(
             if ts in own:
                 entry["team_result"] = {
                     **own[ts],
-                    "strategy": DEPLOYED_STRATEGIES.get(row["source_round_id"]),
+                    "strategy": settled_strategies.get(ts[:10]) or DEPLOYED_STRATEGIES.get(row["source_round_id"]),
                 }
             if oracle_ctx is not None and spread is not None:
                 day_str = ts[:10]

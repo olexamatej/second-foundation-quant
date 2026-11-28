@@ -299,7 +299,7 @@ function LiveOracleView({ live }: { live: OracleLivePayload }) {
         <Kpi
           label="Live Oracle strop"
           value={eur(orcTotal)}
-          hint={`${live.meta.days} dní · ${live.meta.settled_hours} hod (${live.meta.start}..${live.meta.end})`}
+          hint={`${live.meta.days} dní · ${live.meta.paired_hours} paired hod · coverage ${live.meta.coverage_pct}%`}
         />
         <Kpi
           label="Náš tím (live)"
@@ -325,6 +325,19 @@ function LiveOracleView({ live }: { live: OracleLivePayload }) {
           hint={`Frictionless: ${eur(Number(s.frictionless_pnl_eur ?? 0))}`}
         />
       </div>
+
+      <Panel title="Execution gap (disjunktné stavy)" subtitle="Wrong-side a flat sú primárne live lacks; fundamentálne rezy nižšie sa prekrývajú a nesčítavajú sa">
+        <DataTable
+          rows={live.execution.map((row) => ({
+            stav: row.fill_status,
+            hodín: row.hours,
+            "Oracle EUR": row.oracle_pnl_eur,
+            "Tím EUR": row.team_pnl_eur,
+            "capture %": row.capture_pct,
+            "gap EUR": row.gap_eur,
+          }))}
+        />
+      </Panel>
 
       <LacksPanel
         lacks={live.lacks}
@@ -682,7 +695,8 @@ function HistoricalOracleView({
 }
 
 export function OraclePartsPage() {
-  const { data, error } = useOracleParts();
+  const [scope, setScope] = useState<"current" | "mixed">("current");
+  const { data, error } = useOracleParts(scope === "current" ? "strategy=current" : "");
   const [mode, setMode] = useState<Mode>("live");
 
   const hasLive = Boolean(data?.live);
@@ -740,6 +754,16 @@ export function OraclePartsPage() {
           </button>
         </div>
       </div>
+
+      {mode === "live" && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="inline-flex rounded-lg border bg-card p-1">
+            <button onClick={() => setScope("current")} className={cn("rounded-md px-3 py-1.5", scope === "current" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>Current strategy</button>
+            <button onClick={() => setScope("mixed")} className={cn("rounded-md px-3 py-1.5", scope === "mixed" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>All live history</button>
+          </div>
+          {data.live?.meta && <span className="text-muted-foreground">{data.live.meta.strategy_filter ?? "mixed strategies"} · {data.live.meta.days} dní · coverage {data.live.meta.coverage_pct}% · {data.live.meta.start} → {data.live.meta.end}</span>}
+        </div>
+      )}
 
       {mode === "live" && data.live ? (
         <LiveOracleView live={data.live} />

@@ -56,8 +56,8 @@ def _std(xs: list[float]) -> float:
     return round((sum((x - m) ** 2 for x in xs) / n) ** 0.5, 2)
 
 
-def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
-    """Compute live VM market Oracle per-parts breakdown directly from `live.sqlite3`."""
+def _live_oracle_parts(market_db: Path, *, days: int | None = None, end: str | None = None, strategy: str | None = None) -> dict[str, Any] | None:
+    """Compute paired live Oracle attribution for a current or mixed-strategy window."""
     if not market_db.is_file():
         return None
 
@@ -76,8 +76,21 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
         ).fetchone()
         if bounds_row is None or not bounds_row["lo"] or not bounds_row["hi"]:
             return None
+        latest_complete = db.execute(
+            "SELECT MAX(delivery_day) AS day FROM releases r JOIN games g USING (game_id)"
+            " WHERE r.game_id=? AND r.history_revision=g.history_revision AND r.available AND r.complete"
+            " AND r.voided_by IS NULL AND r.source_round_id IS NOT NULL", (game_id,),
+        ).fetchone()["day"]
+        if latest_complete is None:
+            return None
+        end_d = date.fromisoformat(end) + timedelta(days=1) if end else date.fromisoformat(latest_complete) + timedelta(days=1)
+        if end_d > date.fromisoformat(latest_complete) + timedelta(days=1):
+            raise ValueError(f"end must not be later than latest complete day {latest_complete}")
         start_d = date.fromisoformat(bounds_row["lo"])
-        end_d = date.fromisoformat(bounds_row["hi"]) + timedelta(days=1)
+        if days is not None:
+            start_d = max(start_d, end_d - timedelta(days=days))
+        if start_d >= end_d:
+            raise ValueError("The requested window is outside the live game")
 
         hours = latest_market(db, game_id, start_d, end_d)
         own = latest_own_results(db, game_id, start_d, end_d)
@@ -85,6 +98,15 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
 
     if not hours:
         return None
+    day_list = [(start_d + timedelta(days=i)).isoformat() for i in range((end_d - start_d).days)]
+    try:
+        from .live_pair import _live_logs_path, settled_strategy_labels
+    except ImportError:
+        from live_pair import _live_logs_path, settled_strategy_labels
+    live_logs = _live_logs_path(market_db)
+    labels = settled_strategy_labels(market_db, live_logs, day_list)
+    if strategy is not None and not strategy.strip():
+        raise ValueError("strategy must be a non-empty exact label")
 
     oracle_rows: list[dict[str, Any]] = []
     settled_records: list[dict[str, Any]] = []
@@ -114,17 +136,19 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
             continue
 
         team = own.get(t)
+        label = labels.get(day_str)
+        if strategy and label != strategy:
+            continue
         own_pnl = None if team is None else float(team["pnl_eur"])
         own_mw = None if (team is None or team.get("net_energy_mwh") is None) else float(team["net_energy_mwh"])
+        if own_pnl is None or own_mw is None:
+            continue  # all summary, breakdown and trend values use identical paired hours
 
         oracle_rows.append({
             "delivery_utc": t,
             "spread_eur_mwh": float(sp),
             "oracle_result": ores,
-            "team_result": None if own_pnl is None else {
-                "pnl_eur": own_pnl,
-                "net_energy_mwh": own_mw or 0.0,
-            },
+            "team_result": {"pnl_eur": own_pnl, "net_energy_mwh": own_mw, "strategy": label},
         })
         settled_records.append({
             "delivery_utc": t,
@@ -136,11 +160,15 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
             "oracle_mw": float(ores["net_energy_mwh"]),
             "team_pnl": own_pnl,
             "team_mw": own_mw,
+            "strategy": label,
             "comps": comps,
         })
 
     if not settled_records:
         return None
+    covered_days = sorted({r["day"] for r in settled_records})
+    expected_days = sorted(set(day_list) & set(labels)) if strategy else covered_days
+    coverage_denominator = 24 * max(1, len(expected_days))
 
     base = summarize_oracle_window(oracle_rows) or {}
     start_day = settled_records[0]["day"]
@@ -229,7 +257,31 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
             "hit_pct": round(100.0 * hits / len(filled), 1) if filled else 0.0,
         })
 
-    # Daily trend (all live settled days)
+    # Mutually exclusive execution attribution.  These are the primary live lacks;
+    # fundamentals/time slices below overlap with them and must not be added.
+    for r in settled_records:
+        r["fill_status"] = (
+            "wrong_side" if r["team_mw"] * r["spread"] < 0
+            else "flat" if abs(r["team_mw"]) < 1e-6
+            else "below_oracle_size" if r["team_mw"] * r["spread"] > 0 and abs(r["team_mw"]) < abs(r["oracle_mw"]) - 0.001
+            else "at_or_above_oracle_size"
+        )
+    execution_status = []
+    for status in ("wrong_side", "flat", "below_oracle_size", "at_or_above_oracle_size"):
+        subset = [r for r in settled_records if r["fill_status"] == status]
+        if not subset:
+            continue
+        op = sum(r["oracle_pnl"] for r in subset)
+        tp = sum(r["team_pnl"] for r in subset)
+        execution_status.append({
+            "fill_status": status,
+            "hours": len(subset),
+            "oracle_pnl_eur": round(op),
+            "team_pnl_eur": round(tp),
+            "capture_pct": round(100 * tp / op, 1) if op > 0 else None,
+            "gap_eur": round(op - tp),
+        })
+    # Daily trend (only fully paired settled hours)
     by_day: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in settled_records:
         by_day[r["day"]].append(r)
@@ -256,9 +308,19 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
             "cum_team_eur": round(cum_team),
         })
 
-    # Automated live lacks
+    # Automated live lacks. Execution is disjoint; all later slices overlap.
     n_days = max(1, len(by_day))
+    total_gap = sum(r["oracle_pnl"] - r["team_pnl"] for r in settled_records)
     live_lacks: list[dict[str, Any]] = []
+    for row in execution_status:
+        if row["fill_status"] in ("wrong_side", "flat") and row["gap_eur"] > 0:
+            live_lacks.append({
+                "severity": "HIGH",
+                "part": "execution",
+                "label": "Wrong-side hodiny" if row["fill_status"] == "wrong_side" else "Flat / missed fills",
+                "impact_eur_day": round(row["gap_eur"] / n_days),
+                "evidence": f"{row['hours']} h, gap {row['gap_eur']:,} EUR, {100 * row['gap_eur'] / total_gap:.1f}% celkového gapu" if total_gap else f"{row['hours']} h",
+            })
     for c in comp_rows:
         if c["component"] == "residual":
             continue
@@ -267,7 +329,7 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
             live_lacks.append({
                 "severity": "HIGH" if c["share_pct"] >= 25.0 else "MEDIUM",
                 "part": "fundamentals",
-                "label": f"Slabý {c['component'].upper()} signál na live trhu ({c['share_pct']:.0f}% stropu)",
+                "label": f"Ex-post {c['component'].upper()}-dominantné hodiny ({c['share_pct']:.0f}% stropu)",
                 "impact_eur_day": gap_d,
                 "evidence": f"dom capture {c['dom_capture_pct']:.1f}%, corr(team_mw)={c['corr_team_mw']}, gap {c['dom_gap_eur']:,} EUR",
             })
@@ -322,9 +384,18 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
             "end": end_day,
             "days": len(by_day),
             "settled_hours": len(settled_records),
+            "paired_hours": len(settled_records),
+            "position_hours": len(settled_records),
+            "coverage_pct": round(100 * len(settled_records) / coverage_denominator, 1),
+            "strategy_filter": strategy,
+            "scope": "current" if strategy else "mixed_strategies",
+            "oracle_model": "impact_aware",
+            "k_eur_per_mwh_per_mw": K_TOTAL_DEFAULT,
+            "diagnostic_note": "Ex-post slices overlap; only execution statuses are disjoint. Not a causal ablation.",
             "pos_capture_pct": pos_cap,
             "neg_capture_pct": neg_cap,
         },
+        "execution": execution_status,
         "summary": {k: v for k, v in base.items() if not isinstance(v, list)},
         "fundamentals": comp_rows,
         "vol_regimes": vol_regs,
@@ -363,9 +434,43 @@ def _load_saved_historical_reports(runs_dir: Path) -> list[dict[str, Any]]:
     return reports
 
 
-def oracle_parts_payload(runs_dir: Path, market_db: Path) -> dict[str, Any]:
-    """Unified payload for `GET /api/oracle/parts`."""
+def oracle_parts_payload(runs_dir: Path, market_db: Path, *, query: str = "") -> dict[str, Any]:
+    """Unified payload; `strategy=current` resolves to the latest reconciled label."""
+    from urllib.parse import parse_qs
+
+    params = parse_qs(query, keep_blank_values=True, max_num_fields=4)
+    if set(params) - {"days", "end", "strategy"}:
+        raise ValueError("Expected optional days=1..3650, end=YYYY-MM-DD and strategy=current|<exact label>")
+    days_raw = (params.get("days") or [""])[0]
+    days = None
+    if days_raw:
+        if not days_raw.isascii() or not days_raw.isdecimal() or not 1 <= int(days_raw) <= 3650:
+            raise ValueError("days must be 1..3650")
+        days = int(days_raw)
+    end = (params.get("end") or [""])[0]
+    if end:
+        if date.fromisoformat(end).isoformat() != end:
+            raise ValueError("end must be YYYY-MM-DD")
+    strategy = (params.get("strategy") or [""])[0] or None
+    if strategy == "current":
+        try:
+            from .live_pair import _live_logs_path, settled_strategy_labels
+        except ImportError:
+            from live_pair import _live_logs_path, settled_strategy_labels
+        with connect(market_db) as db:
+            game = db.execute("SELECT game_id FROM releases ORDER BY id DESC LIMIT 1").fetchone()
+            latest = end or db.execute(
+                "SELECT MAX(r.delivery_day) FROM releases r JOIN games g USING (game_id)"
+                " WHERE r.game_id=? AND r.history_revision=g.history_revision AND r.available AND r.complete AND r.voided_by IS NULL",
+                (game[0],),
+            ).fetchone()[0]
+        if latest is None:
+            return {"live": None, "historical_reports": _load_saved_historical_reports(runs_dir)}
+        live_logs = _live_logs_path(market_db)
+        strategy = settled_strategy_labels(market_db, live_logs, [latest]).get(latest)
+        if strategy is None:
+            raise ValueError("No reconciled current strategy is available")
     return {
-        "live": _live_oracle_parts(market_db),
+        "live": _live_oracle_parts(market_db, days=days, end=end or None, strategy=strategy),
         "historical_reports": _load_saved_historical_reports(runs_dir),
     }

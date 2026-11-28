@@ -10,8 +10,10 @@ from sf_harness.market_index import CURRENT_RELEASE_SQL, connect
 from sf_harness.oracle_core import decompose_fundamentals
 
 if __package__:
+    from .live_pair import _live_logs_path, settled_strategy_labels
     from .market import DEPLOYED_STRATEGIES, _canonical_hour_iso
 else:
+    from live_pair import _live_logs_path, settled_strategy_labels
     from market import DEPLOYED_STRATEGIES, _canonical_hour_iso
 
 
@@ -45,6 +47,7 @@ def live_day_analysis(path: Path, day: date | None) -> dict | None:
             (release["id"],),
         ).fetchall()
 
+    live_logs = _live_logs_path(path)
     payload = json.loads(release["payload_json"])
     brief = json.loads(brief_row["payload_json"]) if brief_row else {}
     outlook = _by_hour(brief.get("outlook") or payload.get("outlook", []))
@@ -72,7 +75,7 @@ def live_day_analysis(path: Path, day: date | None) -> dict | None:
     return {
         "day": release["delivery_day"],
         "round_id": release["source_round_id"],
-        "strategy": DEPLOYED_STRATEGIES.get(release["source_round_id"]),
+        "strategy": settled_strategy_labels(path, live_logs, [release["delivery_day"]]).get(release["delivery_day"]) or DEPLOYED_STRATEGIES.get(release["source_round_id"]),
         "complete": bool(release["complete"]),
         "first_seen_utc": release["first_seen_utc"],
         "gate_utc": brief_row["gate_utc"] if brief_row else None,

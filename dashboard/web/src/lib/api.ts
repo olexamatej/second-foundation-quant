@@ -129,8 +129,8 @@ export function useTeamsDay(day?: string) {
   return useJson<TeamsDayDetail>(`api/teams/day${day ? `?day=${encodeURIComponent(day)}` : ""}`, true);
 }
 
-export function useOracleParts() {
-  return useJson<OraclePartsResponse>("api/oracle/parts", true);
+export function useOracleParts(query = "strategy=current") {
+  return useJson<OraclePartsResponse>(`api/oracle/parts${query ? `?${query}` : ""}`, true);
 }
 
 export function useWeather(source: MarketSource, end: string, days: number) {

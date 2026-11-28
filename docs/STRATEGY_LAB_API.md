@@ -8,8 +8,8 @@ curl -fsS "$lab/api/agent/v1" | jq '.endpoints'
 curl -fsS "$lab/api/agent/v1/teams?days=all" | jq '{window, our_team, summary, teams}'
 curl -fsS "$lab/api/agent/v1/oracle-gap?days=7" \
   | jq '{window, summary, drivers: (.breakdowns.dominant_driver | sort_by(.gap_eur // 0) | reverse)}'
-curl -fsS "$lab/api/oracle/parts" \
-  | jq '{live_lacks: .live.lacks, historical: [.historical_reports[] | {id, strategies: (.strategies | keys), comparison}]}'
+curl -fsS "$lab/api/oracle/parts?strategy=current" \
+  | jq '{live_meta: .live.meta, execution: .live.execution, live_lacks: .live.lacks, historical: [.historical_reports[] | {id, strategies: (.strategies | keys), comparison}]}'
 ```
 
 ## Round context and execution
@@ -35,7 +35,8 @@ Use `api/agent/v1/rounds/{round_id}/execution` for the observed submission revis
 - `gap_eur` is impact-aware Oracle PnL minus published team PnL. `capture_pct` is published team PnL divided by the paired impact-aware total, times 100, or null when that total is zero. Gaps may be negative because this is a model of the benchmark.
 - `frictionless_gap_eur` uses full position limits on the realised spread. The impact-aware Oracle uses the Strategy Lab market model with a quadratic self-impact charge and per-side limits where indexed.
 - `daily`, `breakdowns` and `hours` give per-day, grouped and hourly evidence. Group by UTC hour, preferred spread side, absolute spread bands (below 20, 20 to below 60, or at least 60 EUR/MWh), largest absolute modelled fundamental contribution, and fill status compared with the Oracle's signed position and size. Each dimension describes the same window, so keep totals within one dimension. Missing team results have `fill_status=unpaired` and null paired metrics.
-- `api/oracle/parts` adds the live diagnostics and `lacks` findings, with standalone component ceilings, volatility quartiles, signed tails and calendar blocks. Check its live coverage separately and use the paired endpoint for exact-window comparisons. Historical reports appear only when saved on the dashboard host and may cover different limits, dates and strategies.
+- `api/oracle/parts` accepts `strategy=current` (the latest reconciled strategy), an exact strategy label, `end=YYYY-MM-DD`, and `days=1..3650`. Without a strategy filter it explicitly returns mixed-strategy all-history diagnostics. `current` with an explicit `end` resolves the strategy used on that day. `meta` includes `paired_hours`, `position_hours`, coverage and the exact strategy filter; all summaries and slices use paired hours only.
+- `execution` partitions paired hours into wrong-side, flat, below-Oracle-size and at/above-Oracle-size. These are the primary execution diagnostics. Fundamental, volatility and calendar slices are ex-post overlapping views, not additive or causal ablations. Historical reports appear only when saved on the dashboard host and may cover different limits, dates, strategies and order constraints; do not mix them with live metrics.
 
 Use the catalog's market and weather routes for raw hourly prices, fills, weather and forecasts. `api/market/analysis` adds gate time, published order constraints and hourly spread components. Join live market and gap rows by `delivery_utc` and `round_id`. Check `history_revision` and `data_version` for revised releases.
 

@@ -64,7 +64,8 @@ def catalog() -> dict:
             },
             "oracle_parts": {
                 "path": "api/oracle/parts",
-                "description": "Live lacks, component contribution and standalone ceilings, tails, hour blocks, volatility quartiles, and saved historical reports.",
+                "query": {"strategy": "current or exact reconciled label; omitted = mixed strategies", "days": "1..3650", "end": "optional YYYY-MM-DD"},
+                "description": "Paired live lacks, disjoint execution gap, overlapping ex-post fundamentals/tails/time and separate saved historical reports.",
             },
             "market_days": {
                 "path": "api/market/days",

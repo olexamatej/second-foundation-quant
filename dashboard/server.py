@@ -326,7 +326,10 @@ class Handler(BaseHTTPRequestHandler):
                 except RuntimeError as error:
                     return self.send_json({"error": str(error)}, HTTPStatus.BAD_GATEWAY)
             if parts == ["api", "oracle", "parts"]:
-                return self.send_json(oracle_parts_payload(self.runs_dir, self.market_db))
+                try:
+                    return self.send_json(oracle_parts_payload(self.runs_dir, self.market_db, query=url.query))
+                except ValueError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
             if parts == ["api", "market", "days"]:
                 archived = market_days(self.history_dirs)
                 live = indexed_market(self.market_db)
