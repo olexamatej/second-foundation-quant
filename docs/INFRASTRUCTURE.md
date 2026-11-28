@@ -11,7 +11,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | --- | --- | --- | --- |
 | VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
 | Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
-| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard, including [daily analysis](http://10.77.42.1/dashboard/#/day) and [team comparison](http://10.77.42.1/dashboard/teams/) | Compose project `strategy-lab` runs as `metju` with read-only market data. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
@@ -279,6 +279,22 @@ curl -fsS "$dashboard/api/market/analysis" \
 In **Analýza dne**, select a gain or a loss on a day with published team
 results and confirm the position and spread in the hour detail. An open day
 can show an auction outlook with pending settlement and missing team PnL.
+
+#### Verify the agent API
+
+From WireGuard, verify that the catalog, team PnL and matched Oracle diagnostics
+are available through the same proxy. The commands print only coverage and
+response shape. See the [Strategy Lab API guide](STRATEGY_LAB_API.md).
+
+```sh
+dashboard=http://10.77.42.1/dashboard
+curl -fsS "$dashboard/api/agent/v1" \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["version"] == 1; print(sorted(d["endpoints"]))'
+curl -fsS "$dashboard/api/agent/v1/teams?days=7" \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["window"], len(d["teams"]), len(d["daily"][-1]["published_pnl_eur"]), d["stale"])'
+curl -fsS "$dashboard/api/agent/v1/oracle-gap?days=7" \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); s=d["summary"]; print(d["window"], *(s[k] for k in ("indexed_hours", "settled_hours", "paired_hours", "position_hours")))'
+```
 
 #### Offline replays
 

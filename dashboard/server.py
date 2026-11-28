@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import mimetypes
 import os
 import sys
@@ -23,6 +24,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 REPO = Path(__file__).resolve().parents[1]
 if __package__:
+    from .agent_api import catalog, oracle_gap
     from .day_analysis import live_day_analysis
     from .market import delivery_date, find_history, indexed_market, market_days, market_range
     from .oracle_parts import oracle_parts_payload
@@ -31,6 +33,7 @@ if __package__:
     from .teams_analysis import teams_day_detail, teams_overview
 else:
     sys.path.insert(0, str(REPO))
+    from agent_api import catalog, oracle_gap
     from day_analysis import live_day_analysis
     from market import delivery_date, find_history, indexed_market, market_days, market_range
     from oracle_parts import oracle_parts_payload
@@ -42,6 +45,17 @@ DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
 # Per-period fields that must not leave the server for non-dev runs.
 PERIOD_FIELDS = ("period_ids", "period_scores")
+
+
+def json_finite(value):
+    """Historical scorecards can contain Pandas NaN for missing measurements."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: json_finite(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_finite(item) for item in value]
+    return value
 
 
 def default_runs_dir() -> Path:
@@ -81,7 +95,7 @@ def list_runs(runs_dir: Path) -> list[dict]:
                 continue
             if rec.get("status") == "ok" or rec.get("zone") not in VISIBLE_ZONES or rec.get("run_id") in seen:
                 continue
-            rows.append(rec)
+            rows.append(summary_row(rec))
             seen.add(rec.get("run_id", ""))
     return rows
 
@@ -167,7 +181,10 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def send_json(self, payload, status=HTTPStatus.OK):
-        body = json.dumps(payload, separators=(",", ":")).encode()
+        try:
+            body = json.dumps(payload, separators=(",", ":"), allow_nan=False).encode()
+        except ValueError:
+            body = json.dumps(json_finite(payload), separators=(",", ":"), allow_nan=False).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-cache")
@@ -241,6 +258,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.end_headers()
                     return None
                 return self.send_static(url.path)
+            if parts == ["api", "agent", "v1"]:
+                return self.send_json(catalog())
+            if parts == ["api", "agent", "v1", "oracle-gap"]:
+                return self.send_oracle_gap(url.query)
             if parts == ["api", "runs"]:
                 return self.send_json({"runs": list_runs(self.runs_dir)})
             if len(parts) == 3 and parts[1] == "runs":
@@ -253,9 +274,12 @@ class Handler(BaseHTTPRequestHandler):
                 if status is None:
                     return self.send_json({"error": "Výpočet nebyl nalezen."}, HTTPStatus.NOT_FOUND)
                 return self.send_json(status)
-            if parts == ["api", "teams", "overview"]:
+            agent_teams = parts == ["api", "agent", "v1", "teams"]
+            if parts == ["api", "teams", "overview"] or agent_teams:
                 try:
                     params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
+                    if agent_teams and (params.keys() - {"end", "days"} or any(len(v) != 1 for v in params.values())):
+                        raise ValueError
                     span = (params.get("days") or ["7"])[0]
                     if span not in ("1", "7", "14", "30", "all"):
                         raise ValueError("days must be 1, 7, 14, 30, or all")
@@ -267,7 +291,13 @@ class Handler(BaseHTTPRequestHandler):
                         HTTPStatus.BAD_REQUEST,
                     )
                 try:
-                    return self.send_json(teams_overview(self.market_db, span=span, end_day=end_day))
+                    return self.send_json(teams_overview(
+                        self.market_db, span=span, end_day=end_day, include_daily_pnl=agent_teams,
+                    ))
+                except KeyError as error:
+                    if not agent_teams or error.args != (end_day,):
+                        raise
+                    return self.send_json({"error": "End date is not in the leaderboard"}, HTTPStatus.NOT_FOUND)
                 except RuntimeError as error:
                     return self.send_json({"error": str(error)}, HTTPStatus.BAD_GATEWAY)
             if parts == ["api", "teams", "day"]:
@@ -369,6 +399,27 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as error:  # report, never crash the server
             print(f"error serving {self.path}: {error!r}", file=sys.stderr)
             return self.send_json({"error": str(error)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def send_oracle_gap(self, query: str):
+        try:
+            params = parse_qs(query, keep_blank_values=True, max_num_fields=2)
+            if params.keys() - {"days", "end"}:
+                raise ValueError
+            [days] = params.get("days", ["7"])
+            if not days.isascii() or not days.isdecimal() or len(days) > 2 or not 1 <= int(days) <= 30:
+                raise ValueError
+            [end] = params.get("end", [None])
+            if end is None:
+                live = indexed_market(self.market_db)
+                end = next((day for day, _, complete in reversed(live) if complete), None)
+                if end is None:
+                    return self.send_json({"error": "No complete indexed delivery day"}, HTTPStatus.NOT_FOUND)
+            end_date = delivery_date(end)
+            start = end_date - timedelta(days=int(days) - 1)
+            stop = end_date + timedelta(days=1)
+        except (ValueError, OverflowError):
+            return self.send_json({"error": "Expected days=1..30 and optional end=YYYY-MM-DD"}, HTTPStatus.BAD_REQUEST)
+        return self.send_json(oracle_gap(self.market_db, start, stop))
 
 
 def main() -> int:

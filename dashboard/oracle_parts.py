@@ -272,10 +272,11 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
                 "evidence": f"dom capture {c['dom_capture_pct']:.1f}%, corr(team_mw)={c['corr_team_mw']}, gap {c['dom_gap_eur']:,} EUR",
             })
     hr_blocks = base.get("hour_blocks", [])
-    if hr_blocks:
-        worst_h = min(hr_blocks, key=lambda b: float(b.get("capture_pct") or 0.0))
-        best_h = max(hr_blocks, key=lambda b: float(b.get("capture_pct") or 0.0))
-        if (best_h.get("capture_pct") or 0) - (worst_h.get("capture_pct") or 0) >= 6.0:
+    covered_blocks = [block for block in hr_blocks if block["capture_pct"] is not None]
+    if covered_blocks:
+        worst_h = min(covered_blocks, key=lambda b: b["capture_pct"])
+        best_h = max(covered_blocks, key=lambda b: b["capture_pct"])
+        if best_h["capture_pct"] - worst_h["capture_pct"] >= 6.0:
             gap_h = round((float(worst_h["oracle_pnl_eur"]) - float(worst_h["team_pnl_eur"])) / n_days)
             live_lacks.append({
                 "severity": "MEDIUM",
@@ -287,7 +288,7 @@ def _live_oracle_parts(market_db: Path) -> dict[str, Any] | None:
     vol_regs = base.get("vol_regimes", [])
     if vol_regs:
         q1 = vol_regs[0]
-        if (q1.get("capture_pct") or 0) < 10.0:
+        if q1["capture_pct"] is not None and q1["capture_pct"] < 10.0:
             live_lacks.append({
                 "severity": "MEDIUM",
                 "part": "volatility",

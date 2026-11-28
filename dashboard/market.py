@@ -88,6 +88,11 @@ def indexed_market(
             spread = row["spread_eur_mwh"] if row["realised_available"] else None
             entry: dict = {
                 "delivery_utc": ts,
+                "round_id": row["source_round_id"],
+                "history_revision": row["history_revision"],
+                "data_version": row["data_version"],
+                "first_seen_utc": row["first_seen_utc"],
+                "realised_available": bool(row["realised_available"]),
                 **{column: row[column] for column in MARKET_COLUMNS},
                 "realised_price_eur_mwh": row["realised_price_eur_mwh"] if row["realised_available"] else None,
                 "spread_eur_mwh": spread,

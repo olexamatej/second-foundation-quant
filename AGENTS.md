@@ -28,6 +28,16 @@ Live market (a bid every tick): start with `sf-live`, which runs a fast subset o
 
 When adding, changing, moving, or retiring a deployed service, update the [service inventory](docs/INFRASTRUCTURE.md#service-inventory) and affected runbook steps in the same change. Follow the [verification steps](docs/INFRASTRUCTURE.md#keep-the-service-inventory-current) before calling the deployment complete.
 
+### Strategy Lab API for analysis
+
+On WireGuard, start at the [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) with `curl -fsS`. Catalog paths are relative to `http://10.77.42.1/dashboard/`.
+
+- For all teams and daily PnL, read `api/agent/v1/teams?days=all`. Join `daily[].published_pnl_eur` to `teams[].team_id`. For a specific day, read `api/teams/day?day=YYYY-MM-DD`.
+- For our gap to Oracle, read `api/agent/v1/oracle-gap?days=7` and sort breakdowns by `gap_eur`. Check `paired_hours` and `position_hours` first. Use `api/oracle/parts` for live `lacks` and historical strategy scorecards, then `api/market/analysis?day=YYYY-MM-DD` or the catalog's market and weather routes for the underlying inputs.
+- Pin `end=YYYY-MM-DD` for reproducible delivery windows. Cite endpoint, UTC window, coverage, Oracle model and run IDs where applicable. Published team PnL and hindsight diagnostics inform hypotheses. Report strategy performance and gate decisions from verified harness runs under rule 2.
+
+See the [API fields, models and examples](docs/STRATEGY_LAB_API.md).
+
 ## Exploit trap
 - Explore is gated against Exploit's clean core (no overlays), in a fixed slot agreed up front (≈ 20% of T).
 - **Stall trigger.** If 2–3 oracle-backed hypotheses in a row on Exploit come back `NOISE`, stop patching and move that hat to Explore.

@@ -1,0 +1,36 @@
+# Strategy Lab API for agents
+
+Use the read-only [JSON catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard. Resolve its `path` values against `http://10.77.42.1/dashboard/`. A local dashboard started with `python -m dashboard.server` uses `http://127.0.0.1:8766/` by default. Requests use GET and require WireGuard access to the deployed service. Dates are UTC delivery dates and `end` is inclusive.
+
+```sh
+lab=http://10.77.42.1/dashboard
+curl -fsS "$lab/api/agent/v1" | jq '.endpoints'
+curl -fsS "$lab/api/agent/v1/teams?days=all" | jq '{window, our_team, summary, teams}'
+curl -fsS "$lab/api/agent/v1/oracle-gap?days=7" \
+  | jq '{window, summary, drivers: (.breakdowns.dominant_driver | sort_by(.gap_eur // 0) | reverse)}'
+curl -fsS "$lab/api/oracle/parts" \
+  | jq '{live_lacks: .live.lacks, historical: [.historical_reports[] | {id, strategies: (.strategies | keys), comparison}]}'
+```
+
+## Team comparison
+
+`api/agent/v1/teams` returns all teams with overall and window ranks, published PnL, differences from our team and style estimates. `daily[].published_pnl_eur` maps each published team ID to its PnL for the round. An absent key means the feed omitted that result. The dashboard's ranking and window aggregates treat omitted values as zero. `days=1|7|14|30|all` counts leaderboard rounds. Pick a known `end` from `available_days`. Check the returned window, `fetched_at_utc`, `stale` and `our_team.detected_by` before drawing conclusions.
+
+`summary.leader_gap_by_regime` sums daily PnL gaps to the daily winner where the gap exceeds €1. The driver total covers those days with indexed fundamentals. Per-day rows include execution costs under the frictionless benchmark when positions are available. Use `api/teams/day?day=YYYY-MM-DD` for every team's daily rank and PnL, full-buy/full-sell/hourly-bias benchmarks and our hourly gaps. Rival styles, positions implied from PnL and the winner proxy are estimates from the public leaderboard. Treat leaderboard-versus-Oracle ratios as approximate if indexed settlement coverage is incomplete.
+
+## Where we trail Oracle
+
+`api/agent/v1/oracle-gap` accepts `days=1..30` calendar days (default 7). With no `end`, it anchors to the latest complete indexed day and returns 404 if none exists. An explicit date window can return empty coverage. It reports `expected_hours`, `indexed_hours`, `settled_hours`, `paired_hours` with published team PnL and `position_hours` with published net energy. Each comparison uses only paired hours. The ceiling for all settled hours is available in `oracle_pnl_all_settled_eur`.
+
+- `gap_eur` is impact-aware Oracle PnL minus published team PnL. `capture_pct` is published team PnL divided by the paired impact-aware total, times 100, or null when that total is zero. Gaps may be negative because this is a model of the benchmark.
+- `frictionless_gap_eur` uses full position limits on the realised spread. The impact-aware Oracle uses the Strategy Lab market model with a quadratic self-impact charge and per-side limits where indexed.
+- `daily`, `breakdowns` and `hours` give per-day, grouped and hourly evidence. Group by UTC hour, preferred spread side, absolute spread bands (below 20, 20 to below 60, or at least 60 EUR/MWh), largest absolute modelled fundamental contribution, and fill status compared with the Oracle's signed position and size. Each dimension describes the same window, so keep totals within one dimension. Missing team results have `fill_status=unpaired` and null paired metrics.
+- `api/oracle/parts` adds the live diagnostics and `lacks` findings, with standalone component ceilings, volatility quartiles, signed tails and calendar blocks. Check its live coverage separately and use the paired endpoint for exact-window comparisons. Historical reports appear only when saved on the dashboard host and may cover different limits, dates and strategies.
+
+Use the catalog's market and weather routes for raw hourly prices, fills, weather and forecasts. `api/market/analysis` adds gate time, published order constraints and hourly spread components. Join live market and gap rows by `delivery_utc` and `round_id`. Check `history_revision` and `data_version` for revised releases.
+
+## Harness and replay evidence
+
+`api/runs` exposes saved dev and select summaries with scores, parameters, fingerprints, baselines, gates and run IDs. `api/runs/{run_id}` includes dev per-period results when available. The API serves select summaries only and excludes holdout. Use the VM ledger and harness run IDs to verify any evidence for a strategy decision.
+
+Read `api/market/replay/settings` for the latest saved job ID, then use `api/market/replay/{job}`. Use `window_YYYY-MM-DD_N` in place of the job ID to look up an evaluated window of N calendar days. Replays contain simulated results with fixed historical prices and recorded briefs, including their own Oracle under that fill model. Compare the same scored dates and inspect paired actual totals where offered.
