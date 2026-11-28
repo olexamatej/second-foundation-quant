@@ -40,6 +40,19 @@ On WireGuard, start at the [agent API catalog](http://10.77.42.1/dashboard/api/a
 
 See the [API fields, models and examples](docs/STRATEGY_LAB_API.md).
 
+## Evaluation gate (anti-overfitting)
+Applies to every change to the live auction strategy (`bot/`), in addition to rule 4.
+- **Score = total EUR PnL.** ~75–80% of the remaining score comes from the 180 MW phase (04:00–08:00 CET); the rest is at 60 MW. Judge changes in €/day at 60 and 180 MW. 20 MW results are not decision evidence.
+- **Ship only if all of these hold:**
+  - Fresh live data gives t ≥ 2.5 on the paired daily Δ against the live strategy, re-cleared on the live curves with `bot/impact.clear_with_order`.
+  - The history Δ (2023-07..2024-12) is not negative.
+  - The change wins at all three self-impact K values (0.0087, 0.02 and 0.028 €/MWh per MW, combined). State which K each number uses.
+  - It survives dropping the top-5 days.
+  - The report gives the count of positive and negative months.
+- **History is a sign check only.** ~80 variants were already tuned on it (Bonferroni req t ≈ 3.24, `research/decide_drift/part2_out.txt`), so do not search for new signals there. Overlapping 30/90/550-day windows are not independent evidence. Example: solar had hist t 1.04 (`research/solar180/summary.md`) but live t −1.72 (`research/solar_live_eval/README.md`).
+- **Pre-register.** Write the decision rule (result → action) in the research README before you look at the result.
+- **Two different Ks.** Self-impact K (above) is not the drift strength `K = 0.5` (`SF_V2RB_K`) in `bot/strategy_v2rb.py`.
+
 ## Exploit trap
 - Explore is gated against Exploit's clean core (no overlays), in a fixed slot agreed up front (≈ 20% of T).
 - **Stall trigger.** If 2–3 oracle-backed hypotheses in a row on Exploit come back `NOISE`, stop patching and move that hat to Explore.

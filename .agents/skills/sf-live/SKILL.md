@@ -20,7 +20,7 @@ Hats work in parallel; each row has a hard time box.
 By T+25, Exploit starts the one bot of the team on one machine: `uv run sf-harness live --problem <p> --strategy naive --exchange <module:Class>`.
 
 ## 2. Swap (exit: the new name in `source`, no error, for 5 days)
-1. The candidate passes `GATE[dev]` against the running strategy, and `live --exchange replay --strategy <candidate>` shows no fallback rows and `decide_s` far below `--deadline`.
+1. The candidate passes `GATE[dev]` against the running strategy (for the auction bot in `bot/`, the AGENTS.md evaluation gate as well), and `live --exchange replay --strategy <candidate>` shows no fallback rows and `decide_s` far below `--deadline`.
 2. Rewrite `runs/live/ACTIVE.json` (`{"strategy": "<module:Class>", "params": {...}}`) on the bot's machine. The next tick re-imports that module; a failed load keeps the previous strategy and prints `SWAP FAILED`. Put helpers in the strategy module itself, because only that module is re-imported.
 3. Watch the next 5 days in the console.
 
