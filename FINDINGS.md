@@ -496,3 +496,11 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### HOLD v2rs-solar-conditional-vs-rolling (`20261128T221058Z_dev_v2rs_solar_conditional_energy_fd8d03`)
 - **Got:** The original unconditional rolling scale added €344.29/day in January–May (FAIL, `20261128T221059Z_dev_v2rs_solar_adaptive_energy_55401b`) and €5,498.97/day in the six June dates (PASS, `20261128T221021Z_dev_v2rs_solar_adaptive_energy_47926b`). The conditional recipe improved on it by €1,600.35/day in June, gate PASS, t 2.48 vs 2.02.
 - **Why:** Both online recipes helped in a six-day stretch of underforecast generation. The incremental June gain from the conditional method merits a longer frozen replay before promotion.
+
+### HYPOTHESIS v2rs-solar-provider-range · Explore
+- **Expected:** Selecting an energy total inside the four opening providers' range explains a material share of daily-energy error. The provider-range oracle tests how much better weighting could recover; remaining error measures days when the providers collectively miss.
+- **Protocol:** For each settled day, clip exact daily MWh to the minimum and maximum opening-provider totals. Rescale geometry to that energy with installed-capacity bounds, preserve relative hourly shape and score absolute daily MWh error on the 151 live development dates. Report how often the observed total was above or below all four providers. This is an explicitly marked oracle diagnostic.
+
+### KEEP v2rs-solar-provider-range (dev-only oracle diagnostic)
+- **Got:** On the 151-day development panel, exact selection within the provider range reduced daily MWh MAE from 17,492.10 to 9,256.87 (PASS, t 8.98, `20261128T220950Z_dev_solar_provider_range_oracle_bab677`). Actual energy was above all four totals on 48 days and below all four on 46 days. The diagnostic uses settled solar and keeps the hourly profile with capacity clipping.
+- **Why:** The provider range contains useful information, and shared misses remain material. On five of six June dates actual energy exceeded every opening provider. An adaptive level correction can change the forecast outside the provider range on such days.
