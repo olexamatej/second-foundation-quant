@@ -17,7 +17,7 @@ import signal
 import sys
 import time
 import traceback
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -109,6 +109,12 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
         row["error"] += f"data: {exc}; "
     brief = client.get_round_brief(rnd["id"])
     row["day"] = str(brief.get("delivery_day"))
+    try:  # feed rows for strategy_v2's extras; without them it runs on brief["outlook"] only
+        d = pd.Timestamp(brief["delivery_day"]).date()
+        brief["_forecasts"] = client.get_forecasts(delivery_from=d, delivery_to=d + timedelta(days=1))["rows"]
+        brief["_notices"] = client.get_outage_notices(delivery_from=d, delivery_to=d + timedelta(days=1))["rows"]
+    except Exception as exc:
+        row["error"] += f"feeds: {exc}; "
     try:
         strategy = importlib.reload(strategy)
     except Exception as exc:
