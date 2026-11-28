@@ -78,26 +78,26 @@ export function MarketBots({ source, deployed, imports, checked, onToggle, onImp
 export function BotPeriodSummary({ bots, days }: { bots: MarketBot[]; days: MarketDay[] }) {
   const dates = new Set(days.map(({ day }) => day));
   const oracle = bots.find((b) => b.id === ORACLE_BOT_ID);
-  const oracleTotal = oracle
-    ? [...oracle.hours].reduce((sum, [hour, res]) => (dates.has(hour.slice(0, 10)) ? sum + res.pnl_eur : sum), 0)
-    : null;
   return (
     <dl className="divide-y border-b">
       {bots.map((bot) => {
-        const pnl = [...bot.hours].flatMap(([hour, result]) => dates.has(hour.slice(0, 10)) ? [result.pnl_eur] : []);
+        const points = [...bot.hours].filter(([hour]) => dates.has(hour.slice(0, 10)));
+        const pnl = points.map(([, result]) => result.pnl_eur);
         const total = pnl.length ? pnl.reduce((sum, value) => sum + value, 0) : null;
         const wins = pnl.filter((value) => value > 0).length;
         const losses = pnl.filter((value) => value < 0).length;
-        const capture = total != null && oracleTotal != null && oracleTotal > 0 && bot.id !== ORACLE_BOT_ID
-          ? (100 * total) / oracleTotal
-          : null;
+        const isDeployment = bot.id.startsWith("deployed:");
+        const deployedDates = isDeployment ? new Set(points.map(([hour]) => hour.slice(0, 10))) : dates;
+        const cap = oracle && bot.id !== ORACLE_BOT_ID && !bot.id.startsWith("file:")
+          ? [...oracle.hours].reduce((sum, [hour, res]) => deployedDates.has(hour.slice(0, 10)) ? sum + res.pnl_eur : sum, 0)
+          : 0;
         return (
           <div key={bot.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-2 text-sm">
             <dt className="font-medium">{bot.name}</dt>
             <dd className={pnlClass(total)}>{total == null ? "Bez zveřejněného PnL v tomto období" : `${num(total, 2, true)} EUR`}</dd>
-            {capture != null && (
+            {total != null && cap > 0 && (
               <dd className="text-xs font-medium text-muted-foreground">
-                {num(capture, 1)}% Oracle stropu (gap {num(oracleTotal! - total!, 0)} EUR)
+                {num(100 * total / cap, 1)} % stropu Oracle{isDeployment ? " za dny nasazení" : ""}
               </dd>
             )}
             {total != null && <dd className="text-xs text-muted-foreground">{wins} ziskových · {losses} ztrátových · {pnl.length} hodin s PnL</dd>}

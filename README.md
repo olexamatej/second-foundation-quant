@@ -37,6 +37,12 @@ and in the daily and hourly tables. Positive and negative hours are counted
 from available results. The team's live series represents the account's
 actual fills across the selected period.
 
+Choose **Dny nasazení** in the live market view to jump to the recorded
+rollout of `bot/strategy_v0.py` and `bot/strategy_v2.py`. Each version shows
+team PnL for the rounds it handled. The run tabs show harness evaluations,
+including the synthetic `auction_sim` problem. To compare alternative bots
+on the same hours, import their evaluated hourly results using the format below.
+
 ```json
 {
   "name": "bot-v2 replay",

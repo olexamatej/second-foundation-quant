@@ -264,6 +264,9 @@ curl -fsS "$dashboard/api/market/range?source=live&end=$end&days=7" \
 The last value is true when at least one hour in the window has published PnL.
 In **Trh**, check the **Náš tým · živě** series alongside market prices and
 open a date from the daily table to see hourly PnL and signed filled energy.
+Select **Dny nasazení** to open the recorded v0 and v2 rounds. Live strategy
+labels are pinned to indexed round IDs and checked against the team results
+documented in [the strategy log](../research/strategies.md#live-sim-dny-2025-01-0101-13-runslivepnljsonl).
 Imported bot result files stay in the browser's market view.
 
 #### GitHub deployment

@@ -73,7 +73,7 @@ export interface MarketHour {
   realised_price_eur_mwh: number | null;
   spread_eur_mwh: number | null;
   day_ahead_volume_mw: number | null;
-  team_result?: BotHour;
+  team_result?: BotHour & { strategy?: string | null };
   oracle_result?: OracleHour;
 }
 

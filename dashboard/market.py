@@ -50,7 +50,7 @@ def indexed_market(
     with_team: bool = False,
     with_oracle: bool = False,
 ) -> list:
-    """List indexed dates, or read hourly releases for a half-open UTC range."""
+    """List indexed dates with their known strategies, or read a half-open UTC range."""
     if not path.exists():
         return []
 
@@ -93,7 +93,10 @@ def indexed_market(
                 "spread_eur_mwh": spread,
             }
             if ts in own:
-                entry["team_result"] = own[ts]
+                entry["team_result"] = {
+                    **own[ts],
+                    "strategy": DEPLOYED_STRATEGIES.get(row["source_round_id"]),
+                }
             if oracle_ctx is not None and spread is not None:
                 day_str = ts[:10]
                 cap_buy, cap_sell = oracle_ctx["caps_by_day"].get(day_str, (DEFAULT_LIVE_CAP_MW, DEFAULT_LIVE_CAP_MW))

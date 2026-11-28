@@ -75,7 +75,7 @@ export function MarketHistory() {
           bots={selected} showTeam={source === "live" && checked.has(TEAM_BOT_ID)}
           showOracle={checked.has(ORACLE_BOT_ID)}
           deploymentEnd={deploymentEnd} onDeployments={selectDeployments}
-          liveStrategies={liveStrategies} selectedVersions={selectedVersions}
+          selectedVersions={selectedVersions}
           botControls={<MarketBots source={source} deployed={deployments} imports={imports}
             checked={checked} onToggle={toggleBot} onImport={importBots} />} />
       ) : data ? (
@@ -88,10 +88,10 @@ export function MarketHistory() {
 }
 
 function MarketPeriod({
-  source, availableDays, bots, showTeam, showOracle, botControls, liveStrategies, selectedVersions, deploymentEnd, onDeployments,
+  source, availableDays, bots, showTeam, showOracle, botControls, selectedVersions, deploymentEnd, onDeployments,
 }: {
   source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; showOracle: boolean; botControls: ReactNode;
-  liveStrategies: Record<string, string>; selectedVersions: string[]; deploymentEnd?: string; onDeployments: () => void;
+  selectedVersions: string[]; deploymentEnd?: string; onDeployments: () => void;
 }) {
   const [span, setSpan] = useState(7);
   const [selectedEnd, setEnd] = useState("");
@@ -133,21 +133,21 @@ function MarketPeriod({
       </div>
       {botControls}
       <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots}
-        showTeam={showTeam} showOracle={showOracle} liveStrategies={liveStrategies} selectedVersions={selectedVersions} />
+        showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} />
     </>
   );
 }
 
-function MarketWindow({ source, end, span, bots, showTeam, showOracle, liveStrategies, selectedVersions }: {
+function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedVersions }: {
   source: MarketSource; end: string; span: number; bots: MarketBot[]; showTeam: boolean; showOracle: boolean;
-  liveStrategies: Record<string, string>; selectedVersions: string[];
+  selectedVersions: string[];
 }) {
   const { data, error } = useMarketRange(source, end, span);
   const [detail, setDetail] = useState<string>();
   if (!data) return error ? <Message tone="bad">{error}</Message> : <Message>Načítám data období…</Message>;
 
   const builtins = [
-    ...selectedVersions.map((version) => deployedBot(data.days, version, liveStrategies)),
+    ...selectedVersions.map((version) => deployedBot(data.days, version)),
     ...(showTeam ? [teamBot(data.days)] : []),
     ...(showOracle ? [oracleBot(data.days)] : []),
   ];
