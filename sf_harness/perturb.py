@@ -57,10 +57,16 @@ def run_perturbation_check(
     worst_degradation = 0.0
     for key in numeric_keys:
         orig = params[key]
-        for mult in (1.0 - jitter, 1.0 + jitter):
+        for sign in (-1, 1):
             p_mut = dict(params)
-            val = orig * mult
-            p_mut[key] = max(1, int(round(val))) if isinstance(orig, int) else float(val)
+            if isinstance(orig, int):  # step >= 1, else a small int (2 * 0.85 -> 2) never moves
+                val = orig + sign * max(1, round(abs(orig) * jitter))
+                p_mut[key] = max(1, val) if orig > 0 else val
+            else:
+                p_mut[key] = float(orig * (1.0 + sign * jitter))
+            if p_mut[key] == orig:
+                lines.append(f"  {key}={orig!r:12s} ({sign * jitter:+.0%}): not tested, the value cannot move")
+                continue
             res, _ = run_evaluation(
                 problem,
                 strategy,
@@ -75,7 +81,7 @@ def run_perturbation_check(
             degradation = max(0.0, -delta)
             worst_degradation = max(worst_degradation, degradation)
             lines.append(
-                f"  {key}={p_mut[key]!r:12s} ({mult - 1.0:+.0%}): "
+                f"  {key}={p_mut[key]!r:12s} ({p_mut[key] / orig - 1.0:+.0%}): "
                 f"mean={res.mean_score:.4f} (gain={delta:+.4f}) | cvar10={res.cvar_10:.4f}"
             )
 
