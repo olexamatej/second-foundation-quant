@@ -1,0 +1,22 @@
+confd mean m 0.947
+confh mean m 0.957
+coh0.3 mean m 0.924
+coh0.5 mean m 0.859
+cohlin mean m 0.846
+asym0.5 mean m 0.863
+asym0.75 mean m 0.931
+asym0.5 7933684
+cohlin 7886086
+asym0.75 7900743
+coh0.5 7889519
+confh 7885156
+confd 7891974
+base 7889550
+coh0.3 7868140
+{"set": "hist", "variant": "confd", "days": 550, "delta_k": 2.4, "t": 0.46, "ex_top5_k": -3.2}
+{"set": "hist", "variant": "confh", "days": 550, "delta_k": -4.4, "t": -0.56, "ex_top5_k": -10.6}
+{"set": "hist", "variant": "coh0.3", "days": 550, "delta_k": -21.4, "t": -1.29, "ex_top5_k": -37.7}
+{"set": "hist", "variant": "coh0.5", "days": 550, "delta_k": -0.0, "t": -0.0, "ex_top5_k": -23.9}
+{"set": "hist", "variant": "cohlin", "days": 550, "delta_k": -3.5, "t": -0.23, "ex_top5_k": -16.8}
+{"set": "hist", "variant": "asym0.5", "days": 550, "delta_k": 44.1, "t": 1.69, "ex_top5_k": 18.5}
+{"set": "hist", "variant": "asym0.75", "days": 550, "delta_k": 11.2, "t": 1.21, "ex_top5_k": 1.4}
