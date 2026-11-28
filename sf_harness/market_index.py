@@ -298,6 +298,50 @@ def latest_own_results(db: sqlite3.Connection, game_id: str, start: date, end: d
     }
 
 
+def latest_oracle_context(db: sqlite3.Connection, game_id: str, start: date, end: date) -> dict:
+    """Read per-hour outlook, realised fundamentals, and per-day MW limits from live SQLite."""
+    releases = db.execute(
+        f"SELECT r.delivery_day, r.payload_json {CURRENT_RELEASE_SQL}"
+        " WHERE r.available AND r.voided_by IS NULL AND r.source_round_id IS NOT NULL",
+        (game_id, _day(start), _day(end)),
+    )
+    outlook_by_hour: dict[str, dict] = {}
+    realised_by_hour: dict[str, dict] = {}
+    for _, payload_str in releases:
+        payload = json.loads(payload_str)
+        for row in payload.get("outlook") or []:
+            key = row.get("delivery_start") or row.get("delivery_utc")
+            if key:
+                outlook_by_hour[_utc(key)] = row
+        for row in payload.get("realised_fundamentals") or []:
+            key = row.get("delivery_start") or row.get("delivery_utc")
+            if key and row.get("realised_available", True):
+                realised_by_hour[_utc(key)] = row
+
+    briefs = db.execute(
+        "SELECT b.delivery_day, b.payload_json FROM briefs b"
+        " JOIN (SELECT delivery_day, MAX(id) AS id FROM briefs"
+        "       WHERE game_id = ? AND delivery_day >= ? AND delivery_day < ?"
+        "       GROUP BY delivery_day) latest ON latest.id = b.id",
+        (game_id, _day(start), _day(end)),
+    )
+    caps_by_day: dict[str, tuple[float, float]] = {}
+    for delivery_day, payload_str in briefs:
+        lim = json.loads(payload_str).get("order_constraints") or {}
+        buy = lim.get("max_buy_mw_per_product")
+        sell = lim.get("max_sell_mw_per_product")
+        if buy is not None or sell is not None:
+            b = float(buy if buy is not None else sell)
+            s = float(sell if sell is not None else buy)
+            caps_by_day[delivery_day] = (b, s)
+
+    return {
+        "outlook": outlook_by_hour,
+        "realised": realised_by_hour,
+        "caps_by_day": caps_by_day,
+    }
+
+
 def _arrow_rows(rows: list[sqlite3.Row], schema: pa.Schema) -> pa.Table:
     # SQLite stores UTC timestamps as sortable ISO strings. Export native Arrow types.
     converters = {TIMESTAMP: datetime.fromisoformat, pa.date32(): date.fromisoformat, pa.bool_(): bool}

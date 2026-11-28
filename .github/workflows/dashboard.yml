@@ -7,6 +7,7 @@ on:
       - "deploy/dashboard.*"
       - "sf_harness/__init__.py"
       - "sf_harness/market_index.py"
+      - "sf_harness/oracle_core.py"
       - ".github/workflows/dashboard.yml"
   push:
     branches: [master]
@@ -15,6 +16,7 @@ on:
       - "deploy/dashboard.*"
       - "sf_harness/__init__.py"
       - "sf_harness/market_index.py"
+      - "sf_harness/oracle_core.py"
       - ".github/workflows/dashboard.yml"
   workflow_dispatch:
 

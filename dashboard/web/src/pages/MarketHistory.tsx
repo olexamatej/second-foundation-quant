@@ -6,10 +6,11 @@ import { marketOption, marketSeries, spreadProfileOption } from "@/components/ch
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useMarketDays, useMarketRange } from "@/lib/api";
+import { deployedBot, deployedBotVersions } from "@/lib/bot-versions";
 import { num } from "@/lib/format";
-import { TEAM_BOT_ID, dailyBotPnl, hourKey, teamBot, type MarketBot } from "@/lib/market-bots";
+import { ORACLE_BOT_ID, TEAM_BOT_ID, dailyBotPnl, hourKey, oracleBot, teamBot, type MarketBot } from "@/lib/market-bots";
 import type { MarketDay, MarketHour, MarketSource } from "@/lib/types";
-import { BotPeriodSummary, MarketBots, pnlClass } from "./MarketBots";
+import { BotPeriodSummary, MarketBots, OracleBreakdownPanel, pnlClass } from "./MarketBots";
 
 const sourceLabels = { live: "Živá data", archive: "Archiv bez týmů" };
 const spans = [{ days: 1, label: "1 den" }, { days: 7, label: "7 dní" }, { days: 14, label: "14 dní" }, { days: 30, label: "30 dní" }];
@@ -18,11 +19,15 @@ export function MarketHistory() {
   const { data, error } = useMarketDays();
   const [selectedSource, setSource] = useState<MarketSource>();
   const [imports, setImports] = useState<MarketBot[]>([]);
-  const [checked, setChecked] = useState(new Set([TEAM_BOT_ID]));
+  const [checked, setChecked] = useState(new Set([TEAM_BOT_ID, ORACLE_BOT_ID]));
   const live = data?.live_days ?? [];
   const archive = data?.archive_days ?? [];
   const source = selectedSource ?? (live.length ? "live" : "archive");
   const availableDays = source === "live" ? live : archive;
+  const liveStrategies = source === "live" ? data?.live_strategies ?? {} : {};
+  const deployments = deployedBotVersions(liveStrategies);
+  const selectedVersions = deployments.filter(({ id }) => checked.has(id)).map(({ version }) => version);
+  const deploymentEnd = Object.keys(liveStrategies).sort().at(-1);
   const selected = imports.filter(({ id }) => checked.has(id));
   function toggleBot(id: string) {
     setChecked((previous) => {
@@ -35,6 +40,14 @@ export function MarketHistory() {
   function importBots(bots: MarketBot[]) {
     setImports((previous) => [...new Map([...previous, ...bots].map((bot) => [bot.id, bot])).values()]);
     setChecked((previous) => new Set([...previous, ...bots.map(({ id }) => id)]));
+  }
+  function selectDeployments() {
+    setChecked((previous) => {
+      const next = new Set(previous);
+      next.delete(TEAM_BOT_ID);
+      for (const { id } of deployments) next.add(id);
+      return next;
+    });
   }
 
   return (
@@ -60,7 +73,11 @@ export function MarketHistory() {
       {availableDays.length ? (
         <MarketPeriod key={source} source={source} availableDays={availableDays}
           bots={selected} showTeam={source === "live" && checked.has(TEAM_BOT_ID)}
-          botControls={<MarketBots source={source} imports={imports} checked={checked} onToggle={toggleBot} onImport={importBots} />} />
+          showOracle={checked.has(ORACLE_BOT_ID)}
+          deploymentEnd={deploymentEnd} onDeployments={selectDeployments}
+          liveStrategies={liveStrategies} selectedVersions={selectedVersions}
+          botControls={<MarketBots source={source} deployed={deployments} imports={imports}
+            checked={checked} onToggle={toggleBot} onImport={importBots} />} />
       ) : data ? (
         <Message>Čekám na data trhu.</Message>
       ) : !error && (
@@ -70,8 +87,11 @@ export function MarketHistory() {
   );
 }
 
-function MarketPeriod({ source, availableDays, bots, showTeam, botControls }: {
-  source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; botControls: ReactNode;
+function MarketPeriod({
+  source, availableDays, bots, showTeam, showOracle, botControls, liveStrategies, selectedVersions, deploymentEnd, onDeployments,
+}: {
+  source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; showOracle: boolean; botControls: ReactNode;
+  liveStrategies: Record<string, string>; selectedVersions: string[]; deploymentEnd?: string; onDeployments: () => void;
 }) {
   const [span, setSpan] = useState(7);
   const [selectedEnd, setEnd] = useState("");
@@ -88,6 +108,13 @@ function MarketPeriod({ source, availableDays, bots, showTeam, botControls }: {
             <Button key={days} size="sm" variant={span === days ? "secondary" : "ghost"}
               aria-pressed={span === days} onClick={() => setSpan(days)}>{label}</Button>
           ))}
+          {deploymentEnd && (
+            <Button size="sm" variant="outline" onClick={() => {
+              setEnd(deploymentEnd);
+              setSpan(14);
+              onDeployments();
+            }}>Dny nasazení</Button>
+          )}
         </div>
         <div className="flex items-center gap-1">
           <Button variant="outline" size="icon" aria-label="Předchozí datum" disabled={index <= 0} onClick={() => setEnd(availableDays[index - 1])}>
@@ -105,19 +132,26 @@ function MarketPeriod({ source, availableDays, bots, showTeam, botControls }: {
         </div>
       </div>
       {botControls}
-      <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots} showTeam={showTeam} />
+      <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots}
+        showTeam={showTeam} showOracle={showOracle} liveStrategies={liveStrategies} selectedVersions={selectedVersions} />
     </>
   );
 }
 
-function MarketWindow({ source, end, span, bots, showTeam }: {
-  source: MarketSource; end: string; span: number; bots: MarketBot[]; showTeam: boolean;
+function MarketWindow({ source, end, span, bots, showTeam, showOracle, liveStrategies, selectedVersions }: {
+  source: MarketSource; end: string; span: number; bots: MarketBot[]; showTeam: boolean; showOracle: boolean;
+  liveStrategies: Record<string, string>; selectedVersions: string[];
 }) {
   const { data, error } = useMarketRange(source, end, span);
   const [detail, setDetail] = useState<string>();
   if (!data) return error ? <Message tone="bad">{error}</Message> : <Message>Načítám data období…</Message>;
 
-  const activeBots = showTeam ? [teamBot(data.days), ...bots] : bots;
+  const builtins = [
+    ...selectedVersions.map((version) => deployedBot(data.days, version, liveStrategies)),
+    ...(showTeam ? [teamBot(data.days)] : []),
+    ...(showOracle ? [oracleBot(data.days)] : []),
+  ];
+  const activeBots = [...builtins, ...bots];
   const selected = data.days.find(({ day }) => day === detail);
   if (selected || span === 1) {
     const day = selected ?? data.days[0];
@@ -126,6 +160,7 @@ function MarketWindow({ source, end, span, bots, showTeam }: {
         {error && <Message tone="bad">{error}</Message>}
         {selected && <Button variant="outline" onClick={() => setDetail(undefined)}><ChevronLeft /> Zpět na období</Button>}
         {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={[day]} />}
+        {showOracle && span === 1 && <OracleBreakdownPanel summary={data.oracle_summary} />}
         <DeliveryDay day={day} source={source} bots={activeBots} />
       </>
     );
@@ -149,6 +184,7 @@ function MarketWindow({ source, end, span, bots, showTeam }: {
         <MarketMetric label="Průměrný |spread| (EUR/MWh)" value={num(average(spread.map(Math.abs)))} />
       </div>
       {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={data.days} />}
+      {showOracle && <OracleBreakdownPanel summary={data.oracle_summary} />}
       <Timeline days={data.days} bots={activeBots} subtitle="Hodinové hodnoty · Posuvník přibližuje všechny grafy současně." />
       <Panel title="Spread podle hodiny dodávky" subtitle="Průměr vypořádání − denní aukce pro každou hodinu UTC napříč obdobím. Chybějící hodnoty se do průměru nepočítají.">
         <EChart build={(p) => spreadProfileOption(p, profile)} height={220} deps={[data]} />

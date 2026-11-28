@@ -142,11 +142,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(payload, status)
             if parts == ["api", "market", "days"]:
                 archived = market_days(self.history_dirs)
-                live_days = indexed_market(self.market_db)
+                live = indexed_market(self.market_db)
+                live_days = [day for day, _ in live]
                 return self.send_json({
                     "days": sorted(set(archived).union(live_days)),
                     "archive_days": list(archived),
                     "live_days": live_days,
+                    "live_strategies": {day: strategy for day, strategy in live if strategy},
                 })
             if parts == ["api", "market", "range"]:
                 try:
@@ -173,11 +175,12 @@ class Handler(BaseHTTPRequestHandler):
                     stop = start + timedelta(days=1)
                 except (ValueError, OverflowError):
                     return self.send_json({"error": "Unknown delivery day"}, HTTPStatus.NOT_FOUND)
-                rows = indexed_market(self.market_db, (start, stop))
+                rows = indexed_market(self.market_db, (start, stop), with_team=True, with_oracle=True)
                 if rows:
                     return self.send_json({"day": day, "rows": rows, "source": "live"})
-                rows = market_days(self.history_dirs).get(day)
-                if rows is None:
+                rng = market_range(self.market_db, self.history_dirs, "archive", start, stop)
+                rows = rng["days"][0]["rows"] if rng["days"] else []
+                if not rows:
                     return self.send_json({"error": "Unknown delivery day"}, HTTPStatus.NOT_FOUND)
                 return self.send_json({"day": day, "rows": rows, "source": "archive"})
             return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)

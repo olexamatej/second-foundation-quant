@@ -89,7 +89,7 @@ export function useRunDetail(runId: string | null): State<RunDetail> {
 }
 
 export function useMarketDays() {
-  return useJson<{ archive_days: string[]; live_days: string[] }>("api/market/days", true);
+  return useJson<{ archive_days: string[]; live_days: string[]; live_strategies?: Record<string, string> }>("api/market/days", true);
 }
 
 export function useMarketRange(source: MarketSource, end: string, days: number) {
