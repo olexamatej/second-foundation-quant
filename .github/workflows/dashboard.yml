@@ -46,8 +46,12 @@ jobs:
       - name: Smoke test dashboard
         run: |
           docker run --detach --name dashboard --read-only --publish 127.0.0.1:8766:8766 "$IMAGE:$GITHUB_SHA"
-          curl --fail --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:8766/ >/dev/null
-          curl --fail --silent --show-error http://127.0.0.1:8766/api/market/days
+          curl --fail --silent --show-error --retry 5 --retry-delay 1 --retry-all-errors \
+            --max-time 5 http://127.0.0.1:8766/ >/dev/null
+          curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8766/api/market/days
+      - name: Show dashboard logs on failure
+        if: failure()
+        run: docker logs dashboard || true
       - name: Publish release
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         env:
