@@ -468,3 +468,14 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### KEEP v2rs-live-solar-headroom-fresh (dev-only oracle diagnosis)
 - **Got:** In the same May 15–31 replay where rolling calibration failed, exact solar added €8,683.37/day (PASS, t 3.59, `20261128T220336Z_dev_perfect_live_solar_30e92f`). Exact daily energy alone added €8,270.69/day (PASS, t 3.22, `20261128T220336Z_dev_perfect_live_solar_level_006a3b`). Both used the same €5,681.30/day geometry control.
 - **Why:** Daily energy still mattered in those later rounds. The rolling estimate failed to capture that headroom. These shadow results use settled fundamentals deliberately and represent separate counterfactuals.
+
+### HYPOTHESIS v2rs-solar-weather-energy · Explore
+- **Expected:** Provider consensus, disagreement and attenuation relative to the daily solar envelope explain part of the geometry model's daily MWh error. A daily model can use those signals without relearning hourly shape. Aim for one dev MDE in daily generation error and PnL.
+- **Protocol:** Train on complete settled archive dates using month-block forward predictions from the geometry model. Fit daily residual as a fraction of clear-sky potential, with provider-by-attenuation and daylight-season interactions. Select ridge penalty from 0.3, 3, 30 and 300 via expanding archive-only folds, then evaluate the frozen rule on live dates through May 31. Use the earlier live daily-energy oracle as the headroom check.
+
+### KILL v2rs-solar-weather-energy (`20261128T220739Z_dev_v2rs_solar_weather_energy_844087`)
+- **Got:** On 151 live dates, the archive-tuned rule increased daily-energy MAE from 17,492.10 to 17,558.51 MWh (NOISE, `20261128T220739Z_dev_solar_weather_energy_forecast_d6f2ab`). Trading gained €233.32/day (t 0.89 vs 1.66, NOISE, gate FAIL). Both passed causality.
+- **Why / next:** The fixed archive mapping increased the pooled negative energy bias. Evaluate a live calibration conditioned on regime with adaptation speed selected without using live scores.
+
+### Validation v2rs-solar-weather-energy and v2rs-solar-conditional-live-energy · June rounds
+- Freeze both recipes and replay with January–May warm-up. Score June 1–6, the complete rounds available when the organizer endpoint was checked. Use the same recorded one-order 20 MW constraints. Treat six days as a transfer check.
