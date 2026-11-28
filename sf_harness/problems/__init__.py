@@ -11,10 +11,14 @@ SOLAR_PANELS = ("solar_archive", "solar_archive_year", "solar_live")
 WIND_PANELS = ("wind_archive_year", "wind_live")
 DA_PRICE_PANELS = ("da_price_archive", "da_price_live", "da_price_live_fresh")
 FUEL_MARKET_PANELS = ("fuel_market_live", "fuel_market_live_fresh")
+FUEL_ATTRIBUTION_PANELS = ("fuel_attribution_live", "fuel_attribution_live_fresh")
 
 
 def list_problems() -> list[str]:
-    return sorted(("auction_sim", *MARKET_CAPS, *SOLAR_PANELS, *WIND_PANELS, *DA_PRICE_PANELS, *FUEL_MARKET_PANELS))
+    return sorted((
+        "auction_sim", *MARKET_CAPS, *SOLAR_PANELS, *WIND_PANELS,
+        *DA_PRICE_PANELS, *FUEL_MARKET_PANELS, *FUEL_ATTRIBUTION_PANELS,
+    ))
 
 
 def get_problem(name: str) -> Problem:
@@ -40,4 +44,8 @@ def get_problem(name: str) -> Problem:
         from sf_harness.problems.da_price import FuelMarketProblem
 
         return FuelMarketProblem(name)
+    if name in FUEL_ATTRIBUTION_PANELS:
+        from sf_harness.problems.fuel_attribution import FuelAttributionProblem
+
+        return FuelAttributionProblem(name)
     raise KeyError(f"Unknown problem '{name}'. Available: {', '.join(list_problems())}")
