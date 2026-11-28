@@ -1,0 +1,128 @@
+### history 2023-07..2024-12: n=13200 h, 550 d; corr(x, spread) hourly / daily-demeaned / t(β) on daily-cluster
+| da | +0.016 | -0.008 | within-day mean corr +0.014 t +0.90 |
+| da_dev | -0.006 | -0.008 | within-day mean corr +0.014 t +0.90 |
+| dh | +0.079 | +0.058 | within-day mean corr +0.081 t +4.89 |
+| dh_dev | +0.042 | +0.058 | within-day mean corr +0.081 t +4.89 |
+| dh_lvl | +0.072 | +nan | within-day mean corr +nan t +nan |
+| dh_err | -0.153 | -0.150 | within-day mean corr -0.164 t -11.78 |
+| s_hat | +0.293 | +0.226 | within-day mean corr +0.218 t +13.71 |
+| imp_buy | +0.010 | +0.021 | within-day mean corr +0.004 t +0.35 |
+| imp_sell | -0.014 | -0.018 | within-day mean corr -0.018 t -1.71 |
+| corr(imp_buy+imp_sell, |spread|) | +0.075 |
+
+### history 2023H2: n=4416 h, 184 d; corr(x, spread) hourly / daily-demeaned / t(β) on daily-cluster
+| da | +0.024 | -0.011 | within-day mean corr +0.020 t +0.72 |
+| da_dev | -0.008 | -0.011 | within-day mean corr +0.020 t +0.72 |
+| dh | +0.122 | +0.063 | within-day mean corr +0.085 t +2.93 |
+| dh_dev | +0.048 | +0.063 | within-day mean corr +0.085 t +2.93 |
+| dh_lvl | +0.145 | +nan | within-day mean corr +nan t +nan |
+| dh_err | -0.196 | -0.169 | within-day mean corr -0.182 t -7.67 |
+| s_hat | +0.303 | +0.264 | within-day mean corr +0.242 t +8.94 |
+| imp_buy | -0.005 | +0.015 | within-day mean corr +0.003 t +0.19 |
+| imp_sell | -0.027 | -0.016 | within-day mean corr -0.027 t -1.45 |
+| corr(imp_buy+imp_sell, |spread|) | +0.102 |
+
+### history 2024: n=8784 h, 366 d; corr(x, spread) hourly / daily-demeaned / t(β) on daily-cluster
+| da | +0.004 | -0.007 | within-day mean corr +0.011 t +0.59 |
+| da_dev | -0.005 | -0.007 | within-day mean corr +0.011 t +0.59 |
+| dh | +0.056 | +0.056 | within-day mean corr +0.080 t +3.91 |
+| dh_dev | +0.040 | +0.056 | within-day mean corr +0.080 t +3.91 |
+| dh_lvl | +0.039 | +nan | within-day mean corr +nan t +nan |
+| dh_err | -0.134 | -0.142 | within-day mean corr -0.155 t -9.01 |
+| s_hat | +0.289 | +0.209 | within-day mean corr +0.206 t +10.49 |
+| imp_buy | +0.016 | +0.024 | within-day mean corr +0.004 t +0.30 |
+| imp_sell | -0.008 | -0.018 | within-day mean corr -0.014 t -1.07 |
+| corr(imp_buy+imp_sell, |spread|) | +0.065 |
+
+### live 2025 all: n=5268 h, 220 d; corr(x, spread) hourly / daily-demeaned / t(β) on daily-cluster
+| da | +0.012 | -0.057 | within-day mean corr -0.000 t -0.00 |
+| da_dev | -0.043 | -0.057 | within-day mean corr -0.000 t -0.00 |
+| dh | -0.036 | -0.026 | within-day mean corr +0.030 t +1.05 |
+| dh_dev | -0.020 | -0.026 | within-day mean corr +0.030 t +1.05 |
+| dh_lvl | -0.035 | +nan | within-day mean corr +nan t +nan |
+| dh_err | +0.081 | -0.049 | within-day mean corr -0.081 t -3.03 |
+| s_hat | +0.131 | +0.080 | within-day mean corr +0.086 t +3.05 |
+
+### live Jan-Jun: n=2520 h, 105 d; corr(x, spread) hourly / daily-demeaned / t(β) on daily-cluster
+| da | +0.048 | +0.032 | within-day mean corr +0.060 t +1.54 |
+| da_dev | +0.024 | +0.032 | within-day mean corr +0.060 t +1.54 |
+| dh | +0.061 | +0.078 | within-day mean corr +0.108 t +2.62 |
+| dh_dev | +0.059 | +0.078 | within-day mean corr +0.108 t +2.62 |
+| dh_lvl | +0.022 | +nan | within-day mean corr +nan t +nan |
+| dh_err | -0.050 | -0.120 | within-day mean corr -0.121 t -3.21 |
+| s_hat | +0.173 | +0.137 | within-day mean corr +0.165 t +4.07 |
+
+### live Jul-Oct: n=2748 h, 115 d; corr(x, spread) hourly / daily-demeaned / t(β) on daily-cluster
+| da | -0.035 | -0.119 | within-day mean corr -0.055 t -1.54 |
+| da_dev | -0.090 | -0.119 | within-day mean corr -0.055 t -1.54 |
+| dh | -0.052 | -0.108 | within-day mean corr -0.040 t -1.01 |
+| dh_dev | -0.081 | -0.108 | within-day mean corr -0.040 t -1.01 |
+| dh_lvl | +0.034 | +nan | within-day mean corr +nan t +nan |
+| dh_err | +0.036 | +0.006 | within-day mean corr -0.045 t -1.19 |
+| s_hat | +0.033 | +0.028 | within-day mean corr +0.015 t +0.39 |
+
+### history proxy filters, Δ vs base k€ total / daily t / drop-top5 k€
+| base | +8787 k€ |
+| buy only dh_dev<0, sell only dh_dev>-0 | -5383 | -10.77 | -5602 |
+| buy only dh_dev>-0, sell only dh_dev<0 (inverse) | -3404 | -7.31 | -3682 |
+| buy only dh_dev<5, sell only dh_dev>-5 | -4946 | -10.72 | -5159 |
+| buy only dh_dev>-5, sell only dh_dev<5 (inverse) | -2989 | -7.00 | -3255 |
+| buy only dh_dev<10, sell only dh_dev>-10 | -4287 | -10.34 | -4499 |
+| buy only dh_dev>-10, sell only dh_dev<10 (inverse) | -2659 | -7.06 | -2898 |
+| buy only dh_dev<20, sell only dh_dev>-20 | -3084 | -9.32 | -3284 |
+| buy only dh_dev>-20, sell only dh_dev<20 (inverse) | -1960 | -6.61 | -2153 |
+| buy only dh<60 | -3841 | -6.94 | -4160 |
+| sell only dh>60 | -1390 | -4.46 | -1617 |
+| buy only dh<80 | -3434 | -6.93 | -3721 |
+| sell only dh>80 | -2442 | -5.77 | -2684 |
+| buy only dh<100 | -2739 | -6.50 | -3004 |
+| sell only dh>100 | -3057 | -5.84 | -3328 |
+| buy only dh<120 | -1974 | -5.84 | -2193 |
+| sell only dh>120 | -3723 | -6.00 | -4025 |
+| tilt pos += -0.1·dh_dev MW | -242 | -9.24 | -261 |
+| tilt pos += -0.2·dh_dev MW | -483 | -9.23 | -521 |
+| tilt pos += -0.4·dh_dev MW | -963 | -9.21 | -1038 |
+
+### live 2025 proxy filters, Δ vs base k€ total / daily t / drop-top5 k€
+| base | +1693 k€ |
+| buy only dh_dev<0, sell only dh_dev>-0 | -788 | -2.24 | -1082 |
+| buy only dh_dev>-0, sell only dh_dev<0 (inverse) | -905 | -2.54 | -1178 |
+| buy only dh_dev<5, sell only dh_dev>-5 | -621 | -1.89 | -910 |
+| buy only dh_dev>-5, sell only dh_dev<5 (inverse) | -858 | -2.64 | -1099 |
+| buy only dh_dev<10, sell only dh_dev>-10 | -560 | -1.89 | -836 |
+| buy only dh_dev>-10, sell only dh_dev<10 (inverse) | -779 | -2.60 | -999 |
+| buy only dh_dev<20, sell only dh_dev>-20 | -435 | -1.67 | -708 |
+| buy only dh_dev>-20, sell only dh_dev<20 (inverse) | -702 | -2.68 | -901 |
+| buy only dh<60 | +135 | +0.42 | -216 |
+| sell only dh>60 | -352 | -1.30 | -687 |
+| buy only dh<80 | +87 | +0.33 | -222 |
+| sell only dh>80 | -814 | -2.35 | -1186 |
+| buy only dh<100 | +128 | +0.69 | -123 |
+| sell only dh>100 | -1125 | -2.73 | -1526 |
+| buy only dh<120 | -5 | -0.04 | -137 |
+| sell only dh>120 | -1473 | -3.08 | -1902 |
+| tilt pos += -0.1·dh_dev MW | -30 | -1.31 | -55 |
+| tilt pos += -0.2·dh_dev MW | -60 | -1.31 | -110 |
+| tilt pos += -0.4·dh_dev MW | -123 | -1.35 | -222 |
+
+### live Jul-Oct proxy filters, Δ vs base k€ total / daily t / drop-top5 k€
+| base | -36 k€ |
+| buy only dh_dev<0, sell only dh_dev>-0 | +296 | +1.26 | +2 |
+| buy only dh_dev>-0, sell only dh_dev<0 (inverse) | -259 | -0.98 | -510 |
+| buy only dh_dev<5, sell only dh_dev>-5 | +329 | +1.48 | +39 |
+| buy only dh_dev>-5, sell only dh_dev<5 (inverse) | -305 | -1.26 | -524 |
+| buy only dh_dev<10, sell only dh_dev>-10 | +296 | +1.44 | +20 |
+| buy only dh_dev>-10, sell only dh_dev<10 (inverse) | -301 | -1.36 | -491 |
+| buy only dh_dev<20, sell only dh_dev>-20 | +305 | +1.63 | +32 |
+| buy only dh_dev>-20, sell only dh_dev<20 (inverse) | -330 | -1.71 | -494 |
+| buy only dh<60 | -59 | -0.23 | -309 |
+| sell only dh>60 | +263 | +1.24 | -70 |
+| buy only dh<80 | -85 | -0.44 | -284 |
+| sell only dh>80 | +244 | +0.96 | -129 |
+| buy only dh<100 | -47 | -0.43 | -154 |
+| sell only dh>100 | +253 | +0.85 | -148 |
+| buy only dh<120 | -64 | -0.94 | -133 |
+| sell only dh>120 | +225 | +0.68 | -204 |
+| tilt pos += -0.1·dh_dev MW | +25 | +1.44 | -0 |
+| tilt pos += -0.2·dh_dev MW | +49 | +1.42 | -1 |
+| tilt pos += -0.4·dh_dev MW | +95 | +1.39 | -4 |

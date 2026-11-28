@@ -1,0 +1,24 @@
+## hist base +8787k
+κ=0.05: Δ +15k t +0.17 ex-top5 -51k months+/- 9/9
+κ=0.1: Δ -44k t -0.26 ex-top5 -167k months+/- 8/10
+κ=0.25: Δ -567k t -1.77 ex-top5 -788k months+/- 5/13
+κ=0.5: Δ -1904k t -3.91 ex-top5 -2208k months+/- 3/15
+κ=1.0: Δ -3413k t -5.17 ex-top5 -3850k months+/- 3/15
+## live 2025 base +1693k
+κ=0.05: Δ +23k t +0.26 ex-top5 -43k months+/- 6/3
+κ=0.1: Δ -7k t -0.04 ex-top5 -138k months+/- 6/3
+κ=0.25: Δ -63k t -0.22 ex-top5 -319k months+/- 6/3
+κ=0.5: Δ -431k t -1.06 ex-top5 -741k months+/- 3/6
+κ=1.0: Δ -1151k t -2.15 ex-top5 -1543k months+/- 1/8
+## live H1 base +1730k
+κ=0.05: Δ +43k t +0.96 ex-top5 -10k months+/- 4/1
+κ=0.1: Δ +79k t +0.90 ex-top5 -32k months+/- 4/1
+κ=0.25: Δ +127k t +0.76 ex-top5 -80k months+/- 5/0
+κ=0.5: Δ -86k t -0.35 ex-top5 -349k months+/- 2/3
+κ=1.0: Δ -587k t -1.69 ex-top5 -925k months+/- 1/4
+## live Jul-Oct base -36k
+κ=0.05: Δ -21k t -0.28 ex-top5 -79k months+/- 2/2
+κ=0.1: Δ -86k t -0.60 ex-top5 -196k months+/- 2/2
+κ=0.25: Δ -190k t -0.81 ex-top5 -408k months+/- 1/3
+κ=0.5: Δ -344k t -1.06 ex-top5 -627k months+/- 1/3
+κ=1.0: Δ -564k t -1.38 ex-top5 -911k months+/- 0/4
