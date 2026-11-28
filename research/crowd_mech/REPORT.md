@@ -46,5 +46,16 @@ Na hru se nic neposílalo, VM logy jsou jen čtené (`ssh cat`).
 - Self-impact: vlastní 180 MW stojí ~180 × 0,027 ≈ 4,9 EUR/MWh. Podporuje to `realised_k = 0,0195` v sizingu.
 - **Riziko:** extrapolace 20 → 180 MW (9×) zatím není ověřená. Rivalové se navíc při 180 MW mohou adaptovat a N se změní. Test na 60 MW (3×) je v oddílu 4.
 
+### Protiargument (`sf-crowd-live`, research/crowd_live)
+Uvnitř dne vychází sklon rezidua na hodinový tok týmů z křivek −0,0005 ± 0,0042, což fyziku −0,0195 zamítá. Denní sklon tam označili za confounding. Jak to sedí s mými daty:
+- Plní prodejci stojí na −500 floor všech 24 h, takže jejich tok se uvnitř dne nemění. Hodinová variace toku z křivek pochází z limitních orderů ostatních a z artefaktů (termické kroky, viz `crowd.md` §5). Je tedy zašuměná a fill limitů je endogenní k DA. Nula uvnitř dne efekt na úrovni dne nevylučuje.
+- Moje jediná čistá hodinová variace je náš vlastní fill: −0,036 ± 0,025. Ukazuje spíš na efekt, ale slabě.
+- Confounding na úrovni dne by musel korelovat s počtem prodejců i po kontrole znaménka a úrovně D−1 a D−2, rS(D−1) a měsíce. V archivu má confound z lag-1 pravidla opačné znaménko. Vyloučit ho úplně nejde.
+
+**Předregistrovaný test na 60 MW** (cap ×3, stejné týmy a pravidla):
+- Pokud jde o mechanismus na MW, na dnech s ≥ 3 plnými prodejci vyskočí rS z +6,0 (při 20 MW) na **≈ +13 až +16**, rozdíl proti dnům bez shluku ≈ 12.
+- Pokud jde o confound v EUR, zůstane rozdíl ≈ +4.
+- Pooled regrese s dummy cap60: identifikace přichází ze ztrojnásobení Fc.
+
 ## 4. Aktualizace z 60MW dat
 (doplním do 03:00 CET)
