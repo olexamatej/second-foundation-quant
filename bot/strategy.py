@@ -12,7 +12,7 @@ import pandas as pd
 from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rs, thermal_merit, wind_level
 
 FUEL_LIMITS = False
-WIND_LEVEL = True
+WIND_LEVEL = False
 THERMAL_MERIT = True
 # The old process can reload this selector while its imported modules await restart.
 _wind_active = WIND_LEVEL and hasattr(strategy_v2rb, "wind_level") and strategy_v2rb.K != 0.0
