@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from src.core import (
+    ORACLE_SIGNAL,
     DatasetSplit,
     EvaluationOutput,
     Problem,
@@ -74,13 +75,20 @@ def _wall_timeout(seconds: int | None) -> Iterator[None]:
         signal.signal(signal.SIGALRM, prev)
 
 
+def is_oracle_run(strategy: Strategy, params: dict[str, Any] | None) -> bool:
+    """Reads the test target: the built-in `oracle`, or any strategy with `oracle_signal` on."""
+    return bool(getattr(strategy, "ORACLE", False)) or bool(
+        resolve_params(strategy, params).get(ORACLE_SIGNAL, False)
+    )
+
+
 def _is_reference(
     strategy: Strategy, params: dict[str, Any] | None, baseline_run_id: str | None, kind: str
 ) -> bool:
     """Built-in strategy at its defaults, ungated: a fixed reference baseline, free of zone budgets."""
     return (
         kind == "eval"
-        and not getattr(strategy, "ORACLE", False)
+        and not is_oracle_run(strategy, params)
         and baseline_run_id is None
         and type(strategy).__module__.startswith("src.strategies.")
         and resolve_params(strategy, params) == resolve_params(strategy, None)
@@ -152,10 +160,9 @@ def run_evaluation(
     save: bool = True,
 ) -> tuple[RunSummary, EvaluationOutput]:
     """Execute strategy on zone with budgets, timeout/crash ledger, smart causality probe & gate."""
-    is_oracle = bool(getattr(strategy, "ORACLE", False))
-    if is_oracle:
+    if is_oracle_run(strategy, params):
         if zone != "search":
-            raise ValueError("Oracle strategies read the truth: search zone only.")
+            raise ValueError("Oracle runs read the truth: search zone only.")
         check_causality = False  # it reads the test target by design
     if zone in ("select", "holdout"):
         # Budgeted zones always live in the canonical runs dir, so `--runs-dir` cannot reset budgets.

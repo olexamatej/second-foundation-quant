@@ -1,4 +1,9 @@
-# Skill: debug (a result surprised you)
+---
+name: sf-debug
+description: "Ordered triage when a result surprises you: measurement, where it loses, what the forecast misses, execution. Use on an unexpected Δ, `[Δ=0 NOT IDENTICAL]`, or `FRAGILE` / `UNSTABLE` in `diagnose`."
+---
+
+# sf-debug
 
 Order matters: a wrong measurement makes every later step fiction.
 
@@ -29,7 +34,7 @@ Order matters: a wrong measurement makes every later step fiction.
    | many fills, `edge_per_fill ≤ 0` | trading without edge | bid only where edge > fee + buffer |
    | `adverse_sel < 0` | fills on worse hours (auction winner's curse) | condition the bid on expected `C`, shade |
    | `capture` low, `missed_edge` high | edge real, too timid | widen bids/volume on strong signal |
-   | `capture` ≈ L1 oracle capture | execution at ceiling | only the signal is left |
+   | `capture` ≈ L1 capture (`oracle_signal`) | signal is not the bottleneck | work on execution (L1 → L2 gap) |
    | gain only in `regime=null` | fewer losses, not alpha | fine, label it an abstain flag |
 
 Write the cause and the fix as one FINDINGS line, then one flag + `ablate`.

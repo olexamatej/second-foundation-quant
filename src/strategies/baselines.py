@@ -1,4 +1,4 @@
-"""Standard EPF baselines: zero (abstain) and the Lago et al. naive (d-1 / d-7)."""
+"""Reference baselines: zero (abstain) and seasonal naive (one period / one week back)."""
 
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ class ZeroStrategy:
         return np.zeros(len(split.test_df), dtype=float)
 
 
-class NaiveEPFStrategy:
-    """Official Lago et al. naive benchmark: d-7 for Mon/Sat/Sun, d-1 for Tue-Fri."""
+class NaiveStrategy:
+    """Seasonal naive: value one week back on Mon/Sat/Sun, one period back otherwise."""
 
     name = "naive"
     DEFAULTS: dict[str, Any] = {}

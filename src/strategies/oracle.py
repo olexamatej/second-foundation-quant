@@ -1,7 +1,7 @@
-"""Built-in oracle for the ceiling waterfall: truth (L1) or truth + realistic noise (L1n).
+"""Truth as the signal, for the ceiling waterfall (see the sf-explore skill).
 
-Reads the test target, so it is exempt from the causality probe, search-only, and kept out of
-the leaderboard and `tried #N`.
+Reads the test target, so every oracle run is search-only, skips the causality probe, and stays
+out of the leaderboard and `tried #N` (`src.evaluator.is_oracle_run`).
 """
 
 from __future__ import annotations
@@ -13,16 +13,22 @@ import numpy as np
 from src.core import DatasetSplit
 
 
+def truth(split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:
+    """Test target + `noise_sd` iid noise per row + one `day_shift_sd` level shift per period."""
+    y = split.test_df[split.target_col].to_numpy(dtype=float)
+    rng = np.random.default_rng(int(params.get("seed", 0)))
+    p = int(split.rows_per_period)
+    shift_sd = float(params.get("day_shift_sd", 0.0))
+    shift = np.repeat(rng.normal(0.0, shift_sd, len(y) // p + 1), p)[: len(y)]
+    return y + shift + rng.normal(0.0, float(params.get("noise_sd", 0.0)), len(y))
+
+
 class OracleStrategy:
-    """`noise_sd` = iid noise per row; `day_shift_sd` = one level shift per period (level vs shape)."""
+    """Truth used directly as the action (no execution layer): the quick zero -> naive -> oracle ladder."""
 
     name = "oracle"
     ORACLE = True
     DEFAULTS: dict[str, Any] = {"noise_sd": 0.0, "day_shift_sd": 0.0, "seed": 0}
 
     def fit_predict(self, split: DatasetSplit, params: dict[str, Any]) -> np.ndarray:
-        y = split.test_df[split.target_col].to_numpy(dtype=float)
-        rng = np.random.default_rng(int(params["seed"]))
-        p = int(split.rows_per_period)
-        shift = np.repeat(rng.normal(0.0, float(params["day_shift_sd"]), len(y) // p + 1), p)[: len(y)]
-        return y + shift + rng.normal(0.0, float(params["noise_sd"]), len(y))
+        return truth(split, params)

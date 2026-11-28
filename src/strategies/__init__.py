@@ -5,14 +5,14 @@ from __future__ import annotations
 import importlib
 
 from src.core import Strategy
-from src.strategies.epf_baselines import NaiveEPFStrategy, ZeroStrategy
+from src.strategies.baselines import NaiveStrategy, ZeroStrategy
 from src.strategies.oracle import OracleStrategy
 
 
 def _build_registry() -> dict[str, Strategy]:
     return {
         "zero": ZeroStrategy(),
-        "naive": NaiveEPFStrategy(),
+        "naive": NaiveStrategy(),
         "oracle": OracleStrategy(),
     }
 

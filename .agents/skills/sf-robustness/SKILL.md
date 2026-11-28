@@ -1,4 +1,9 @@
-# Skill: robustness (from 9:00, or before any select query)
+---
+name: sf-robustness
+description: "Make the champion survivable: freeze parity, doctor, plateau check, select, holdout, live rounds. Use before any select query and from hour 9:00."
+---
+
+# sf-robustness
 
 No new mechanics; only make the champion survivable. Order = cheapest catastrophe first.
 
@@ -15,4 +20,4 @@ No new mechanics; only make the champion survivable. Order = cheapest catastroph
 6. **Holdout** (explicit user approval): `eval --zone holdout --unlock-holdout --baseline <ref>`. A big drop vs select = overfit selection: report it, never fix it.
 
 ## Live rounds
-Offline zones stay frozen. Live data feeds only the monitor (sim vs server PnL, drift, fill rate). Refit the frozen recipe on all data; never choose a new one. Sim vs server off beyond noise → `explore` step 1.
+Offline zones stay frozen. Live data feeds only the monitor (sim vs server PnL, drift, fill rate). Refit the frozen recipe on all data; never choose a new one. Sim vs server off beyond noise → `sf-explore` step 1.

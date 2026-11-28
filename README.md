@@ -7,7 +7,7 @@ Minimalist quant / forecasting research harness: hard guardrails on evaluation, 
 - `src/` — generic core (`eval`, `ablate`, `diagnose`, `doctor`, `leaderboard`, `discover`, `perturb`, `freeze`, `ledger`, `selfcheck`)
 - `src/problems/` — thin problem adapters (`auction_sim.py` synthetic practice problem, `template.py` for Saturday's task)
 - `src/strategies/` — baselines & candidates (`zero`, `naive`, `oracle` = ceiling, search only, or load dynamically via `pkg.module:Class`)
-- `skills/` — decision playbooks: `decide` (always), `explore`, `debug`, `robustness`
+- `.agents/skills/` — Agent Skills (`<name>/SKILL.md`): `sf-decide`, `sf-explore`, `sf-debug`, `sf-robustness`. `.claude/skills` and `CLAUDE.md` are symlinks to `.agents/skills` and `AGENTS.md`.
 - `runs/summary/` — compact (~3 KB) per-run JSON summaries (conflict-free in git, portable baselines across machines)
 - `runs/artifacts/` — gitignored granular predictions/timestamps used by `diagnose`
 
@@ -44,6 +44,7 @@ uv run sf-harness perturb --problem auction_sim --strategy pkg.mod:MyStrategy
 uv run sf-harness ablate --from <champion_run_id>                 # leave-one-out on the champion
 uv run sf-harness doctor --problem auction_sim --strategy pkg.mod:MyStrategy # NaN / outlier / zero features / partial day
 
-# 7. Ceiling: oracle reads the truth (search only, off the leaderboard)
+# 7. Ceiling (search only, off the leaderboard): truth as the action, then truth as the signal + our execution
 uv run sf-harness eval --problem auction_sim --strategy oracle --params '{"noise_sd": 8}'
+uv run sf-harness eval --problem auction_sim --strategy pkg.mod:MyStrategy --params '{"oracle_signal": true}'
 ```

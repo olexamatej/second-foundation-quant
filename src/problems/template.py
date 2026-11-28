@@ -22,8 +22,11 @@ class TemplateProblem:
         raise NotImplementedError(
             "Return strictly chronological DatasetSplit(zone, train, test, rows_per_period=<rows per "
             "gate closure: 24 hourly, 96 for 15-min>). Fresh state per fold "
-            "(sim: inventory=0 + uncounted warm-up; ML: purge >= label horizon). See skills/explore.md."
+            "(sim: inventory=0 + uncounted warm-up; ML: purge >= label horizon). See the sf-explore skill."
         )
 
     def score(self, split: DatasetSplit, y_pred: np.ndarray) -> EvaluationOutput:
-        raise NotImplementedError("Return per-period scores + optional regimes/timestamps.")
+        raise NotImplementedError(
+            "Return per-period scores + optional regimes/timestamps. Bidding problems: add extras "
+            "oracle_PnL (perfect actions, L2) and capture = PnL / oracle_PnL (see auction_sim)."
+        )

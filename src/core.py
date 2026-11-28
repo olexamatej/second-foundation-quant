@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import inspect
 import json
@@ -19,15 +20,38 @@ RunKind = Literal["eval", "perturb"]
 
 
 def harness_home() -> Path:
-    """Anchor data/ and runs/ to SF_HARNESS_HOME or the repo root containing pyproject.toml."""
+    """Anchor data/ and runs/ to SF_HARNESS_HOME, else the package root in the MAIN git checkout.
+
+    Every `git worktree` of the repo resolves to the main checkout, so all agents share one
+    runs/ (ledger, select/holdout budgets, `tried #N`) and one data/.
+    """
     env = os.environ.get("SF_HARNESS_HOME")
     if env:
         return Path(env).expanduser().resolve()
     here = Path(__file__).resolve()
-    for parent in here.parents:
-        if (parent / "pyproject.toml").exists():
-            return parent
-    return Path.cwd()
+    root = next((p for p in here.parents if (p / "pyproject.toml").exists()), None)
+    if root is None:
+        return Path.cwd()
+    main = _main_checkout_root(root)
+    return main if main and (main / "pyproject.toml").exists() else root
+
+
+@functools.cache
+def _main_checkout_root(root: Path) -> Path | None:
+    """`root` mapped into the main worktree (`root` itself when already there); None without git."""
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--path-format=absolute", "--show-toplevel", "--git-common-dir"],
+            cwd=root,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).split("\n")
+    except Exception:
+        return None
+    top, common = Path(out[0]), Path(out[1])
+    if common.name != ".git":  # bare repo or unusual layout: stay local
+        return None
+    return common.parent / root.relative_to(top)
 
 
 def compute_data_fingerprint(
@@ -112,6 +136,10 @@ class Problem(Protocol):
     def score(self, split: DatasetSplit, y_pred: np.ndarray) -> EvaluationOutput:
         """Compute per-period scores, regimes, fingerprint, and optional extra metrics."""
         ...
+
+
+# Param that swaps a strategy's signal for the test truth (oracle waterfall L1). Search only.
+ORACLE_SIGNAL = "oracle_signal"
 
 
 def resolve_params(strategy: Strategy, raw_params: dict[str, Any] | None) -> dict[str, Any]:
@@ -200,7 +228,7 @@ class RunSummary:
 
 def get_git_sha(cwd: Path | None = None) -> str:
     """Return short git SHA (with -dirty suffix if modified, staged, or untracked files exist)."""
-    workdir = cwd or harness_home()
+    workdir = cwd or Path(__file__).resolve().parent  # the code that ran, not the shared runs home
     try:
         sha = subprocess.check_output(
             ["git", "rev-parse", "--short", "HEAD"],

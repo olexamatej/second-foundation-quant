@@ -10,7 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from src.core import Problem, SplitZone, Strategy, resolve_params
+from src.core import ORACLE_SIGNAL, Problem, SplitZone, Strategy, resolve_params
 from src.evaluator import run_evaluation
 
 
@@ -28,7 +28,7 @@ def run_ablation(
     if zone != "search":
         raise ValueError("ablate runs on --zone search only (select/holdout budgets are for promotion).")
     params = resolve_params(strategy, base_params)
-    bool_keys = [k for k, v in params.items() if isinstance(v, bool)]
+    bool_keys = [k for k, v in params.items() if isinstance(v, bool) and k != ORACLE_SIGNAL]
     if flags is None:
         flags = [k for k in bool_keys if params[k] is drop]  # drop: flags ON in champion; add: OFF
     unknown = sorted(set(flags) - set(bool_keys))
