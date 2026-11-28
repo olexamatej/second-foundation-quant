@@ -39,7 +39,10 @@ def diagnose_runs(
     g_b = sum_b.get("gate") or {}
     n_trials, n_tried = int(g_b.get("n_trials", 1)), int(g_b.get("n_tried", 1))
     gate = evaluate_promote_gate(
-        scores_a, scores_b, hib, sum_a["run_id"], n_trials=n_trials, n_tried=n_tried
+        scores_a, scores_b, hib, sum_a["run_id"], n_trials=n_trials, n_tried=n_tried,
+        # the knobs the run was gated with (older summaries: the strict defaults)
+        **{k: g_b[k] for k in ("risk_penalty", "alpha") if k in g_b},
+        **({"binding_checks": tuple(g_b["binding_checks"])} if "binding_checks" in g_b else {}),
     )
     ident_str = " [IDENTICAL]" if gate.identical else (" [Δ=0 NOT IDENTICAL]" if gate.raw_delta == 0.0 else "")
     lines: list[str] = [

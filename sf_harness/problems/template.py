@@ -16,6 +16,10 @@ class TemplateProblem:
     name = "template"
     metric_name = "score"
     higher_is_better = True
+    # Gate knobs, decided in SETUP_DECISIONS.md (G1-G3); leave them out to keep the strict defaults.
+    # risk_penalty = 0.5           # k in risk_adj = mean - k*sd; 0 = plain mean (no variance penalty)
+    # gate_alpha = 0.05            # one-sided level of the t check, before Bonferroni on select
+    # gate_checks = ("t_clears_required",)  # checks that decide PASS; the others print as info
 
     def load_full_data(self, allow_holdout: bool = False) -> pd.DataFrame:
         raise NotImplementedError("Load dataset and strip holdout when allow_holdout=False.")

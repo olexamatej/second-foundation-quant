@@ -157,6 +157,31 @@ def resolve_params(strategy: Strategy, raw_params: dict[str, Any] | None) -> dic
     return merged
 
 
+GATE_CHECKS = (
+    "trimmed_gain_positive",
+    "block_bootstrap_p5_positive",
+    "risk_adj_not_worse",
+    "t_clears_required",
+)
+
+
+def gate_settings(problem: Any) -> dict[str, Any]:
+    """Gate knobs a problem adapter may set as class attributes (SETUP_DECISIONS.md G1-G3).
+
+    `risk_penalty` (k in mean -/+ k*sd), `gate_alpha` (one-sided level before Bonferroni) and
+    `gate_checks` (the checks that decide PASS; the rest are printed as info). Defaults = strict gate.
+    """
+    checks = tuple(getattr(problem, "gate_checks", GATE_CHECKS))
+    unknown = set(checks) - set(GATE_CHECKS)
+    if not checks or unknown:
+        raise ValueError(f"gate_checks must be a non-empty subset of {GATE_CHECKS}; got {checks}.")
+    return {
+        "risk_penalty": float(getattr(problem, "risk_penalty", 0.5)),
+        "alpha": float(getattr(problem, "gate_alpha", 0.05)),
+        "binding_checks": checks,
+    }
+
+
 @dataclass
 class GateResult:
     """Result of the 4-point Promote Gate (see `stats.evaluate_promote_gate`)."""
@@ -183,6 +208,9 @@ class GateResult:
     n_tried: int = 1
     shrink_delta: float = 0.0
     risk_adj_gain: float = 0.0
+    risk_penalty: float = 0.5
+    alpha: float = 0.05
+    binding_checks: list[str] = field(default_factory=lambda: list(GATE_CHECKS))
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -222,6 +250,7 @@ class RunSummary:
     causality_disabled: bool = False
     oracle: bool = False  # read the test truth (dev only, off the leaderboard and tried #N)
     code_sha256: str = ""  # whole sf_harness/ + strategy file: key of the causality-probe cache
+    risk_penalty: float = 0.5  # k in risk_adj = mean -/+ k*sd (adapter `risk_penalty`)
     reference: bool = False
     note: str = ""
     select_runs_so_far: int | None = None

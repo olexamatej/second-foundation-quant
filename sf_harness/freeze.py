@@ -53,6 +53,8 @@ if hasattr(prob, "load_submission_split"):  # refit the same recipe on all label
         sys.exit(f"submission refit: {y_pred.shape} predictions for {len(split.test_df)} test rows, "
                  f"{int((~np.isfinite(y_pred)).sum())} non-finite; run `stress` (unlabelled_test)")
     refit = {"train_rows": len(split.train_df), "test_rows": len(split.test_df), "with_holdout": sys.argv[6] == "1"}
+    if sys.argv[6] != "1":  # count only: the newest rows a final submission would leave out
+        refit["holdout_rows_left_out"] = len(prob.load_submission_split(allow_holdout=True).train_df) - len(split.train_df)
 sub = prob.write_submission(split, y_pred, Path(sys.argv[7]) / "submission") if hasattr(prob, "write_submission") else None
 print(json.dumps({"data_fingerprint": out.data_fingerprint,
                   "period_scores": [float(x) for x in out.period_scores],

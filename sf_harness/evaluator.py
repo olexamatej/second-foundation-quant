@@ -22,6 +22,7 @@ from sf_harness.core import (
     RunSummary,
     SplitZone,
     Strategy,
+    gate_settings,
     get_code_sha256,
     get_git_sha,
     get_object_sha256,
@@ -228,6 +229,7 @@ def run_evaluation(
             )
 
     must_save = save or zone in ("select", "holdout")
+    knobs = gate_settings(problem)  # validated before any compute is spent
     effective_params = resolve_params(strategy, params)
     is_reference = _is_reference(strategy, params, baseline_run_id, kind)
     is_oracle = is_oracle_run(strategy, params)
@@ -299,7 +301,8 @@ def run_evaluation(
     median_score = float(np.median(scores))
     cvar_10 = cvar_tail(scores, eval_out.higher_is_better, alpha=0.10)
     sd = float(np.std(scores))
-    risk_adj = mean_score - 0.5 * sd if eval_out.higher_is_better else mean_score + 0.5 * sd
+    k = knobs["risk_penalty"]
+    risk_adj = mean_score - k * sd if eval_out.higher_is_better else mean_score + k * sd
 
     gate_dict: dict[str, Any] | None = None
     if base_sum is not None:
@@ -328,6 +331,7 @@ def run_evaluation(
             baseline_run_id=base_sum["run_id"],
             n_trials=1 if zone == "dev" else n_tried,
             n_tried=n_tried,
+            **knobs,
         )
         gate_dict = gate_res.to_dict()
 
@@ -352,6 +356,7 @@ def run_evaluation(
         median_score=round(median_score, 6),
         cvar_10=round(cvar_10, 6),
         risk_adj=round(risk_adj, 6),
+        risk_penalty=k,
         n_periods=int(len(scores)),
         wall_seconds=wall_seconds,
         data_fingerprint=eval_out.data_fingerprint,

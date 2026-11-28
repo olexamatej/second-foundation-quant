@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 from scipy import stats
 
-from sf_harness.core import GateResult
+from sf_harness.core import GATE_CHECKS, GateResult
 
 
 def cvar_tail(scores: np.ndarray, higher_is_better: bool, alpha: float = 0.10) -> float:
@@ -102,13 +102,17 @@ def evaluate_promote_gate(
     cvar_std_tol: float = 0.05,
     n_trials: int = 1,
     n_tried: int = 1,
+    risk_penalty: float = 0.5,
+    alpha: float = 0.05,
+    binding_checks: tuple[str, ...] = GATE_CHECKS,
 ) -> GateResult:
     """4-point correlation-robust Promote Gate.
 
-    Checks: trimmed gain > 0, block-bootstrap p5 > 0, risk-adjusted score (mean -/+ 0.5*sd,
+    Checks: trimmed gain > 0, block-bootstrap p5 > 0, risk-adjusted score (mean -/+ risk_penalty*sd,
     the objective prior winners optimised) not worse than the baseline's, and the HLN-adjusted
-    Newey-West DM t-stat >= `z_required` (one-sided, Bonferroni over `n_trials` competing
-    configs; callers pass 1 on dev and the number of gated select queries on select).
+    Newey-West DM t-stat >= `z_required` (one-sided at `alpha`, Bonferroni over `n_trials` competing
+    configs; callers pass 1 on dev and the number of select queries spent on select). Only
+    `binding_checks` decide `passed`; the others are still computed and reported.
 
     Informational: CVaR10 of both arms, `paired_tail_gain` (mean gain on the baseline's worst
     10% periods) and `cvar_ok`. Not a check: vs an abstaining `zero` baseline (CVaR 0) any
@@ -136,7 +140,7 @@ def evaluate_promote_gate(
     n = len(gain)
     nw_var, _ = newey_west_var(gain) if n >= 2 else (0.0, 0)
     se = float(np.sqrt(max(nw_var, 0.0) / n))
-    z_req = required_t(n_trials, n)
+    z_req = required_t(n_trials, n, alpha)
     t_stat = dm_stat  # one Newey-West statistic everywhere (0.0 when degenerate)
     mde = (z_req + 0.84) * se
     shrink_delta = raw_delta - float(np.sqrt(2.0 * np.log(max(1, n_tried)))) * se
@@ -152,7 +156,8 @@ def evaluate_promote_gate(
 
     sign = 1.0 if higher_is_better else -1.0
     risk_adj_gain = float(
-        (np.mean(cand) - sign * 0.5 * np.std(cand)) - (np.mean(base) - sign * 0.5 * np.std(base))
+        (np.mean(cand) - sign * risk_penalty * np.std(cand))
+        - (np.mean(base) - sign * risk_penalty * np.std(base))
     ) * sign
 
     checks = {
@@ -163,7 +168,7 @@ def evaluate_promote_gate(
     }
 
     return GateResult(
-        passed=all(checks.values()),
+        passed=all(checks[c] for c in binding_checks),
         baseline_run_id=baseline_run_id,
         identical=identical,
         raw_delta=raw_delta,
@@ -185,6 +190,9 @@ def evaluate_promote_gate(
         n_tried=int(n_tried),
         shrink_delta=shrink_delta,
         risk_adj_gain=risk_adj_gain,
+        risk_penalty=float(risk_penalty),
+        alpha=float(alpha),
+        binding_checks=list(binding_checks),
     )
 
 

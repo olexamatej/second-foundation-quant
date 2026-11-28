@@ -202,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(
                     f"  {summary.metric_name}: mean={summary.mean_score:.4f} | "
                     f"median={summary.median_score:.4f} | cvar10={summary.cvar_10:.4f} | "
-                    f"{'mean-0.5sd' if summary.higher_is_better else 'mean+0.5sd'}={summary.risk_adj:.4f} | "
+                    f"mean{'-' if summary.higher_is_better else '+'}{summary.risk_penalty:g}sd={summary.risk_adj:.4f} | "
                     f"n_periods={summary.n_periods}"
                 )
                 if summary.extra_metrics:
@@ -222,6 +222,9 @@ def main(argv: list[str] | None = None) -> int:
                         f"risk_adj_Δ={g['risk_adj_gain']:+.4f} | tail_Δ={g['paired_tail_gain']:+.4f} | "
                         f"cvar_ok={g['cvar_ok']}(info)"
                     )
+                    info_only = [c for c in g["checks"] if c not in g.get("binding_checks", g["checks"])]
+                    if info_only:
+                        print(f"  not binding (adapter gate_checks): {', '.join(info_only)}")
                     verdict = {
                         "IDENTICAL": "  <- IDENTICAL: same score every period (expected for A/A or all flags off)",
                         "Δ=0 NOT IDENTICAL": "  <- Δ=0 NOT IDENTICAL: same mean, different periods; a flag leaks into the base path",
@@ -326,6 +329,10 @@ def main(argv: list[str] | None = None) -> int:
                       "commit the frozen source, not the run's description of it.")
             if final["submission_refit"]:
                 print(f"Submission: refit on all labelled data {final['submission_refit']} -> {final['submission']}")
+                left_out = final["submission_refit"].get("holdout_rows_left_out", 0)
+                if left_out:
+                    print(f"NOTE: the {left_out} newest labelled rows (holdout) are not in this refit. Once "
+                          "holdout is run or skipped, re-freeze with --unlock-holdout (explicit user approval).")
             elif final["submission"]:
                 print(f"Submission: predicts the run's own {final['zone']} split, NOT the organisers' test file "
                       "(the adapter has no load_submission_split)")
