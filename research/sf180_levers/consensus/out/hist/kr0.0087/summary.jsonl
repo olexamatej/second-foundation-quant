@@ -1,0 +1,7 @@
+{"variant": "dr_0", "limit": 180.0, "kreal": 0.0087, "crowd": 0.0, "days": 550, "all": 12878889, "90d": 3546107, "30d": 542000, "sharpe": 5.47, "worst_day": -219551, "maxdd": -733995, "mwh": 957495, "secs": 3}
+{"variant": "hb_0", "limit": 180.0, "kreal": 0.0087, "crowd": 0.0, "days": 550, "all": 16774389, "90d": 4504116, "30d": 864886, "sharpe": 8.72, "worst_day": -235247, "maxdd": -413767, "mwh": 1268240, "secs": 4}
+{"variant": "A", "limit": 180.0, "kreal": 0.0087, "crowd": 0.0, "days": 550, "all": 21521468, "90d": 5131317, "30d": 1038934, "sharpe": 7.94, "worst_day": -235247, "maxdd": -632543, "mwh": 1709376, "secs": 4}
+{"variant": "l1_0", "limit": 180.0, "kreal": 0.0087, "crowd": 0.0, "days": 550, "all": 17410901, "90d": 4450726, "30d": 1120657, "sharpe": 6.76, "worst_day": -263653, "maxdd": -684542, "mwh": 1120375, "secs": 5}
+{"variant": "dr_0.5", "limit": 180.0, "kreal": 0.0087, "crowd": 0.0, "days": 550, "all": 17725543, "90d": 4417444, "30d": 822664, "sharpe": 7.57, "worst_day": -208448, "maxdd": -667703, "mwh": 1338301, "secs": 6}
+{"variant": "hb_0.5", "limit": 180.0, "kreal": 0.0087, "crowd": 0.0, "days": 550, "all": 19461008, "90d": 4853789, "30d": 962246, "sharpe": 8.67, "worst_day": -235247, "maxdd": -427517, "mwh": 1491806, "secs": 6}
+{"variant": "l1_0.5", "limit": 180.0, "kreal": 0.0087, "crowd": 0.0, "days": 550, "all": 19843867, "90d": 4837690, "30d": 1098797, "sharpe": 7.87, "worst_day": -249105, "maxdd": -560174, "mwh": 1419186, "secs": 6}
