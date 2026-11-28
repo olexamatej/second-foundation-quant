@@ -578,3 +578,10 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Forecast:** Mean overestimation fell from +219.48 to +62.60 MW, but daily MAE rose from 1,893.83 to 1,932.91 MW (FAIL, WORSE, t −1.75 vs 1.65). Midday MAE rose by 70.40 MW and evening MAE rose by 85.94 MW. At midday the correction overshot in April–June and increased the average overestimate in July–September. Forecast run `20261128T223733Z_dev_residual_load_forecast_281e81` passed causality.
 - **Why:** The average hour-of-day bias was a weak predictor of the next day's error in the affected hours. Leave the trailing-mean flag off. The oracle result leaves open corrections based on delivery-day conditions.
 - **Reproduce:** Evaluate `research.scripts.thermal_dispatch_eval:HourlyResidualBias` on `market_archive_20` with `{"hourly_bias":true}`, or `ResidualLoadForecast` on `residual_load_archive` with `{"v2_correction":true,"hourly_bias":true}`.
+
+### HYPOTHESIS v2rs-wind-post-rollout-refresh · Eval
+- Extend the June 24 paired rollout replay through the latest verified wind-level settlements, reusing the same pre-switch state and fill convention. Compare the new dates separately with the first six so concentration on June 25 stays visible.
+
+### HOLD v2rs-wind-post-rollout-refresh (`20261128T223832Z_dev_post_rollout_wind_shadow_8e66c5`)
+- June 24–July 6, 13 settled dates. Official live PnL €86,477.67. Matched wind shadow €86,435.77 vs no-wind €86,554.82, a difference of −€119.05 total (−€9.16/day). Dev gate FAIL, t −0.01 vs 1.78. Control `20261128T223820Z_dev_post_rollout_wind_shadow_cdcec5`. The original six scores are identical in both books, and the refresh reuses verified causality for the same code and parameters.
+- The seven newly settled dates lost €1,418.72 in the paired replay. June 30 lost €6,396.86 and July 6 gained €5,845.99. First-half and second-half gains changed sign. The comparison uses forecasts, outage notices and fuel quotes reconstructed at each gate and observed clearing for shadow fills.
