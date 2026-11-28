@@ -2,6 +2,37 @@
 
 **Containerize new application services by default.** Prefer rootless Podman for bots, dashboards, workers, and their dependencies wherever the workload supports it. See [deployment runtime](#deployment-runtime) before provisioning a service.
 
+## Service inventory
+
+This is the entry point for deployed hackathon services. The access column
+lists the URL or the way to reach a worker that has no HTTP listener.
+
+| Service | Access | Runtime and configuration | Verification or runbook |
+| --- | --- | --- | --- |
+| VM access | WireGuard at `hackathon-vpn.lufy.cz:51820/udp`, then SSH as your VM user at `10.77.42.1:22` | `wg-quick@wg0.service` and `ssh.service` on `sf-hackathon`. Per-user access bundles supply the client profile and pinned host key. | [Connect to the VM](#connect-to-the-vm) |
+| Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
+| Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only mounts for the live index, history and runs. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl) and [GitHub deployment](#github-deployment) |
+| Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
+| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Installed and disabled as of 2026-11-28. | [Bot configuration and order-writer handoff](#second-foundation-quant) |
+| PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Installed and disabled as of 2026-11-28. | [Monitor configuration](#second-foundation-quant) |
+
+### Keep the service inventory current
+
+1. Before changing a deployment, read its inventory entry and runbook. Compare
+   them with the effective configuration on the target host, including any
+   systemd drop-ins, Compose overrides and proxy routes.
+2. In the same change, add or update the entry with the service name, host,
+   runtime and account, endpoint and access scope, configuration source,
+   persistent data and a read-only verification command. For workers, give the
+   consumer path in place of a URL. Document secret names and provisioning
+   locations only. When retiring a service, remove its active entry and fix
+   links or dependent instructions.
+3. Verify the service under its documented account and runtime. For HTTP
+   services, check the documented URL from its intended access network. For
+   workers, check the documented status and one safe read of their output.
+   Record what you checked in the change summary. If a check is blocked, mark
+   the affected entry as unverified and record what remains to check.
+
 ## Connect to the VM
 
 Each team member receives one private bundle from the operator. Bundles are named `lufy.tar.gz`, `ramsay.tar.gz`, `metju.tar.gz`, and `padi.tar.gz`. Use the account named by your bundle.
@@ -37,6 +68,117 @@ ssh -i "$access_dir/id_ed25519" -o IdentitiesOnly=yes \
 The health page should say `Hackathon VM is online`. If the SSH host key changes, verify the replacement with the infrastructure operator before updating the pin. Where WireGuard runs on the operator's desktop, use the operating system's WireGuard client to bring up the tunnel before asking an agent to connect. Keep both private files and the archive outside the checkout. Application secrets and private registry credentials are distributed privately as needed for each service.
 
 The four accounts have private home directories and passwordless sudo inside the guest. Use `/srv/hackathon/apps` for shared workloads and `sudo` for Docker and systemd administration. Each team member runs agents on their own workstation and uses SSH to operate services on the VM.
+
+## Live market indexer
+
+The `market-index` Docker Compose stack runs on `sf-hackathon` as `lufy`
+(UID 1000, GID 1001). It uses the read-only game API, shares the team's
+request quota and restarts with Docker. This VM already has Docker Compose
+installed.
+
+| Path under `/srv/hackathon/apps/market-index` | Contents |
+| --- | --- |
+| `app/` | Indexer sources, organizer client and Dockerfile |
+| `compose.yaml` | Watcher service definition |
+| `.env` | Private `SF_HACKATHON_API_KEY` and optional `SF_HACKATHON_API_URL` |
+| `data/` | SQLite index, verified history and replay snapshots |
+
+### Read live data as a teammate
+
+Connect over WireGuard with [your own VM account](#connect-to-the-vm). The
+index lives in the private watcher directory. Teammates with VM sudo access
+can read through the running container using the commands below. These reads
+use the existing index, so they require no game API key on your workstation
+and consume no game API quota.
+
+```sh
+stack=/srv/hackathon/apps/market-index
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
+    -p market-index exec -T watcher python - 2025-01-01 2025-01-08 <<'PY'
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+from sf_harness.market_index import connect, latest_market
+
+start, end = map(date.fromisoformat, sys.argv[1:])
+path = Path("/srv/hackathon/apps/market-index/data/live.sqlite3")
+with connect(path) as db:
+    game_id = db.execute("SELECT game_id FROM games ORDER BY rowid DESC LIMIT 1").fetchone()[0]
+    print(json.dumps(latest_market(db, game_id, start, end)))
+PY
+```
+
+Replace the two arguments with the simulated UTC delivery dates you want.
+The end date is exclusive. Check `realised_available` before using settlement
+values. For refresh timing, inspect `first_seen_utc` in the returned rows.
+
+### Work with a pinned snapshot
+
+For backtests, use a snapshot ID. The following commands run on the VM over
+SSH. Read the game ID from the logs and substitute it for `GAME_ID`.
+
+```sh
+stack=/srv/hackathon/apps/market-index
+market_data="$stack/data"
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
+    -p market-index logs --tail 50 watcher
+sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
+    -p market-index exec -T watcher python bot/index_market.py \
+    --db "$market_data/live.sqlite3" snapshot --game GAME_ID --output "$market_data/snapshots"
+```
+
+The export prints the snapshot directory. To pull it into your local checkout,
+run the following from your workstation with `member` and `access_dir` set
+as in the [connection instructions](#connect-to-the-vm). Snapshot payloads
+include team results, so share them within the team.
+
+```bash
+set -o pipefail
+snapshot_id=SNAPSHOT_ID
+mkdir -p data/market_index/snapshots
+ssh -i "$access_dir/id_ed25519" -o IdentitiesOnly=yes \
+    -o "UserKnownHostsFile=$access_dir/known_hosts" -o StrictHostKeyChecking=yes \
+    "$member@10.77.42.1" \
+    "sudo -u lufy tar -C /srv/hackathon/apps/market-index/data/snapshots -cf - -- '$snapshot_id'" \
+    | tar -xf - -C data/market_index/snapshots
+```
+
+Use the [Arrow reader examples](../README.md#live-market-index) in the repo.
+For historical rows, pass your local checksum-named archive directory as
+`archive_root` to `snapshot.history(...)`. The snapshot includes its live
+Parquet files and pins the historical archive by checksum.
+
+### Deploy and operate the watcher
+
+For a fresh install, connect as `lufy` using the pinned SSH command above.
+Prepare the directory and its data bind mount.
+
+```sh
+sudo install -d -m 0700 -o lufy -g "$(id -gn)" /srv/hackathon/apps/market-index
+cd /srv/hackathon/apps/market-index
+install -d -m 0700 app data
+```
+
+Upload `bot/index_market.py`, `sf_harness/{__init__,market_index}.py`,
+`kit/sf_hackathon_client/`, `deploy/market-index.Dockerfile` and its
+`.dockerignore` into `app/`, retaining their relative paths. Upload
+`deploy/market-index.compose.yaml` as `compose.yaml` in the stack directory.
+Provision `.env` privately with mode `0600`. Docker receives it at runtime.
+Start only one watcher against this database.
+
+```sh
+sudo docker compose -p market-index build
+sudo docker compose -p market-index up -d --no-build
+sudo docker compose -p market-index ps
+sudo docker compose -p market-index logs --tail 50 watcher
+```
+
+For a code update, upload the changed sources and repeat the build and
+`up` commands. To retire the watcher, run
+`sudo docker compose -p market-index down`. The bind-mounted data stays on
+disk. The VM builds this stack locally.
 
 ## Deployment runtime
 
@@ -79,16 +221,89 @@ sudo docker compose --project-name "$stack" \
 
 ### Second Foundation Quant
 
-The deployment lives in `/srv/hackathon/apps/second-foundation-quant` and runs
-as `metju`. Its Python environment is installed from `uv.lock` and market
-history lives under `data/history` in that directory. The built dashboard is
-served at [Strategy Lab](http://10.77.42.1/dashboard/) over WireGuard. Caddy
-strips `/dashboard/` before forwarding requests to `127.0.0.1:8766`.
+The dashboard runs as `metju` in the `strategy-lab` Compose stack. The
+container mounts market history and harness runs from
+`/srv/hackathon/apps/second-foundation-quant`. Caddy serves
+[Strategy Lab](http://10.77.42.1/dashboard/) over WireGuard and strips
+`/dashboard/` before forwarding requests to `127.0.0.1:8767`.
 
 ```sh
-sudo systemctl status second-foundation-dashboard
+systemctl list-timers hackathon-deploy@strategy-lab.timer
+sudo journalctl -u hackathon-deploy@strategy-lab.service -n 30 --no-pager
 curl -fsS http://10.77.42.1/dashboard/api/market/days
 ```
+
+The dashboard reads the watcher's SQLite index in read-only mode. After the
+watcher creates the database and its SQLite sidecars, give `metju` read
+access using `setfacl` from the Debian `acl` package. New sidecars inherit
+the default read ACL from the watcher data directory.
+
+```sh
+stack=/srv/hackathon/apps/market-index
+db="$stack/data/live.sqlite3"
+sudo setfacl -m u:metju:--x "$stack" "$stack/data"
+sudo setfacl -m d:u:metju:r-- "$stack/data"
+sudo setfacl -m u:metju:r-- "$db" "$db-wal" "$db-shm"
+```
+
+The API's `live_days` array lists the indexed days available to the dashboard.
+
+#### Verify market and team PnL
+
+From a WireGuard client, check that the range API serves indexed delivery
+dates and published team PnL. The command prints only the response shape.
+
+```sh
+dashboard=http://10.77.42.1/dashboard
+end=$(curl -fsS "$dashboard/api/market/days" \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["live_days"][-1])')
+curl -fsS "$dashboard/api/market/range?source=live&end=$end&days=7" \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["source"], len(d["days"]), any("team_result" in h for day in d["days"] for h in day["rows"]))'
+```
+
+The last value is true when at least one hour in the window has published PnL.
+In **Trh**, check the **Náš tým · živě** series alongside market prices and
+open a date from the daily table to see hourly PnL and signed filled energy.
+Select **Dny nasazení** to open the recorded v0 and v2 rounds. Live strategy
+labels are pinned to indexed round IDs and checked against the team results
+documented in [the strategy log](../research/strategies.md#live-sim-dny-2025-01-0101-13-runslivepnljsonl).
+Imported bot result files stay in the browser's market view.
+
+#### GitHub deployment
+
+Open a PR against `master` to edit the dashboard. GitHub Actions builds and
+checks the container on dashboard changes. A matching push to `master`
+publishes the image to GHCR with tags for the commit SHA and `production`.
+The VM's existing deploy timer checks `production` about every two minutes.
+
+To provision the VM, install [the dashboard Compose file](../deploy/dashboard.compose.yaml)
+as `/srv/hackathon/apps/strategy-lab/compose.yaml`. Keep the `metju` database
+ACLs above and set the container's numeric identity to match that account.
+Use a GitHub account with package read access and a classic token scoped to
+`read:packages` for the VM's registry login.
+
+```sh
+stack=/srv/hackathon/apps/strategy-lab
+printf 'DASHBOARD_UID=%s\nDASHBOARD_GID=%s\n' "$(id -u metju)" "$(id -g metju)" \
+    | sudo tee "$stack/.env" >/dev/null
+sudo docker login ghcr.io -u GITHUB_USERNAME
+sudo systemctl start hackathon-deploy@strategy-lab.service
+curl -fsS http://127.0.0.1:8767/api/market/days
+```
+
+Once the response includes live days, configure Caddy's
+`handle_path /dashboard/*` upstream as `127.0.0.1:8767`. Validate and reload
+Caddy, check the VPN URL, then enable polling.
+
+```sh
+sudo systemctl enable --now hackathon-deploy@strategy-lab.timer
+sudo journalctl -u hackathon-deploy@strategy-lab.service -n 50 --no-pager
+```
+
+To roll back, set `DASHBOARD_IMAGE` in the stack's `.env` to the full GHCR image
+name with a known-good commit tag or digest and restart
+`hackathon-deploy@strategy-lab.service`. Remove that override to resume
+deploying `production`.
 
 The `second-foundation-bot` and `second-foundation-pnl` services use
 `runs/live` for their logs and read `SF_HACKATHON_API_KEY` from

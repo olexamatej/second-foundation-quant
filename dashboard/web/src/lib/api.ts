@@ -1,29 +1,56 @@
 import { useEffect, useState } from "react";
-import type { MarketDay, RunDetail, RunRow } from "./types";
+import type { MarketRange, MarketSource, RunDetail, RunRow } from "./types";
 
 type State<T> = { data?: T; error?: string };
+const POLL_MS = 5000;
 
-function useJson<T>(url: string | null): State<T> {
+function useJson<T>(url: string | null, poll = false): State<T> {
   const [state, setState] = useState<State<T>>({});
   useEffect(() => {
     if (!url) return;
-    let live = true;
+    const controller = new AbortController();
+    let timer: number | undefined;
+    let loading = false;
+    let lastBody: string | undefined;
+    let lastData: T | undefined;
     setState({});
-    fetch(url)
-      .then(async (r) => {
-        const body = await r.json();
-        if (!r.ok) throw new Error(body.error ?? r.statusText);
-        if (live) setState({ data: body as T });
-      })
-      .catch((e: Error) => live && setState({ error: e.message }));
-    return () => {
-      live = false;
+    const load = async () => {
+      window.clearTimeout(timer);
+      if (loading || (poll && document.hidden)) return;
+      loading = true;
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        const body = await response.text();
+        if (controller.signal.aborted) return;
+        if (!response.ok) throw new Error(JSON.parse(body).error ?? response.statusText);
+        if (body !== lastBody) {
+          lastData = JSON.parse(body) as T;
+          lastBody = body;
+        }
+        const data = lastData;
+        setState((previous) => previous.data === data && !previous.error ? previous : { data });
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          const message = (error as Error).message;
+          setState((previous) => previous.error === message ? previous : { ...previous, error: message });
+        }
+      } finally {
+        loading = false;
+        if (poll && !controller.signal.aborted && !document.hidden) {
+          timer = window.setTimeout(load, POLL_MS);
+        }
+      }
     };
-  }, [url]);
+    load();
+    if (poll) document.addEventListener("visibilitychange", load);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+      if (poll) document.removeEventListener("visibilitychange", load);
+    };
+  }, [url, poll]);
   return state;
 }
-
-const POLL_MS = 5000;
 
 /** Run list, re-polled while the tab is visible; state only changes when the payload does. */
 export function useRuns(): State<RunRow[]> {
@@ -62,9 +89,10 @@ export function useRunDetail(runId: string | null): State<RunDetail> {
 }
 
 export function useMarketDays() {
-  return useJson<{ days: string[] }>("api/market/days");
+  return useJson<{ archive_days: string[]; live_days: string[]; live_strategies?: Record<string, string> }>("api/market/days", true);
 }
 
-export function useMarketDay(day: string) {
-  return useJson<MarketDay>(`api/market/days/${encodeURIComponent(day)}`);
+export function useMarketRange(source: MarketSource, end: string, days: number) {
+  const params = new URLSearchParams({ source, end, days: String(days) });
+  return useJson<MarketRange>(`api/market/range?${params}`, source === "live");
 }

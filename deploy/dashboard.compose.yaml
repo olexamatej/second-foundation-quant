@@ -1,0 +1,39 @@
+services:
+  dashboard:
+    image: ${DASHBOARD_IMAGE:-ghcr.io/olexamatej/second-foundation-quant-dashboard:production}
+    user: "${DASHBOARD_UID:?Set DASHBOARD_UID}:${DASHBOARD_GID:?Set DASHBOARD_GID}"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "127.0.0.1:8767:8766"
+    environment:
+      SF_MARKET_DB: /market-index/live.sqlite3
+    command: ["--runs-dir", "/runs", "--history-dir", "/history"]
+    volumes:
+      - type: bind
+        source: /srv/hackathon/apps/second-foundation-quant/runs
+        target: /runs
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/hackathon/apps/second-foundation-quant/data/history
+        target: /history
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/hackathon/apps/market-index/data
+        target: /market-index
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8766/api/market/days', timeout=5).close()"]
+      interval: 15s
+      timeout: 6s
+      retries: 3
+      start_period: 15s

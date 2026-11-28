@@ -1,91 +1,329 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Message, Panel } from "@/components/common";
 import { EChart } from "@/components/EChart";
-import { marketOption, marketSeries } from "@/components/charts";
+import { marketOption, marketSeries, spreadProfileOption } from "@/components/charts";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useMarketDay, useMarketDays } from "@/lib/api";
+import { useMarketDays, useMarketRange } from "@/lib/api";
+import { deployedBot, deployedBotVersions } from "@/lib/bot-versions";
 import { num } from "@/lib/format";
+import { ORACLE_BOT_ID, TEAM_BOT_ID, dailyBotPnl, hourKey, oracleBot, teamBot, type MarketBot } from "@/lib/market-bots";
+import type { MarketDay, MarketHour, MarketSource } from "@/lib/types";
+import { BotPeriodSummary, MarketBots, OracleBreakdownPanel, pnlClass } from "./MarketBots";
+
+const sourceLabels = { live: "Živá data", archive: "Archiv bez týmů" };
+const spans = [{ days: 1, label: "1 den" }, { days: 7, label: "7 dní" }, { days: 14, label: "14 dní" }, { days: 30, label: "30 dní" }];
 
 export function MarketHistory() {
   const { data, error } = useMarketDays();
-  const [selected, setSelected] = useState<string>();
-  const days = data?.days ?? [];
-  const day = selected ?? days.at(-1);
-  const index = day ? days.indexOf(day) : -1;
+  const [selectedSource, setSource] = useState<MarketSource>();
+  const [imports, setImports] = useState<MarketBot[]>([]);
+  const [checked, setChecked] = useState(new Set([TEAM_BOT_ID, ORACLE_BOT_ID]));
+  const live = data?.live_days ?? [];
+  const archive = data?.archive_days ?? [];
+  const source = selectedSource ?? (live.length ? "live" : "archive");
+  const availableDays = source === "live" ? live : archive;
+  const liveStrategies = source === "live" ? data?.live_strategies ?? {} : {};
+  const deployments = deployedBotVersions(liveStrategies);
+  const selectedVersions = deployments.filter(({ id }) => checked.has(id)).map(({ version }) => version);
+  const deploymentEnd = Object.keys(liveStrategies).sort().at(-1);
+  const selected = imports.filter(({ id }) => checked.has(id));
+  function toggleBot(id: string) {
+    setChecked((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+  function importBots(bots: MarketBot[]) {
+    setImports((previous) => [...new Map([...previous, ...bots].map((bot) => [bot.id, bot])).values()]);
+    setChecked((previous) => new Set([...previous, ...bots.map(({ id }) => id)]));
+  }
+  function selectDeployments() {
+    setChecked((previous) => {
+      const next = new Set(previous);
+      next.delete(TEAM_BOT_ID);
+      for (const { id } of deployments) next.add(id);
+      return next;
+    });
+  }
 
   return (
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Historie trhu</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Hodinové výsledky aukce a vypořádání bez účasti týmů</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Trh</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Ceny, spread a objem podle času dodávky v UTC</p>
         </div>
-        {day && (
-          <div className="flex items-center gap-1">
-            <Button variant="outline" size="icon" aria-label="Předchozí den" disabled={index <= 0} onClick={() => setSelected(days[index - 1])}>
-              <ChevronLeft />
-            </Button>
-            <select
-              aria-label="Den dodávky UTC"
-              className="h-9 rounded-md border bg-card px-2 text-sm"
-              value={day}
-              onChange={(event) => setSelected(event.target.value)}
-            >
-              {days.map((date) => <option key={date} value={date}>{date} UTC</option>)}
-            </select>
-            <Button variant="outline" size="icon" aria-label="Další den" disabled={index === days.length - 1} onClick={() => setSelected(days[index + 1])}>
-              <ChevronRight />
-            </Button>
+        {data && (
+          <div role="group" aria-label="Zdroj dat" className="flex gap-1">
+            {(["live", "archive"] as const).map((value) => (
+              <Button key={value} variant={source === value ? "secondary" : "ghost"}
+                aria-pressed={source === value} disabled={!(value === "live" ? live.length : archive.length)}
+                onClick={() => setSource(value)}>
+                {sourceLabels[value]}
+              </Button>
+            ))}
           </div>
         )}
       </header>
-      {error ? (
-        <Message tone="bad">{error}</Message>
-      ) : day ? (
-        <DeliveryDay key={day} day={day} />
+      {error && <Message tone="bad">{error}</Message>}
+      {availableDays.length ? (
+        <MarketPeriod key={source} source={source} availableDays={availableDays}
+          bots={selected} showTeam={source === "live" && checked.has(TEAM_BOT_ID)}
+          showOracle={checked.has(ORACLE_BOT_ID)}
+          deploymentEnd={deploymentEnd} onDeployments={selectDeployments}
+          selectedVersions={selectedVersions}
+          botControls={<MarketBots source={source} deployed={deployments} imports={imports}
+            checked={checked} onToggle={toggleBot} onImport={importBots} />} />
       ) : data ? (
-        <Message>Historie trhu chybí. Rozbalte archiv s adresářem <code>prices_hourly</code> do <code>data/history</code> nebo nastavte <code>--history-dir</code>.</Message>
-      ) : (
-        <Message>Načítám historii trhu…</Message>
+        <Message>Čekám na data trhu.</Message>
+      ) : !error && (
+        <Message>Načítám data trhu…</Message>
       )}
     </div>
   );
 }
 
-function DeliveryDay({ day }: { day: string }) {
-  const { data, error } = useMarketDay(day);
-  if (error) return <Message tone="bad">{error}</Message>;
-  if (!data) return <Message>Načítám den dodávky…</Message>;
+function MarketPeriod({
+  source, availableDays, bots, showTeam, showOracle, botControls, selectedVersions, deploymentEnd, onDeployments,
+}: {
+  source: MarketSource; availableDays: string[]; bots: MarketBot[]; showTeam: boolean; showOracle: boolean; botControls: ReactNode;
+  selectedVersions: string[]; deploymentEnd?: string; onDeployments: () => void;
+}) {
+  const [span, setSpan] = useState(7);
+  const [selectedEnd, setEnd] = useState("");
+  const latest = availableDays.at(-1)!;
+  const pinnedEnd = availableDays.includes(selectedEnd) ? selectedEnd : "";
+  const end = pinnedEnd || latest;
+  const index = availableDays.indexOf(end);
 
   return (
     <>
-      <Panel title="Ceny a objem" subtitle="Čas dodávky v UTC">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-y py-2">
+        <div role="group" aria-label="Rozsah" className="flex flex-wrap gap-1">
+          {spans.map(({ days, label }) => (
+            <Button key={days} size="sm" variant={span === days ? "secondary" : "ghost"}
+              aria-pressed={span === days} onClick={() => setSpan(days)}>{label}</Button>
+          ))}
+          {deploymentEnd && (
+            <Button size="sm" variant="outline" onClick={() => {
+              setEnd(deploymentEnd);
+              setSpan(14);
+              onDeployments();
+            }}>Dny nasazení</Button>
+          )}
+        </div>
+        <div className="flex items-center gap-1">
+          <Button variant="outline" size="icon" aria-label="Předchozí datum" disabled={index <= 0} onClick={() => setEnd(availableDays[index - 1])}>
+            <ChevronLeft />
+          </Button>
+          <select aria-label={span === 1 ? "Den dodávky UTC" : "Konec období UTC"}
+            className="h-9 rounded-md border bg-card px-2 text-sm" value={pinnedEnd}
+            onChange={(event) => setEnd(event.target.value)}>
+            <option value="">Nejnovější · {latest}</option>
+            {availableDays.toReversed().map((day) => <option key={day} value={day}>{day}</option>)}
+          </select>
+          <Button variant="outline" size="icon" aria-label="Další datum" disabled={index === availableDays.length - 1} onClick={() => setEnd(availableDays[index + 1])}>
+            <ChevronRight />
+          </Button>
+        </div>
+      </div>
+      {botControls}
+      <MarketWindow key={`${span}/${end}`} source={source} end={end} span={span} bots={bots}
+        showTeam={showTeam} showOracle={showOracle} selectedVersions={selectedVersions} />
+    </>
+  );
+}
+
+function MarketWindow({ source, end, span, bots, showTeam, showOracle, selectedVersions }: {
+  source: MarketSource; end: string; span: number; bots: MarketBot[]; showTeam: boolean; showOracle: boolean;
+  selectedVersions: string[];
+}) {
+  const { data, error } = useMarketRange(source, end, span);
+  const [detail, setDetail] = useState<string>();
+  if (!data) return error ? <Message tone="bad">{error}</Message> : <Message>Načítám data období…</Message>;
+
+  const builtins = [
+    ...selectedVersions.map((version) => deployedBot(data.days, version)),
+    ...(showTeam ? [teamBot(data.days)] : []),
+    ...(showOracle ? [oracleBot(data.days)] : []),
+  ];
+  const activeBots = [...builtins, ...bots];
+  const selected = data.days.find(({ day }) => day === detail);
+  if (selected || span === 1) {
+    const day = selected ?? data.days[0];
+    return (
+      <>
+        {error && <Message tone="bad">{error}</Message>}
+        {selected && <Button variant="outline" onClick={() => setDetail(undefined)}><ChevronLeft /> Zpět na období</Button>}
+        {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={[day]} />}
+        {showOracle && span === 1 && <OracleBreakdownPanel summary={data.oracle_summary} />}
+        <DeliveryDay day={day} source={source} bots={activeBots} />
+      </>
+    );
+  }
+
+  const rows = data.days.flatMap((day) => day.rows);
+  if (!rows.length && !activeBots.length) return <Message>Pro toto období nejsou dostupná žádná data.</Message>;
+  const spread = values(rows, "spread_eur_mwh");
+  const profile = Array.from({ length: 24 }, (_, hour) => {
+    const observed = values(rows.filter((row) => Number(row.delivery_utc.slice(11, 13)) === hour), "spread_eur_mwh");
+    return { mean: average(observed), count: observed.length };
+  });
+  const first = data.days[0].day;
+  return (
+    <>
+      {error && <Message tone="bad">{error}</Message>}
+      <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
+        <MarketMetric label="Období UTC" value={`${first} – ${end}`} />
+        <MarketMetric label="Hodiny se spreadem" value={`${spread.length} / ${span * 24}`} />
+        <MarketMetric label="Průměrný spread (EUR/MWh)" value={num(average(spread), 2, true)} />
+        <MarketMetric label="Průměrný |spread| (EUR/MWh)" value={num(average(spread.map(Math.abs)))} />
+      </div>
+      {!!activeBots.length && <BotPeriodSummary bots={activeBots} days={data.days} />}
+      {showOracle && <OracleBreakdownPanel summary={data.oracle_summary} />}
+      <Timeline days={data.days} bots={activeBots} subtitle="Hodinové hodnoty · Posuvník přibližuje všechny grafy současně." />
+      <Panel title="Spread podle hodiny dodávky" subtitle="Průměr vypořádání − denní aukce pro každou hodinu UTC napříč obdobím. Chybějící hodnoty se do průměru nepočítají.">
+        <EChart build={(p) => spreadProfileOption(p, profile)} height={220} deps={[data]} />
+      </Panel>
+      <DailySummary days={data.days} bots={activeBots} onOpen={(day) => {
+        setDetail(day);
+        document.getElementById("market-timeline")?.scrollIntoView({ block: "start" });
+      }} />
+    </>
+  );
+}
+
+function MarketMetric({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className="mt-1 text-sm font-semibold tnum">{value}</div>
+    </div>
+  );
+}
+
+function Timeline({ days, subtitle, bots }: { days: MarketDay[]; subtitle: string; bots: MarketBot[] }) {
+  return (
+    <div id="market-timeline" className="scroll-mt-28">
+      <Panel title="Ceny, spread a objem" subtitle={subtitle}>
         <div className="flex flex-wrap gap-x-4 gap-y-1 px-2 pt-2 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-accent-line" />Denní aukce</span>
           <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 bg-good" />Vypořádání</span>
         </div>
-        <EChart build={(p) => marketOption(p, data.rows)} height={398} deps={[data]} />
+        <EChart key={JSON.stringify(bots.map(({ id }) => id))} build={(p) => marketOption(p, days, bots)}
+          height={(days.length > 1 ? 430 : 398) + (bots.length ? 115 : 0)} deps={[days, bots]} preserveZoom />
       </Panel>
+    </div>
+  );
+}
+
+function values(rows: MarketHour[], key: typeof marketSeries[number]["key"]): number[] {
+  return rows.flatMap((row) => row[key] ?? []);
+}
+
+function average(values: number[]): number | null {
+  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+}
+
+function DailySummary({ days, bots, onOpen }: { days: MarketDay[]; bots: MarketBot[]; onOpen: (day: string) => void }) {
+  return (
+    <Panel title="Denní přehled" subtitle="Ceny a spready v EUR/MWh, objem v MW. PnL je součet dostupných hodin. Kliknutím na datum otevřete hodinový detail.">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Dodávka (UTC)</TableHead>
+            <TableHead className="text-right">Hodiny se spreadem</TableHead>
+            <TableHead className="text-right">Prům. aukce</TableHead>
+            <TableHead className="text-right">Prům. vypořádání</TableHead>
+            <TableHead className="text-right">Prům. spread</TableHead>
+            <TableHead className="text-right">Min / max spread</TableHead>
+            <TableHead className="text-right">Prům. objem</TableHead>
+            <BotHeaders bots={bots} />
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {days.toReversed().map(({ day, rows }) => {
+            const spread = values(rows, "spread_eur_mwh");
+            const botPnl = bots.map((bot) => dailyBotPnl(bot, day));
+            return (
+              <TableRow key={day}>
+                <TableCell className="font-mono tnum">
+                  {rows.length || botPnl.some((value) => value !== null) ? (
+                    <Button className="h-auto px-0 font-mono" variant="link" onClick={() => onOpen(day)}>{day}</Button>
+                  ) : day}
+                </TableCell>
+                <TableCell className="text-right font-mono tnum">{spread.length} / 24</TableCell>
+                <TableCell className="text-right font-mono tnum">{num(average(values(rows, "day_ahead_price_eur_mwh")))}</TableCell>
+                <TableCell className="text-right font-mono tnum">{num(average(values(rows, "realised_price_eur_mwh")))}</TableCell>
+                <TableCell className="text-right font-mono tnum">{num(average(spread), 2, true)}</TableCell>
+                <TableCell className="text-right font-mono tnum">
+                  {spread.length ? `${num(Math.min(...spread), 2, true)} / ${num(Math.max(...spread), 2, true)}` : "–"}
+                </TableCell>
+                <TableCell className="text-right font-mono tnum">{num(average(values(rows, "day_ahead_volume_mw")), 0)}</TableCell>
+                {bots.map((bot, index) => <BotCell key={bot.id} pnl={botPnl[index]} />)}
+              </TableRow>
+            );
+          })}
+        </TableBody>
+      </Table>
+    </Panel>
+  );
+}
+
+function DeliveryDay({ day, source, bots }: { day: MarketDay; source: MarketSource; bots: MarketBot[] }) {
+  if (!day.rows.length && bots.every((bot) => dailyBotPnl(bot, day.day) === null)) {
+    return <Message>Pro tento den nejsou dostupná žádná data.</Message>;
+  }
+  const market = new Map(day.rows.map((row) => [hourKey(row.delivery_utc), row]));
+
+  return (
+    <>
+      <Timeline days={[day]} bots={bots} subtitle={`${day.day} UTC · ${sourceLabels[source]}`} />
       <Panel title="Hodinové hodnoty" subtitle="Pomlčka označuje chybějící hodnotu.">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Dodávka (UTC)</TableHead>
               {marketSeries.map(({ key, label, unit }) => <TableHead key={key} className="text-right">{label} ({unit})</TableHead>)}
+              <BotHeaders bots={bots} />
             </TableRow>
           </TableHeader>
           <TableBody>
-            {data.rows.map((row) => (
-              <TableRow key={row.delivery_utc}>
-                <TableCell className="font-mono tnum">{row.delivery_utc.slice(11, 16)}</TableCell>
-                {marketSeries.map(({ key }) => <TableCell key={key} className="text-right font-mono tnum">{num(row[key])}</TableCell>)}
-              </TableRow>
-            ))}
+            {Array.from({ length: 24 }, (_, index) => {
+              const hour = `${String(index).padStart(2, "0")}:00`;
+              const time = `${day.day} ${hour}`;
+              const row = market.get(time);
+              return (
+                <TableRow key={time}>
+                  <TableCell className="font-mono tnum">{hour}</TableCell>
+                  {marketSeries.map(({ key }) => <TableCell key={key} className="text-right font-mono tnum">{num(row?.[key])}</TableCell>)}
+                  {bots.map((bot) => {
+                    const result = bot.hours.get(time);
+                    return <BotCell key={bot.id} pnl={result?.pnl_eur ?? null} energy={result?.net_energy_mwh} />;
+                  })}
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </Panel>
     </>
+  );
+}
+
+function BotHeaders({ bots }: { bots: MarketBot[] }) {
+  return bots.map((bot) => <TableHead key={bot.id} className="text-right">{bot.name} · PnL (EUR)</TableHead>);
+}
+
+function BotCell({ pnl, energy }: { pnl: number | null; energy?: number | null }) {
+  return (
+    <TableCell className="text-right font-mono tnum">
+      <span className={pnlClass(pnl)}>{num(pnl, 2, true)}</span>
+      {energy != null && <span className="block text-xs text-muted-foreground">{num(energy, 1, true)} MWh</span>}
+    </TableCell>
   );
 }

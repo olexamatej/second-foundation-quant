@@ -59,15 +59,81 @@ export interface RunDetail {
   regimes: string[] | null;
 }
 
+export interface OracleHour extends BotHour {
+  frictionless_pnl_eur?: number;
+  impact_tax_eur?: number;
+  cap_mw?: number;
+  components_eur?: Record<string, number>;
+  standalone_eur?: Record<string, number>;
+}
+
 export interface MarketHour {
   delivery_utc: string;
   day_ahead_price_eur_mwh: number | null;
   realised_price_eur_mwh: number | null;
   spread_eur_mwh: number | null;
   day_ahead_volume_mw: number | null;
+  team_result?: BotHour & { strategy?: string | null };
+  oracle_result?: OracleHour;
+}
+
+export interface OracleComponentSummary {
+  component: string;
+  contribution_eur: number;
+  share_pct: number;
+  standalone_eur: number;
+}
+
+export interface OracleRegimeSummary {
+  regime: string;
+  hours: number;
+  avg_abs_spread: number;
+  oracle_pnl_eur: number;
+  team_pnl_eur: number | null;
+  capture_pct: number | null;
+}
+
+export interface OracleHourBlockSummary {
+  block: string;
+  hours: number;
+  oracle_pnl_eur: number;
+  team_pnl_eur: number | null;
+  capture_pct: number | null;
+}
+
+export interface OracleWindowSummary {
+  settled_hours: number;
+  cap_mw_values?: number[];
+  oracle_pnl_eur?: number;
+  frictionless_pnl_eur?: number;
+  impact_tax_eur?: number;
+  oracle_mwh?: number;
+  team_hours?: number;
+  team_pnl_eur?: number | null;
+  team_mwh?: number | null;
+  team_filled_hours?: number | null;
+  team_win_rate_pct?: number | null;
+  capture_pct?: number | null;
+  gap_eur?: number | null;
+  components?: OracleComponentSummary[];
+  vol_regimes?: OracleRegimeSummary[];
+  hour_blocks?: OracleHourBlockSummary[];
+}
+
+export interface BotHour {
+  pnl_eur: number;
+  net_energy_mwh?: number | null;
 }
 
 export interface MarketDay {
   day: string;
   rows: MarketHour[];
+}
+
+export type MarketSource = "live" | "archive";
+
+export interface MarketRange {
+  source: MarketSource;
+  days: MarketDay[];
+  oracle_summary?: OracleWindowSummary;
 }

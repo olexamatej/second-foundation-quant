@@ -1,0 +1,12 @@
+**
+!dashboard/
+!dashboard/market.py
+!dashboard/server.py
+!dashboard/web/
+!dashboard/web/**
+dashboard/web/node_modules/
+dashboard/web/dist/
+!sf_harness/
+!sf_harness/__init__.py
+!sf_harness/market_index.py
+!sf_harness/oracle_core.py

@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import * as echarts from "echarts/core";
 import { BarChart, LineChart } from "echarts/charts";
-import { AxisPointerComponent, DataZoomComponent, GridComponent, MarkLineComponent, TooltipComponent } from "echarts/components";
+import { AxisPointerComponent, DataZoomComponent, GridComponent, LegendComponent, MarkLineComponent, TooltipComponent } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 import { useTheme } from "@/lib/app-state";
 
-echarts.use([LineChart, BarChart, GridComponent, TooltipComponent, DataZoomComponent, MarkLineComponent, AxisPointerComponent, SVGRenderer]);
+echarts.use([LineChart, BarChart, GridComponent, TooltipComponent, DataZoomComponent, LegendComponent, MarkLineComponent, AxisPointerComponent, SVGRenderer]);
 
 export type ChartOption = echarts.EChartsCoreOption;
 
@@ -42,7 +42,12 @@ export function tooltipBase(p: Palette) {
 }
 
 /** Renders an option built from the current palette; rebuilds on theme change. */
-export function EChart({ build, height, deps }: { build: (p: Palette) => ChartOption; height: number; deps: unknown[] }) {
+export function EChart({ build, height, deps, preserveZoom = false }: {
+  build: (p: Palette) => ChartOption;
+  height: number;
+  deps: unknown[];
+  preserveZoom?: boolean;
+}) {
   const el = useRef<HTMLDivElement>(null);
   const chart = useRef<echarts.ECharts | null>(null);
   const theme = useTheme();
@@ -62,12 +67,12 @@ export function EChart({ build, height, deps }: { build: (p: Palette) => ChartOp
 
   useEffect(() => {
     try {
-      chart.current?.setOption(build(palette()), { notMerge: true });
+      chart.current?.setOption(build(palette()), { notMerge: !preserveZoom });
     } catch (e) {
       console.error("chart render failed", e); // keep the rest of the page alive
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, ...deps]);
+  }, [theme, preserveZoom, ...deps]);
 
   return <div ref={el} style={{ height }} className="w-full" />;
 }

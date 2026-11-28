@@ -1,0 +1,65 @@
+name: Dashboard
+
+on:
+  pull_request:
+    paths:
+      - "dashboard/**"
+      - "deploy/dashboard.*"
+      - "sf_harness/__init__.py"
+      - "sf_harness/market_index.py"
+      - "sf_harness/oracle_core.py"
+      - ".github/workflows/dashboard.yml"
+  push:
+    branches: [master]
+    paths:
+      - "dashboard/**"
+      - "deploy/dashboard.*"
+      - "sf_harness/__init__.py"
+      - "sf_harness/market_index.py"
+      - "sf_harness/oracle_core.py"
+      - ".github/workflows/dashboard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dashboard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/olexamatej/second-foundation-quant-dashboard
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build dashboard
+        run: |
+          docker build --file deploy/dashboard.Dockerfile \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:$GITHUB_SHA" .
+      - name: Smoke test dashboard
+        run: |
+          docker run --detach --name dashboard --read-only --publish 127.0.0.1:8766:8766 "$IMAGE:$GITHUB_SHA"
+          curl --fail --silent --show-error --retry 5 --retry-delay 1 --retry-all-errors \
+            --max-time 5 http://127.0.0.1:8766/ >/dev/null
+          curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8766/api/market/days
+      - name: Show dashboard logs on failure
+        if: failure()
+        run: docker logs dashboard || true
+      - name: Publish release
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:production"
+          docker push "$IMAGE:production"

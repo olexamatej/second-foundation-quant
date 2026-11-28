@@ -22,9 +22,42 @@ A minimalist quant and forecasting research harness with hard guardrails on eval
 uv run python dashboard/server.py
 ```
 
-Open [Strategy Lab](http://127.0.0.1:8766). The **Trh** tab shows the
-organizers' historical day-ahead and settlement prices, spreads, and auction
-volumes by UTC delivery day. **Přehled** and **Srovnání** show harness runs.
+Open [Strategy Lab](http://127.0.0.1:8766). The **Trh** tab defaults to seven
+UTC delivery days and offers 1-, 7-, 14-, and 30-day windows. Switch between
+live results and the zero-team archive, or choose a date to pin the end of
+the window. Zoom the linked price, spread, and auction volume charts together.
+The daily table opens hourly detail and shows how many hours have a published
+spread. The hourly spread profile averages those published values across the
+selected days. Live data refresh every five seconds while the tab is visible.
+**Přehled** and **Srovnání** show harness runs.
+
+Under **Boti**, select the team's published live PnL or import one JSON file
+per bot or backtest. Selected results appear alongside the market charts
+and in the daily and hourly tables. Positive and negative hours are counted
+from available results. The team's live series represents the account's
+actual fills across the selected period.
+
+Choose **Dny nasazení** in the live market view to jump to the recorded
+rollout of `bot/strategy_v0.py` and `bot/strategy_v2.py`. Each version shows
+team PnL for the rounds it handled. The run tabs show harness evaluations,
+including the synthetic `auction_sim` problem. To compare alternative bots
+on the same hours, import their evaluated hourly results using the format below.
+
+```json
+{
+  "name": "bot-v2 replay",
+  "hours": [
+    {"delivery_utc": "2025-01-05T07:00:00Z", "pnl_eur": -42.5, "net_energy_mwh": -20}
+  ]
+}
+```
+
+Use one row per UTC delivery hour. `net_energy_mwh` is optional and signed
+(buys positive, sells negative). Leave out hours with unknown PnL and use zero
+for measured zero PnL. Imported results stay in the open market view.
+
+The dashboard reads `data/market_index/live.sqlite3` by default. To use
+another index, pass `--market-db /path/to/live.sqlite3` or set `SF_MARKET_DB`.
 
 `data.zip` is the organizers' starter kit. Download the separate historical
 archive using the [kit's download guide](kit/04_client-guide.md#download-historical-data)
@@ -33,6 +66,51 @@ directory containing `prices_hourly/*.parquet` or the downloader's parent
 directory containing a single checksum-named archive folder. To use a download
 elsewhere or pick one archive explicitly, run
 `uv run python dashboard/server.py --history-dir /path/to/extracted/archive`.
+
+## Live market index
+
+On the hackathon VM, [read live data](docs/INFRASTRUCTURE.md#read-live-data-as-a-teammate)
+or [export a pinned snapshot](docs/INFRASTRUCTURE.md#work-with-a-pinned-snapshot)
+through the team watcher. For local development, run these commands.
+
+```bash
+uv run --env-file .env python bot/index_market.py watch
+uv run python bot/index_market.py snapshot --game GAME_ID
+```
+
+The watcher prints the game ID and stores published round briefs and hourly
+`/data` updates in `data/market_index/live.sqlite3`. It uses read-only API calls
+and verifies or reuses the organizer archive in the background. Run one watcher
+per database. Use `watch --once` for a smoke test, or increase `watch --interval`
+if teammates are sharing the key. Run the export command while the watcher runs.
+It prints the directory of the published snapshot under
+`data/market_index/snapshots`.
+
+```python
+from datetime import date
+from pathlib import Path
+from sf_harness.market_index import MarketSnapshot
+
+snapshot = MarketSnapshot(Path("data/market_index/snapshots/SNAPSHOT_ID"))
+history = snapshot.history("prices_hourly", columns=["delivery_utc", "spread_eur_mwh"])
+live = snapshot.live_market(date(2025, 1, 1), date(2025, 1, 8))
+```
+
+Both readers yield Arrow batches. `history` accepts an Arrow filter and reads
+the pinned organizer shards in place. Keep the verified archive available and
+unchanged. Pass `archive_root` if you move it. Live timestamps are UTC, date
+ranges are half-open, and `seen_by` replays the latest day version captured by
+that wall-clock timestamp. Live settlement includes team price impact. The
+archive contains zero-team outcomes. Use `include_boundary=True` to also read
+the historical cutoff day's API rows, identified by a null source round, and
+reconcile them by product if you combine them with the archive.
+
+The `releases` and `briefs` snapshot tables retain the captured payloads. The
+current live view filters voided days and hides old versions during recovery
+until the watcher rechecks those days. The watcher retries incomplete dates
+and fills missing hourly windows from the archive cutoff. Briefs are captured
+while rounds are observed open. The SQLite reader `latest_market` exposes the
+current live view immediately after commit.
 
 ## Quickstart
 

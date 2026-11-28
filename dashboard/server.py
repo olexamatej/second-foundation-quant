@@ -14,17 +14,19 @@ import json
 import mimetypes
 import os
 import sys
+from datetime import timedelta
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
-
-if __package__:
-    from .market import market_days
-else:
-    from market import market_days
+from urllib.parse import parse_qs, unquote, urlparse
 
 REPO = Path(__file__).resolve().parents[1]
+if __package__:
+    from .market import delivery_date, indexed_market, market_days, market_range
+else:
+    sys.path.insert(0, str(REPO))
+    from market import delivery_date, indexed_market, market_days, market_range
+
 DIST = Path(__file__).resolve().parent / "web" / "dist"
 VISIBLE_ZONES = ("dev", "select")
 # Per-period fields that must not leave the server for non-dev runs.
@@ -96,6 +98,7 @@ def run_detail(runs_dir: Path, run_id: str) -> tuple[HTTPStatus, dict]:
 class Handler(BaseHTTPRequestHandler):
     runs_dir: Path
     history_dirs: tuple[Path, ...]
+    market_db: Path
     server_version = "strategy-lab/1"
 
     def log_message(self, fmt, *args):
@@ -127,22 +130,59 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        parts = [unquote(p) for p in urlparse(self.path).path.split("/") if p]
+        url = urlparse(self.path)
+        parts = [unquote(p) for p in url.path.split("/") if p]
         try:
             if parts[:1] != ["api"]:
-                return self.send_static(urlparse(self.path).path)
+                return self.send_static(url.path)
             if parts == ["api", "runs"]:
                 return self.send_json({"runs": list_runs(self.runs_dir)})
             if len(parts) == 3 and parts[1] == "runs":
                 status, payload = run_detail(self.runs_dir, parts[2])
                 return self.send_json(payload, status)
             if parts == ["api", "market", "days"]:
-                return self.send_json({"days": list(market_days(self.history_dirs))})
+                archived = market_days(self.history_dirs)
+                live = indexed_market(self.market_db)
+                live_days = [day for day, _ in live]
+                return self.send_json({
+                    "days": sorted(set(archived).union(live_days)),
+                    "archive_days": list(archived),
+                    "live_days": live_days,
+                    "live_strategies": {day: strategy for day, strategy in live if strategy},
+                })
+            if parts == ["api", "market", "range"]:
+                try:
+                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
+                    [source], [end], [days] = (params[key] for key in ("source", "end", "days"))
+                    if source not in ("live", "archive") or not days.isascii() or not days.isdecimal() or len(days) > 2:
+                        raise ValueError
+                    count = int(days)
+                    if not 1 <= count <= 30:
+                        raise ValueError
+                    end_date = delivery_date(end)
+                    start = end_date - timedelta(days=count - 1)
+                    stop = end_date + timedelta(days=1)
+                except (KeyError, ValueError, OverflowError):
+                    return self.send_json(
+                        {"error": "Expected source=live|archive, end=YYYY-MM-DD and days=1..30"},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                return self.send_json(market_range(self.market_db, self.history_dirs, source, start, stop))
             if len(parts) == 4 and parts[:3] == ["api", "market", "days"]:
-                rows = market_days(self.history_dirs).get(parts[3])
-                if rows is None:
+                day = parts[3]
+                try:
+                    start = delivery_date(day)
+                    stop = start + timedelta(days=1)
+                except (ValueError, OverflowError):
                     return self.send_json({"error": "Unknown delivery day"}, HTTPStatus.NOT_FOUND)
-                return self.send_json({"day": parts[3], "rows": rows})
+                rows = indexed_market(self.market_db, (start, stop), with_team=True, with_oracle=True)
+                if rows:
+                    return self.send_json({"day": day, "rows": rows, "source": "live"})
+                rng = market_range(self.market_db, self.history_dirs, "archive", start, stop)
+                rows = rng["days"][0]["rows"] if rng["days"] else []
+                if not rows:
+                    return self.send_json({"error": "Unknown delivery day"}, HTTPStatus.NOT_FOUND)
+                return self.send_json({"day": day, "rows": rows, "source": "archive"})
             return self.send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
         except (BrokenPipeError, ConnectionResetError):
             return None
@@ -155,16 +195,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs-dir", type=Path, default=None, help="runs/ directory (default: harness home)")
     parser.add_argument("--history-dir", type=Path, help="Extracted history archive or its parent directory")
+    parser.add_argument(
+        "--market-db", type=Path,
+        default=os.environ.get("SF_MARKET_DB") or REPO / "data" / "market_index" / "live.sqlite3",
+        help="Live market index (default: SF_MARKET_DB or data/market_index/live.sqlite3)",
+    )
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
     Handler.runs_dir = (args.runs_dir or default_runs_dir()).resolve()
+    Handler.market_db = args.market_db.expanduser().absolute()
     Handler.history_dirs = (
         (args.history_dir.expanduser().resolve(),)
         if args.history_dir is not None
         else (REPO / "data" / "history", REPO / "data", REPO / "history", REPO / "kit" / "history")
     )
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"Strategy Lab on http://127.0.0.1:{args.port}  (runs: {Handler.runs_dir})")
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"Strategy Lab on http://{args.host}:{args.port}  (runs: {Handler.runs_dir})")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
