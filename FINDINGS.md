@@ -352,3 +352,11 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 ### KILL v2rs-solar-tightness (`20261128T215341Z_dev_v2rs_solar_tightness_844975`)
 - **Got:** Pooled live shadow PnL moved by +€0.40/day (+€53.87 total). Gate FAIL, t 0.57 vs 1.66, NOISE. The trimmed delta was zero. Both runs passed causality and flag off was IDENTICAL.
 - **Why / next:** The headroom interaction barely changed the replay book. Stop adjusting the archive-only price translation. Test whether the early live generation bias transfers into later rounds.
+
+### HYPOTHESIS v2rs-solar-live-scale · Explore
+- **Expected:** The positive geometry forecast bias measured on early live days persists. A one-parameter live calibration of generation scale can improve PnL by one dev MDE in later daylight hours by correcting a systematic error in forecast level.
+- **Protocol:** Fit one least-squares multiplier through the origin to geometry's forecast capacity factors on settled Jan 1–Mar 1 live generation. Freeze it before the Mar 3 delivery day's gate, apply it only from Mar 3 onward and keep the early orders identical. Score all 134 days on the same live market panel. The preexisting perfect-daylight-solar result supplies oracle headroom. A missing calibration panel leaves the original geometry unchanged.
+
+### KILL v2rs-solar-live-scale (`20261128T215446Z_dev_v2rs_solar_live_scale_4d352b`)
+- **Got:** The frozen scale lost €120,482.10 in pooled live shadow PnL (−€899.12/day). Gate FAIL and NOISE (t −1.50 vs 1.66). Both runs passed causality and flag off was IDENTICAL.
+- **Why:** Losses concentrated on weekdays, especially in Q2, while Q2 weekends gained. A winter fit applied uniformly to later delivery days did not improve trading. The calibration uses the first 60 dates of the prior pinned `solar-live-2025-03-02.json` release file and the matching early briefs from the pooled snapshot. The source contains no March 3 onward solar truth for a forward MW-error comparison.
