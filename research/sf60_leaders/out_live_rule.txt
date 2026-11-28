@@ -1,0 +1,35 @@
+60MW           f=+0.5 thr=  0 disdays= 14  base=92k  n=32 Δ=+50k t=+0.62 | ex-top5 Δ=-23k t=-0.50
+60MW           f=+0.5 thr=100 disdays= 11  base=92k  n=32 Δ=+25k t=+0.44 | ex-top5 Δ=-1k t=-0.05
+60MW           f=+0.0 thr=  0 disdays= 14  base=92k  n=32 Δ=+100k t=+0.62 | ex-top5 Δ=-45k t=-0.50
+60MW           f=+0.0 thr=100 disdays= 11  base=92k  n=32 Δ=+49k t=+0.44 | ex-top5 Δ=-3k t=-0.05
+60MW           f=-0.5 thr=  0 disdays= 14  base=92k  n=32 Δ=+150k t=+0.62 | ex-top5 Δ=-68k t=-0.50
+60MW           f=-0.5 thr=100 disdays= 11  base=92k  n=32 Δ=+74k t=+0.44 | ex-top5 Δ=-4k t=-0.05
+20MW all live  f=+0.5 thr=  0 disdays= 66  base=903k  n=210 Δ=-154k t=-3.54 | ex-top5 Δ=-80k t=-2.78
+20MW all live  f=+0.5 thr=100 disdays= 51  base=903k  n=210 Δ=-133k t=-3.39 | ex-top5 Δ=-64k t=-2.66
+20MW all live  f=+0.0 thr=  0 disdays= 66  base=903k  n=210 Δ=-308k t=-3.54 | ex-top5 Δ=-159k t=-2.78
+20MW all live  f=+0.0 thr=100 disdays= 51  base=903k  n=210 Δ=-267k t=-3.39 | ex-top5 Δ=-127k t=-2.66
+20MW all live  f=-0.5 thr=  0 disdays= 66  base=903k  n=210 Δ=-461k t=-3.54 | ex-top5 Δ=-239k t=-2.78
+20MW all live  f=-0.5 thr=100 disdays= 51  base=903k  n=210 Δ=-400k t=-3.39 | ex-top5 Δ=-191k t=-2.66
+20MW Apr-Jul   f=+0.5 thr=  0 disdays= 35  base=488k  n=121 Δ=-78k t=-3.20 | ex-top5 Δ=-34k t=-2.29
+20MW Apr-Jul   f=+0.5 thr=100 disdays= 25  base=488k  n=121 Δ=-70k t=-3.31 | ex-top5 Δ=-29k t=-2.86
+20MW Apr-Jul   f=+0.0 thr=  0 disdays= 35  base=488k  n=121 Δ=-156k t=-3.20 | ex-top5 Δ=-68k t=-2.29
+20MW Apr-Jul   f=+0.0 thr=100 disdays= 25  base=488k  n=121 Δ=-140k t=-3.31 | ex-top5 Δ=-59k t=-2.86
+20MW Apr-Jul   f=-0.5 thr=  0 disdays= 35  base=488k  n=121 Δ=-234k t=-3.20 | ex-top5 Δ=-103k t=-2.29
+20MW Apr-Jul   f=-0.5 thr=100 disdays= 25  base=488k  n=121 Δ=-211k t=-3.31 | ex-top5 Δ=-88k t=-2.86
+
+60MW disagreement days (f=0):
+              am1  our_net     base    delta
+2025-08-02 -376.0    634.0  22175.0 -22175.0
+2025-08-06  488.0  -1170.0  41981.0 -41981.0
+2025-08-07 -637.0     97.0 -34162.0  34162.0
+2025-08-10  272.0   -294.0 -45164.0  45164.0
+2025-08-13 -125.0   1290.0   6964.0  -6964.0
+2025-08-14 -181.0    283.0  40990.0 -40990.0
+2025-08-17 -298.0   1099.0  26969.0 -26969.0
+2025-08-19  -96.0    668.0 -50191.0  50191.0
+2025-08-24   70.0   -339.0 -73223.0  73223.0
+2025-08-25  622.0   -276.0 -17219.0  17219.0
+2025-08-26  150.0   -879.0 -49319.0  49319.0
+2025-08-28 -643.0    540.0  -1909.0   1909.0
+2025-08-29  -61.0   1399.0  72997.0 -72997.0
+2025-08-31 -415.0   1200.0 -40558.0  40558.0
