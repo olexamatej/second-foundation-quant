@@ -17,7 +17,7 @@ import signal
 import sys
 import time
 import traceback
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +34,8 @@ import bot.strategy as strategy  # noqa: E402
 URL = os.environ.get("SF_HACKATHON_API_URL", "https://hackathon.ana.secfo.dev")
 LOG = ROOT / "runs" / "live" / "bot.jsonl"
 SAFETY_S = 3.0  # submit at least this long before the deadline
+FEEDS_MAX_S = 6.0  # hard cap on the forecasts + outage-notices fetch per round
+DECIDE_RESERVE_S = 5.0  # time kept for decide (first v2 fit with feeds ~2-4 s) and submit
 
 
 class Late(BaseException):
@@ -96,6 +98,15 @@ def clip(orders: list[dict[str, Any]], lim: dict[str, Any], products: set) -> tu
     return tuple(out)
 
 
+def fetch_feeds(client: GameClient, day: date | str) -> tuple[list, list]:
+    """Forecast runs for the delivery day and outage-notice revisions from D-1 (outages ending between the
+    D-1 12:00 gate and midnight feed returning_outage_mw for every hour of D). Two market-data reads."""
+    d = date.fromisoformat(day) if isinstance(day, str) else day
+    fc = client.get_forecasts(delivery_from=d, delivery_to=d + timedelta(days=1))["rows"]
+    nt = client.get_outage_notices(delivery_from=d - timedelta(days=1), delivery_to=d + timedelta(days=1))["rows"]
+    return list(fc), list(nt)
+
+
 def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spreads: pd.DataFrame,
          dry: bool) -> tuple[pd.DataFrame, dict[str, Any]]:
     global strategy
@@ -109,19 +120,31 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
         row["error"] += f"data: {exc}; "
     brief = client.get_round_brief(rnd["id"])
     row["day"] = str(brief.get("delivery_day"))
-    try:  # feed rows for strategy_v2's extras; without them it runs on brief["outlook"] only
-        d = pd.Timestamp(brief["delivery_day"]).date()
-        brief["_forecasts"] = client.get_forecasts(delivery_from=d, delivery_to=d + timedelta(days=1))["rows"]
-        brief["_notices"] = client.get_outage_notices(delivery_from=d, delivery_to=d + timedelta(days=1))["rows"]
-    except Exception as exc:
-        row["error"] += f"feeds: {exc}; "
+    signal.signal(signal.SIGALRM, _alarm)
+    feeds_budget = min(FEEDS_MAX_S, left() - SAFETY_S - DECIDE_RESERVE_S)
+    if feeds_budget < 0.5:
+        row["error"] += "feeds skipped, no time; "
+    else:
+        tf = time.monotonic()
+        try:  # outer try also catches a Late that fires while the inner finally runs
+            try:
+                signal.setitimer(signal.ITIMER_REAL, feeds_budget)
+                fc, nt = fetch_feeds(client, brief["delivery_day"])
+            finally:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+            brief["_forecasts"], brief["_notices"] = fc, nt  # both or neither
+            row["feeds"] = f"{len(fc)}/{len(nt)}"
+        except Late:
+            row["error"] += f"feeds over {feeds_budget:.1f}s, book without feeds; "
+        except Exception as exc:
+            row["error"] += f"feeds: {type(exc).__name__}: {exc}, book without feeds; "
+        row["feeds_s"] = round(time.monotonic() - tf, 2)
     try:
         strategy = importlib.reload(strategy)
     except Exception as exc:
         row["error"] += f"reload kept old strategy: {exc}; "
     orders: tuple[Order, ...] = ()
     budget = max(1, int(left() - SAFETY_S - 2))
-    signal.signal(signal.SIGALRM, _alarm)
     signal.alarm(budget)
     try:
         orders = clip(strategy.decide(brief, spreads), brief["order_constraints"], set(brief["products"]))
