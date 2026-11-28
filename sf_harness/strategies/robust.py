@@ -38,9 +38,10 @@ def walk_forward(
 ) -> np.ndarray:
     """Day-ahead refit: `predict(fit(known), block)` for each block of `every` test rows.
 
-    `known` = train + every test row strictly before the block; `every` defaults to
-    `rows_per_period`. `predict` may read the block's features, never its target. Both frames are
-    row slices of one concatenation, so build lag features once on the full frame before calling.
+    `known` = train + every test row strictly before the block whose target is known (an unlabelled
+    submission test has none); `every` defaults to `rows_per_period`. `predict` may read the block's
+    features, never its target. Both frames are row slices of one concatenation, so build lag
+    features once on the full frame before calling.
     """
     step = int(every or split.rows_per_period)
     full = pd.concat([split.train_df, split.test_df], ignore_index=True)
@@ -48,7 +49,8 @@ def walk_forward(
     preds = np.empty(n_test, dtype=float)
     for start in range(0, n_test, step):
         end = min(start + step, n_test)
-        model = fit(full.iloc[: n_train + start])
+        known = full.iloc[: n_train + start]
+        model = fit(known[known[split.target_col].notna()])
         preds[start:end] = np.asarray(predict(model, full.iloc[n_train + start : n_train + end]), dtype=float)
     return preds
 

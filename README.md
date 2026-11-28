@@ -51,7 +51,8 @@ uv run sf-harness eval --problem auction_sim --strategy naive --zone select
 uv run sf-harness eval --problem auction_sim --strategy $S --zone select --baseline <select_naive_id>
 uv run sf-harness leaderboard                                    # grouped by (problem, zone) + budgets
 
-# 7. Freeze: replays from final/<run_id>/sf_harness only, asserts score parity, writes submission.<ext>
+# 7. Freeze: replays from final/<run_id>/sf_harness only, asserts score parity, then refits on all
+#    labelled data and predicts the organisers' test file (adapter `load_submission_split`) -> submission.<ext>
 uv run sf-harness freeze <champion_run_id>
 ```
 

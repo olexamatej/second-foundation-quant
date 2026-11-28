@@ -24,7 +24,7 @@ from sf_harness.core import get_object_source_path, harness_home
 from sf_harness.store import load_summary
 from sf_harness.strategies import get_strategy
 
-# Runs inside final/<run_id>/: argv = snapshot, spec, problem, zone, params.json
+# Runs inside final/<run_id>/: argv = snapshot, spec, problem, zone, params.json, allow_holdout (0/1)
 _REPLAY_CODE = """\
 import inspect, json, sys
 from pathlib import Path
@@ -44,10 +44,19 @@ split = prob.load_split(sys.argv[4])
 params = json.loads(Path(sys.argv[5]).read_text())
 y_pred = np.asarray(strat.fit_predict(split, params), dtype=float)
 out = prob.score(split, y_pred)
+refit = None
+if hasattr(prob, "load_submission_split"):  # refit the same recipe on all labelled data
+    split = prob.load_submission_split(allow_holdout=sys.argv[6] == "1")
+    y_pred = np.asarray(strat.fit_predict(split, params), dtype=float)
+    if y_pred.shape != (len(split.test_df),) or not np.isfinite(y_pred).all():
+        sys.exit(f"submission refit: {y_pred.shape} predictions for {len(split.test_df)} test rows, "
+                 f"{int((~np.isfinite(y_pred)).sum())} non-finite; run `stress` (unlabelled_test)")
+    refit = {"train_rows": len(split.train_df), "test_rows": len(split.test_df), "with_holdout": sys.argv[6] == "1"}
 sub = prob.write_submission(split, y_pred, snap / "submission") if hasattr(prob, "write_submission") else None
 print(json.dumps({"data_fingerprint": out.data_fingerprint,
                   "period_scores": [float(x) for x in out.period_scores],
-                  "submission": Path(sub).name if sub else None}))
+                  "submission": Path(sub).name if sub else None,
+                  "submission_refit": refit}))
 """
 
 
@@ -69,10 +78,14 @@ def freeze_run(
     *,
     runs_dir: Path | None = None,
     final_root: Path | None = None,
+    allow_holdout: bool = False,
 ) -> Path:
     """Snapshot sf_harness/ + strategy + params into final/<run_id>/, replay from the snapshot in a clean
     subprocess, assert exact score parity, write the submission (if the problem defines
     `write_submission`) and FINAL.json.
+
+    With `load_submission_split` the submission comes from a refit on every labelled row (holdout rows
+    only with `allow_holdout`) predicting the organisers' test file; without it, from the run's own split.
     """
     summary = load_summary(run_id, runs_dir=runs_dir)
     actual_id = summary["run_id"]
@@ -93,7 +106,8 @@ def freeze_run(
     # cwd + PYTHONPATH = snapshot only; data/ and runs/ stay anchored to the live harness home.
     env = {**os.environ, "PYTHONPATH": str(dest), "SF_HARNESS_HOME": str(harness_home())}
     proc = subprocess.run(
-        [sys.executable, "-c", _REPLAY_CODE, str(dest), spec, summary["problem"], summary["zone"], str(params_path)],
+        [sys.executable, "-c", _REPLAY_CODE, str(dest), spec, summary["problem"], summary["zone"], str(params_path),
+         "1" if allow_holdout else "0"],
         cwd=dest,
         env=env,
         capture_output=True,
@@ -136,6 +150,7 @@ def freeze_run(
         "parity_ok": True,
         "replay_max_diff": max_diff,
         "submission": replayed["submission"],
+        "submission_refit": replayed["submission_refit"],
     }
     final_path = dest / "FINAL.json"
     final_path.write_text(json.dumps(final_payload, indent=2) + "\n", encoding="utf-8")

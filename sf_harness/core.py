@@ -76,7 +76,7 @@ def compute_data_fingerprint(
 class DatasetSplit:
     """Train/test split for a specific evaluation zone."""
 
-    zone: SplitZone
+    zone: SplitZone | Literal["submission"]  # submission = the organisers' unlabelled test, never scored
     train_df: pd.DataFrame
     test_df: pd.DataFrame
     target_col: str

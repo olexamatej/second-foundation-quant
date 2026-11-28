@@ -43,6 +43,7 @@ def mangled_splits(split: DatasetSplit, seed: int = 0) -> dict[str, DatasetSplit
                             _set(te, [y], pick(te, 0.02), lambda s: np.nan)),
         "outlier_x50sd": _with(split, _set(tr, [y], pick(tr, 0.001), lambda s: s + 50 * sd)),
         "partial_last_day": _with(split, test=te.iloc[: len(te) - max(1, split.rows_per_period // 3)].copy()),
+        "unlabelled_test": _with(split, test=te.assign(**{y: np.nan})),  # the submission split
     }
     if X:
         cases["nan_features"] = _with(split, _set(tr, X, pick(tr, 0.02), lambda s: np.nan),

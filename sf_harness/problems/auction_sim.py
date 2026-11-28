@@ -167,6 +167,16 @@ class AuctionSimProblem:
             },
         )
 
+    def load_submission_split(self, allow_holdout: bool = False) -> DatasetSplit:
+        """Stand-in for the organisers' test file: 7 unlabelled days after the data."""
+        df = self._build_df()
+        train = df if allow_holdout else df.iloc[: self._bounds()[2] * 24]
+        test = AuctionSimProblem(self.fee, n_days=7, seed=self.seed + 1)._build_df()
+        test["Date"] += pd.Timedelta(days=self.n_days)
+        test[["Price", "Clearing", "IsNull"]] = np.nan
+        return DatasetSplit("submission", train.reset_index(drop=True), test, target_col="Price",
+                            time_col="Date", feature_cols=["Signal"])
+
     def write_submission(self, split: DatasetSplit, y_pred: np.ndarray, path: Path) -> Path:
         """Write one row per test hour: Date, bid (CSV)."""
         out = Path(path).with_suffix(".csv")

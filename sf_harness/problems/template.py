@@ -41,6 +41,14 @@ class TemplateProblem:
             "organisers' example PnL to the cent here (see AuctionSimProblem.selfcheck)."
         )
 
+    def load_submission_split(self, allow_holdout: bool = False) -> DatasetSplit:
+        raise NotImplementedError(
+            "Return DatasetSplit('submission', train=<every labelled row; holdout rows only when "
+            "allow_holdout>, test=<the organisers' unlabelled test file, target column present as NaN>). "
+            "`freeze` refits the frozen recipe on it and writes the submission. Delete this method if "
+            "the organisers score our predictions on data we already have."
+        )
+
     def write_submission(self, split: DatasetSplit, y_pred: np.ndarray, path: Path) -> Path:
         raise NotImplementedError(
             "Write the organisers' exact submission file format (columns, order, header, decimals) for "

@@ -114,6 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_frz.add_argument("run_id", help="Run id to freeze into final/<run_id>/")
     p_frz.add_argument("--runs-dir", type=Path, default=None)
     p_frz.add_argument("--final-dir", type=Path, default=None)
+    p_frz.add_argument("--unlock-holdout", action="store_true", help="Refit the submission on holdout rows too")
 
     # ledger
     p_led = sub.add_parser("ledger", help="Show recent run ledger (including crashes & timeouts)")
@@ -284,8 +285,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if args.command == "freeze":
-            final_path = freeze_run(args.run_id, runs_dir=args.runs_dir, final_root=args.final_dir)
+            final_path = freeze_run(args.run_id, runs_dir=args.runs_dir, final_root=args.final_dir,
+                                    allow_holdout=args.unlock_holdout)
             print(f"Frozen snapshot verified (parity OK): {final_path}")
+            final = json.loads(final_path.read_text(encoding="utf-8"))
+            if final["submission_refit"]:
+                print(f"Submission: refit on all labelled data {final['submission_refit']} -> {final['submission']}")
+            elif final["submission"]:
+                print(f"Submission: predicts the run's own {final['zone']} split, NOT the organisers' test file "
+                      "(the adapter has no load_submission_split)")
             return 0
 
         if args.command == "ledger":

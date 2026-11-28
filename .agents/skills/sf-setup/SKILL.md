@@ -12,7 +12,7 @@ Goal: know **the measurement is right**, **where the ceiling is** and **which le
 - `feature_cols` = every column known at gate closure. The causality probe treats every other numeric column as unknown, so a missing one fails as a false leak; an extra one hides a real leak.
 - Adapter, bidding/trading problem: the strategy returns **actions** (bid, volume, 0 = abstain), not just a forecast. Otherwise the L1/L2 split below collapses and abstain/sizing are inexpressible. Pure forecasting: `act` is identity.
 - Adapter boundaries: every fold starts fresh. In a simulator, rebuild the book, set `inventory=0` and run a warm-up whose PnL is not counted; never slice one continuous run. In ML, leave a purge gap ≥ the label horizon and fit scalers and encoders on train only. The causality probe catches reads of future data, not state carried across folds.
-- Submit something valid end-to-end (`naive`) within the first hour.
+- Submit something valid end-to-end within the first hour: `load_submission_split` (organisers' test file, target as NaN) + `write_submission`, then `eval` + `freeze` of `naive`; freeze must print `refit on all labelled data`.
 
 ## 2. Ceiling (exit: MDE + L0/L1/L1+noise/L2 in FINDINGS)
 - Ladder on dev: `zero` → `naive` → simplest model. Read **MDE** from the gated eval: gains below it are invisible here.
