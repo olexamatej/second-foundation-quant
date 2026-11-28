@@ -6,6 +6,11 @@ D̂ when v2rd itself would trade plain v2r. The shift moves side and size; v2rd'
 
 Without enough residual history, apply only the solar adjustment. Fall back to strategy_v2rd.decide
 on exception or when v2r cannot produce a forecast.
+
+SF_V2RB_K=0 is the kill switch: it returns strategy_v2rd.decide unchanged, dropping both the drift shift
+and the solar adjustment. research/drift_fix/parity.py asserts that equality order by order. The guard is
+keyed on K rather than on a zero shift so that a zero shift from a short residual history still gets the
+solar adjustment. It sits after drift_shift so the Ŝ store keeps recording while the switch is thrown.
 """
 
 from __future__ import annotations
@@ -53,6 +58,8 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         if pred is None:
             return v2rd.decide(brief, spreads)
         s = drift_shift(brief, spreads, pred)
+        if K == 0.0:
+            return v2rd.decide(brief, spreads)
         gate = v2._gate(brief)
         b, n = v2rd.bias(spreads, gate, v2rd._DHAT)
         v2rd.remember(pred, gate)
