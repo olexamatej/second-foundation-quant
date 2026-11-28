@@ -1,4 +1,4 @@
-"""Input fallbacks every submitted strategy should call first (see `doctor`) + walk-forward refit."""
+"""Causal building blocks: gap fill (see `doctor`), walk-forward refit, as-of join."""
 
 from __future__ import annotations
 
@@ -51,3 +51,23 @@ def walk_forward(
         model = fit(full.iloc[: n_train + start])
         preds[start:end] = np.asarray(predict(model, full.iloc[n_train + start : n_train + end]), dtype=float)
     return preds
+
+
+def as_of_join(
+    decisions: pd.DataFrame,
+    forecasts: pd.DataFrame,
+    *,
+    key: str,
+    decision_col: str = "decision_at",
+    published_col: str = "published_at",
+) -> pd.DataFrame:
+    """Leak-free join: each decision gets the latest forecast with `published_col <= decision_col`
+    per `key` (a revision published after the decision is never seen)."""
+    return pd.merge_asof(
+        decisions.sort_values(decision_col),
+        forecasts.sort_values(published_col),
+        left_on=decision_col,
+        right_on=published_col,
+        by=key,
+        direction="backward",
+    )

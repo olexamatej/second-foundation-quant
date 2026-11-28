@@ -1,10 +1,8 @@
-"""Auction & settlement primitives, AuctionSimProblem, and known-answer `selfcheck`."""
+"""Synthetic auction practice problem with a hand-computed `selfcheck` of its scorer."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -15,167 +13,6 @@ from src.core import (
     SplitZone,
     compute_data_fingerprint,
 )
-
-
-@dataclass
-class Order:
-    order_id: str
-    qty_mwh: float
-    limit_eur: float
-
-
-@dataclass
-class ClearingResult:
-    clearing_price: float
-    total_qty: float
-    buyer_fills: dict[str, float]
-    seller_fills: dict[str, float]
-    buyer_payments: float
-    seller_revenues: dict[str, float]
-    auctioneer_cash: float
-    buyer_surplus: float
-    seller_surplus: float
-    total_surplus: float
-
-
-def clear_double_auction(
-    buyers: list[Order],
-    sellers: list[Order],
-    *,
-    pay_as_bid_sellers: bool = False,
-) -> ClearingResult:
-    """Divisible double auction maximizing declared surplus; uniform price = highest accepted ask."""
-    b_sorted = sorted(buyers, key=lambda o: (-o.limit_eur, o.order_id))
-    s_sorted = sorted(sellers, key=lambda o: (o.limit_eur, o.order_id))
-
-    buyer_fills = {o.order_id: 0.0 for o in buyers}
-    seller_fills = {o.order_id: 0.0 for o in sellers}
-    b_rem = {o.order_id: o.qty_mwh for o in buyers}
-    s_rem = {o.order_id: o.qty_mwh for o in sellers}
-
-    bi = si = 0
-    clearing_price = 0.0
-    total_qty = 0.0
-    while bi < len(b_sorted) and si < len(s_sorted):
-        b, s = b_sorted[bi], s_sorted[si]
-        if b.limit_eur < s.limit_eur:
-            break
-        q = min(b_rem[b.order_id], s_rem[s.order_id])
-        if q > 0:
-            buyer_fills[b.order_id] += q
-            seller_fills[s.order_id] += q
-            b_rem[b.order_id] -= q
-            s_rem[s.order_id] -= q
-            total_qty += q
-            clearing_price = s.limit_eur
-        if b_rem[b.order_id] <= 1e-12:
-            bi += 1
-        if s_rem[s.order_id] <= 1e-12:
-            si += 1
-
-    buyer_payments = total_qty * clearing_price
-    seller_revenues: dict[str, float] = {}
-    for s in sellers:
-        q = seller_fills[s.order_id]
-        seller_revenues[s.order_id] = q * (s.limit_eur if pay_as_bid_sellers else clearing_price)
-
-    total_seller_rev = sum(seller_revenues.values())
-    auctioneer_cash = buyer_payments - total_seller_rev
-
-    buyer_surplus = sum(buyer_fills[b.order_id] * (b.limit_eur - clearing_price) for b in buyers)
-    seller_surplus = sum(
-        seller_revenues[s.order_id] - seller_fills[s.order_id] * s.limit_eur for s in sellers
-    )
-    total_surplus = buyer_surplus + seller_surplus + auctioneer_cash
-
-    return ClearingResult(
-        clearing_price=clearing_price,
-        total_qty=total_qty,
-        buyer_fills=buyer_fills,
-        seller_fills=seller_fills,
-        buyer_payments=buyer_payments,
-        seller_revenues=seller_revenues,
-        auctioneer_cash=auctioneer_cash,
-        buyer_surplus=buyer_surplus,
-        seller_surplus=seller_surplus,
-        total_surplus=total_surplus,
-    )
-
-
-def settle_trade(
-    power_mw: float,
-    duration_h: float,
-    buy_price_eur_mwh: float,
-    sell_price_eur_mwh: float,
-    fee_eur_mwh: float = 0.0,
-) -> dict[str, float]:
-    """Explicit MW -> MWh conversion and cash-sign accounting (negative buy price increases cash)."""
-    if duration_h <= 0:
-        raise ValueError("duration_h must be positive; never infer interval length from row index.")
-    energy_mwh = power_mw * duration_h
-    buy_cash = -energy_mwh * buy_price_eur_mwh
-    sell_cash = energy_mwh * sell_price_eur_mwh
-    fees = 2.0 * abs(energy_mwh) * fee_eur_mwh
-    return {
-        "energy_mwh": energy_mwh,
-        "buy_cash": buy_cash,
-        "sell_cash": sell_cash,
-        "fees": fees,
-        "net_pnl": buy_cash + sell_cash - fees,
-    }
-
-
-def expected_bid_pnl(
-    bid: float,
-    scenarios: list[tuple[float, float, float]],
-    *,
-    pay_as_bid: bool = False,
-) -> float:
-    """Expected PnL of a 1 MWh buy limit bid over joint (prob, clearing_C, settle_V) scenarios."""
-    ev = 0.0
-    for prob, c_price, v_price in scenarios:
-        if c_price <= bid:
-            paid = bid if pay_as_bid else c_price
-            ev += prob * (v_price - paid)
-    return float(ev)
-
-
-def as_of_join(
-    decisions: pd.DataFrame,
-    forecasts: pd.DataFrame,
-    *,
-    key: str = "product",
-    decision_col: str = "decision_at",
-    published_col: str = "published_at",
-) -> pd.DataFrame:
-    """Strictly causal as-of join: published_at <= decision_at per product."""
-    d_sorted = decisions.sort_values(decision_col).reset_index(drop=True)
-    f_sorted = forecasts.sort_values(published_col).reset_index(drop=True)
-    return pd.merge_asof(
-        d_sorted,
-        f_sorted,
-        left_on=decision_col,
-        right_on=published_col,
-        by=key,
-        direction="backward",
-        allow_exact_matches=True,
-    )
-
-
-def battery_2step_oracle(
-    p0: float,
-    p1: float,
-    *,
-    cap_mwh: float = 1.0,
-    max_mw: float = 1.0,
-    eta_chg: float = 0.9,
-    eta_dis: float = 1.0,
-) -> float:
-    """Exact 2-hour battery oracle respecting power limit, storage cap, and charging efficiency."""
-    grid_in = min(max_mw, cap_mwh / eta_chg)
-    stored = grid_in * eta_chg
-    grid_out = min(max_mw, stored * eta_dis)
-    return max(0.0, grid_out * p1 - grid_in * p0)
 
 
 class AuctionSimProblem:
@@ -196,71 +33,38 @@ class AuctionSimProblem:
         self.seed = seed
 
     def selfcheck(self) -> list[tuple[str, bool, str]]:
-        """Run known-answer accounting & mechanism checks from problem-set #1-5 and #7 (#6 is prose-only)."""
-        results: list[tuple[str, bool, str]] = []
+        """Known answers for `score()`, computed by hand on one 24 h day (C = 50 every hour, fee = 1).
 
-        # #1 Clearing & payment rules (uniform vs seller pay-as-bid)
-        buyers = [Order("B1", 1.0, 100.0), Order("B2", 2.0, 70.0)]
-        sellers = [Order("S1", 2.0, 40.0), Order("S2", 2.0, 60.0)]
-        u = clear_double_auction(buyers, sellers, pay_as_bid_sellers=False)
-        pab = clear_double_auction(buyers, sellers, pay_as_bid_sellers=True)
-        ok1 = (
-            abs(u.clearing_price - 60.0) < 1e-9
-            and abs(u.buyer_payments - 180.0) < 1e-9
-            and abs(u.total_surplus - 100.0) < 1e-9
-            and abs(pab.seller_revenues["S1"] - 80.0) < 1e-9
-            and abs(pab.seller_revenues["S2"] - 60.0) < 1e-9
-            and abs(pab.auctioneer_cash - 40.0) < 1e-9
-            and abs(pab.total_surplus - 100.0) < 1e-9
-        )
-        results.append(
-            ("#1 Clearing (60/180/100 + PAB 80/60/40)", ok1, f"P={u.clearing_price}, S={u.total_surplus}")
-        )
-
-        # #2 MW vs MWh and negative buy price (28 EUR, not 112)
-        s2 = settle_trade(power_mw=4.0, duration_h=0.25, buy_price_eur_mwh=-20.0, sell_price_eur_mwh=10.0, fee_eur_mwh=1.0)
-        ok2 = abs(s2["energy_mwh"] - 1.0) < 1e-9 and abs(s2["net_pnl"] - 28.0) < 1e-9
-        results.append(("#2 MW/MWh & negative price (28 EUR)", ok2, f"net_pnl={s2['net_pnl']}"))
-
-        # #3 Joint (C, V) bid profiles: uniform [0,15,12,2], PAB [0,15,2,-24]
-        scens = [(0.5, 40.0, 70.0), (0.3, 60.0, 50.0), (0.2, 80.0, 30.0)]
-        bids = [0.0, 40.0, 60.0, 80.0]
-        u_prof = [round(expected_bid_pnl(b, scens, pay_as_bid=False), 6) for b in bids]
-        p_prof = [round(expected_bid_pnl(b, scens, pay_as_bid=True), 6) for b in bids]
-        ok3 = u_prof == [0.0, 15.0, 12.0, 2.0] and p_prof == [0.0, 15.0, 2.0, -24.0]
-        results.append(("#3 Joint (C,V) profiles (uniform/PAB)", ok3, f"u={u_prof} pab={p_prof}"))
-
-        # #4 Better MAE can yield worse PnL (A: MAE=26.5 PnL=-1 vs B: MAE=44.5 PnL=+50)
-        v_true = np.array([49.0, 100.0])
-        c_known = 50.0
-        pred_a = np.array([51.0, 49.0])
-        pred_b = np.array([0.0, 60.0])
-        mae_a = float(np.mean(np.abs(v_true - pred_a)))
-        mae_b = float(np.mean(np.abs(v_true - pred_b)))
-        pnl_a = float(np.sum(np.where(pred_a > c_known, v_true - c_known, 0.0)))
-        pnl_b = float(np.sum(np.where(pred_b > c_known, v_true - c_known, 0.0)))
-        ok4 = abs(mae_a - 26.5) < 1e-9 and abs(mae_b - 44.5) < 1e-9 and pnl_a == -1.0 and pnl_b == 50.0
-        results.append(("#4 Forecast MAE vs Decision PnL (-1 vs +50)", ok4, f"A={pnl_a}, B={pnl_b}"))
-
-        # #5 As-of join: decision at 10:00 sees 09:00 forecast (100), NOT 10:05 revision (130)
-        dec = pd.DataFrame({"product": ["P1"], "decision_at": pd.to_datetime(["2026-01-01 10:00"])})
-        fc = pd.DataFrame(
+        h0 V=60 bid 55 -> fills at C, +9 · h1 V=60 bid 49 < C -> no fill, missed +9
+        h2 V=45 bid 50 = C -> fills, -6 · rest V=50 bid 0 -> abstain (net -1 each, oracle skips)
+        """
+        v = np.full(24, 50.0)
+        v[:2], v[2] = 60.0, 45.0
+        bids = np.zeros(24)
+        bids[:3] = [55.0, 49.0, 50.0]
+        test = pd.DataFrame(
             {
-                "product": ["P1", "P1"],
-                "published_at": pd.to_datetime(["2026-01-01 09:00", "2026-01-01 10:05"]),
-                "forecast": [100.0, 130.0],
+                "Date": pd.date_range("2025-01-01", periods=25, freq="h")[:24],
+                "Price": v,
+                "Clearing": 50.0,
+                "Signal": 0.0,
+                "IsNull": 0,
             }
         )
-        joined = as_of_join(dec, fc)
-        ok5 = float(joined["forecast"].iloc[0]) == 100.0
-        results.append(("#5 As-of join (published_at <= decision_at)", ok5, f"seen={joined['forecast'].iloc[0]}"))
-
-        # #7 Battery 2-step oracle: 70 EUR (not 80, not 77.78)
-        b7 = battery_2step_oracle(20.0, 100.0, cap_mwh=1.0, max_mw=1.0, eta_chg=0.9, eta_dis=1.0)
-        ok7 = abs(b7 - 70.0) < 1e-9
-        results.append(("#7 Battery 2-step oracle (70 EUR)", ok7, f"profit={b7}"))
-
-        return results
+        split = DatasetSplit("search", test.iloc[:0], test, "Price", "Date", ["Signal"])
+        x = AuctionSimProblem(fee_eur_mwh=1.0).score(split, bids).extra_metrics
+        part = AuctionSimProblem(fee_eur_mwh=1.0).score(
+            DatasetSplit("search", test.iloc[:0], pd.concat([test, test.iloc[:5]]), "Price", "Date", ["Signal"]),
+            np.r_[bids, np.full(5, 55.0)],
+        )
+        checks = [
+            ("fill iff 0 < C <= bid, pay C, settle V - fee", x["total_PnL"] == 3.0, f"PnL={x['total_PnL']} (want 3)"),
+            ("oracle_PnL = sum of positive net edges", x["oracle_PnL"] == 18.0, f"oracle={x['oracle_PnL']} (want 18)"),
+            ("capture = PnL / oracle_PnL", abs(x["capture"] - 3 / 18) < 1e-12, f"capture={x['capture']:.4f}"),
+            ("missed_edge = unfilled positive edge", x["missed_edge"] == 9.0, f"missed={x['missed_edge']} (want 9)"),
+            ("partial last day is dropped", len(part.period_scores) == 1, f"periods={len(part.period_scores)}"),
+        ]
+        return checks
 
     def _build_df(self) -> pd.DataFrame:
         rng = np.random.default_rng(self.seed)
