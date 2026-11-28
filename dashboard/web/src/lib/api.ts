@@ -34,7 +34,7 @@ export function useRuns(): State<RunRow[]> {
     const load = async () => {
       if (document.hidden) return;
       try {
-        const r = await fetch("/api/runs");
+        const r = await fetch("api/runs");
         const text = await r.text();
         if (!r.ok) throw new Error(r.statusText);
         if (live && text !== last) {
@@ -58,13 +58,13 @@ export function useRuns(): State<RunRow[]> {
 }
 
 export function useRunDetail(runId: string | null): State<RunDetail> {
-  return useJson<RunDetail>(runId ? `/api/runs/${encodeURIComponent(runId)}` : null);
+  return useJson<RunDetail>(runId ? `api/runs/${encodeURIComponent(runId)}` : null);
 }
 
 export function useMarketDays() {
-  return useJson<{ days: string[] }>("/api/market/days");
+  return useJson<{ days: string[] }>("api/market/days");
 }
 
 export function useMarketDay(day: string) {
-  return useJson<MarketDay>(`/api/market/days/${encodeURIComponent(day)}`);
+  return useJson<MarketDay>(`api/market/days/${encodeURIComponent(day)}`);
 }

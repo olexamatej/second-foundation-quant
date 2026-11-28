@@ -69,6 +69,27 @@ sudo docker compose --project-name "$stack" \
 
 ## Serve a dashboard
 
+### Second Foundation Quant
+
+The deployment lives in `/srv/hackathon/apps/second-foundation-quant` and runs
+as `metju`. Its Python environment is installed from `uv.lock` and market
+history lives under `data/history` in that directory. The built dashboard is
+served at [Strategy Lab](http://10.77.42.1/dashboard/) over WireGuard. Caddy
+strips `/dashboard/` before forwarding requests to `127.0.0.1:8766`.
+
+```sh
+sudo systemctl status second-foundation-dashboard
+curl -fsS http://10.77.42.1/dashboard/api/market/days
+```
+
+The `second-foundation-bot` and `second-foundation-pnl` services use
+`runs/live` for their logs and read `SF_HACKATHON_API_KEY` from
+`/etc/second-foundation-quant/market.env`. The environment file must be
+owned and readable only by root. Confirm the previous order writer has
+stopped before starting `second-foundation-bot`.
+
+### Caddy configuration
+
 For team-only access, add a route to the VPN site in `/etc/caddy/Caddyfile`. This example serves an app that supports `/dashboard/` as its base path. If the app expects `/` on its upstream, use `handle_path` to strip the prefix and check that the app's links and redirects still work under `/dashboard/`.
 
 ```caddy
