@@ -159,3 +159,37 @@ The historical panel scored 183 UTC delivery days from 2024-04-01 through 2024-0
 - **Trading:** Historical delta −€808.86/day, WORSE (t −2.56 vs 1.65); live delta −€277.99/day, NOISE (t −0.31 vs 1.67). Both gates failed, and the live PnL gain in the first half reversed in the second. Flag off `20261128T211300Z_dev_v2rs_wind_recent_f06b11` was IDENTICAL. Changing the live outcome sidecar after a gate left all earlier orders' wind corrections unchanged.
 - **Why / next:** A smaller average bias did not translate into better hourly estimates or trades. Preserve the current wind forecast. Further wind research would need independent evidence on forecast revision behavior around large ramps.
 - **Reproduce both:** Use `wind_archive_year` and `wind_live` with `WindForecast` or `WindRecentForecast` for direct forecast evaluation, and `market_archive_20` or `market_live` with `V2RSWind` or `V2RSWindRecent` for the one-order trading replays. The live capture used the same pinned market snapshot as the solar test and settled hourly `wind_mw` in `data/market_index/wind-live-2025-03-02.json` (SHA-256 `5df715019253d6f4a032ff64fa26525a5b9d1fd869771773e386521ec337a73f`). The captured live briefs omit supplemental revisions.
+
+### [21:18] HYPOTHESIS v2rs-channel-wind · Eval
+- **Expected:** A Channel-specific daylight and coastal boundary-layer response improves wind residuals in hours with appreciable land heating and weaker background flow.
+- **Protocol:** Approximate land–water thermal contrast using gate solar outlook scaled by regional solar geometry. Apply a simplified damped, rotating wind response and learn the mapping to fleet power from earlier game data. Compare with unadjusted wind on full-year archive forecasts and the pinned settled live panel. Reuse the perfect-wind archive diagnostic.
+
+### [21:18] HYPOTHESIS v2rs-coastal-location · Eval
+- **Expected:** If a different region gives the simulator a more realistic timing, the same physics fitted at alternative coastal coordinates should improve later forecasts more than the Channel and generic UTC calendar controls.
+- **Protocol:** Freeze location before scoring by selecting on blocked 2023 forecast errors only. Record the winning sites per block, then evaluate 2024 and settled 2025 separately. Treat the selected coordinates as an effective response, pending independent location evidence.
+- **Location diagnostic:** Because the pre-2024 search selected Oregon in the pooled fit, compare it with a synthetic control retaining Channel latitude but using the Pacific solar clock. This additional control was proposed after seeing the training-period site choice and is excluded from site selection.
+- **Timing correction:** Use a periodic initial state based on a repeat of the gate-known daily solar forcing. Resetting the coastal response at UTC midnight can break the local afternoon of a longitude-shifted site. Rerun all panels after fixing this boundary condition.
+- **Corrected location diagnostic:** The periodic-boundary search selects central Chile on pooled 2023 data. Use its longitude for the post-selection clock control after the timing fix.
+
+### HYPOTHESIS thermal-stack-da · Eval
+- **Expected:** At least one dev MDE from modeling the transition from cheap thermal to higher-priced supply in the DA forecast. The gain should come from low-net-load hours, especially when strong solar pushes the expected clearing into that transition.
+- **Protocol:** Replay archived curves with incremental solar and fixed demand and thermal offers as a mechanism check. Test a DA-only two-knot net-load fit against plain v2 with the same spread and execution logic. Check headroom with exact DA as an oracle.
+
+### HYPOTHESIS thermal-stack-fuel · Explore
+- **Expected:** A fuel-indexed DA supply stack improves clearing forecasts in periods of material changes in relative fuel prices. Test only when archive and live forecasts use the same as-of commodity quotes.
+
+### HYPOTHESIS thermal-stack-returns · Explore
+- **Expected:** A unit-type-aware outage-return model improves spread estimates when at-risk capacity likely sits near or below the marginal offer. Use published notices and historical stack observations. Test separately from a general net-load interaction, which has already been explored.
+
+### [21:21] HOLD v2rs-channel-wind (`20261128T211934Z_dev_v2rs_coastal_wind_afbc3b` and `20261128T211934Z_dev_v2rs_coastal_wind_bac490`)
+- **Forecast:** Channel MAE gain +1.04 MW across full-year 2024, NOISE (t 0.97, `20261128T211934Z_dev_coastal_wind_forecast_8b3d3a`), and +8.59 MW on settled live briefs, PASS (t 2.24, `20261128T211934Z_dev_coastal_wind_forecast_d3daf1`). Live UTC hour/season control worsened MAE by 2.79 MW (NOISE, `20261128T211942Z_dev_coastal_wind_forecast_5657a0`).
+- **Trading:** Historical +€78.93/day, PASS (t 2.28 vs 1.65). Live +€207.54/day, PASS (t 1.90 vs 1.67), with `LIKELY WINNER'S CURSE` after trial adjustment. The gain stayed positive on both halves and after removing the best five days of each trading run. Both panels were one-order 20 MW replays. The wind-flag-off live run was IDENTICAL, `20261128T211752Z_dev_v2rs_coastal_wind_542f63`.
+- **Why / next:** The specific physical proxy helps on this live sample, and archive trading gains are concentrated. Keep it as a research candidate. A fresh live sample and evidence on the predicted weak-background/thermal regime are needed before select. No historical real-world weather inputs were used. See `research/wind_coastal.md`.
+
+- **Thermal-stack DA scope:** The unrestricted perfect-DA anchor was a BAN in the archive waterfall. Test the original low-net-load mechanism in isolation by replacing the DA anchor only through the upper edge of the cheap-thermal band. Use a matching low-net-load oracle before gating the fitted variant.
+
+### [21:22] KILL v2rs-coastal-location (`20261128T212113Z_dev_coastal_wind_forecast_3bfb27` and `20261128T211950Z_dev_coastal_wind_forecast_7b6353`)
+- **Got:** Pooled 2023 selection picked central Chile, while individual folds selected different sites. Forecast MAE worsened by 0.27 MW on full-year 2024 and 1.01 MW in live relative to the native wind forecast, both NOISE. Against the Channel, the fitted location was worse by 9.60 MW in live, WORSE (`20261128T211957Z_dev_coastal_wind_forecast_44a805`). The post-selection hybrid clock control beat Chile by 15.57 MW, PASS (`20261128T212028Z_dev_coastal_wind_forecast_a63200`).
+- **Trading:** Fitted-location archive −€60.23/day (NOISE, `20261128T212030Z_dev_v2rs_coastal_wind_64505d`); live +€41.86/day (NOISE, `20261128T211947Z_dev_v2rs_coastal_wind_50a0ad`). Both dev gates failed.
+- **Why / next:** The tested scalar coastal response cannot identify the wind fleet. Location choice changed across training folds and with the UTC boundary correction. The hybrid shows that phase and latitude effects can be confounded even after removing the boundary artifact. Retain the Channel as a useful modeling hypothesis. Fleet metadata or gate-time wind direction and land–sea temperature contrast would provide a stronger regional test.
+- **Reproduce:** Use `sf_harness.strategies.coastal_wind:CoastalWindForecast` on the existing wind panels and `V2RSCoastalWind` on the 20 MW market panels. Set `{"coastal_wind":true,"site":"English Channel"}` or `"fitted"`. The final summaries use periodic initial conditions; earlier runs used the cold UTC-midnight reset. The full-year and live input hashes are unchanged from the wind experiment above.
