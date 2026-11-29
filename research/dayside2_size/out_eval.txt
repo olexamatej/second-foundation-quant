@@ -1,0 +1,60 @@
+
+== HIST proxy 2023-07..2024-12  days 549  base/d +10444  P(wrong) 0.432
+   coverage: nlr 1.00, ŷ_free+tercile 0.78
+   corr(nlr, y) +0.153; corr(ŷ_free, y) +0.296
+
+  -- M1 nlr-disagree: triggered 0.350 of all days (0.350 of eligible); P(wrong|trig) 0.469 vs P(wrong|eligible, not trig) 0.412; P(trig|wrong, eligible) 0.380 vs P(trig|right, eligible) 0.327
+     base on triggered days +8110 €/d, untriggered +11700 €/d
+     K0.0195 all      n 549 Δ   -1318 €/d t -3.91 ex5   -1601 mo +4/-14 halves t -2.23 / -3.24
+     K0.0195 2023H2   n 184 Δ   -1180 €/d t -2.20 ex5   -1750 mo +0/-6 halves t -1.64 / -1.48
+     K0.0195 2024     n 365 Δ   -1388 €/d t -3.23 ex5   -1791 mo +4/-8 halves t -2.36 / -2.22
+     months: 23-07:-38 23-08:-43 23-09:-24 23-10:-42 23-11:-62 23-12:-7 24-01:-43 24-02:-14 24-03:+2 24-04:-57 24-05:-145 24-06:+12 24-07:+60 24-08:-75 24-09:-46 24-10:-68 24-11:-165 24-12:+34
+
+  -- M2 lowS&ŷfree-disagree: triggered 0.120 of all days (0.154 of eligible); P(wrong|trig) 0.621 vs P(wrong|eligible, not trig) 0.397; P(trig|wrong, eligible) 0.222 vs P(trig|right, eligible) 0.102
+     base on triggered days +6735 €/d, untriggered +10951 €/d
+     K0.0195 all      n 549 Δ    -372 €/d t -2.62 ex5    -494 mo +4/-11 halves t -2.86 / -0.92
+     K0.0195 2023H2   n 184 Δ    -378 €/d t -1.80 ex5    -478 mo +0/-3 halves t  +nan / -1.81
+     K0.0195 2024     n 365 Δ    -369 €/d t -1.98 ex5    -553 mo +4/-8 halves t -1.96 / -0.87
+     months: 23-07:+0 23-08:+0 23-09:+0 23-10:-4 23-11:-8 23-12:-58 24-01:-39 24-02:-10 24-03:-33 24-04:+7 24-05:-7 24-06:-10 24-07:+8 24-08:+5 24-09:-42 24-10:-21 24-11:+11 24-12:-3
+
+== LIVE re-clear 2025-03..2026-07  days 503  base/d +5728  P(wrong) 0.441
+   coverage: nlr 1.00, ŷ_free+tercile 0.74
+   corr(nlr, y) +0.146; corr(ŷ_free, y) +0.122
+
+  -- M1 nlr-disagree: triggered 0.348 of all days (0.348 of eligible); P(wrong|trig) 0.531 vs P(wrong|eligible, not trig) 0.393; P(trig|wrong, eligible) 0.419 vs P(trig|right, eligible) 0.292
+     base on triggered days +2170 €/d, untriggered +7626 €/d
+     K0.0087 all      n 503 Δ    -318 €/d t -0.74 ex5    -757 mo +9/-8 halves t -1.12 / +0.12
+     K0.0087 20MW-era n 152 Δ   -1299 €/d t -1.45 ex5   -2574 mo +2/-3 halves t -1.00 / -1.05
+     K0.0087 60MW-era n 351 Δ    +107 €/d t +0.22 ex5    -408 mo +8/-5 halves t +0.08 / +0.22
+     K0.0195 all      n 503 Δ    -250 €/d t -0.58 ex5    -692 mo +9/-8 halves t -0.97 / +0.19
+     K0.0195 20MW-era n 152 Δ   -1179 €/d t -1.32 ex5   -2463 mo +2/-3 halves t -0.89 / -0.96
+     K0.0195 60MW-era n 351 Δ    +152 €/d t +0.32 ex5    -364 mo +8/-5 halves t +0.16 / +0.27
+     months: 25-03:-47 25-04:-84 25-05:+39 25-06:-103 25-07:+30 25-08:-24 25-09:+13 25-10:+25 25-11:-12 25-12:-17 26-01:+25 26-02:+39 26-03:+11 26-04:-36 26-05:-20 26-06:+29 26-07:+6
+     drawdown episodes (120 d): Δ +597 €/d (t +0.59), trig 0.39; outside (383 d): Δ -516 €/d (t -1.10), trig 0.33
+        2025-07-28..2025-08-26: n 30 trig 12 ΣΔ +20k  Σbase +227k
+        2025-10-12..2025-11-10: n 30 trig 9 ΣΔ +43k  Σbase -67k
+        2026-01-20..2026-02-18: n 30 trig 14 ΣΔ +56k  Σbase -147k
+        2026-04-29..2026-05-28: n 30 trig 12 ΣΔ -48k  Σbase +248k
+     one-sided & wrong days (119): trig 0.47, ΣΔ +715k; one-sided & right (150): trig 0.27, ΣΔ -708k
+     K0.028  all      n 503 Δ    -197 €/d t -0.46 ex5    -640 mo +9/-8 halves t -0.86 / +0.25
+     K0.028  20MW-era n 152 Δ   -1085 €/d t -1.21 ex5   -2376 mo +2/-3 halves t -0.81 / -0.90
+     K0.028  60MW-era n 351 Δ    +188 €/d t +0.39 ex5    -329 mo +8/-5 halves t +0.23 / +0.32
+
+  -- M2 lowS&ŷfree-disagree: triggered 0.089 of all days (0.120 of eligible); P(wrong|trig) 0.622 vs P(wrong|eligible, not trig) 0.462; P(trig|wrong, eligible) 0.156 vs P(trig|right, eligible) 0.088
+     base on triggered days -1648 €/d, untriggered +6452 €/d
+     K0.0087 all      n 503 Δ     +86 €/d t +0.50 ex5    -169 mo +7/-6 halves t +0.95 / -0.34
+     K0.0087 20MW-era n 152 Δ    +226 €/d t +0.61 ex5    -271 mo +1/-1 halves t  +nan / +0.61
+     K0.0087 60MW-era n 351 Δ     +26 €/d t +0.14 ex5    -265 mo +6/-5 halves t +0.15 / +0.01
+     K0.0195 all      n 503 Δ     +98 €/d t +0.56 ex5    -159 mo +7/-6 halves t +0.99 / -0.28
+     K0.0195 20MW-era n 152 Δ    +239 €/d t +0.64 ex5    -266 mo +1/-1 halves t  +nan / +0.64
+     K0.0195 60MW-era n 351 Δ     +37 €/d t +0.19 ex5    -256 mo +6/-5 halves t +0.19 / +0.06
+     months: 25-03:+0 25-04:+0 25-05:+0 25-06:-8 25-07:+45 25-08:+23 25-09:+21 25-10:-15 25-11:-25 25-12:+13 26-01:-6 26-02:+2 26-03:-22 26-04:-11 26-05:+13 26-06:+20 26-07:+0
+     drawdown episodes (120 d): Δ +442 €/d (t +1.45), trig 0.07; outside (383 d): Δ -10 €/d (t -0.05), trig 0.10
+        2025-07-28..2025-08-26: n 30 trig 2 ΣΔ +45k  Σbase +227k
+        2025-10-12..2025-11-10: n 30 trig 0 ΣΔ +0k  Σbase -67k
+        2026-01-20..2026-02-18: n 30 trig 2 ΣΔ -5k  Σbase -147k
+        2026-04-29..2026-05-28: n 30 trig 4 ΣΔ +13k  Σbase +248k
+     one-sided & wrong days (119): trig 0.13, ΣΔ +179k; one-sided & right (150): trig 0.05, ΣΔ -88k
+     K0.028  all      n 503 Δ    +107 €/d t +0.62 ex5    -151 mo +7/-6 halves t +1.02 / -0.24
+     K0.028  20MW-era n 152 Δ    +249 €/d t +0.67 ex5    -263 mo +1/-1 halves t  +nan / +0.67
+     K0.028  60MW-era n 351 Δ     +46 €/d t +0.24 ex5    -248 mo +6/-5 halves t +0.22 / +0.10
