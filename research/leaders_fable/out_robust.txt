@@ -1,0 +1,56 @@
+=== 1. monthly, RESD n=21/30 g=2, K 0.0195 (EUR/day) and the signal mean (EUR/MWh)
+         RESD_14_g2  sig_14  RESD_21_g2  sig_21  RESD_30_g2  sig_30  days  spread_daymean  resid_daymean
+day                                                                                                     
+2026-11         NaN     NaN         NaN     NaN         NaN     NaN     8           -12.3          -14.4
+2026-12      1863.0   -15.3      9581.0   -15.6     23726.0   -15.8    31             6.9          -15.4
+2027-01      5313.0    -2.9      5113.0    -5.7      6388.0    -8.8    31           -10.0            1.6
+2027-02     -1549.0     6.8     -1046.0     5.9     -1951.0     5.3    28            -5.9           10.6
+2027-03      5952.0     6.9      5622.0     8.3      6182.0     9.1    31             9.7            6.9
+2027-04      1440.0    10.4        55.0     9.3       520.0     8.4    30             2.5            9.6
+2027-05      7642.0    11.6      7416.0    11.6      7202.0    11.3    31            12.8            8.7
+2027-06      1256.0     5.5      -229.0     5.3     -1603.0     5.8    30            -8.6            6.2
+2027-07      1445.0    -0.1      1471.0     1.4      1915.0     2.6    31            -1.1           -0.3
+2027-08      1203.0     0.1       362.0    -0.1       922.0     0.0    31             7.4           -4.2
+2027-09      7041.0    -4.5      5442.0    -4.7      4347.0    -3.5    18           -25.0            2.9
+
+=== 2. sign-only: delta = M * sign(sig_n), all 24 h
+SIGN n=14 M=10: {'n': 285, 'eur_d': 1293, 't': np.float64(2.2), 'ex5': 852, 'worst': -27503} new60 1722 H1 1249 H2 1337
+SIGN n=14 M=20: {'n': 285, 'eur_d': 2494, 't': np.float64(2.12), 'ex5': 1612, 'worst': -55099} new60 3352 H1 2405 H2 2582
+SIGN n=14 M=40: {'n': 285, 'eur_d': 4606, 't': np.float64(1.96), 'ex5': 2844, 'worst': -110573} new60 6356 H1 4435 H2 4776
+SIGN n=21 M=10: {'n': 278, 'eur_d': 1152, 't': np.float64(1.95), 'ex5': 714, 'worst': -27503} new60 2716 H1 833 H2 1471
+SIGN n=21 M=20: {'n': 278, 'eur_d': 2213, 't': np.float64(1.87), 'ex5': 1337, 'worst': -55099} new60 5349 H1 1573 H2 2854
+SIGN n=21 M=40: {'n': 278, 'eur_d': 4051, 't': np.float64(1.72), 'ex5': 2298, 'worst': -110573} new60 10357 H1 2771 H2 5332
+SIGN n=30 M=10: {'n': 269, 'eur_d': 1654, 't': np.float64(2.76), 'ex5': 1210, 'worst': -27503} new60 3427 H1 1370 H2 1935
+SIGN n=30 M=20: {'n': 269, 'eur_d': 3217, 't': np.float64(2.69), 'ex5': 2330, 'worst': -55099} new60 6772 H1 2647 H2 3783
+SIGN n=30 M=40: {'n': 269, 'eur_d': 6061, 't': np.float64(2.53), 'ex5': 4286, 'worst': -110573} new60 13208 H1 4920 H2 7193
+
+=== 3. circular-shift placebo (signal path kept, misaligned by k days), n=21 and 30, g=2: t distribution
+n=21: real t 2.77; placebo t mean -0.71 sd 1.07 max 1.78; share >= real 0.000; share |t|>=|real| 0.052
+n=30: real t 3.15; placebo t mean -0.71 sd 1.19 max 2.22; share >= real 0.000; share |t|>=|real| 0.026
+
+=== 4. which trailing component carries it (n=21, g=2 MW per EUR, increment over book)
+c_residual  {'n': 278, 'eur_d': 3043, 't': np.float64(2.77), 'ex5': 1909, 'worst': -65177} new60 2185
+c_wind      {'n': 278, 'eur_d': -601, 't': np.float64(-0.33), 'ex5': -2367, 'worst': -131692} new60 1983
+c_solar     {'n': 278, 'eur_d': -1614, 't': np.float64(-1.94), 'ex5': -2311, 'worst': -74494} new60 -3256
+c_load      {'n': 278, 'eur_d': -1684, 't': np.float64(-1.94), 'ex5': -2542, 'worst': -69679} new60 -507
+c_thermal   {'n': 278, 'eur_d': -419, 't': np.float64(-0.38), 'ex5': -1354, 'worst': -61901} new60 -2895
+spread      {'n': 278, 'eur_d': -670, 't': np.float64(-0.48), 'ex5': -1929, 'worst': -107745} new60 -1810
+resid - fund (g=1) {'n': 278, 'eur_d': np.float64(3112.82), 't': np.float64(2.29), 'ex5': np.float64(1540.89), 'worst': np.float64(-74161.05)} new60 2692
+
+=== 5. day-level IC: corr(signal_D, day-mean spread_D) and with our own day net
+14 IC 0.181  corr with our day-mean net -0.061  corr w/ resid_D 0.318  sig sd 9.03
+21 IC 0.201  corr with our day-mean net 0.035  corr w/ resid_D 0.283  sig sd 8.32
+30 IC 0.243  corr with our day-mean net 0.108  corr w/ resid_D 0.205  sig sd 7.49
+
+=== 6. pre-180 history: r2 live (60 MW). residual = spread - sum implied; book = team.net_energy_mwh (NaN flat)
+r2 rows 11520 2025-07-31 00:00:00 2026-11-22 00:00:00 caps {60.0: 5976, 20.0: 5544} resid sd 22.1 vs r3 27.8
+complete days 480 of 480 | day-mean resid autocorr L2 0.304 r3: 0.286
+r2 RESD_14 g=0.67: {'n': 465, 'eur_d': -144, 't': np.float64(-0.77), 'ex5': -301, 'worst': -22962} H1 229 H2 -516 | IC -0.024
+r2 RESD_14 g=2.00: {'n': 465, 'eur_d': -488, 't': np.float64(-0.87), 'ex5': -953, 'worst': -69272} H1 658 H2 -1629 | IC -0.024
+   gross unit by half-year: {Period('2025Q3', 'Q-DEC'): 0.6, Period('2025Q4', 'Q-DEC'): 0.5, Period('2026Q1', 'Q-DEC'): 1.3, Period('2026Q2', 'Q-DEC'): -0.0, Period('2026Q3', 'Q-DEC'): -0.6, Period('2026Q4', 'Q-DEC'): -2.6}
+r2 RESD_21 g=0.67: {'n': 458, 'eur_d': -271, 't': np.float64(-1.52), 'ex5': -413, 'worst': -18691} H1 126 H2 -668 | IC -0.061
+r2 RESD_21 g=2.00: {'n': 458, 'eur_d': -865, 't': np.float64(-1.63), 'ex5': -1288, 'worst': -56328} H1 351 H2 -2081 | IC -0.061
+   gross unit by half-year: {Period('2025Q3', 'Q-DEC'): 0.3, Period('2025Q4', 'Q-DEC'): -0.2, Period('2026Q1', 'Q-DEC'): 1.5, Period('2026Q2', 'Q-DEC'): -0.6, Period('2026Q3', 'Q-DEC'): -0.8, Period('2026Q4', 'Q-DEC'): -2.7}
+r2 RESD_30 g=0.67: {'n': 449, 'eur_d': -243, 't': np.float64(-1.42), 'ex5': -371, 'worst': -19998} H1 78 H2 -562 | IC -0.055
+r2 RESD_30 g=2.00: {'n': 449, 'eur_d': -776, 't': np.float64(-1.51), 'ex5': -1158, 'worst': -60252} H1 220 H2 -1766 | IC -0.055
+   gross unit by half-year: {Period('2025Q3', 'Q-DEC'): 0.5, Period('2025Q4', 'Q-DEC'): -1.0, Period('2026Q1', 'Q-DEC'): 1.6, Period('2026Q2', 'Q-DEC'): -0.3, Period('2026Q3', 'Q-DEC'): -0.7, Period('2026Q4', 'Q-DEC'): -2.5}

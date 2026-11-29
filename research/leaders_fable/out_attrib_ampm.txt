@@ -1,0 +1,69 @@
+
+######## pre: MW per 10 EUR/MWh of the D-1 half-day mean component (t). cols: AM1 = legal, PM1 = not released at gate
+Els Quantre  R2 0.42->0.60 (D2 0.44) win AM  +7(+3.5) PM  +3(+2.0)| sol AM  +1(+0.1) PM  +5(+1.2)| loa AM  -4(-1.3) PM +12(+4.2)| the AM +16(+1.4) PM -18(-1.9)| res AM  -2(-0.4) PM  +1(+0.3)|
+Meow         R2 0.22->0.30 (D2 0.33) win AM  +1(+0.4) PM  +1(+0.5)| sol AM  +0(+0.0) PM  +5(+1.7)| loa AM  +1(+0.4) PM  +0(+0.2)| the AM  -9(-1.1) PM  +6(+0.9)| res AM  -7(-2.5) PM  +3(+1.3)|
+bahnaci.cz   R2 1.00->1.00 (D2 1.00) win AM  +0(+1.7) PM  +0(+0.1)| sol AM  -0(-0.5) PM  -0(-3.6)| loa AM  -0(-1.2) PM  +0(+8.5)| the AM  +0(+2.0) PM  -0(-1.7)| res AM  +0(+2.5) PM  -0(-0.7)|
+2Good2BeTrue R2 0.15->0.36 (D2 0.30) win AM  -1(-0.3) PM  -0(-0.2)| sol AM  -3(-0.7) PM  -0(-0.1)| loa AM  +2(+0.7) PM  -4(-1.6)| the AM  +8(+0.7) PM -19(-2.1)| res AM -13(-3.5) PM  +4(+1.3)|
+Bazar        R2 0.26->0.36 (D2 0.31) win AM  +5(+1.7) PM  -4(-1.9)| sol AM  -1(-0.2) PM  -1(-0.2)| loa AM  +4(+1.0) PM  +6(+1.5)| the AM +25(+1.6) PM -32(-2.4)| res AM  +4(+0.7) PM  -2(-0.4)|
+Gaians       R2 0.32->0.44 (D2 0.54) win AM  -0(-0.1) PM  +2(+2.1)| sol AM  -5(-1.6) PM  +1(+0.5)| loa AM  -5(-3.2) PM  +4(+2.5)| the AM +13(+2.2) PM -15(-2.9)| res AM  -1(-0.3) PM  +2(+1.3)|
+Haminka mnam R2 0.13->0.40 (D2 0.25) win AM  +3(+2.3) PM  -2(-2.6)| sol AM  -9(-2.6) PM  +3(+1.0)| loa AM  +6(+2.8) PM  -1(-0.7)| the AM  -1(-0.2) PM  -5(-0.8)| res AM  -7(-2.5) PM  -1(-0.5)|
+Lambda Mačka R2 0.33->0.51 (D2 0.72) win AM +18(+5.5) PM  -8(-3.4)| sol AM  +9(+0.9) PM  -6(-0.7)| loa AM +17(+3.2) PM  -5(-1.1)| the AM -49(-2.4) PM +37(+2.2)| res AM  +6(+0.8) PM -17(-2.8)|
+Lož nemá noh R2 0.20->0.36 (D2 0.27) win AM  -3(-2.4) PM  +3(+2.5)| sol AM  +4(+1.0) PM  -3(-0.8)| loa AM  -3(-1.3) PM  +0(+0.2)| the AM +24(+2.7) PM -25(-3.5)| res AM  +0(+0.0) PM  -4(-1.3)|
+Margin Call  R2 0.14->0.31 (D2 0.26) win AM  -1(-0.5) PM  -3(-1.6)| sol AM  -3(-0.5) PM  +7(+1.3)| loa AM  -0(-0.1) PM  +3(+0.9)| the AM -13(-1.0) PM  +1(+0.1)| res AM -13(-2.8) PM  +6(+1.3)|
+Mixstars     R2 0.49->0.58 (D2 0.63) win AM  +4(+3.7) PM  -1(-1.6)| sol AM  -5(-1.4) PM  +4(+1.4)| loa AM  +1(+0.5) PM  +3(+1.8)| the AM -10(-1.4) PM  +9(+1.6)| res AM  +1(+0.4) PM  -5(-2.1)|
+Optimize to  R2 0.08->0.46 (D2 0.13) win AM  +3(+1.5) PM  +2(+1.8)| sol AM +17(+3.4) PM  -5(-1.1)| loa AM  +7(+2.3) PM  -2(-0.7)| the AM  -9(-0.8) PM -15(-1.7)| res AM -10(-2.7) PM  +5(+1.4)|
+Pastikari    R2 0.15->0.29 (D2 0.35) win AM  +7(+2.5) PM  -2(-1.0)| sol AM -17(-2.2) PM  +7(+1.1)| loa AM  +3(+0.6) PM  -6(-1.5)| the AM -11(-0.7) PM  -2(-0.1)| res AM  +0(+0.0) PM -13(-2.6)|
+Shift Happen R2 0.43->0.57 (D2 0.45) win AM  -4(-2.2) PM  +7(+6.1)| sol AM  -5(-1.1) PM  +5(+1.3)| loa AM  +1(+0.4) PM  -1(-0.4)| the AM  -8(-0.8) PM  +4(+0.4)| res AM  -9(-2.6) PM  +4(+1.2)|
+U235         R2 0.21->0.40 (D2 0.30) win AM  -3(-1.7) PM  -1(-0.8)| sol AM  -4(-0.8) PM  +2(+0.6)| loa AM  -0(-0.1) PM  -3(-1.2)| the AM  +7(+0.7) PM -22(-2.6)| res AM  -8(-2.2) PM  +1(+0.4)|
+Watt Street  R2 0.20->0.35 (D2 0.35) win AM  +1(+0.6) PM  +0(+0.0)| sol AM  +6(+1.0) PM  +1(+0.2)| loa AM +14(+3.9) PM  -5(-1.5)| the AM  -0(-0.0) PM  -6(-0.6)| res AM  +2(+0.5) PM  -5(-1.2)|
+aLLMighty aL R2 0.32->0.46 (D2 0.38) win AM  +2(+1.4) PM  +0(+0.2)| sol AM  -2(-0.7) PM  +3(+0.9)| loa AM  +1(+0.7) PM  +2(+0.8)| the AM  +8(+1.0) PM -13(-2.1)| res AM  +2(+0.9) PM  -7(-3.2)|
+fritezovane  R2 0.23->0.34 (D2 0.46) win AM  -3(-1.5) PM  +1(+0.7)| sol AM  -9(-1.7) PM  +0(+0.0)| loa AM  -6(-1.9) PM  -1(-0.3)| the AM  +7(+0.6) PM -20(-2.2)| res AM  -4(-0.9) PM  -1(-0.2)|
+gex          R2 0.05->0.09 (D2 0.14) win AM  +1(+0.5) PM  -0(-0.2)| sol AM  +8(+1.6) PM  -2(-0.4)| loa AM  -2(-0.6) PM  -0(-0.1)| the AM  +5(+0.5) PM  -1(-0.1)| res AM  +1(+0.3) PM  -2(-0.8)|
+nahé op(i)ce R2 0.23->0.37 (D2 0.30) win AM  +3(+1.3) PM  -5(-2.8)| sol AM  -5(-0.8) PM  -6(-1.0)| loa AM  -5(-1.3) PM  +9(+2.6)| the AM +31(+2.1) PM -23(-1.8)| res AM  +8(+1.5) PM -10(-2.3)|
+qs595        R2 0.10->0.34 (D2 0.30) win AM  +7(+2.9) PM  -4(-2.4)| sol AM +30(+4.6) PM -15(-2.7)| loa AM  +5(+1.3) PM  -1(-0.3)| the AM -36(-2.6) PM +19(+1.6)| res AM  +3(+0.6) PM  -9(-2.0)|
+
+######## run: MW per 10 EUR/MWh of the D-1 half-day mean component (t). cols: AM1 = legal, PM1 = not released at gate
+Els Quantre  R2 0.32->0.48 (D2 0.49) win AM  +6(+1.9) PM  +2(+1.0)| sol AM +12(+2.8) PM  -7(-1.6)| loa AM  +6(+1.1) PM  +5(+1.0)| the AM -33(-2.4) PM +19(+1.2)| res AM  +3(+0.5) PM  -1(-0.2)|
+Meow         R2 0.36->0.47 (D2 0.40) win AM  -1(-0.4) PM  +1(+0.7)| sol AM +12(+3.8) PM -11(-3.4)| loa AM  -4(-1.0) PM  +3(+1.0)| the AM -21(-2.1) PM  +5(+0.4)| res AM  +6(+1.3) PM  -7(-1.5)|
+bahnaci.cz   R2 1.00->1.00 (D2 1.00) win AM  +0(+1.3) PM  -0(-2.7)| sol AM  -0(-0.6) PM  +0(+2.1)| loa AM  +0(+2.1) PM  +0(+0.2)| the AM  +0(+0.2) PM  +0(+0.5)| res AM  +0(+5.5) PM  -0(-6.5)|
+2Good2BeTrue R2 0.11->0.24 (D2 0.14) win AM  +0(+0.2) PM  +1(+0.9)| sol AM  +1(+0.3) PM  +1(+0.4)| loa AM  +3(+1.0) PM  -1(-0.3)| the AM +15(+2.1) PM  -1(-0.1)| res AM  -4(-1.1) PM  +7(+2.1)|
+Bazar        R2 0.06->0.24 (D2 0.27) win AM  -1(-0.7) PM  -2(-1.5)| sol AM  +1(+0.5) PM  -2(-0.6)| loa AM +13(+3.4) PM  -0(-0.1)| the AM  +1(+0.2) PM -14(-1.3)| res AM  +2(+0.5) PM  -3(-0.7)|
+Gaians       R2 0.07->0.38 (D2 0.13) win AM  +2(+1.4) PM  +1(+1.7)| sol AM  +9(+4.7) PM  -8(-4.4)| loa AM  +3(+1.3) PM  +1(+0.7)| the AM -13(-2.1) PM  -2(-0.2)| res AM  +6(+2.0) PM  -2(-0.6)|
+Haminka mnam R2 0.03->0.14 (D2 0.08) win AM  +0(+0.1) PM  +0(+0.5)| sol AM  -0(-1.2) PM  +0(+1.0)| loa AM  +1(+1.6) PM  -1(-2.2)| the AM  -2(-1.8) PM  +1(+1.1)| res AM  +0(+0.8) PM  -1(-1.3)|
+Lambda Mačka R2 0.03->0.46 (D2 0.30) win AM  -1(-0.2) PM  +8(+3.3)| sol AM +13(+2.3) PM -17(-3.1)| loa AM +37(+5.0) PM  -8(-1.3)| the AM -17(-1.0) PM +33(+1.6)| res AM -15(-1.8) PM +10(+1.2)|
+Lož nemá noh R2 0.04->0.27 (D2 0.21) win AM  +1(+0.8) PM  +1(+1.3)| sol AM  -0(-0.2) PM  +2(+1.6)| loa AM  +2(+1.2) PM  -2(-1.0)| the AM  +8(+1.6) PM  +6(+1.0)| res AM  -0(-0.2) PM  +0(+0.2)|
+Margin Call  R2 0.11->0.24 (D2 0.19) win AM  -7(-2.0) PM  +7(+2.8)| sol AM  -5(-1.0) PM  +2(+0.5)| loa AM -10(-1.4) PM  -3(-0.6)| the AM -16(-1.0) PM  -1(-0.1)| res AM -10(-1.3) PM  -6(-0.8)|
+Mixstars     R2 0.69->0.75 (D2 0.77) win AM  -0(-0.3) PM  +3(+2.8)| sol AM  -2(-1.0) PM  +2(+1.1)| loa AM  -0(-0.0) PM  +1(+0.3)| the AM  -1(-0.2) PM  -3(-0.3)| res AM  -2(-0.6) PM  -3(-1.1)|
+Optimize to  R2 0.40->0.53 (D2 0.45) win AM  +0(+0.1) PM  -1(-0.4)| sol AM +12(+1.7) PM -11(-1.6)| loa AM  -2(-0.3) PM -11(-1.5)| the AM -51(-2.4) PM -13(-0.5)| res AM +24(+2.3) PM -22(-2.3)|
+Pastikari    R2 0.14->0.46 (D2 0.22) win AM  +2(+1.9) PM  +2(+3.2)| sol AM  -1(-0.7) PM  -1(-0.6)| loa AM  +1(+0.6) PM  +1(+0.5)| the AM  +2(+0.4) PM  -3(-0.4)| res AM  +1(+0.2) PM  -1(-0.3)|
+Shift Happen R2 0.22->0.40 (D2 0.31) win AM  +3(+1.2) PM  +2(+1.4)| sol AM  -7(-2.0) PM  +5(+1.5)| loa AM  -5(-1.1) PM  -3(-0.7)| the AM +27(+2.6) PM -38(-3.1)| res AM  -7(-1.4) PM  +0(+0.1)|
+U235         R2 0.13->0.37 (D2 0.18) win AM  +1(+1.0) PM  +0(+0.1)| sol AM  +1(+1.1) PM  -1(-1.9)| loa AM  -2(-1.6) PM  +3(+3.3)| the AM +11(+4.4) PM  -7(-2.4)| res AM  +1(+0.5) PM  +0(+0.1)|
+Watt Street  R2 0.09->0.30 (D2 0.21) win AM  -1(-0.3) PM  +5(+2.0)| sol AM +10(+1.8) PM  -7(-1.5)| loa AM  -5(-0.8) PM  -7(-1.3)| the AM -28(-1.7) PM +33(+1.7)| res AM -10(-1.3) PM -10(-1.3)|
+aLLMighty aL R2 0.16->0.38 (D2 0.24) win AM  +7(+2.5) PM  -2(-1.1)| sol AM +15(+3.8) PM -15(-3.8)| loa AM  +0(+0.1) PM  -1(-0.1)| the AM -33(-2.6) PM  -1(-0.1)| res AM +13(+2.2) PM -14(-2.4)|
+fritezovane  R2 0.23->0.38 (D2 0.31) win AM  -2(-2.7) PM  +0(+0.5)| sol AM  +2(+1.8) PM  -2(-2.0)| loa AM  -1(-0.7) PM  -2(-1.9)| the AM  -9(-2.5) PM  -0(-0.0)| res AM  -3(-1.6) PM  -2(-1.3)|
+gex          R2 0.13->0.40 (D2 0.29) win AM  +2(+0.7) PM  +0(+0.3)| sol AM  +0(+0.1) PM  -4(-1.1)| loa AM  +4(+0.8) PM  -1(-0.3)| the AM +46(+4.4) PM -25(-1.9)| res AM  +3(+0.5) PM -11(-2.4)|
+nahé op(i)ce R2 0.23->0.37 (D2 0.27) win AM  +1(+2.8) PM  -1(-1.9)| sol AM  +0(+0.0) PM  -0(-0.4)| loa AM  -2(-1.6) PM  +1(+1.7)| the AM  +3(+1.5) PM  -5(-1.9)| res AM  +1(+1.2) PM  -1(-1.3)|
+qs595        R2 0.14->0.27 (D2 0.23) win AM  +3(+0.8) PM  +3(+1.5)| sol AM  +8(+1.6) PM  -3(-0.7)| loa AM  +1(+0.1) PM  +3(+0.6)| the AM  -3(-0.2) PM +29(+1.6)| res AM  +5(+0.6) PM  -2(-0.3)|
+
+######## all: MW per 10 EUR/MWh of the D-1 half-day mean component (t). cols: AM1 = legal, PM1 = not released at gate
+Els Quantre  R2 0.24->0.43 (D2 0.29) win AM  +7(+4.5) PM  +2(+1.6)| sol AM  +7(+2.1) PM  -1(-0.4)| loa AM  +2(+0.8) PM +10(+4.0)| the AM  +0(+0.0) PM  -6(-0.8)| res AM  +2(+0.7) PM  -2(-0.6)|
+Meow         R2 0.25->0.29 (D2 0.28) win AM  +1(+0.7) PM  -0(-0.1)| sol AM  +6(+2.6) PM  -4(-1.7)| loa AM  +1(+0.4) PM  +3(+1.6)| the AM  -9(-1.3) PM  +3(+0.4)| res AM  +1(+0.4) PM  -2(-0.9)|
+bahnaci.cz   R2 1.00->1.00 (D2 1.00) win AM  -0(-6.1) PM  +0(+5.1)| sol AM  -0(-2.1) PM  +0(+0.8)| loa AM  +0(+4.2) PM  -0(-1.6)| the AM  +0(+3.5) PM  -0(-0.7)| res AM  -0(-6.2) PM  +0(+6.7)|
+2Good2BeTrue R2 0.05->0.23 (D2 0.13) win AM  -1(-0.8) PM  +1(+1.3)| sol AM  -1(-0.4) PM  +0(+0.0)| loa AM  +3(+1.6) PM  -4(-2.2)| the AM +15(+2.2) PM -20(-3.2)| res AM -12(-4.7) PM  +5(+2.1)|
+Bazar        R2 0.14->0.26 (D2 0.20) win AM  +3(+1.9) PM  -4(-3.3)| sol AM  +3(+0.8) PM  -3(-0.8)| loa AM  +7(+2.5) PM  +4(+1.5)| the AM +14(+1.5) PM -22(-2.5)| res AM  +5(+1.4) PM  -4(-1.3)|
+Gaians       R2 0.11->0.24 (D2 0.21) win AM  +2(+2.1) PM  +1(+2.1)| sol AM  +3(+1.9) PM  -4(-2.7)| loa AM  -0(-0.4) PM  +4(+3.1)| the AM  +5(+1.1) PM  -8(-1.8)| res AM  +2(+1.2) PM  +0(+0.1)|
+Haminka mnam R2 0.08->0.24 (D2 0.17) win AM  +0(+0.2) PM  -1(-2.1)| sol AM  -4(-2.3) PM  +1(+1.0)| loa AM  +3(+2.0) PM  -1(-1.0)| the AM  +1(+0.2) PM  -6(-1.5)| res AM  -6(-3.3) PM  -0(-0.1)|
+Lambda Mačka R2 0.05->0.37 (D2 0.42) win AM +14(+5.5) PM  -1(-0.6)| sol AM  +9(+1.7) PM -11(-2.4)| loa AM +30(+7.3) PM  -7(-1.9)| the AM -20(-1.5) PM +25(+2.0)| res AM  -1(-0.2) PM  -9(-1.8)|
+Lož nemá noh R2 0.09->0.22 (D2 0.14) win AM  -3(-3.0) PM  +3(+3.9)| sol AM  +0(+0.2) PM  +1(+0.4)| loa AM  -2(-1.0) PM  -2(-1.4)| the AM +16(+3.1) PM -16(-3.4)| res AM  -3(-1.3) PM  -2(-0.8)|
+Margin Call  R2 0.08->0.18 (D2 0.17) win AM  -2(-1.4) PM  +1(+0.8)| sol AM  -9(-2.5) PM  +6(+1.9)| loa AM  +1(+0.5) PM  +2(+0.8)| the AM  -9(-0.9) PM  -2(-0.2)| res AM -13(-3.3) PM  +3(+0.7)|
+Mixstars     R2 0.36->0.50 (D2 0.52) win AM  +3(+2.8) PM  +2(+2.3)| sol AM  -6(-3.1) PM  +5(+2.9)| loa AM  +3(+2.0) PM  +2(+1.2)| the AM  -2(-0.3) PM  +3(+0.5)| res AM  -2(-0.8) PM  -2(-1.2)|
+Optimize to  R2 0.12->0.24 (D2 0.15) win AM  -0(-0.1) PM  +4(+2.2)| sol AM  +0(+0.0) PM  -1(-0.1)| loa AM  +6(+1.5) PM  -7(-2.1)| the AM -19(-1.5) PM -27(-2.2)| res AM  -1(-0.3) PM  +1(+0.1)|
+Pastikari    R2 0.04->0.23 (D2 0.18) win AM  +6(+3.7) PM  -0(-0.0)| sol AM  -6(-1.9) PM  +2(+0.8)| loa AM  +5(+1.8) PM  -4(-1.5)| the AM  -0(-0.0) PM  -7(-0.8)| res AM  +1(+0.2) PM -10(-3.1)|
+Shift Happen R2 0.18->0.35 (D2 0.21) win AM  +1(+0.8) PM  +5(+4.9)| sol AM  -5(-1.9) PM  +4(+1.6)| loa AM  +4(+1.6) PM  +0(+0.1)| the AM  +4(+0.5) PM  -7(-1.0)| res AM  -5(-1.5) PM  -0(-0.2)|
+U235         R2 0.10->0.27 (D2 0.17) win AM  -1(-1.1) PM  +0(+0.1)| sol AM  -2(-0.8) PM  +0(+0.2)| loa AM  +2(+1.4) PM  -1(-0.8)| the AM +14(+2.4) PM -23(-4.3)| res AM  -6(-2.6) PM  -0(-0.1)|
+Watt Street  R2 0.08->0.24 (D2 0.20) win AM  +3(+1.7) PM  +1(+0.6)| sol AM  +5(+1.3) PM  -1(-0.3)| loa AM +14(+4.6) PM  -4(-1.5)| the AM -10(-1.0) PM  +7(+0.8)| res AM  -1(-0.3) PM  -8(-2.2)|
+aLLMighty aL R2 0.17->0.30 (D2 0.23) win AM  +4(+3.2) PM  -1(-1.5)| sol AM  +5(+1.9) PM  -6(-2.6)| loa AM  +3(+1.4) PM  +2(+1.2)| the AM  -7(-1.1) PM  -7(-1.0)| res AM  +9(+3.1) PM -11(-4.4)|
+fritezovane  R2 0.09->0.15 (D2 0.25) win AM  -1(-0.6) PM  -0(-0.1)| sol AM  +1(+0.4) PM  -2(-1.0)| loa AM  -2(-1.0) PM  -0(-0.1)| the AM  -0(-0.0) PM -10(-1.7)| res AM  -2(-1.0) PM  -3(-1.2)|
+gex          R2 0.05->0.16 (D2 0.16) win AM  +2(+1.2) PM  +0(+0.2)| sol AM  +4(+1.6) PM  -5(-2.1)| loa AM  +1(+0.5) PM  +0(+0.1)| the AM +26(+3.5) PM -10(-1.5)| res AM  +2(+0.7) PM  -6(-2.3)|
+nahé op(i)ce R2 0.09->0.20 (D2 0.17) win AM  +4(+2.5) PM  -3(-2.4)| sol AM  -5(-1.7) PM  +1(+0.2)| loa AM  -0(-0.0) PM  +6(+2.7)| the AM +18(+2.1) PM -13(-1.6)| res AM  +2(+0.7) PM  -6(-1.9)|
+qs595        R2 0.07->0.21 (D2 0.20) win AM  +5(+3.0) PM  -1(-0.9)| sol AM +16(+4.2) PM  -9(-2.7)| loa AM  +6(+2.0) PM  -1(-0.5)| the AM -18(-1.8) PM  +8(+0.8)| res AM  +3(+0.7) PM  -8(-2.1)|
