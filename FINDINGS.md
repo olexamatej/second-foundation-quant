@@ -785,3 +785,15 @@ Arm = `bot.strategy.decide` with `strategy_v2rs.ladder` returning [] when |Ŝ| <
 
 ### HOLD wind-nonlinear-tail-margin · incremental tail ranking varies by season
 - Native margin diagnostic 20261129T013304Z_dev_full_feed_native_wind_00b997 exactly reproduced native MW predictions. July–August forest vs margin AUC 0.609 / 0.565, December–February 0.561 / 0.599. High-risk quintile vs overall above-provider incidence was 45% vs 32% in summer and 47% vs 42% in winter for the forest. Simple margin found 58% in winter. Pooled tree Brier improvement vs margin 0.00838, paired 95% interval [-0.00329,+0.02307]. No stable incremental edge established on these previously inspected dates. See research/wind_nonlinear_tail/README.md.
+### HOLD full-path-structural-shape-fresh (20261129T012308Z_dev_structural_shape_fresh_5562e3 vs 20261129T010342Z_dev_structural_native_control_71bd0d)
+
+- Off 20261129T011252Z_dev_structural_shape_fresh_02a33b was IDENTICAL. Removal failed at observed prices, −811.59 EUR/day, t −1.38 vs 1.66, NOISE. Across 118 fresh 60 MW days only Dec 22 and Mar 10 reached the full path. Retaining structural shape chose the right side on 17/19 disagreements and restored +30,384/+65,383 EUR on the two dates. Both had negative trailing and positive realized mean spreads. Drop-best-five gives zero, with two positive, zero negative and four flat months for retaining shape. Mechanism supported on these cases; durability and actual 180 MW evidence pending.
+- Verified scope includes all 116 fallback books and both dated 24-hour auction curves. Protocol, daily results, matched reference forecast coverage and the verbatim gate are in research/structural_shape_fresh/README.md.
+
+### KEEP full-path-structural-shape-fresh / curve input verification (measurement only, 20261129T013053Z_dev_structural_shape_fresh_8d2889)
+
+- The verification replay was IDENTICAL to the original flat arm at observed prices. Combining equal published prices gave exact recorded tranche fills across 48 products, with maximum DA error 0.000048 EUR/MWh. Neither alternative cleared at any collapsed price. Retaining structural shape gained 47,874 / 48,138 / 48,325 EUR per exposed day on measured curves at nominal combined K 0.0087 / 0.0200 / 0.0280. These three sensitivities share both dates and do not constitute independent evidence. KEEP applies only to the verified curve measurement.
+
+### HOLD full-path-structural-shape-fresh / curve input verification (decision label correction)
+
+- This supersedes the measurement-only KEEP label above. The curve replay verified parity and add-back. Its IDENTICAL gate is ineligible for strategy KEEP under rule 4. The experiment decision and both next-baseline statuses are HOLD. No new strategy baseline was selected.
