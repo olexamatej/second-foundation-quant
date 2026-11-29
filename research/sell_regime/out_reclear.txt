@@ -1,0 +1,154 @@
+re-clear rows 3912, full-24h days 163, 2027-04-05..2027-09-14
+sanity OWN re-clear vs logged fill: corr 1.0000, mean|d| 0.025 MW; cp vs DA mean|d| 0.000
+
+===== k=0.02 alpha=0.55
+--- 04-05..07-30 (scored live) | base: n117   +8360 t+1.60 ex5   +1706 worst  -229756 | 04:+5447 05:+14973 06:+2874 07:+9537
+    S1-A1      n117    +320 t+0.32 ex5   -1237 worst   -41019 | 04:-628 05:-1903 06:+3242 07:+515 | on sell days +7594 buy -6324
+    S1-A2      n117    -101 t-0.07 ex5   -1983 worst   -44331 | 04:-3498 05:-2126 06:+2789 07:+2046 | on sell days +11991 buy -11139
+    S1-A3      n117     +79 t+0.06 ex5   -1674 worst   -39336 | 04:-5587 05:-2021 06:+3265 07:+3973 | on sell days +517 buy -927
+    S2-A1      n117    +783 t+1.30 ex5    -211 worst   -24162 | 04:+0 05:+0 06:+2942 07:+110 | on sell days +3247 buy -939
+    S2-A2      n117    +553 t+0.68 ex5    -728 worst   -38199 | 04:+0 05:+0 06:+2627 07:-469 | on sell days +3553 buy -3437
+    S2-A3      n117   +1653 t+1.47 ex5     -59 worst   -38199 | 04:+862 05:-89 06:+2713 07:+3079 | on sell days +576 buy +692
+    S3-A1      n117    +616 t+0.70 ex5    -958 worst   -37256 | 04:+898 05:-237 06:+1980 07:-113 | on sell days +6028 buy -5250
+    S3-A2      n117    +265 t+0.20 ex5   -1601 worst   -44331 | 04:-1449 05:-454 06:+2707 07:+52 | on sell days +10331 buy -10927
+    S3-A3      n117   +1242 t+0.70 ex5    -949 worst   -44331 | 04:-897 05:+2635 06:+783 07:+2115 | on sell days +278 buy +224
+    ORACLE-A1  n117   +1995 t+2.96 ex5    +691 worst     -789 | 04:+1909 05:+753 06:+4895 07:+454 | on sell days +10611 buy +0
+    ORACLE-A3  n117   +8859 t+6.99 ex5   +6903 worst       +0 | 04:+7697 05:+6080 06:+13836 07:+7759 | on sell days +22923 buy +20467
+---   of which OOS 07-01..07-30 | base: n 30   +9537 t+0.98 ex5   -7784 worst  -145098 | 07:+9537
+    S1-A1      n 30    +515 t+1.09 ex5     -74 worst    -1364 | 07:+515 | on sell days +0 buy -69
+    S1-A2      n 30   +2046 t+1.26 ex5   -1055 worst   -16827 | 07:+2046 | on sell days +10613 buy -1101
+    S1-A3      n 30   +3973 t+1.47 ex5    -915 worst   -16929 | 07:+3973 | on sell days -1851 buy +15230
+    S2-A1      n 30    +110 t+1.00 ex5      +0 worst       +0 | 07:+110 | on sell days +0 buy +0
+    S2-A2      n 30    -469 t-0.55 ex5   -1272 worst   -16827 | 07:-469 | on sell days +0 buy +0
+    S2-A3      n 30   +3079 t+1.19 ex5   -1694 worst   -16827 | 07:+3079 | on sell days -2359 buy +15337
+    S3-A1      n 30    -113 t-0.37 ex5    -375 worst    -8004 | 07:-113 | on sell days +0 buy -1135
+    S3-A2      n 30     +52 t+0.03 ex5   -3171 worst   -34036 | 07:+52 | on sell days +10613 buy -5541
+    S3-A3      n 30   +2115 t+0.62 ex5   -3765 worst   -34036 | 07:+2115 | on sell days +2390 buy +11279
+    ORACLE-A1  n 30    +454 t+1.32 ex5      +0 worst       +0 | 07:+454 | on sell days +2722 buy +0
+    ORACLE-A3  n 30   +7759 t+3.19 ex5   +3083 worst       +0 | 07:+7759 | on sell days +17715 buy +20601
+--- fresh 07-31..latest | base: n 46    -448 t-0.05 ex5  -12627 worst  -168698 | 07:+2777 08:+8591 09:-20694
+    S1-A1      n 46    +332 t+0.25 ex5   -1473 worst   -31337 | 07:+0 08:+503 09:-24 | on sell days +5863 buy -11540
+    S1-A2      n 46   -1023 t-0.70 ex5   -2726 worst   -36907 | 07:+0 08:-1432 09:-189 | on sell days +5788 buy -11842
+    S1-A3      n 46   -1198 t-0.68 ex5   -3690 worst   -36907 | 07:+0 08:-1479 09:-659 | on sell days +3492 buy -5460
+    S2-A1      n 46    -645 t-0.94 ex5    -799 worst   -31337 | 07:+0 08:-952 09:-10 | on sell days +87 buy -6267
+    S2-A2      n 46     -17 t-0.02 ex5   -1048 worst   -22301 | 07:+0 08:-1264 09:+2742 | on sell days +4126 buy -4460
+    S2-A3      n 46     -17 t-0.02 ex5   -1048 worst   -22301 | 07:+0 08:-1264 09:+2742 | on sell days +4126 buy -4460
+    S3-A1      n 46   +3852 t+1.24 ex5   -1883 worst   -31337 | 07:+5465 08:+2050 09:+7728 | on sell days +27922 buy -14026
+    S3-A2      n 46      -6 t-0.00 ex5   -4036 worst   -38129 | 07:-8725 08:-2142 09:+5345 | on sell days +19651 buy -17916
+    S3-A3      n 46   -1675 t-0.61 ex5   -6121 worst   -38129 | 07:-8725 08:-2827 09:+1380 | on sell days +14533 buy -14389
+    ORACLE-A1  n 46   +5347 t+1.85 ex5    +175 worst       +0 | 07:+0 08:+4527 09:+7543 | on sell days +30743 buy +0
+    ORACLE-A3  n 46   +7129 t+3.35 ex5   +2970 worst       +0 | 07:+0 08:+7315 09:+7227 | on sell days +25927 buy +24101
+
+===== k=0.02 alpha=0.6
+--- 04-05..07-30 (scored live) | base: n117   +8554 t+1.58 ex5   +1597 worst  -229090 | 04:+4979 05:+15933 06:+2403 07:+10179
+    S1-A1      n117    +242 t+0.22 ex5   -1462 worst   -56312 | 04:-553 05:-2228 06:+3188 07:+538 | on sell days +8070 buy -6646
+    S1-A2      n117    -215 t-0.14 ex5   -2119 worst   -47998 | 04:-2996 05:-3052 06:+2281 07:+2630 | on sell days +12620 buy -12408
+    S1-A3      n117     -20 t-0.01 ex5   -1876 worst   -46791 | 04:-5243 05:-2792 06:+3170 07:+4181 | on sell days +341 buy -1406
+    S2-A1      n117    +734 t+1.24 ex5    -233 worst   -26857 | 04:+0 05:+0 06:+2724 07:+138 | on sell days +2964 buy -1039
+    S2-A2      n117    +553 t+0.62 ex5    -833 worst   -46791 | 04:+0 05:+0 06:+2482 07:-325 | on sell days +4131 buy -4049
+    S2-A3      n117   +1743 t+1.41 ex5     -74 worst   -46791 | 04:+1394 05:-171 06:+2657 07:+3108 | on sell days +777 buy +310
+    S3-A1      n117    +551 t+0.60 ex5   -1051 worst   -38969 | 04:+898 05:-468 06:+1921 07:-68 | on sell days +6352 buy -5678
+    S3-A2      n117     +21 t+0.02 ex5   -1872 worst   -47998 | 04:-1838 05:-852 06:+2227 07:+329 | on sell days +10988 buy -12280
+    S3-A3      n117   +1036 t+0.54 ex5   -1291 worst   -47998 | 04:-793 05:+2506 06:+113 07:+2025 | on sell days -358 buy +189
+    ORACLE-A1  n117   +2118 t+2.96 ex5    +742 worst     -789 | 04:+2113 05:+806 06:+5053 07:+541 | on sell days +11261 buy +0
+    ORACLE-A3  n117   +9765 t+7.07 ex5   +7706 worst       +0 | 04:+8924 05:+6990 06:+14743 07:+8385 | on sell days +24839 buy +22926
+---   of which OOS 07-01..07-30 | base: n 30  +10179 t+0.99 ex5   -8347 worst  -144285 | 07:+10179
+    S1-A1      n 30    +538 t+1.18 ex5     -68 worst    -1206 | 07:+538 | on sell days +113 buy -69
+    S1-A2      n 30   +2630 t+1.48 ex5    -928 worst   -16476 | 07:+2630 | on sell days +11320 buy -1030
+    S1-A3      n 30   +4181 t+1.43 ex5   -1135 worst   -19974 | 07:+4181 | on sell days -1821 buy +15868
+    S2-A1      n 30    +138 t+1.08 ex5      +0 worst       +0 | 07:+138 | on sell days +0 buy +0
+    S2-A2      n 30    -325 t-0.36 ex5   -1257 worst   -16476 | 07:-325 | on sell days +0 buy +0
+    S2-A3      n 30   +3108 t+1.16 ex5   -1789 worst   -16476 | 07:+3108 | on sell days -2650 buy +16193
+    S3-A1      n 30     -68 t-0.19 ex5    -407 worst    -8966 | 07:-68 | on sell days +113 buy -1272
+    S3-A2      n 30    +329 t+0.16 ex5   -3271 worst   -35746 | 07:+329 | on sell days +11320 buy -5894
+    S3-A3      n 30   +2025 t+0.56 ex5   -4067 worst   -35746 | 07:+2025 | on sell days +1655 buy +12167
+    ORACLE-A1  n 30    +541 t+1.35 ex5      +0 worst       +0 | 07:+541 | on sell days +3247 buy +0
+    ORACLE-A3  n 30   +8385 t+3.32 ex5   +3515 worst       +0 | 07:+8385 | on sell days +19075 buy +22309
+--- fresh 07-31..latest | base: n 46   -1606 t-0.17 ex5  -14264 worst  -175307 | 07:+2244 08:+7242 09:-21474
+    S1-A1      n 46    +198 t+0.15 ex5   -1549 worst   -30396 | 07:+0 08:+338 09:-97 | on sell days +4905 buy -12062
+    S1-A2      n 46   -1156 t-0.75 ex5   -3001 worst   -42039 | 07:+0 08:-1791 09:+166 | on sell days +5819 buy -13465
+    S1-A3      n 46   -1335 t-0.68 ex5   -4328 worst   -42039 | 07:+0 08:-1741 09:-531 | on sell days +3037 buy -5009
+    S2-A1      n 46    -627 t-0.96 ex5    -777 worst   -29912 | 07:+0 08:-907 09:-53 | on sell days +87 buy -5982
+    S2-A2      n 46    -422 t-0.44 ex5   -1305 worst   -25287 | 07:+0 08:-1567 09:+2084 | on sell days +3713 buy -5057
+    S2-A3      n 46    -422 t-0.44 ex5   -1305 worst   -25287 | 07:+0 08:-1567 09:+2084 | on sell days +3713 buy -5057
+    S3-A1      n 46   +4329 t+1.22 ex5   -2041 worst   -30396 | 07:+5688 08:+2537 09:+8201 | on sell days +31194 buy -14941
+    S3-A2      n 46     -22 t-0.01 ex5   -4518 worst   -42039 | 07:-10170 08:-2476 09:+6137 | on sell days +21227 buy -20431
+    S3-A3      n 46   -2022 t-0.67 ex5   -7062 worst   -42039 | 07:-10170 08:-3480 09:+1788 | on sell days +14718 buy -16904
+    ORACLE-A1  n 46   +5873 t+1.76 ex5    +114 worst       +0 | 07:+0 08:+4978 09:+8273 | on sell days +33767 buy +0
+    ORACLE-A3  n 46   +7954 t+3.26 ex5   +3171 worst       +0 | 07:+0 08:+8219 09:+7937 | on sell days +28483 buy +27606
+
+===== k=0.0087 alpha=0.55
+--- 04-05..07-30 (scored live) | base: n117   +9194 t+1.75 ex5   +2514 worst  -227977 | 04:+6792 05:+16015 06:+3876 07:+9547
+    S1-A1      n117    +232 t+0.23 ex5   -1311 worst   -41465 | 04:-775 05:-2041 06:+3203 07:+481 | on sell days +7496 buy -6440
+    S1-A2      n117      -9 t-0.01 ex5   -1901 worst   -43663 | 04:-3462 05:-2146 06:+3072 07:+2110 | on sell days +12138 buy -11119
+    S1-A3      n117    +192 t+0.13 ex5   -1570 worst   -39563 | 04:-5534 05:-1981 06:+3455 07:+4135 | on sell days +643 buy -899
+    S2-A1      n117    +777 t+1.30 ex5    -211 worst   -24014 | 04:+0 05:+0 06:+2920 07:+110 | on sell days +3225 buy -933
+    S2-A2      n117    +594 t+0.73 ex5    -703 worst   -37885 | 04:+0 05:+0 06:+2752 07:-435 | on sell days +3582 buy -3391
+    S2-A3      n117   +1729 t+1.54 ex5      +7 worst   -37885 | 04:+870 05:-95 06:+2857 07:+3231 | on sell days +618 buy +758
+    S3-A1      n117    +587 t+0.67 ex5    -968 worst   -37623 | 04:+829 05:-241 06:+1931 07:-112 | on sell days +5961 buy -5245
+    S3-A2      n117    +396 t+0.30 ex5   -1478 worst   -43663 | 04:-1321 05:-436 06:+2995 07:+146 | on sell days +10438 buy -10771
+    S3-A3      n117   +1489 t+0.84 ex5    -717 worst   -43663 | 04:-640 05:+2807 06:+1076 07:+2384 | on sell days +379 buy +570
+    ORACLE-A1  n117   +1965 t+2.96 ex5    +676 worst     -990 | 04:+1854 05:+738 06:+4842 07:+454 | on sell days +10452 buy +0
+    ORACLE-A3  n117   +8933 t+6.99 ex5   +6957 worst       +0 | 04:+7793 05:+6147 06:+13922 07:+7812 | on sell days +23136 buy +20624
+---   of which OOS 07-01..07-30 | base: n 30   +9547 t+0.98 ex5   -7771 worst  -145175 | 07:+9547
+    S1-A1      n 30    +481 t+1.08 ex5     -78 worst    -1353 | 07:+481 | on sell days +0 buy -85
+    S1-A2      n 30   +2110 t+1.30 ex5   -1014 worst   -16064 | 07:+2110 | on sell days +10759 buy -1116
+    S1-A3      n 30   +4135 t+1.53 ex5    -767 worst   -16852 | 07:+4135 | on sell days -1724 buy +15297
+    S2-A1      n 30    +110 t+1.00 ex5      +0 worst       +0 | 07:+110 | on sell days +0 buy +0
+    S2-A2      n 30    -435 t-0.51 ex5   -1245 worst   -16064 | 07:-435 | on sell days +0 buy +0
+    S2-A3      n 30   +3231 t+1.25 ex5   -1552 worst   -16064 | 07:+3231 | on sell days -2316 buy +15412
+    S3-A1      n 30    -112 t-0.37 ex5    -371 worst    -7911 | 07:-112 | on sell days +0 buy -1122
+    S3-A2      n 30    +146 t+0.07 ex5   -3108 worst   -33454 | 07:+146 | on sell days +10759 buy -5459
+    S3-A3      n 30   +2384 t+0.71 ex5   -3501 worst   -33454 | 07:+2384 | on sell days +2624 buy +11467
+    ORACLE-A1  n 30    +454 t+1.32 ex5      +0 worst       +0 | 07:+454 | on sell days +2722 buy +0
+    ORACLE-A3  n 30   +7812 t+3.19 ex5   +3117 worst       +0 | 07:+7812 | on sell days +17885 buy +20705
+--- fresh 07-31..latest | base: n 46    -468 t-0.05 ex5  -12628 worst  -168546 | 07:+2607 08:+8563 09:-20684
+    S1-A1      n 46    +317 t+0.24 ex5   -1482 worst   -31464 | 07:+0 08:+481 09:-23 | on sell days +5781 buy -11597
+    S1-A2      n 46    -938 t-0.65 ex5   -2677 worst   -37020 | 07:+0 08:-1392 09:+1 | on sell days +5888 buy -11877
+    S1-A3      n 46   -1067 t-0.61 ex5   -3572 worst   -37020 | 07:+0 08:-1380 09:-450 | on sell days +3555 buy -5460
+    S2-A1      n 46    -647 t-0.94 ex5    -802 worst   -31464 | 07:+0 08:-956 09:-10 | on sell days +87 buy -6293
+    S2-A2      n 46     +30 t+0.03 ex5   -1032 worst   -22363 | 07:+0 08:-1240 09:+2845 | on sell days +4197 buy -4473
+    S2-A3      n 46     +30 t+0.03 ex5   -1032 worst   -22363 | 07:+0 08:-1240 09:+2845 | on sell days +4197 buy -4473
+    S3-A1      n 46   +3850 t+1.24 ex5   -1895 worst   -31464 | 07:+5666 08:+2023 09:+7766 | on sell days +27839 buy -14103
+    S3-A2      n 46    +137 t+0.05 ex5   -3935 worst   -37803 | 07:-8346 08:-2068 09:+5628 | on sell days +19850 buy -17959
+    S3-A3      n 46   -1409 t-0.51 ex5   -5863 worst   -37803 | 07:-8346 08:-2626 09:+1781 | on sell days +14729 buy -14315
+    ORACLE-A1  n 46   +5325 t+1.85 ex5    +172 worst       +0 | 07:+0 08:+4506 09:+7517 | on sell days +30617 buy +0
+    ORACLE-A3  n 46   +7197 t+3.35 ex5   +3009 worst       +0 | 07:+0 08:+7371 09:+7327 | on sell days +26173 buy +24338
+
+===== k=0.028 alpha=0.55
+--- 04-05..07-30 (scored live) | base: n117   +7769 t+1.49 ex5   +1135 worst  -231016 | 04:+4494 05:+14236 06:+2164 07:+9531
+    S1-A1      n117    +382 t+0.38 ex5   -1191 worst   -40703 | 04:-524 05:-1805 06:+3270 07:+539 | on sell days +7662 buy -6242
+    S1-A2      n117    -166 t-0.12 ex5   -2041 worst   -44804 | 04:-3524 05:-2112 06:+2588 07:+2001 | on sell days +11888 buy -11153
+    S1-A3      n117      -1 t-0.00 ex5   -1747 worst   -39176 | 04:-5624 05:-2050 06:+3130 07:+3859 | on sell days +427 buy -947
+    S2-A1      n117    +787 t+1.29 ex5    -211 worst   -24267 | 04:+0 05:+0 06:+2959 07:+110 | on sell days +3264 buy -943
+    S2-A2      n117    +525 t+0.65 ex5    -745 worst   -38422 | 04:+0 05:+0 06:+2539 07:-494 | on sell days +3532 buy -3469
+    S2-A3      n117   +1600 t+1.43 ex5    -107 worst   -38422 | 04:+856 05:-85 06:+2612 07:+2972 | on sell days +546 buy +646
+    S3-A1      n117    +636 t+0.71 ex5    -951 worst   -36996 | 04:+946 05:-234 06:+2016 07:-114 | on sell days +6075 buy -5253
+    S3-A2      n117    +172 t+0.13 ex5   -1687 worst   -44804 | 04:-1540 05:-466 06:+2502 07:-15 | on sell days +10256 buy -11037
+    S3-A3      n117   +1068 t+0.60 ex5   -1114 worst   -44804 | 04:-1079 05:+2514 06:+576 07:+1926 | on sell days +207 buy -21
+    ORACLE-A1  n117   +2016 t+2.97 ex5    +702 worst     -646 | 04:+1949 05:+763 06:+4933 07:+454 | on sell days +10723 buy +0
+    ORACLE-A3  n117   +8806 t+6.99 ex5   +6864 worst       +0 | 04:+7629 05:+6032 06:+13775 07:+7722 | on sell days +22773 buy +20356
+---   of which OOS 07-01..07-30 | base: n 30   +9531 t+0.98 ex5   -7793 worst  -145043 | 07:+9531
+    S1-A1      n 30    +539 t+1.10 ex5     -71 worst    -1371 | 07:+539 | on sell days +0 buy -58
+    S1-A2      n 30   +2001 t+1.23 ex5   -1088 worst   -17367 | 07:+2001 | on sell days +10510 buy -1091
+    S1-A3      n 30   +3859 t+1.42 ex5   -1020 worst   -17367 | 07:+3859 | on sell days -1940 buy +15182
+    S2-A1      n 30    +110 t+1.00 ex5      +0 worst       +0 | 07:+110 | on sell days +0 buy +0
+    S2-A2      n 30    -494 t-0.57 ex5   -1290 worst   -17367 | 07:-494 | on sell days +0 buy +0
+    S2-A3      n 30   +2972 t+1.15 ex5   -1795 worst   -17367 | 07:+2972 | on sell days -2389 buy +15284
+    S3-A1      n 30    -114 t-0.37 ex5    -378 worst    -8070 | 07:-114 | on sell days +0 buy -1144
+    S3-A2      n 30     -15 t-0.01 ex5   -3216 worst   -34449 | 07:-15 | on sell days +10510 buy -5600
+    S3-A3      n 30   +1926 t+0.57 ex5   -3953 worst   -34449 | 07:+1926 | on sell days +2225 buy +11145
+    ORACLE-A1  n 30    +454 t+1.32 ex5      +0 worst       +0 | 07:+454 | on sell days +2722 buy +0
+    ORACLE-A3  n 30   +7722 t+3.19 ex5   +3057 worst       +0 | 07:+7722 | on sell days +17596 buy +20527
+--- fresh 07-31..latest | base: n 46    -435 t-0.05 ex5  -12626 worst  -168805 | 07:+2897 08:+8610 09:-20701
+    S1-A1      n 46    +342 t+0.25 ex5   -1467 worst   -31247 | 07:+0 08:+519 09:-24 | on sell days +5921 buy -11499
+    S1-A2      n 46   -1083 t-0.75 ex5   -2761 worst   -37049 | 07:+0 08:-1461 09:-323 | on sell days +5718 buy -11817
+    S1-A3      n 46   -1290 t-0.73 ex5   -3776 worst   -37049 | 07:+0 08:-1550 09:-808 | on sell days +3447 buy -5460
+    S2-A1      n 46    -643 t-0.94 ex5    -797 worst   -31247 | 07:+0 08:-949 09:-11 | on sell days +87 buy -6249
+    S2-A2      n 46     -51 t-0.05 ex5   -1060 worst   -22256 | 07:+0 08:-1281 09:+2669 | on sell days +4075 buy -4451
+    S2-A3      n 46     -51 t-0.05 ex5   -1060 worst   -22256 | 07:+0 08:-1281 09:+2669 | on sell days +4075 buy -4451
+    S3-A1      n 46   +3854 t+1.24 ex5   -1874 worst   -31247 | 07:+5323 08:+2069 09:+7702 | on sell days +27981 buy -13972
+    S3-A2      n 46    -108 t-0.04 ex5   -4107 worst   -38360 | 07:-8994 08:-2194 09:+5145 | on sell days +19510 buy -17886
+    S3-A3      n 46   -1863 t-0.68 ex5   -6303 worst   -38360 | 07:-8994 08:-2969 09:+1096 | on sell days +14395 buy -14442
+    ORACLE-A1  n 46   +5362 t+1.86 ex5    +178 worst       +0 | 07:+0 08:+4542 09:+7561 | on sell days +30832 buy +0
+    ORACLE-A3  n 46   +7080 t+3.35 ex5   +2942 worst       +0 | 07:+0 08:+7275 09:+7155 | on sell days +25753 buy +23934

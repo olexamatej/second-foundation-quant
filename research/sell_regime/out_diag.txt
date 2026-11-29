@@ -1,0 +1,79 @@
+days with 24 h labels: 1717, 2023-01-01..2027-09-14
+
+== sell rate | gate-legal state  (base, after sell at D-2, nsell3>=1, nsell3>=2, nsell7>=3, ms7<0, ms7<-10, buy at D-2)
+HIST                 n1421 base 0.21 | sellD-2 0.23 (n291) | ns3>=1 0.26 (n635) | ns3>=2 0.29 (n208) | ns7>=3 0.25 (n303) | ms7<0 0.22 (n710) | ms7<-10 0.23 (n415) | buyD-2 0.19 (n291)
+R3                   n 296 base 0.19 | sellD-2 0.21 (n 56) | ns3>=1 0.18 (n132) | ns3>=2 0.18 (n 34) | ns7>=3 0.18 (n 38) | ms7<0 0.21 (n153) | ms7<-10 0.23 (n 87) | buyD-2 0.16 (n 63)
+arch23               n 365 base 0.21 | sellD-2 0.22 (n 76) | ns3>=1 0.26 (n158) | ns3>=2 0.26 (n 57) | ns7>=3 0.26 (n 76) | ms7<0 0.20 (n200) | ms7<-10 0.21 (n 96) | buyD-2 0.21 (n 77)
+arch24               n 365 base 0.21 | sellD-2 0.27 (n 75) | ns3>=1 0.28 (n162) | ns3>=2 0.41 (n 54) | ns7>=3 0.31 (n 77) | ms7<0 0.26 (n187) | ms7<-10 0.26 (n117) | buyD-2 0.15 (n 75)
+r1                   n 211 base 0.25 | sellD-2 0.23 (n 52) | ns3>=1 0.30 (n109) | ns3>=2 0.21 (n 42) | ns7>=3 0.29 (n 73) | ms7<0 0.29 (n117) | ms7<-10 0.33 (n 79) | buyD-2 0.27 (n 37)
+r2                   n 480 base 0.18 | sellD-2 0.22 (n 88) | ns3>=1 0.24 (n206) | ns3>=2 0.25 (n 55) | ns7>=3 0.13 (n 77) | ms7<0 0.17 (n206) | ms7<-10 0.17 (n123) | buyD-2 0.19 (n102)
+r3 ..04-04           n 133 base 0.20 | sellD-2 0.22 (n 27) | ns3>=1 0.19 (n 64) | ns3>=2 0.12 (n 16) | ns7>=3 0.21 (n 14) | ms7<0 0.24 (n 76) | ms7<-10 0.27 (n 44) | buyD-2 0.13 (n 31)
+r3 04-05..06-30      n  87 base 0.20 | sellD-2 0.24 (n 17) | ns3>=1 0.17 (n 42) | ns3>=2 0.12 (n  8) | ns7>=3 0.25 (n 12) | ms7<0 0.17 (n 41) | ms7<-10 0.18 (n 22) | buyD-2 0.20 (n 20)
+r3 OOS 07-01..07-30  n  30 base 0.17 | sellD-2 0.20 (n  5) | ns3>=1 0.20 (n 10) | ns3>=2 0.40 (n  5) | ns7>=3 0.00 (n  5) | ms7<0 0.18 (n 11) | ms7<-10 0.17 (n  6) | buyD-2 0.29 (n  7)
+r3 fresh 07-31..     n  46 base 0.17 | sellD-2 0.14 (n  7) | ns3>=1 0.19 (n 16) | ns3>=2 0.20 (n  5) | ns7>=3 0.14 (n  7) | ms7<0 0.20 (n 25) | ms7<-10 0.20 (n 15) | buyD-2 0.00 (n  5)
+
+== autocorrelation of day r (one-sidedness) and day mean spread, lags 1,2,3,7 (lag 1 is NOT gate-legal)
+HIST                 r: L1 +0.21 L2 +0.09 L3 +0.06 L7 +0.01 | ms: L1 +0.22 L2 +0.07 L3 +0.07 L7 +0.01 | sell: L1 +0.17 L2 +0.03 L3 +0.10 L7 +0.02
+R3                   r: L1 +0.09 L2 -0.01 L3 +0.09 L7 +0.06 | ms: L1 +0.10 L2 +0.04 L3 +0.07 L7 +0.05 | sell: L1 +0.06 L2 +0.02 L3 +0.02 L7 +0.12
+arch23               r: L1 +0.27 L2 +0.05 L3 -0.02 L7 -0.05 | ms: L1 +0.31 L2 +0.04 L3 +0.01 L7 -0.02 | sell: L1 +0.27 L2 +0.02 L3 +0.07 L7 -0.03
+arch24               r: L1 +0.26 L2 +0.18 L3 +0.14 L7 +0.08 | ms: L1 +0.33 L2 +0.19 L3 +0.11 L7 +0.08 | sell: L1 +0.19 L2 +0.08 L3 +0.15 L7 +0.09
+r1                   r: L1 +0.30 L2 +0.11 L3 +0.14 L7 +0.07 | ms: L1 +0.24 L2 +0.11 L3 +0.11 L7 +0.08 | sell: L1 +0.17 L2 -0.03 L3 +0.04 L7 +0.08
+r2                   r: L1 +0.07 L2 +0.02 L3 +0.00 L7 -0.05 | ms: L1 +0.07 L2 -0.02 L3 +0.04 L7 -0.08 | sell: L1 +0.07 L2 +0.04 L3 +0.13 L7 -0.04
+r3 ..04-04           r: L1 +0.04 L2 +0.06 L3 +0.10 L7 +0.18 | ms: L1 +0.08 L2 +0.08 L3 +0.08 L7 +0.13 | sell: L1 +0.05 L2 +0.00 L3 -0.05 L7 +0.32
+r3 04-05..06-30      r: L1 +0.04 L2 +0.01 L3 +0.11 L7 -0.11 | ms: L1 +0.06 L2 +0.08 L3 +0.08 L7 -0.12 | sell: L1 -0.03 L2 +0.06 L3 -0.02 L7 -0.00
+r3 OOS 07-01..07-30  r: L1 +0.11 L2 -0.34 L3 +0.14 L7 +0.04 | ms: L1 +0.13 L2 -0.15 L3 +0.14 L7 -0.04 | sell: L1 +0.28 L2 +0.03 L3 +0.26 L7 -0.18
+r3 fresh 07-31..     r: L1 +0.23 L2 -0.09 L3 -0.08 L7 -0.06 | ms: L1 +0.19 L2 -0.02 L3 -0.07 L7 -0.06 | sell: L1 +0.09 L2 -0.04 L3 +0.11 L7 -0.01
+
+== run lengths of consecutive sell days (observed vs iid expectation 1/(1-p))
+HIST                 p 0.21 mean run 1.52 vs iid 1.26, runs>=3: 20
+R3                   p 0.19 mean run 1.30 vs iid 1.23, runs>=3: 2
+arch23               p 0.21 mean run 1.73 vs iid 1.26, runs>=3: 6
+arch24               p 0.21 mean run 1.56 vs iid 1.26, runs>=3: 6
+r1                   p 0.25 mean run 1.61 vs iid 1.34, runs>=3: 5
+r2                   p 0.18 mean run 1.31 vs iid 1.22, runs>=3: 3
+r3 ..04-04           p 0.20 mean run 1.30 vs iid 1.24, runs>=3: 1
+r3 04-05..06-30      p 0.20 mean run 1.21 vs iid 1.24, runs>=3: 1
+r3 OOS 07-01..07-30  p 0.17 mean run 1.67 vs iid 1.20, runs>=3: 0
+r3 fresh 07-31..     p 0.17 mean run 1.33 vs iid 1.21, runs>=3: 0
+
+== sell rate by month and year (seasonality check; same month across years)
+mon     1     2     3     4     5     6     7     8     9     10    11    12
+yr                                                                          
+2023  0.19  0.25  0.26  0.50  0.13  0.20  0.10  0.06  0.17  0.35  0.17  0.13
+2024  0.19  0.21  0.26  0.23  0.48  0.13  0.13  0.26  0.13  0.16  0.07  0.20
+2025  0.13  0.21  0.32  0.23  0.29  0.20  0.35  0.13  0.13  0.19  0.23  0.06
+2026  0.42  0.25  0.19  0.23  0.16  0.23  0.23  0.32  0.03  0.00  0.17  0.16
+2027  0.29  0.18  0.13  0.13  0.13  0.30  0.16  0.13  0.29   NaN   NaN   NaN
+
+== buy rate by month and year
+mon     1     2     3     4     5     6     7     8     9     10    11    12
+yr                                                                          
+2023  0.29  0.18  0.13  0.23  0.29  0.10  0.26  0.19  0.13  0.23  0.33  0.16
+2024  0.35  0.28  0.19  0.10  0.00  0.27  0.10  0.10  0.13  0.39  0.40  0.17
+2025  0.32  0.21  0.13  0.07  0.10  0.13  0.26  0.32  0.20  0.29  0.23  0.19
+2026  0.23  0.14  0.26  0.17  0.16  0.20  0.16  0.19  0.23  0.19  0.23  0.32
+2027  0.16  0.21  0.23  0.27  0.19  0.23  0.23  0.16  0.00   NaN   NaN   NaN
+
+== sell rate after spike at D-2 (max |spread| at D-2 in top decile of trailing 90 d) and after windy weeks (7d mean wind fc level ending D-2 in top / bottom tercile of trailing 365 d)
+HIST                 base 0.21 | spike 0.25 (n159) | windy7 0.22 (n455) | calm7 0.17 (n411)
+R3                   base 0.19 | spike 0.25 (n 44) | windy7 0.21 (n107) | calm7 0.20 (n101)
+arch23               base 0.21 | spike 0.24 (n 37) | windy7 0.27 (n 60) | calm7 0.10 (n100)
+arch24               base 0.21 | spike 0.21 (n 42) | windy7 0.19 (n158) | calm7 0.15 (n101)
+r1                   base 0.25 | spike 0.32 (n 28) | windy7 0.27 (n 77) | calm7 0.27 (n 62)
+r2                   base 0.18 | spike 0.23 (n 52) | windy7 0.21 (n160) | calm7 0.18 (n148)
+r3 ..04-04           base 0.20 | spike 0.22 (n 27) | windy7 0.22 (n 98) | calm7 0.00 (n  7)
+r3 04-05..06-30      base 0.20 | spike 0.33 (n  9) | windy7 0.25 (n  4) | calm7 0.19 (n 54)
+r3 OOS 07-01..07-30  base 0.17 | spike 0.33 (n  3) | windy7   -   | calm7 0.19 (n 26)
+r3 fresh 07-31..     base 0.17 | spike 0.20 (n  5) | windy7 0.00 (n  5) | calm7 0.36 (n 14)
+
+== logistic-free check: corr(sell_D, state) by era (gate-legal states)
+HIST                 sell_l2 +0.03 nsell3 +0.13 nsell7 +0.10 nsell14 +0.08 ms7 -0.07 r7 -0.07
+R3                   sell_l2 +0.03 nsell3 -0.01 nsell7 -0.01 nsell14 -0.03 ms7 -0.08 r7 -0.08
+arch23               sell_l2 +0.02 nsell3 +0.10 nsell7 +0.06 nsell14 +0.11 ms7 -0.01 r7 +0.01
+arch24               sell_l2 +0.08 nsell3 +0.22 nsell7 +0.21 nsell14 +0.07 ms7 -0.16 r7 -0.18
+r1                   sell_l2 -0.03 nsell3 +0.03 nsell7 +0.11 nsell14 +0.03 ms7 -0.13 r7 -0.12
+r2                   sell_l2 +0.04 nsell3 +0.13 nsell7 +0.02 nsell14 +0.06 ms7 +0.04 r7 +0.02
+r3 ..04-04           sell_l2 +0.03 nsell3 -0.05 nsell7 +0.11 nsell14 +0.06 ms7 -0.12 r7 -0.12
+r3 04-05..06-30      sell_l2 +0.05 nsell3 -0.04 nsell7 -0.10 nsell14 -0.08 ms7 +0.02 r7 +0.06
+r3 OOS 07-01..07-30  sell_l2 +0.04 nsell3 +0.18 nsell7 -0.11 nsell14 -0.20 ms7 -0.04 r7 -0.09
+r3 fresh 07-31..     sell_l2 -0.03 nsell3 +0.03 nsell7 -0.11 nsell14 -0.22 ms7 -0.16 r7 -0.18

@@ -1,0 +1,46 @@
+flag rate and sell/buy rate when flagged (precision) vs base, by HIST/R3 and era
+S1 HIST                 n1421 sellflag 0.45 P(sell|flag) 0.26 vs 0.21 | buyflag 0.46 P(buy|flag) 0.22 vs 0.20
+S1 R3                   n 296 sellflag 0.45 P(sell|flag) 0.18 vs 0.19 | buyflag 0.52 P(buy|flag) 0.19 vs 0.21
+S1 arch23               n 365 sellflag 0.43 P(sell|flag) 0.26 vs 0.21 | buyflag 0.45 P(buy|flag) 0.20 vs 0.21
+S1 arch24               n 365 sellflag 0.44 P(sell|flag) 0.28 vs 0.21 | buyflag 0.44 P(buy|flag) 0.30 vs 0.21
+S1 r1                   n 211 sellflag 0.52 P(sell|flag) 0.30 vs 0.25 | buyflag 0.40 P(buy|flag) 0.17 vs 0.18
+S1 r2                   n 480 sellflag 0.43 P(sell|flag) 0.24 vs 0.18 | buyflag 0.49 P(buy|flag) 0.19 vs 0.21
+S1 r3 ..04-04           n 133 sellflag 0.48 P(sell|flag) 0.19 vs 0.20 | buyflag 0.58 P(buy|flag) 0.22 vs 0.24
+S1 r3 04-05..06-30      n  87 sellflag 0.48 P(sell|flag) 0.17 vs 0.20 | buyflag 0.51 P(buy|flag) 0.16 vs 0.22
+S1 r3 OOS 07-01..07-30  n  30 sellflag 0.33 P(sell|flag) 0.20 vs 0.17 | buyflag 0.63 P(buy|flag) 0.26 vs 0.23
+S1 r3 fresh 07-31..     n  46 sellflag 0.35 P(sell|flag) 0.19 vs 0.17 | buyflag 0.30 P(buy|flag) 0.07 vs 0.11
+
+S2 HIST                 n1421 sellflag 0.21 P(sell|flag) 0.25 vs 0.21 | buyflag 0.19 P(buy|flag) 0.19 vs 0.20
+S2 R3                   n 296 sellflag 0.13 P(sell|flag) 0.18 vs 0.19 | buyflag 0.15 P(buy|flag) 0.20 vs 0.21
+S2 arch23               n 365 sellflag 0.21 P(sell|flag) 0.26 vs 0.21 | buyflag 0.20 P(buy|flag) 0.15 vs 0.21
+S2 arch24               n 365 sellflag 0.21 P(sell|flag) 0.31 vs 0.21 | buyflag 0.24 P(buy|flag) 0.27 vs 0.21
+S2 r1                   n 211 sellflag 0.35 P(sell|flag) 0.29 vs 0.25 | buyflag 0.13 P(buy|flag) 0.29 vs 0.18
+S2 r2                   n 480 sellflag 0.16 P(sell|flag) 0.13 vs 0.18 | buyflag 0.17 P(buy|flag) 0.11 vs 0.21
+S2 r3 ..04-04           n 133 sellflag 0.11 P(sell|flag) 0.21 vs 0.20 | buyflag 0.14 P(buy|flag) 0.26 vs 0.24
+S2 r3 04-05..06-30      n  87 sellflag 0.14 P(sell|flag) 0.25 vs 0.20 | buyflag 0.15 P(buy|flag) 0.00 vs 0.22
+S2 r3 OOS 07-01..07-30  n  30 sellflag 0.17 P(sell|flag) 0.00 vs 0.17 | buyflag 0.43 P(buy|flag) 0.31 vs 0.23
+S2 r3 fresh 07-31..     n  46 sellflag 0.15 P(sell|flag) 0.14 vs 0.17 | buyflag 0.00 P(buy|flag) nan vs 0.11
+
+S3 HIST                 n1421 sellflag 0.50 P(sell|flag) 0.22 vs 0.21 | buyflag 0.49 P(buy|flag) 0.21 vs 0.20
+S3 R3                   n 296 sellflag 0.52 P(sell|flag) 0.21 vs 0.19 | buyflag 0.48 P(buy|flag) 0.22 vs 0.21
+S3 arch23               n 365 sellflag 0.55 P(sell|flag) 0.20 vs 0.21 | buyflag 0.43 P(buy|flag) 0.20 vs 0.21
+S3 arch24               n 365 sellflag 0.51 P(sell|flag) 0.26 vs 0.21 | buyflag 0.49 P(buy|flag) 0.28 vs 0.21
+S3 r1                   n 211 sellflag 0.55 P(sell|flag) 0.29 vs 0.25 | buyflag 0.41 P(buy|flag) 0.17 vs 0.18
+S3 r2                   n 480 sellflag 0.43 P(sell|flag) 0.17 vs 0.18 | buyflag 0.57 P(buy|flag) 0.18 vs 0.21
+S3 r3 ..04-04           n 133 sellflag 0.57 P(sell|flag) 0.24 vs 0.20 | buyflag 0.43 P(buy|flag) 0.28 vs 0.24
+S3 r3 04-05..06-30      n  87 sellflag 0.47 P(sell|flag) 0.17 vs 0.20 | buyflag 0.53 P(buy|flag) 0.20 vs 0.22
+S3 r3 OOS 07-01..07-30  n  30 sellflag 0.37 P(sell|flag) 0.18 vs 0.17 | buyflag 0.63 P(buy|flag) 0.26 vs 0.23
+S3 r3 fresh 07-31..     n  46 sellflag 0.54 P(sell|flag) 0.20 vs 0.17 | buyflag 0.46 P(buy|flag) 0.05 vs 0.11
+
+S4 HIST                 n1421 sellflag 0.17 P(sell|flag) 0.25 vs 0.21 | buyflag 0.15 P(buy|flag) 0.28 vs 0.20
+S4 R3                   n 296 sellflag 0.00 P(sell|flag) nan vs 0.19 | buyflag 0.02 P(buy|flag) 0.50 vs 0.21
+S4 arch23               n 365 sellflag 0.07 P(sell|flag) 0.24 vs 0.21 | buyflag 0.10 P(buy|flag) 0.29 vs 0.21
+S4 arch24               n 365 sellflag 0.21 P(sell|flag) 0.27 vs 0.21 | buyflag 0.20 P(buy|flag) 0.39 vs 0.21
+S4 r1                   n 211 sellflag 0.23 P(sell|flag) 0.25 vs 0.25 | buyflag 0.27 P(buy|flag) 0.23 vs 0.18
+S4 r2                   n 480 sellflag 0.17 P(sell|flag) 0.24 vs 0.18 | buyflag 0.09 P(buy|flag) 0.16 vs 0.21
+S4 r3 ..04-04           n 133 sellflag 0.00 P(sell|flag) nan vs 0.20 | buyflag 0.05 P(buy|flag) 0.50 vs 0.24
+S4 r3 04-05..06-30      n  87 sellflag 0.00 P(sell|flag) nan vs 0.20 | buyflag 0.00 P(buy|flag) nan vs 0.22
+S4 r3 OOS 07-01..07-30  n  30 sellflag 0.00 P(sell|flag) nan vs 0.17 | buyflag 0.00 P(buy|flag) nan vs 0.23
+S4 r3 fresh 07-31..     n  46 sellflag 0.00 P(sell|flag) nan vs 0.17 | buyflag 0.00 P(buy|flag) nan vs 0.11
+
+HMM corr(p_sell, sell): {'HIST': 0.031, 'R3': 0.062}  corr(p_buy, buy): {'HIST': 0.026, 'R3': 0.025}
