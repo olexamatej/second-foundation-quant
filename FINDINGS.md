@@ -29,3 +29,9 @@ Transfer the identical frozen flag to the newly published HB14 selector in `1b2e
 ### KILL · round2-saturday-weak-buy-no-extra-hb14
 
 On the same 17-day portability panel, `20261129T022700Z_dev_round2_saturday_weak_buy_afae4b` versus the unpatched HB14 `20261129T022546Z_dev_round2_transfer_incumbent_b2a477` returned `GATE[dev]: FAIL` / `NOISE`. Δ was −€1.66/day and −€28.25 total, with t −1.08 versus 1.75 required. Flag-off books and scores were identical. The as-of capture did not contain a Saturday weak-buy order jointly exposed to HB14's hourly correction. Kill the fixed transfer on the available evidence, with the interacting regime still unmeasured.
+
+### HYPOTHESIS · r2-official-coverage
+Rerun the three frozen clean-room designs from the first Round 2 opening across the entire pinned 60 MW window. Use the original gate briefs, the official product-end release rule and settlement receipts or verified team books. The previous captured subset disproportionately sampled September and October. The wider panel can change the paired estimate in either direction; the original dev gate and t ≥ 2.5 advancement requirement stand.
+
+### KILL · r2-official-coverage
+Against the actual team on all 393 consecutive official 60 MW days, fundamentals gained −€222/day (t −0.11, 20261129T022854Z_dev_r2_new_fundamentals_d96b3b), online regime matching −€1,587/day (t −0.72, 20261129T022921Z_dev_r2_new_online_d49484), and the empirical distribution −€2,078/day (t −0.98, 20261129T022858Z_dev_r2_new_distribution_175f4b). All three returned GATE[dev] FAIL / NOISE vs receipt and final-book reference 20261129T022850Z_dev_r2_team_receipts_5466d5. The fundamentals gain on the earlier 78 dates is outweighed by −€1,019/day on the other 315. See research/round2_official/README.md for coverage, validation and replay instructions.
