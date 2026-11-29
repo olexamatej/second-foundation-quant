@@ -356,3 +356,10 @@ Status: full 24 h book stays live. The lead's instruction (00:35 UTC) is not to 
 
 - Flattening only the fallback direct shape failed on the same 210 days (+18.54 EUR/day, t 0.05 vs 1.65, NOISE, MDE 843.69). On the 203 exposed V2 days it changed 337 sides and 864 signed fills. Original shape won in spring and lost later. Its pooled 95% day-block interval excludes a native gain as large as one MDE. Decision applies to this one-change removal on captured no-extras books.
 - The structural column accounted for 90.35% of fitted hourly shape, sharing inputs with the direct path. Next test its centered contribution on fresh, gate-complete 60/180 MW books with actual curve re-clearing. No select query, holdout use, order or policy change.
+
+### HYPOTHESIS wind-revision-agreement-mw · reconstructed live dev
+- The September forecast cache now supplies the original 03:00/11:00 UTC issues. Test one within-day demeaned provider-revision agreement indicator against the pinned full-feed native wind ridge. Matched hourly physical MW only. Exact protocol, fixed slices and stopping rules in research/wind_revision_agreement/README.md. The earlier capture-verified coverage decision stands. No change to bot, price or execution.
+
+### KILL wind-revision-agreement-mw · reconstructed full-extras native wind head
+- Native 20261129T005501Z_dev_full_feed_native_wind_286981, off 20261129T005532Z_dev_wind_provider_revision_agreement_32e08f [IDENTICAL], on 20261129T005528Z_dev_wind_provider_revision_agreement_f8fddc. On 29 days / 696 hours, shape RMSE rose 1190.45→1196.33 MW, paired gain -14,049.71 MW², GATE[dev] FAIL, VERDICT t=-1.37 vs req=1.70 NOISE. Worse on unanimous-up and above-all hours, both halves and ex-top-five. Daily means preserved. No economic follow-up.
+- The later-round backfills matched all 696 opening wind outlooks; contemporaneous receipt of the early issue remains unverified. This kills one demeaned revision-direction count on the pinned full-feature physical head, without changing any deployed policy. Protocol and slice coverage in research/wind_revision_agreement/README.md.
