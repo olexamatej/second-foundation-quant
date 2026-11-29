@@ -65,6 +65,16 @@
   .notes text:nth-child(2) { animation-delay:.55s; } .notes text:nth-child(3) { animation-delay:1.1s; }
   @keyframes float { from { transform:translate(0,0); opacity:1; } to { transform:translate(60px,-170px); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { #bird, #bird *, .tears *, .cloud *, .notes * { animation:none !important; } }
+
+  /* Worms in the mud under Bahňák: one per recent round, tall and wiggling for a win, lying flat for a loss. */
+  .mud { fill:#5b3a24; } .mud-top { fill:#7a4f30; }
+  .worm { transform-box:fill-box; transform-origin:50% 100%; }
+  .worm path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .worm.win path { stroke:#ee8ea0; } .worm.loss path { stroke:#8b6b78; }
+  .worm.win { animation:wiggle .9s ease-in-out infinite alternate; }
+  .worm.loss { animation:breathe 2.4s ease-in-out infinite alternate; }
+  @keyframes wiggle { from { transform:rotate(-12deg) scaleY(.96); } to { transform:rotate(12deg) scaleY(1.04); } }
+  @keyframes breathe { from { transform:scaleX(1); } to { transform:scaleX(1.06); } }
   #confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
   @media (max-width: 560px) { .bird-card { flex-direction:column; } }
 </style>
@@ -83,6 +93,8 @@
     <svg class="stage" viewBox="120 110 960 760" role="img" aria-label="Bahňák">
       <g class="cloud"><ellipse cx="560" cy="170" rx="120" ry="48" fill="#8a8f98"/><ellipse cx="480" cy="190" rx="80" ry="40" fill="#9aa0a8"/><ellipse cx="650" cy="192" rx="86" ry="40" fill="#9aa0a8"/>
         <path class="drop" d="M470 240v24"/><path class="drop" d="M530 250v24"/><path class="drop" d="M590 240v24"/><path class="drop" d="M650 250v24"/></g>
+      <rect class="mud" x="100" y="812" width="1000" height="70" rx="18"/><rect class="mud-top" x="100" y="806" width="1000" height="14" rx="7"/>
+      <g id="worms"></g>
       <g id="bird">
 <g class="kind" data-kind="american"><g id="b-american">
     <defs>
@@ -286,6 +298,38 @@ function tick() {
   if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
 }
 
+
+// ---- Worms: the last 9 rounds, oldest on the left. Height scales with |PnL change|.
+const SVGNS = "http://www.w3.org/2000/svg";
+function drawWorms(points) {
+  const recent = points.slice(-10), g = document.getElementById("worms");
+  const deltas = recent.slice(1).map((p, i) => p.pnl - recent[i].pnl);
+  const maxAbs = Math.max(1, ...deltas.map(Math.abs));
+  g.innerHTML = "";
+  deltas.forEach((d, i) => {
+    const x = 150 + i * 110, base = 812, win = d > 0, w = document.createElementNS(SVGNS, "g");
+    w.setAttribute("class", "worm " + (win ? "win" : "loss"));
+    w.style.animationDelay = (i * 0.13).toFixed(2) + "s";
+    const size = 0.35 + 0.65 * Math.abs(d) / maxAbs;
+    let path, head;
+    if (win) {  // standing worm: an S-curve rising out of the mud, eyes on top
+      const h = 50 + 130 * size;
+      path = `M${x} ${base + 10} C${x - 26} ${base - h * 0.3} ${x + 26} ${base - h * 0.6} ${x} ${base - h}`;
+      head = [x, base - h];
+    } else {    // flat, sad worm lying on the mud
+      const len = 40 + 70 * size;
+      path = `M${x - len / 2} ${base - 4} Q${x} ${base - 18} ${x + len / 2} ${base - 4}`;
+      head = [x + len / 2, base - 4];
+    }
+    w.innerHTML = `<path d="${path}" stroke="#3b2418" stroke-width="26"/><path d="${path}" stroke-width="18"/>` +
+      (win ? `<circle cx="${head[0] - 6}" cy="${head[1] - 2}" r="6" fill="#fff"/><circle cx="${head[0] + 6}" cy="${head[1] - 2}" r="6" fill="#fff"/>` +
+             `<circle cx="${head[0] - 5}" cy="${head[1] - 3}" r="3" fill="#1d1712"/><circle cx="${head[0] + 7}" cy="${head[1] - 3}" r="3" fill="#1d1712"/>`
+           : `<path d="M${head[0] - 9} ${head[1] - 8} l5 3 M${head[0] + 1} ${head[1] - 8} l-5 3" stroke="#1d1712" stroke-width="3" stroke-linecap="round"/>`);
+    const t = document.createElementNS(SVGNS, "title"); t.textContent = recent[i + 1].day + " " + k(d); w.appendChild(t);
+    g.appendChild(w);
+  });
+}
+
 function setMood(day, delta) {
   const mood = delta > 0 ? "happy" : delta < 0 ? "sad" : "dance";
   document.getElementById("birdcard").dataset.mood = mood;
@@ -309,6 +353,7 @@ async function refresh() {
     const d = prev ? now.pnl - prev.pnl : 0;
     const l = document.getElementById("last"); l.textContent = k(d); l.className = "v " + cls(d);
     setMood(now.day, d);
+    drawWorms(pts);
     document.getElementById("lastk").textContent = "poslední kolo, " + now.day;
     lastUtc = data.updates.length ? new Date(data.updates.at(-1).utc) : null;
     draw(pts);
