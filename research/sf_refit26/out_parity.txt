@@ -1,0 +1,5 @@
+bot v2r.predict on rebuilt briefs, random 2026 sample: 40 days / 960 h (2026-01-18..2026-10-17), corr 0.999993, max|Δ| 5.48e-01
+cached frozen feats vs log 2025: 86 days / 2064 h, corr 0.999576, max|Δ| 4.13e+00, days with max|Δ|>1e-6: 53
+   worst: {Timestamp('2025-11-11 00:00:00+0000', tz='UTC'): 2.698, Timestamp('2025-11-09 00:00:00+0000', tz='UTC'): 3.117, Timestamp('2025-11-13 00:00:00+0000', tz='UTC'): 3.196, Timestamp('2025-11-12 00:00:00+0000', tz='UTC'): 3.478, Timestamp('2025-11-10 00:00:00+0000', tz='UTC'): 4.127}
+cached frozen feats vs log 2026: 289 days / 6936 h, corr 0.998951, max|Δ| 2.17e+01, days with max|Δ|>1e-6: 67
+   worst: {Timestamp('2026-07-12 00:00:00+0000', tz='UTC'): 0.599, Timestamp('2026-07-10 00:00:00+0000', tz='UTC'): 0.61, Timestamp('2026-07-11 00:00:00+0000', tz='UTC'): 0.631, Timestamp('2026-06-29 00:00:00+0000', tz='UTC'): 19.239, Timestamp('2026-04-15 00:00:00+0000', tz='UTC'): 21.726}

@@ -3,3 +3,24 @@
 2025-11-05
 2026-02-13
 2026-05-24
+days 585 (2025-01-10..2026-08-17), re-clear 585, proxy fallback 0, second-writer days 38, krejzac wind days 363
+
+=== book 60 MW: control (frozen rebuilt) primary 3711k, re-clear 3711k, proxy 3666k
+               all     ex5          25H1          25H2          26H1          NEW         proxy     wind_days         other     z      A      B
+arm                                                                                                                                            
+w1     -75k t-0.25   -347k  -113k t-1.25  +224k t+1.39  -198k t-0.92  +12k t+0.12  -190k t-0.56   -80k t-0.33    +5k t+0.02 -0.33  False  False
+w2     -53k t-0.12   -422k  -175k t-1.26  +467k t+1.89  -355k t-1.27   +9k t+0.06  -135k t-0.28   -71k t-0.21   +18k t+0.07 -0.29  False  False
+wind   +10k t+0.04   -207k   +80k t+0.84    +5k t+0.03   -40k t-0.23  -35k t-0.47   +29k t+0.09  +144k t+0.65  -134k t-1.03  0.08  False  False
+prov  -591k t-0.81  -1217k  -584k t-1.74  +578k t+1.21  -590k t-1.50   +5k t+0.02  -576k t-0.65  +311k t+0.58  -902k t-1.82 -1.01  False  False
+excluding second-writer days (n=547): {'w1': '-125k t-0.43', 'w2': '-122k t-0.29', 'wind': '+14k t+0.06', 'prov': '-627k t-0.87'}
+
+=== book 180 MW beta 0.10: control (frozen rebuilt) primary 4576k, re-clear 4576k, proxy 4535k
+                all     ex5          25H1          25H2          26H1           NEW          proxy     wind_days          other     z      A      B
+arm                                                                                                                                                
+w1     -298k t-1.18   -497k  -116k t-1.36  +166k t+1.31  -249k t-1.51  -100k t-0.88   -334k t-1.27  -147k t-0.73   -151k t-1.00 -1.22  False  False
+w2     -423k t-1.19   -697k  -183k t-1.36  +267k t+1.43  -372k t-1.65  -135k t-0.92   -488k t-1.32  -232k t-0.81   -192k t-0.90 -1.25  False  False
+wind   +432k t+1.89   +181k  +202k t+2.16   +56k t+0.53  +219k t+1.31   -44k t-0.70   +438k t+1.81  +388k t+1.96    +44k t+0.39  1.65  False  False
+prov  -1199k t-1.59  -1747k  -547k t-1.55  +480k t+1.13  -795k t-1.84  -337k t-1.26  -1135k t-1.40  -119k t-0.21  -1079k t-2.18 -1.76  False  False
+excluding second-writer days (n=547): {'w1': '-251k t-1.05', 'w2': '-359k t-1.05', 'wind': '+433k t+1.95', 'prov': '-1102k t-1.52'}
+
+PASS (both books): {'w1': False, 'w2': False, 'wind': np.False_, 'prov': np.False_}
