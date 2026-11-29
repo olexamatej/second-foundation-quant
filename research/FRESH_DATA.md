@@ -64,3 +64,16 @@ Checked on 2026-11-29. The only curves are the local `data/orders_decode/curves`
 - **filesystem**: a search for `curves_2027-0[5-7]*` / `*curves*2027*` found nothing, either on the VM or locally.
 
 Getting newer curves would take a game API call (`research/sf_shadow/run.py`). Research does not make such calls, so curve re-clear tests end at 2027-04-04.
+
+## Update 2026-11-29 ~04:50 UTC: curves after 04-04 are available over GET
+
+The game API `day-ahead-curves` (GET, `GameClient.get_day_ahead_curves`) serves the released curves day by day:
+
+- They are fetched up to **2027-07-30**. The next day is not released yet.
+- Requests further ahead fail with 422 ("on or before the reference round's delivery day").
+- The files are local and not committed: `data/sf_shadow/curves/curves_2027-04-05.json` .. `curves_2027-07-30.json`.
+  They use the same format as the earlier files, so `research/rhat_mm_verify/reclear.py` `curves()` picks them up.
+- Fetcher: `research/fresh_data/fetch_curves.py`. It makes one GET per day, at least 2.1 s apart, and skips days already on disk.
+  Re-run it to extend the range.
+
+This supersedes the section above for the re-clear range.
