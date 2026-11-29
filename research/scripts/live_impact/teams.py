@@ -41,7 +41,8 @@ def steps(prod: dict) -> pd.DataFrame:
     return pd.DataFrame({"p": p, "dS": dS, "dD": dD})
 
 
-def team_orders(day_products: list[dict], load_blend: dict[str, float], cap_bias: dict[int, float] | None = None) -> pd.DataFrame:
+def team_orders(day_products: list[dict], load_blend: dict[str, float], cap_bias: dict[int, float] | None = None,
+                max_step: float = 20.001) -> pd.DataFrame:
     """Rows: hour_start, side, price, mw, plus 'cap_buy_est' rows for the 1200 bucket."""
     per = {pr["delivery_start"]: steps(pr) for pr in day_products}
     sprice = Counter()
@@ -58,7 +59,7 @@ def team_orders(day_products: list[dict], load_blend: dict[str, float], cap_bias
         for (r, o) in zip(st.itertuples(), on):
             if r.dS > 1e-6:
                 team = (r.p < -89.85) or (o and not (-18.85 <= r.p <= -0.35)) or \
-                       ((not o) and sprice[round(r.p, 4)] <= 4 and r.dS <= 20.001)
+                       ((not o) and sprice[round(r.p, 4)] <= 4 and r.dS <= max_step)
                 if team:
                     out.append((t, "sell", r.p, r.dS))
             if r.dD > 1e-6 and r.p < CAP:

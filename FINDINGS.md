@@ -194,3 +194,50 @@ and (b) the R1-era live slice 2025-01-15..2025-07-14 @20MW/1 order. KEEP a varia
 all-off baseline on BOTH panels with paired t >= 2.0 (deflate over days) AND drops the wrong-side share on
 (b). KILL any variant that loses on the archive sign-check. Round 2 (2025-07-31+) replay stays pending
 until the VM recovers; no KEEP/PROMOTE from local panels alone — they gate only which variants to re-run.
+
+## 2026-11-29 00:10 UTC — 60 MW: night block 00–05 UTC switched off live (`-nonight`); crowd-aware recalibration KILLED
+
+Local analysis on live data only (VM down, user asked for local work). Data: released DA curves + round data to sim
+2025-12-18 from the game API (GET-only), S-hat from `v2rb_shat.jsonl`. Tooling:
+`research/scripts/live_impact/crowd_table.py` (hourly table: team net flow from curves, own position from
+`own_results`; `teams.team_orders` now takes `max_step` so single 60/180 MW team orders are recognised) and
+`research/scripts/live_impact/night_block.py` (the table below).
+
+**Why we stopped earning at 60 MW.** Team net DA flow F moves the spread by −K per MW, K ≈ 0.028 EUR/MWh
+(research/live_impact). The other teams trade our signal: corr(S-hat, others' net flow) 0.69–0.81 in every hour,
+and their flow per EUR of S-hat grew from ~6 MW (20 MW cap) to ~20 MW (60 MW cap), so K·20 ≈ the whole slope of
+S on S-hat. With the team impact added back S-hat still works (corr(S-hat, S + K·F) 0.14–0.33 per block), on the
+realised spread it does not (corr ≈ 0). The edge is competed away, the model is not broken.
+
+**What is robust: hours 00–05 UTC lose.** 60 MW phase 2025-07-31..12-18, 123 days with S-hat, book proxy
+q = clip(S-hat/(2·0.0195), ±60), PnL = q·(S + K·own − K·q), EUR/day:
+
+| book | 07-31..08-15 | 08-16..09-15 | 09-16..10-09 | 10-10..11-08 | 11-09..11-30 | all | paired t vs full | ex top-5 days | win days |
+|---|---|---|---|---|---|---|---|---|---|
+| full (status quo) | 19,087 | −6,804 | 4,684 | −8,151 | −1,778 | 93 | | | |
+| off 00–05 UTC | 21,171 | −3,338 | 8,195 | −4,981 | 150 | 2,501 | 2.50 | +2,804 | 63% |
+| off 22–05 UTC | 23,413 | −3,551 | 6,779 | −3,360 | 1,100 | 2,885 | 2.51 | +2,587 | 63% |
+| fade 0.5 in 00–05 | 21,823 | −2,023 | 9,523 | −3,821 | 702 | 3,287 | 2.21 | +3,788 | 63% |
+| buys only | 25,987 | −4,475 | 748 | −529 | 1,357 | 1,997 | 0.79 | +1,139 | 46% |
+| long 60 all hours | 33,478 | −4,906 | −5,271 | 5,063 | 3,156 | 2,076 | 0.39 | +477 | 46% |
+
+Every hour 00–05 has a negative mean (−209..−502 EUR/h/day), sign hit rate of S-hat 0.38–0.48, corr(S-hat, S)
+−0.03..−0.17. At the 20 MW cap the same block worked (hit 0.585 in 03-15..04-30, 0.609 in 05-01..06-30); it broke
+in July (0.439) when corr(S-hat, others) in the block rose to 0.80. The block 00–05 was named before this test
+(lost every month since July in the VM pnl log to 10-31), so 11-09..11-30 is out of sample for it (+1.9k/day).
+Caveat: in 12-01..12-18 the block earned about +0.7k/day (trend days), which took the paired t from 3.0 to 2.5.
+Fade instead of off: better mean in all five sub-periods but t 1.3–1.8 against plain off, not taken.
+Sells-off and wider windows: not significant against off 00–05 (t ≤ 0.9).
+
+**Deployed** 00:08 UTC in the hot-reloaded `bot/strategy.py`: `NIGHT_OFF_UTC = frozenset(range(6))`, orders for
+those delivery hours are dropped; strategy label gains `-nonight`. Three live rounds verified (180 orders instead
+of 240, no errors). Rollback: `NIGHT_OFF_UTC = frozenset()`.
+
+**KILLED: crowd-aware recalibration** ê = (m − K·a) + (β − K·b)·S-hat with a, b from the last 5 days of released
+curves and m from a 7-day level, size clip(ê/2K, ±60). On hours to 10-09 it looked like +4.2k/day vs actual
+(t 0.9); on fresh data to 11-30 it loses: −5,223 vs +440 EUR/day over the 60 MW phase, −14,483 vs +1,230 over
+the last 30 days. Reason: the net slope β − K·b is only 0.03–0.25, so the 7-day level term drives the book to
+±1,440 MW/day and whipsaws. The code was not committed.
+
+**Leaderboard** (as_of sim 2025-12-06): rank 8 of 21, 1.12M EUR; gex 1.79M, aLLMighty aLLMonds 1.74M. Between
+04-09 and 12-01 we made 1.9k/day, aLLMonds 4.8k/day, Els Quantre 3.5k/day; the night block alone cost us ~2.2k/day.
