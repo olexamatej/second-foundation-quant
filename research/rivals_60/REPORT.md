@@ -73,3 +73,45 @@ Kostra je u všech stejná: **sell-skew + plná strana po silně záporném dopo
 - Adaptace už proběhla, a to už při 60 MW: P ≈ 0,8, že se při 180 MW prodejní stádo neobnoví. Crowd korekce pro N=10 (`sf-crowd-180`) by při skutečném N ~1–2 stála peníze: „no crowd“ N10 −11k/den. **Nenasazovat N ≥ 5.**
 
 (Aktualizace s dalšími 60MW dny níže.)
+
+## 3. Finální stav (02:45 CET)
+**Dashboard je od ~00:59 CET nedostupný.** Fetch v 00:59–02:23 skončil timeoutem, ověřeno curl v 02:39. Poslední data jsou z 23:39 UTC, tedy live do 2025-10-15 a **76 vypořádaných dní @60 MW (07-31..10-14)**. Nic novějšího nemám.
+
+**Pořadí @60 MW (EUR/MW/den, rozdíl proti nám):**
+
+| tým | EUR/MW/den | − my |
+|---|---|---|
+| aLLMonds | 168 | +149 |
+| gex | 150 | +131 |
+| Els | 117 | +98 |
+| fritezovane | 115 | +96 |
+| Watt Street | 92 | +73 |
+| Margin Call Me | 90 | +71 |
+| 2Good2BeTrue | 69 | +50 |
+| Gaians | 68 | +49 |
+| nahé op(i)ce | 52 | +34 |
+| Pastikari | 26 | +7 |
+| Mixstars | 25 | +6 |
+| **my** | **19** | 0 |
+
+- Proti Mixstars je celé okno jen +6, ale 30denní okno bez října dává +45, takže **monitor je spuštěný**.
+- Korelace s proxy (d) @60: Mixstars 0,45, Els 0,19, aLLMonds 0,32, gex 0,52. Proxy z 20 MW už rivaly nepopisuje.
+- Naše slabina je **hit ~0,48 od července** (červen 0,63), ne fill (76 %). Řeší `research/sf60_diag`.
+
+**Shluk @60 MW** (76 dní):
+- Plný prodej po D−1 < −300: v průměru **1,2 týmu**, maximum 6. Při 20 MW to bylo 4–6.
+- Plný nákup po D−1 > +300: **2,15 týmu**, maximum 7.
+- Druhá polovina 60MW fáze (od 09-07): prodej 1,5, nákup 1,3. Stádo se neobnovuje a velikost zůstává malá.
+- Na plné straně aspoň jeden den bylo 17 týmů. Nejčastěji aLLMonds 24 dní, Watt Street 19, Lambda Mačka 13, nahé op(i)ce 11, gex 10.
+- Kdo jde na plnou stranu, jde na **plný cap** (vzor 1/3 capu se objevil 1×). Na plných dnech je fill bitově plný, tedy market nebo agresivní limit.
+
+**Odhad pro 180 MW (vstup pro crowd korekci):**
+- **N_sell ≈ 1,2 (80% interval 0–3)** po záporném D−1, **N_buy ≈ 2 (0–4)** po kladném D−1, objem = cap 180.
+- To dává F̂ ≈ −220 MW (sell) / +380 MW (buy) a mechanický posun DA ~1,5–3 EUR/MWh (`crowd180` §1).
+- Pravidlo „N = 5–10 trvale na prodej“ už neplatí.
+- **P(adaptace, tj. stádo N ≥ 5 se při 180 neobnoví) ≈ 0,8.** Zbývajících 0,2 je riziko, že sezóna znovu otočí na trvale krátký trh, jaro 2026/27, kde shluk vznikal v dubnu a květnu 2025.
+
+**Doporučení:**
+1. Crowd korekci s N ≥ 5 **nenasazovat**. Varianta „no crowd“ N10 stojí −11k/den @180. Pokud vůbec, pak symetricky s N ≈ 1–2 a znaménkem podle D−1.
+2. Priorita před 03:30 je náš hit @60, ne rivalové.
+3. Monitor po 03:30 sledovat dál: 30denní mezera k aLLMonds, gex a Mixstars a počet týmů na plném prodeji po D−1 < −300. Pokud znovu přesáhne 4, crowd korekci zvážit znovu.
