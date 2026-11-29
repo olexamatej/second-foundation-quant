@@ -24,6 +24,8 @@ REPEAT_S = 300
 STALE_FACTOR = 2.5
 LADDER_FROM_CET = (0, 5)  # after 00:05 CET expect > 24 orders (10 per side and product)
 MAX_ORDERS_BEFORE_MIDNIGHT = 48  # 1 per side and product
+SUM_N, SUM_K = 20, 3.0  # after 00:00 CET: sum of last 20 rounds < -3 x median|pnl| x sqrt(20)
+LOW_FILL, LOW_FILL_N = 0.3, 5  # after 00:00 CET: fill_rate < 0.3 in 5 rounds in a row
 
 
 def parse_utc(s: str) -> datetime:
@@ -36,6 +38,10 @@ def round_seconds(now: datetime) -> int:
     if t.hour >= 12:  # evening of the first night
         return 60
     return 30 if t.hour < 4 else 20
+
+
+def after_midnight(ts: datetime) -> bool:
+    return ts.astimezone(CET).hour < 12
 
 
 def after_ladder_switch(ts: datetime) -> bool:
@@ -87,6 +93,16 @@ def check_pnl(rows: list[dict]) -> dict[str, str]:
         s = sum(pnl[-10:])
         if s < 0:
             out["pnl_sum10"] = f"sum of last 10 rounds {s:+.0f} EUR (through day={rows[-1].get('day')})"
+    night = [r for r in rows if r.get("submitted_utc") and after_midnight(parse_utc(r["submitted_utc"]))]
+    vals = [float(r["pnl_eur"]) for r in night if r.get("pnl_eur") is not None][-SUM_N:]
+    if len(vals) == SUM_N:
+        med = statistics.median(abs(x) for x in vals)
+        limit = -SUM_K * med * SUM_N ** 0.5
+        if sum(vals) < limit:
+            out["pnl_sum20"] = f"sum of last {SUM_N} night rounds {sum(vals):+.0f} < {limit:.0f} (-3x median|pnl| {med:.0f} x sqrt20)"
+    fills = [r.get("fill_rate") for r in night][-LOW_FILL_N:]
+    if len(fills) == LOW_FILL_N and all(f is not None and f < LOW_FILL for f in fills):
+        out["low_fill"] = f"fill_rate < {LOW_FILL} in last {LOW_FILL_N} night rounds: {[round(f, 2) for f in fills]}"
     return out
 
 

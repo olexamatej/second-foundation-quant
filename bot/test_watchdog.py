@@ -75,6 +75,25 @@ def test_pnl():
     assert "pnl_sum10" not in check_pnl(pnl([500] * 9 + [-4400]))
 
 
+def nightly(vals, fills=None, start=NIGHT):
+    fills = fills or [0.8] * len(vals)
+    return [{"day": f"d{i}", "pnl_eur": v, "fill_rate": f,
+             "submitted_utc": (start + timedelta(seconds=30 * i)).isoformat()} for i, (v, f) in enumerate(zip(vals, fills))]
+
+
+def test_night_sum20_and_low_fill():
+    assert check_pnl(nightly([1000] * 20)) == {}
+    bad = nightly([-1000] * 20)                                  # sum -20000 < -3 x 1000 x 4.47 = -13416
+    assert "pnl_sum20" in check_pnl(bad)
+    assert "pnl_sum20" not in check_pnl(nightly([-1000] * 19))   # needs 20 night rounds
+    eve = [dict(r, submitted_utc=EVE.isoformat()) for r in bad]
+    assert "pnl_sum20" not in check_pnl(eve)                     # pre-midnight rounds ignored
+    assert "pnl_sum20" not in check_pnl(nightly([-1000] * 6 + [2000] * 14))
+    assert "low_fill" in check_pnl(nightly([100] * 5, [0.2, 0.1, 0.0, 0.29, 0.2]))
+    assert "low_fill" not in check_pnl(nightly([100] * 5, [0.2, 0.1, 0.35, 0.29, 0.2]))
+    assert "low_fill" not in check_pnl(nightly([100] * 4, [0.1] * 4))
+
+
 def test_board():
     assert check_board(board(EVE, [1, 1, 2, 2]), EVE) == {}
     assert "rank_drop" in check_board(board(EVE, [1, 2, 3]), EVE)
