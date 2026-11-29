@@ -1,0 +1,193 @@
+share of days |z|>1 / >2 / >3 by period:
+  arch23     0.15 0.016 0.000  max 2.3
+  arch24     0.24 0.019 0.000  max 2.6
+  r1         0.25 0.014 0.000  max 2.2
+  r2         0.29 0.048 0.000  max 2.9
+  r3<=03-31  0.38 0.116 0.008  max 3.1
+  r3 04-06   0.20 0.000 0.000  max 1.9
+  HIST       0.23 0.027 0.000  max 2.9
+  R3         0.31 0.069 0.005  max 3.1
+
+===== K = 0.0195: overlay vs no-jump (EUR/day); 'vs live' = arm minus 80/40
+-- arch23 (n 364)
+  80/40 live            +4 t+0.00 worst -182731 q05 -40978 ex5  -1353 m+5/-7 top5 share 342.61 | vs live     +0 t +nan
+  day leg 80/0        -590 t-0.48 worst -181229 q05 -36215 ex5  -1735 m+4/-8 top5 share   nan | vs live   -594 t-1.76
+  night leg 0/40      +594 t+1.76 worst  -38807 q05  -7647 ex5   +235 m+8/-4 top5 share  0.61 | vs live   +590 t+0.48
+  80/40 |z|<=2         +46 t+0.03 worst -159173 q05 -40978 ex5  -1280 m+5/-7 top5 share 28.46 | vs live    +42 t+0.60
+  80/40 |z|<=1.5      +146 t+0.11 worst -118537 q05 -40978 ex5  -1102 m+6/-6 top5 share  8.46 | vs live   +142 t+0.63
+  120/60 |z|<=1.5      -90 t-0.05 worst -178134 q05 -62100 ex5  -1950 m+6/-6 top5 share   nan | vs live    -94 t-0.16
+  40/40               +421 t+0.50 worst  -92043 q05 -23361 ex5   -397 m+5/-7 top5 share  1.93 | vs live   +417 t+0.67
+  60/60               +456 t+0.36 worst -139758 q05 -35317 ex5   -763 m+5/-7 top5 share  2.65 | vs live   +453 t+1.68
+  60/60 |z|<=2        +484 t+0.39 worst -120124 q05 -35317 ex5   -706 m+6/-6 top5 share  2.44 | vs live   +480 t+1.61
+-- arch24 (n 365)
+  80/40 live          -113 t-0.06 worst -213208 q05 -47353 ex5  -1797 m+8/-4 top5 share   nan | vs live     +0 t +nan
+  day leg 80/0        -719 t-0.47 worst -182849 q05 -42779 ex5  -2133 m+7/-5 top5 share   nan | vs live   -606 t-1.70
+  night leg 0/40      +606 t+1.70 worst  -30359 q05  -8614 ex5   +219 m+10/-2 top5 share  0.64 | vs live   +719 t+0.47
+  80/40 |z|<=2         -58 t-0.03 worst -213208 q05 -47353 ex5  -1732 m+8/-4 top5 share   nan | vs live    +56 t+0.74
+  80/40 |z|<=1.5       -53 t-0.03 worst -213208 q05 -46922 ex5  -1567 m+8/-4 top5 share   nan | vs live    +60 t+0.27
+  120/60 |z|<=1.5     -625 t-0.25 worst -314580 q05 -71189 ex5  -2821 m+7/-5 top5 share   nan | vs live   -512 t-0.68
+  40/40               +420 t+0.41 worst -121297 q05 -26580 ex5   -606 m+8/-4 top5 share  2.42 | vs live   +534 t+0.71
+  60/60               +401 t+0.26 worst -182602 q05 -40420 ex5  -1127 m+8/-4 top5 share  3.77 | vs live   +515 t+1.73
+  60/60 |z|<=2        +444 t+0.29 worst -182602 q05 -40420 ex5  -1064 m+8/-4 top5 share  3.36 | vs live   +557 t+1.74
+-- r1 (n 211)
+  80/40 live         +2114 t+0.86 worst -116124 q05 -47131 ex5  -1020 m+4/-3 top5 share  1.47 | vs live     +0 t +nan
+  day leg 80/0        +640 t+0.29 worst -121442 q05 -39400 ex5  -2114 m+4/-3 top5 share  4.22 | vs live  -1474 t-2.63
+  night leg 0/40     +1474 t+2.63 worst  -23563 q05  -7569 ex5   +653 m+5/-2 top5 share  0.57 | vs live   -640 t-0.29
+  80/40 |z|<=2       +2137 t+0.87 worst -116124 q05 -47131 ex5   -996 m+4/-3 top5 share  1.45 | vs live    +23 t+1.34
+  80/40 |z|<=1.5     +1923 t+0.84 worst -104210 q05 -43874 ex5   -855 m+4/-3 top5 share  1.43 | vs live   -191 t-0.64
+  120/60 |z|<=1.5    +2067 t+0.62 worst -145959 q05 -66895 ex5  -1847 m+4/-3 top5 share  1.87 | vs live    -47 t-0.05
+  40/40              +2005 t+1.41 worst  -54590 q05 -26695 ex5   +179 m+4/-3 top5 share  0.91 | vs live   -109 t-0.10
+  60/60              +2772 t+1.30 worst  -82983 q05 -40429 ex5    +52 m+4/-3 top5 share  0.98 | vs live   +658 t+1.29
+  60/60 |z|<=2       +2798 t+1.32 worst  -82983 q05 -40429 ex5    +79 m+4/-3 top5 share  0.97 | vs live   +684 t+1.34
+-- r2 (n 480)
+  80/40 live         +6472 t+3.38 worst -206790 q05 -43961 ex5  +4534 m+14/-3 top5 share  0.31 | vs live     +0 t +nan
+  day leg 80/0       +4504 t+2.65 worst -193007 q05 -41815 ex5  +2837 m+14/-3 top5 share  0.38 | vs live  -1968 t-5.08
+  night leg 0/40     +1968 t+5.08 worst  -23878 q05  -9047 ex5  +1546 m+13/-4 top5 share  0.22 | vs live  -4504 t-2.65
+  80/40 |z|<=2       +6339 t+3.42 worst -186646 q05 -43961 ex5  +4508 m+14/-3 top5 share  0.30 | vs live   -133 t-0.94
+  80/40 |z|<=1.5     +5826 t+3.51 worst -139235 q05 -43032 ex5  +4244 m+14/-3 top5 share  0.28 | vs live   -646 t-1.67
+  120/60 |z|<=1.5    +8011 t+3.28 worst -207925 q05 -64562 ex5  +5699 m+14/-3 top5 share  0.30 | vs live  +1538 t+2.37
+  40/40              +4494 t+4.06 worst -110398 q05 -27015 ex5  +3329 m+15/-2 top5 share  0.27 | vs live  -1979 t-2.38
+  60/60              +6420 t+3.89 worst -167175 q05 -40626 ex5  +4690 m+15/-2 top5 share  0.28 | vs live    -52 t-0.15
+  60/60 |z|<=2       +6246 t+3.93 worst -149119 q05 -38150 ex5  +4653 m+15/-2 top5 share  0.26 | vs live   -227 t-0.54
+-- r3<=03-31 (n 129)
+  80/40 live        +14991 t+3.17 worst -117029 q05 -62488 ex5  +8752 m+5/-0 top5 share  0.44 | vs live     +0 t +nan
+  day leg 80/0      +12622 t+3.14 worst  -99721 q05 -56799 ex5  +7246 m+5/-0 top5 share  0.45 | vs live  -2369 t-2.52
+  night leg 0/40     +2369 t+2.52 worst  -31606 q05 -12443 ex5  +1039 m+4/-1 top5 share  0.58 | vs live -12622 t-3.14
+  80/40 |z|<=2      +14405 t+3.20 worst -117029 q05 -59292 ex5  +8714 m+5/-0 top5 share  0.42 | vs live   -586 t-1.16
+  80/40 |z|<=1.5    +12697 t+3.14 worst -117029 q05 -55510 ex5  +7610 m+5/-0 top5 share  0.42 | vs live  -2295 t-2.08
+  120/60 |z|<=1.5   +17612 t+2.97 worst -176349 q05 -82576 ex5 +10130 m+5/-0 top5 share  0.45 | vs live  +2621 t+1.63
+  40/40              +9159 t+3.26 worst  -69488 q05 -34851 ex5  +5349 m+5/-0 top5 share  0.44 | vs live  -5833 t-2.98
+  60/60             +13254 t+3.16 worst -105778 q05 -52650 ex5  +7622 m+5/-0 top5 share  0.45 | vs live  -1737 t-2.45
+  60/60 |z|<=2      +12688 t+3.21 worst -100718 q05 -52650 ex5  +7617 m+5/-0 top5 share  0.42 | vs live  -2303 t-2.39
+-- r3 04-06 (n 89)
+  80/40 live         +5692 t+1.56 worst  -94514 q05 -40392 ex5   +304 m+3/-0 top5 share  0.95 | vs live     +0 t +nan
+  day leg 80/0       +4377 t+1.31 worst  -90344 q05 -36611 ex5   -496 m+3/-0 top5 share  1.11 | vs live  -1314 t-1.98
+  night leg 0/40     +1314 t+1.98 worst  -11061 q05  -6755 ex5   +316 m+3/-0 top5 share  0.77 | vs live  -4377 t-1.31
+  80/40 |z|<=2       +5692 t+1.56 worst  -94514 q05 -40392 ex5   +304 m+3/-0 top5 share  0.95 | vs live     +0 t +nan
+  80/40 |z|<=1.5     +5781 t+1.61 worst  -82308 q05 -40392 ex5   +399 m+3/-0 top5 share  0.93 | vs live    +89 t+0.51
+  120/60 |z|<=1.5    +8279 t+1.55 worst -115348 q05 -61384 ex5   +252 m+3/-0 top5 share  0.97 | vs live  +2588 t+1.51
+  40/40              +3651 t+1.80 worst  -48778 q05 -23125 ex5   +690 m+3/-0 top5 share  0.82 | vs live  -2041 t-1.22
+  60/60              +5276 t+1.73 worst  -74101 q05 -35160 ex5   +844 m+3/-0 top5 share  0.85 | vs live   -416 t-0.54
+  60/60 |z|<=2       +5276 t+1.73 worst  -74101 q05 -35160 ex5   +844 m+3/-0 top5 share  0.85 | vs live   -416 t-0.54
+-- HIST (n 1420)
+  80/40 live         +2474 t+2.61 worst -213208 q05 -45637 ex5  +1793 m+30/-17 top5 share  0.28 | vs live     +0 t +nan
+  day leg 80/0       +1282 t+1.54 worst -193007 q05 -40787 ex5   +680 m+28/-19 top5 share  0.47 | vs live  -1192 t-5.95
+  night leg 0/40     +1192 t+5.95 worst  -38807 q05  -8350 ex5  +1039 m+36/-11 top5 share  0.13 | vs live  -1282 t-1.54
+  80/40 |z|<=2       +2457 t+2.65 worst -213208 q05 -45637 ex5  +1804 m+30/-17 top5 share  0.27 | vs live    -17 t-0.30
+  80/40 |z|<=1.5     +2279 t+2.66 worst -213208 q05 -44930 ex5  +1733 m+31/-16 top5 share  0.24 | vs live   -195 t-1.21
+  120/60 |z|<=1.5    +2831 t+2.25 worst -314580 q05 -67412 ex5  +2034 m+30/-17 top5 share  0.28 | vs live   +357 t+1.00
+  40/40              +2033 t+3.70 worst -121297 q05 -26152 ex5  +1628 m+31/-16 top5 share  0.20 | vs live   -441 t-1.07
+  60/60              +2802 t+3.41 worst -182602 q05 -39748 ex5  +2199 m+31/-16 top5 share  0.22 | vs live   +329 t+1.87
+  60/60 |z|<=2       +2765 t+3.45 worst -182602 q05 -39583 ex5  +2197 m+32/-15 top5 share  0.21 | vs live   +291 t+1.49
+-- R3 (n 218)
+  80/40 live        +11195 t+3.52 worst -117029 q05 -45304 ex5  +7474 m+8/-0 top5 share  0.35 | vs live     +0 t +nan
+  day leg 80/0       +9256 t+3.37 worst  -99721 q05 -42455 ex5  +6031 m+8/-0 top5 share  0.36 | vs live  -1939 t-3.13
+  night leg 0/40     +1939 t+3.13 worst  -31606 q05  -9750 ex5  +1154 m+7/-1 top5 share  0.42 | vs live  -9256 t-3.37
+  80/40 |z|<=2      +10848 t+3.54 worst -117029 q05 -45304 ex5  +7432 m+8/-0 top5 share  0.33 | vs live   -347 t-1.16
+  80/40 |z|<=1.5     +9873 t+3.51 worst -117029 q05 -42950 ex5  +6791 m+8/-0 top5 share  0.33 | vs live  -1321 t-2.00
+  120/60 |z|<=1.5   +13802 t+3.34 worst -176349 q05 -65744 ex5  +9272 m+8/-0 top5 share  0.34 | vs live  +2607 t+2.21
+  40/40              +6910 t+3.70 worst  -69488 q05 -25245 ex5  +4639 m+8/-0 top5 share  0.34 | vs live  -4285 t-3.18
+  60/60              +9997 t+3.60 worst -105778 q05 -38529 ex5  +6641 m+8/-0 top5 share  0.35 | vs live  -1198 t-2.29
+  60/60 |z|<=2       +9662 t+3.64 worst -100718 q05 -38277 ex5  +6639 m+8/-0 top5 share  0.33 | vs live  -1533 t-2.35
+
+===== K = 0.03: overlay vs no-jump (EUR/day); 'vs live' = arm minus 80/40
+-- arch23 (n 364)
+  80/40 live          -315 t-0.22 worst -185349 q05 -41403 ex5  -1660 m+5/-7 top5 share   nan | vs live     +0 t +nan
+  day leg 80/0        -854 t-0.69 worst -183307 q05 -36612 ex5  -1993 m+4/-8 top5 share   nan | vs live   -538 t-1.59
+  night leg 0/40      +538 t+1.59 worst  -39228 q05  -7773 ex5   +183 m+8/-4 top5 share  0.67 | vs live   +854 t+0.69
+  80/40 |z|<=2        -266 t-0.19 worst -161106 q05 -41403 ex5  -1585 m+5/-7 top5 share   nan | vs live    +49 t+0.69
+  80/40 |z|<=1.5      -140 t-0.10 worst -119533 q05 -41403 ex5  -1383 m+5/-7 top5 share   nan | vs live   +175 t+0.76
+  120/60 |z|<=1.5     -729 t-0.37 worst -180609 q05 -63133 ex5  -2578 m+5/-7 top5 share   nan | vs live   -414 t-0.69
+  40/40               +303 t+0.36 worst  -92977 q05 -23601 ex5   -512 m+5/-7 top5 share  2.67 | vs live   +618 t+1.00
+  60/60               +184 t+0.15 worst -142072 q05 -36099 ex5  -1026 m+4/-8 top5 share  6.49 | vs live   +500 t+1.85
+  60/60 |z|<=2        +219 t+0.18 worst -121800 q05 -36099 ex5   -963 m+4/-8 top5 share  5.34 | vs live   +534 t+1.77
+-- arch24 (n 365)
+  80/40 live          -542 t-0.31 worst -214003 q05 -48649 ex5  -2208 m+8/-4 top5 share   nan | vs live     +0 t +nan
+  day leg 80/0       -1075 t-0.71 worst -183435 q05 -43095 ex5  -2476 m+5/-7 top5 share   nan | vs live   -533 t-1.49
+  night leg 0/40      +533 t+1.49 worst  -30568 q05  -8695 ex5   +148 m+9/-3 top5 share  0.73 | vs live  +1075 t+0.71
+  80/40 |z|<=2        -480 t-0.28 worst -214003 q05 -48649 ex5  -2141 m+7/-5 top5 share   nan | vs live    +62 t+0.81
+  80/40 |z|<=1.5      -430 t-0.26 worst -214003 q05 -48078 ex5  -1934 m+7/-5 top5 share   nan | vs live   +112 t+0.49
+  120/60 |z|<=1.5    -1441 t-0.59 worst -316566 q05 -73478 ex5  -3616 m+6/-6 top5 share   nan | vs live   -899 t-1.20
+  40/40               +257 t+0.25 worst -121538 q05 -27041 ex5   -762 m+8/-4 top5 share  3.92 | vs live   +799 t+1.06
+  60/60                +33 t+0.02 worst -183316 q05 -41366 ex5  -1478 m+8/-4 top5 share 45.13 | vs live   +575 t+1.93
+  60/60 |z|<=2         +85 t+0.06 worst -183316 q05 -41366 ex5  -1410 m+8/-4 top5 share 17.30 | vs live   +627 t+1.96
+-- r1 (n 211)
+  80/40 live         +1665 t+0.68 worst -117973 q05 -47955 ex5  -1439 m+4/-3 top5 share  1.84 | vs live     +0 t +nan
+  day leg 80/0        +272 t+0.12 worst -122945 q05 -40268 ex5  -2458 m+4/-3 top5 share  9.84 | vs live  -1393 t-2.49
+  night leg 0/40     +1393 t+2.49 worst  -23869 q05  -7830 ex5   +579 m+5/-2 top5 share  0.59 | vs live   -272 t-0.12
+  80/40 |z|<=2       +1692 t+0.69 worst -117973 q05 -47955 ex5  -1411 m+4/-3 top5 share  1.81 | vs live    +28 t+1.39
+  80/40 |z|<=1.5     +1537 t+0.68 worst -105686 q05 -44549 ex5  -1217 m+4/-3 top5 share  1.77 | vs live   -127 t-0.43
+  120/60 |z|<=1.5    +1240 t+0.37 worst -148805 q05 -68320 ex5  -2629 m+4/-3 top5 share  3.07 | vs live   -425 t-0.46
+  40/40              +1831 t+1.29 worst  -55249 q05 -27067 ex5    +17 m+4/-3 top5 share  0.99 | vs live   +167 t+0.15
+  60/60              +2385 t+1.12 worst  -84563 q05 -41416 ex5   -308 m+4/-3 top5 share  1.13 | vs live   +721 t+1.41
+  60/60 |z|<=2       +2416 t+1.14 worst  -84563 q05 -41416 ex5   -277 m+4/-3 top5 share  1.11 | vs live   +751 t+1.47
+-- r2 (n 480)
+  80/40 live         +5881 t+3.08 worst -209740 q05 -44611 ex5  +3968 m+14/-3 top5 share  0.33 | vs live     +0 t +nan
+  day leg 80/0       +4022 t+2.37 worst -195454 q05 -42065 ex5  +2367 m+12/-5 top5 share  0.42 | vs live  -1859 t-4.83
+  night leg 0/40     +1859 t+4.83 worst  -24139 q05  -9121 ex5  +1443 m+13/-4 top5 share  0.23 | vs live  -4022 t-2.37
+  80/40 |z|<=2       +5775 t+3.12 worst -189119 q05 -44611 ex5  +3959 m+14/-3 top5 share  0.32 | vs live   -106 t-0.76
+  80/40 |z|<=1.5     +5352 t+3.23 worst -140641 q05 -44535 ex5  +3779 m+14/-3 top5 share  0.30 | vs live   -530 t-1.38
+  120/60 |z|<=1.5    +6999 t+2.88 worst -210900 q05 -67251 ex5  +4705 m+13/-4 top5 share  0.33 | vs live  +1117 t+1.73
+  40/40              +4257 t+3.86 worst -111565 q05 -27160 ex5  +3103 m+15/-2 top5 share  0.28 | vs live  -1624 t-1.96
+  60/60              +5904 t+3.59 worst -169776 q05 -40897 ex5  +4197 m+13/-4 top5 share  0.30 | vs live    +22 t+0.06
+  60/60 |z|<=2       +5760 t+3.64 worst -151205 q05 -39844 ex5  +4182 m+13/-4 top5 share  0.28 | vs live   -122 t-0.29
+-- r3<=03-31 (n 129)
+  80/40 live        +14241 t+3.03 worst -117531 q05 -64222 ex5  +8071 m+5/-0 top5 share  0.46 | vs live     +0 t +nan
+  day leg 80/0      +12012 t+3.01 worst -100127 q05 -58066 ex5  +6691 m+5/-0 top5 share  0.46 | vs live  -2229 t-2.38
+  night leg 0/40     +2229 t+2.38 worst  -32161 q05 -12616 ex5   +912 m+4/-1 top5 share  0.61 | vs live -12012 t-3.01
+  80/40 |z|<=2      +13713 t+3.06 worst -117531 q05 -60605 ex5  +8064 m+5/-0 top5 share  0.43 | vs live   -528 t-1.07
+  80/40 |z|<=1.5    +12167 t+3.02 worst -117531 q05 -55890 ex5  +7105 m+5/-0 top5 share  0.44 | vs live  -2074 t-1.92
+  120/60 |z|<=1.5   +16484 t+2.80 worst -177536 q05 -83618 ex5  +9056 m+5/-0 top5 share  0.47 | vs live  +2242 t+1.40
+  40/40              +8858 t+3.16 worst  -70599 q05 -35064 ex5  +5076 m+5/-0 top5 share  0.45 | vs live  -5383 t-2.77
+  60/60             +12579 t+3.02 worst -108365 q05 -53527 ex5  +7010 m+5/-0 top5 share  0.46 | vs live  -1662 t-2.35
+  60/60 |z|<=2      +12082 t+3.08 worst -101149 q05 -53172 ex5  +7050 m+5/-0 top5 share  0.44 | vs live  -2159 t-2.26
+-- r3 04-06 (n 89)
+  80/40 live         +5472 t+1.50 worst  -95208 q05 -40948 ex5    +90 m+3/-0 top5 share  0.98 | vs live     +0 t +nan
+  day leg 80/0       +4192 t+1.26 worst  -90964 q05 -36902 ex5   -677 m+3/-0 top5 share  1.15 | vs live  -1280 t-1.93
+  night leg 0/40     +1280 t+1.93 worst  -11075 q05  -6797 ex5   +286 m+3/-0 top5 share  0.79 | vs live  -4192 t-1.26
+  80/40 |z|<=2       +5472 t+1.50 worst  -95208 q05 -40948 ex5    +90 m+3/-0 top5 share  0.98 | vs live     +0 t +nan
+  80/40 |z|<=1.5     +5579 t+1.55 worst  -82721 q05 -40948 ex5   +203 m+3/-0 top5 share  0.97 | vs live   +107 t+0.61
+  120/60 |z|<=1.5    +7722 t+1.45 worst -116611 q05 -62213 ex5   -285 m+3/-0 top5 share  1.03 | vs live  +2250 t+1.32
+  40/40              +3603 t+1.78 worst  -48794 q05 -23253 ex5   +642 m+3/-0 top5 share  0.83 | vs live  -1868 t-1.12
+  60/60              +5097 t+1.68 worst  -74627 q05 -35606 ex5   +671 m+3/-0 top5 share  0.88 | vs live   -375 t-0.49
+  60/60 |z|<=2       +5097 t+1.68 worst  -74627 q05 -35606 ex5   +671 m+3/-0 top5 share  0.88 | vs live   -375 t-0.49
+-- HIST (n 1420)
+  80/40 live         +2015 t+2.13 worst -214003 q05 -45875 ex5  +1344 m+30/-17 top5 share  0.34 | vs live     +0 t +nan
+  day leg 80/0        +905 t+1.09 worst -195454 q05 -41326 ex5   +308 m+25/-22 top5 share  0.66 | vs live  -1110 t-5.56
+  night leg 0/40     +1110 t+5.56 worst  -39228 q05  -8499 ex5   +958 m+35/-12 top5 share  0.14 | vs live   -905 t-1.09
+  80/40 |z|<=2       +2012 t+2.17 worst -214003 q05 -45875 ex5  +1365 m+29/-18 top5 share  0.32 | vs live     -3 t-0.06
+  80/40 |z|<=1.5     +1891 t+2.21 worst -214003 q05 -45290 ex5  +1349 m+29/-18 top5 share  0.29 | vs live   -124 t-0.78
+  120/60 |z|<=1.5    +1992 t+1.58 worst -316566 q05 -68347 ex5  +1202 m+27/-20 top5 share  0.40 | vs live    -23 t-0.06
+  40/40              +1855 t+3.38 worst -121538 q05 -26464 ex5  +1453 m+31/-16 top5 share  0.22 | vs live   -161 t-0.39
+  60/60              +2406 t+2.93 worst -183316 q05 -40259 ex5  +1811 m+28/-19 top5 share  0.25 | vs live   +391 t+2.22
+  60/60 |z|<=2       +2384 t+2.98 worst -183316 q05 -40132 ex5  +1822 m+28/-19 top5 share  0.24 | vs live   +369 t+1.88
+-- R3 (n 218)
+  80/40 live        +10661 t+3.37 worst -117531 q05 -47080 ex5  +6984 m+8/-0 top5 share  0.36 | vs live     +0 t +nan
+  day leg 80/0       +8819 t+3.23 worst -100127 q05 -43215 ex5  +5621 m+8/-0 top5 share  0.38 | vs live  -1842 t-2.99
+  night leg 0/40     +1842 t+2.99 worst  -32161 q05  -9943 ex5  +1065 m+7/-1 top5 share  0.43 | vs live  -8819 t-3.23
+  80/40 |z|<=2      +10348 t+3.40 worst -117531 q05 -47080 ex5  +6956 m+8/-0 top5 share  0.34 | vs live   -313 t-1.07
+  80/40 |z|<=1.5     +9477 t+3.38 worst -117531 q05 -43738 ex5  +6413 m+8/-0 top5 share  0.34 | vs live  -1184 t-1.83
+  120/60 |z|<=1.5   +12906 t+3.14 worst -177536 q05 -68197 ex5  +8406 m+8/-0 top5 share  0.36 | vs live  +2245 t+1.92
+  40/40              +6713 t+3.62 worst  -70599 q05 -25555 ex5  +4461 m+8/-0 top5 share  0.35 | vs live  -3948 t-2.95
+  60/60              +9524 t+3.45 worst -108365 q05 -39695 ex5  +6211 m+8/-0 top5 share  0.36 | vs live  -1137 t-2.17
+  60/60 |z|<=2       +9231 t+3.50 worst -101149 q05 -39067 ex5  +6234 m+8/-0 top5 share  0.34 | vs live  -1431 t-2.21
+
+worst/best 8 overlay days at 80/40, K 0.0195 (EUR, z):
+  worst: 2024-05-11 -213k z+1.4, 2026-03-27 -207k z-2.2, 2023-10-12 -183k z-2.3, 2026-01-10 -141k z+2.3, 2024-12-17 -130k z+2.6, 2026-03-08 -125k z-2.0, 2024-05-15 -118k z+1.3, 2026-04-20 -118k z+1.8
+  best: 2026-05-15 +220k z+2.4, 2027-03-14 +205k z+1.4, 2026-04-10 +198k z+1.9, 2024-04-29 +198k z-2.0, 2027-01-23 +189k z-2.2, 2026-02-25 +180k z-2.9, 2025-08-11 +179k z+2.0, 2026-02-09 +176k z-1.5
+
+===== steps vs live 80/40, K = 0.0195 (arm minus live, EUR/day)
+  night 40->60 (80/60)   arch23  +219(t+1.3,ex5   +45,w  -20k) arch24  +201(t+1.1,ex5   +11,w  -15k) r1  +633(t+2.3,ex5  +232,w  -12k) r2  +850(t+4.4,ex5  +645,w  -12k) r3<=03-31  +984(t+2.1,ex5  +336,w  -17k) r3 04-06  +568(t+1.7,ex5   +81,w   -6k) HIST  +489(t+4.9,ex5  +414,w  -20k) R3  +814(t+2.7,ex5  +433,w  -17k)  zB +5.37
+  night 40->80 (80/80)   arch23  +385(t+1.1,ex5   +39,w  -40k) arch24  +343(t+1.0,ex5   -34,w  -31k) r1 +1196(t+2.2,ex5  +400,w  -24k) r2 +1557(t+4.2,ex5 +1176,w  -24k) r3<=03-31 +1858(t+2.1,ex5  +594,w  -31k) r3 04-06 +1077(t+1.6,ex5  +110,w  -11k) HIST  +891(t+4.6,ex5  +746,w  -40k) R3 +1539(t+2.6,ex5  +796,w  -31k)  zB +5.06
+  day 80->60 (60/40)     arch23  +233(t+0.8,ex5   -83,w  -26k) arch24  +313(t+0.8,ex5   -62,w  -42k) r1   +26(t+0.0,ex5  -558,w  -30k) r2  -902(t-2.2,ex5 -1237,w  -44k) r3<=03-31 -2721(t-2.9,ex5 -3588,w  -45k) r3 04-06  -984(t-1.2,ex5 -1806,w  -28k) HIST  -161(t-0.8,ex5  -301,w  -44k) R3 -2012(t-3.1,ex5 -2536,w  -45k)  zB -2.73
+  day 80->120 (120/40)   arch23  -366(t-0.7,ex5  -875,w  -38k) arch24  -773(t-1.2,ex5 -1302,w  -86k) r1  -480(t-0.5,ex5 -1526,w  -48k) r2 +1191(t+1.8,ex5  +600,w  -52k) r3<=03-31 +3543(t+2.3,ex5 +1492,w  -51k) r3 04-06 +1960(t+1.2,ex5  -430,w  -27k) HIST   +39(t+0.1,ex5  -165,w  -86k) R3 +2897(t+2.6,ex5 +1572,w  -51k)  zB +1.91
+  120/60                 arch23  -147(t-0.2,ex5  -754,w  -41k) arch24  -572(t-0.7,ex5 -1219,w -101k) r1  +153(t+0.1,ex5 -1028,w  -48k) r2 +2041(t+2.7,ex5 +1316,w  -60k) r3<=03-31 +4527(t+2.4,ex5 +2175,w  -59k) r3 04-06 +2528(t+1.5,ex5  -116,w  -30k) HIST  +528(t+1.3,ex5  +279,w -101k) R3 +3711(t+2.8,ex5 +2256,w  -59k)  zB +2.94
+  60/60                  arch23  +453(t+1.7,ex5  +140,w  -21k) arch24  +515(t+1.7,ex5  +245,w  -32k) r1  +658(t+1.3,ex5   +31,w  -27k) r2   -52(t-0.1,ex5  -366,w  -34k) r3<=03-31 -1737(t-2.4,ex5 -2389,w  -35k) r3 04-06  -416(t-0.5,ex5 -1349,w  -25k) HIST  +329(t+1.9,ex5  +204,w  -34k) R3 -1198(t-2.3,ex5 -1633,w  -35k)  zB -0.30
+
+===== steps vs live 80/40, K = 0.03 (arm minus live, EUR/day)
+  night 40->60 (80/60)   arch23  +149(t+0.9,ex5   -21,w  -21k) arch24  +110(t+0.6,ex5   -77,w  -16k) r1  +536(t+1.9,ex5  +143,w  -12k) r2  +723(t+3.8,ex5  +525,w  -12k) r3<=03-31  +811(t+1.8,ex5  +178,w  -17k) r3 04-06  +503(t+1.5,ex5   +24,w   -6k) HIST  +391(t+4.0,ex5  +318,w  -21k) R3  +685(t+2.3,ex5  +314,w  -17k)  zB +4.40
+  night 40->80 (80/80)   arch23  +218(t+0.7,ex5  -117,w  -42k) arch24  +127(t+0.4,ex5  -243,w  -32k) r1  +965(t+1.8,ex5  +189,w  -25k) r2 +1266(t+3.5,ex5  +893,w  -25k) r3<=03-31 +1463(t+1.6,ex5  +236,w  -32k) r3 04-06  +915(t+1.4,ex5   -32,w  -11k) HIST  +660(t+3.4,ex5  +518,w  -42k) R3 +1239(t+2.1,ex5  +519,w  -32k)  zB +3.90
+  day 80->60 (60/40)     arch23  +350(t+1.1,ex5   +26,w  -26k) arch24  +465(t+1.3,ex5   +84,w  -41k) r1  +185(t+0.3,ex5  -410,w  -29k) r2  -701(t-1.7,ex5 -1043,w  -43k) r3<=03-31 -2473(t-2.6,ex5 -3348,w  -45k) r3 04-06  -878(t-1.1,ex5 -1715,w  -28k) HIST    -0(t-0.0,ex5  -143,w  -43k) R3 -1822(t-2.8,ex5 -2353,w  -45k)  zB -1.97
+  day 80->120 (120/40)   arch23  -652(t-1.2,ex5 -1154,w  -39k) arch24 -1127(t-1.7,ex5 -1649,w  -87k) r1  -838(t-0.9,ex5 -1866,w  -48k) r2  +765(t+1.2,ex5  +182,w  -53k) r3<=03-31 +3066(t+2.0,ex5 +1041,w  -51k) r3 04-06 +1667(t+1.1,ex5  -711,w  -28k) HIST  -323(t-0.9,ex5  -524,w  -87k) R3 +2494(t+2.2,ex5 +1181,w  -51k)  zB +0.92
+  120/60                 arch23  -503(t-0.8,ex5 -1101,w  -42k) arch24 -1018(t-1.3,ex5 -1653,w -103k) r1  -302(t-0.3,ex5 -1459,w  -49k) r2 +1488(t+2.0,ex5  +773,w  -61k) r3<=03-31 +3876(t+2.1,ex5 +1554,w  -60k) r3 04-06 +2170(t+1.2,ex5  -460,w  -31k) HIST   +68(t+0.2,ex5  -177,w -103k) R3 +3179(t+2.4,ex5 +1738,w  -60k)  zB +1.85
+  60/60                  arch23  +500(t+1.9,ex5  +185,w  -21k) arch24  +575(t+1.9,ex5  +304,w  -32k) r1  +721(t+1.4,ex5   +90,w  -26k) r2   +22(t+0.1,ex5  -294,w  -34k) r3<=03-31 -1662(t-2.3,ex5 -2316,w  -35k) r3 04-06  -375(t-0.5,ex5 -1314,w  -25k) HIST  +391(t+2.2,ex5  +265,w  -34k) R3 -1137(t-2.2,ex5 -1574,w  -35k)  zB +0.03

@@ -1,0 +1,223 @@
+days used 1639: 2023-01-02..2027-06-29; days with S_hat 819
+  arch23     n  364  2023-01-02..2023-12-31  with S 0  z sd 0.74
+  arch24     n  365  2024-01-01..2024-12-30  with S 0  z sd 0.85
+  r1         n  211  2025-01-01..2025-07-30  with S 211  z sd 0.86
+  r2         n  480  2025-07-31..2026-11-22  with S 475  z sd 0.98
+  r3<=03-31  n  129  2026-11-23..2027-03-31  with S 129  z sd 1.17
+  r3 04-06   n   89  2027-04-01..2027-06-28  with S 4  z sd 0.80
+  HIST       n 1420  2023-01-02..2026-11-22  with S 686  z sd 0.87
+  R3         n  218  2026-11-23..2027-06-28  with S 133  z sd 1.04
+
+===== K = 0.0195   overlay = arm minus no-jump book (EUR/day); 'vs live' = arm minus 80/40
+-- arch23 (n 364)
+   20/10  overlay    +114 t+0.32 worst  -45144 q05 -10048 ex5   -231 m+5/-7 | vs live   +110 t+0.10
+   40/20  overlay    +150 t+0.21 worst  -91041 q05 -20222 ex5   -536 m+5/-7 | vs live   +146 t+0.20
+   60/30  overlay    +108 t+0.10 worst -137691 q05 -30533 ex5   -915 m+5/-7 | vs live   +104 t+0.29
+   80/40  overlay      +4 t+0.00 worst -182731 q05 -40978 ex5  -1353 m+5/-7 | vs live     +0 t +nan
+  120/60  overlay    -143 t-0.07 worst -222266 q05 -62100 ex5  -2096 m+5/-7 | vs live   -147 t-0.23
+   80/0   overlay    -590 t-0.48 worst -181229 q05 -36215 ex5  -1735 m+4/-8 | vs live   -594 t-1.76
+   80/20  overlay    -267 t-0.20 worst -181729 q05 -38413 ex5  -1513 m+4/-8 | vs live   -271 t-1.61
+   80/60  overlay    +223 t+0.14 worst -184235 q05 -45349 ex5  -1263 m+5/-7 | vs live   +219 t+1.30
+   40/40  overlay    +421 t+0.50 worst  -92043 q05 -23361 ex5   -397 m+5/-7 | vs live   +417 t+0.67
+   60/40  overlay    +237 t+0.21 worst -138255 q05 -31975 ex5   -852 m+5/-7 | vs live   +233 t+0.76
+  120/40  overlay    -362 t-0.19 worst -220762 q05 -58746 ex5  -2217 m+5/-7 | vs live   -366 t-0.68
+-- arch24 (n 365)
+   20/10  overlay    +127 t+0.29 worst  -52865 q05 -11455 ex5   -312 m+8/-4 | vs live   +240 t+0.18
+   40/20  overlay    +151 t+0.17 worst -106021 q05 -23108 ex5   -721 m+8/-4 | vs live   +264 t+0.30
+   60/30  overlay     +74 t+0.06 worst -159469 q05 -35082 ex5  -1227 m+8/-4 | vs live   +187 t+0.43
+   80/40  overlay    -113 t-0.06 worst -213208 q05 -47353 ex5  -1797 m+8/-4 | vs live     +0 t +nan
+  120/60  overlay    -685 t-0.27 worst -314580 q05 -71668 ex5  -3006 m+8/-4 | vs live   -572 t-0.73
+   80/0   overlay    -719 t-0.47 worst -182849 q05 -42779 ex5  -2133 m+7/-5 | vs live   -606 t-1.70
+   80/20  overlay    -382 t-0.23 worst -197931 q05 -44048 ex5  -1916 m+8/-4 | vs live   -269 t-1.51
+   80/60  overlay     +88 t+0.05 worst -228679 q05 -50803 ex5  -1747 m+8/-4 | vs live   +201 t+1.13
+   40/40  overlay    +420 t+0.41 worst -121297 q05 -26580 ex5   -606 m+8/-4 | vs live   +534 t+0.71
+   60/40  overlay    +200 t+0.14 worst -167131 q05 -37118 ex5  -1178 m+8/-4 | vs live   +313 t+0.84
+  120/40  overlay    -886 t-0.37 worst -299110 q05 -67823 ex5  -3066 m+7/-5 | vs live   -773 t-1.16
+-- r1 (n 211)
+   20/10  overlay    +704 t+1.13 worst  -28299 q05 -11375 ex5   -104 m+4/-3 | vs live  -1411 t-0.77
+   40/20  overlay   +1303 t+1.05 worst  -57086 q05 -23022 ex5   -306 m+4/-3 | vs live   -811 t-0.66
+   60/30  overlay   +1797 t+0.96 worst  -86361 q05 -34941 ex5   -606 m+4/-3 | vs live   -317 t-0.53
+   80/40  overlay   +2114 t+0.86 worst -116124 q05 -47131 ex5  -1020 m+4/-3 | vs live     +0 t +nan
+  120/60  overlay   +2267 t+0.65 worst -155870 q05 -69558 ex5  -1972 m+4/-3 | vs live   +153 t+0.15
+   80/0   overlay    +640 t+0.29 worst -121442 q05 -39400 ex5  -2114 m+4/-3 | vs live  -1474 t-2.63
+   80/20  overlay   +1412 t+0.61 worst -118620 q05 -43275 ex5  -1535 m+4/-3 | vs live   -702 t-2.52
+   80/60  overlay   +2747 t+1.04 worst -113954 q05 -52104 ex5   -572 m+4/-3 | vs live   +633 t+2.28
+   40/40  overlay   +2005 t+1.41 worst  -54590 q05 -26695 ex5   +179 m+4/-3 | vs live   -109 t-0.10
+   60/40  overlay   +2140 t+1.10 worst  -85154 q05 -37359 ex5   -356 m+4/-3 | vs live    +26 t+0.05
+  120/40  overlay   +1634 t+0.49 worst -158041 q05 -67008 ex5  -2422 m+4/-3 | vs live   -480 t-0.52
+-- r2 (n 480)
+   20/10  overlay   +1844 t+3.77 worst  -51285 q05 -10778 ex5  +1332 m+14/-3 | vs live  -4628 t-3.25
+   40/20  overlay   +3555 t+3.64 worst -103273 q05 -21697 ex5  +2536 m+14/-3 | vs live  -2918 t-3.11
+   60/30  overlay   +5112 t+3.51 worst -155961 q05 -32758 ex5  +3602 m+14/-3 | vs live  -1360 t-2.97
+   80/40  overlay   +6472 t+3.38 worst -206790 q05 -43961 ex5  +4534 m+14/-3 | vs live     +0 t +nan
+  120/60  overlay   +8514 t+3.22 worst -266336 q05 -66628 ex5  +5995 m+14/-3 | vs live  +2041 t+2.69
+   80/0   overlay   +4504 t+2.65 worst -193007 q05 -41815 ex5  +2837 m+14/-3 | vs live  -1968 t-5.08
+   80/20  overlay   +5533 t+3.08 worst -199665 q05 -42527 ex5  +3736 m+14/-3 | vs live   -939 t-4.87
+   80/60  overlay   +7322 t+3.59 worst -214383 q05 -49345 ex5  +5243 m+14/-3 | vs live   +850 t+4.44
+   40/40  overlay   +4494 t+4.06 worst -110398 q05 -27015 ex5  +3329 m+15/-2 | vs live  -1979 t-2.38
+   60/40  overlay   +5571 t+3.67 worst -159582 q05 -34762 ex5  +3991 m+14/-3 | vs live   -902 t-2.23
+  120/40  overlay   +7664 t+3.03 worst -258742 q05 -64891 ex5  +5261 m+14/-3 | vs live  +1191 t+1.80
+-- r3<=03-31 (n 129)
+   20/10  overlay   +4117 t+3.38 worst  -29056 q05 -15019 ex5  +2498 m+5/-0 | vs live -10874 t-3.09
+   40/20  overlay   +8039 t+3.32 worst  -58246 q05 -30487 ex5  +4822 m+5/-0 | vs live  -6952 t-3.01
+   60/30  overlay  +11727 t+3.24 worst  -87570 q05 -46402 ex5  +6945 m+5/-0 | vs live  -3265 t-2.90
+   80/40  overlay  +14991 t+3.17 worst -117029 q05 -62488 ex5  +8752 m+5/-0 | vs live     +0 t +nan
+  120/60  overlay  +19518 t+2.99 worst -176349 q05 -91352 ex5 +11117 m+5/-0 | vs live  +4527 t+2.43
+   80/0   overlay  +12622 t+3.14 worst  -99721 q05 -56799 ex5  +7246 m+5/-0 | vs live  -2369 t-2.52
+   80/20  overlay  +13872 t+3.18 worst -108330 q05 -58973 ex5  +8057 m+5/-0 | vs live  -1120 t-2.39
+   80/60  overlay  +15975 t+3.13 worst -125817 q05 -66301 ex5  +9165 m+5/-0 | vs live   +984 t+2.12
+   40/40  overlay   +9159 t+3.26 worst  -69488 q05 -34851 ex5  +5349 m+5/-0 | vs live  -5833 t-2.98
+   60/40  overlay  +12270 t+3.23 worst  -91930 q05 -48197 ex5  +7215 m+5/-0 | vs live  -2721 t-2.87
+  120/40  overlay  +18534 t+3.01 worst -167561 q05 -87036 ex5 +10554 m+5/-0 | vs live  +3543 t+2.29
+-- r3 04-06 (n 89)
+   20/10  overlay   +1556 t+1.70 worst  -23070 q05  -9783 ex5   +203 m+3/-0 | vs live  -4135 t-1.51
+   40/20  overlay   +3023 t+1.65 worst  -46554 q05 -19776 ex5   +322 m+3/-0 | vs live  -2668 t-1.46
+   60/30  overlay   +4401 t+1.61 worst  -70454 q05 -29979 ex5   +356 m+3/-0 | vs live  -1290 t-1.42
+   80/40  overlay   +5692 t+1.56 worst  -94514 q05 -40392 ex5   +304 m+3/-0 | vs live     +0 t +nan
+  120/60  overlay   +8220 t+1.53 worst -124358 q05 -61384 ex5   +189 m+3/-0 | vs live  +2528 t+1.45
+   80/0   overlay   +4377 t+1.31 worst  -90344 q05 -36611 ex5   -496 m+3/-0 | vs live  -1314 t-1.98
+   80/20  overlay   +5064 t+1.45 worst  -92290 q05 -37322 ex5    -67 m+3/-0 | vs live   -628 t-1.89
+   80/60  overlay   +6260 t+1.63 worst  -97014 q05 -43881 ex5   +619 m+3/-0 | vs live   +568 t+1.73
+   40/40  overlay   +3651 t+1.80 worst  -48778 q05 -23125 ex5   +690 m+3/-0 | vs live  -2041 t-1.22
+   60/40  overlay   +4708 t+1.66 worst  -71601 q05 -31671 ex5   +533 m+3/-0 | vs live   -984 t-1.18
+  120/40  overlay   +7652 t+1.47 worst -121858 q05 -57953 ex5   -126 m+3/-0 | vs live  +1960 t+1.24
+-- HIST (n 1420)
+   20/10  overlay    +790 t+3.29 worst  -52865 q05 -11315 ex5   +609 m+30/-17 | vs live  -1684 t-2.38
+   40/20  overlay   +1472 t+3.07 worst -106021 q05 -22694 ex5  +1114 m+30/-17 | vs live  -1001 t-2.14
+   60/30  overlay   +2042 t+2.85 worst -159469 q05 -34135 ex5  +1511 m+30/-17 | vs live   -432 t-1.88
+   80/40  overlay   +2474 t+2.61 worst -213208 q05 -45637 ex5  +1793 m+30/-17 | vs live     +0 t +nan
+  120/60  overlay   +3002 t+2.25 worst -314580 q05 -68693 ex5  +2122 m+30/-17 | vs live   +528 t+1.33
+   80/0   overlay   +1282 t+1.54 worst -193007 q05 -40787 ex5   +680 m+28/-19 | vs live  -1192 t-5.95
+   80/20  overlay   +1913 t+2.16 worst -199665 q05 -42884 ex5  +1273 m+29/-18 | vs live   -560 t-5.61
+   80/60  overlay   +2963 t+2.92 worst -228679 q05 -49298 ex5  +2230 m+30/-17 | vs live   +489 t+4.92
+   40/40  overlay   +2033 t+3.70 worst -121297 q05 -26152 ex5  +1628 m+31/-16 | vs live   -441 t-1.07
+   60/40  overlay   +2313 t+3.08 worst -167131 q05 -35786 ex5  +1762 m+30/-17 | vs live   -161 t-0.80
+  120/40  overlay   +2513 t+1.98 worst -299110 q05 -65537 ex5  +1678 m+29/-18 | vs live    +39 t+0.11
+-- R3 (n 218)
+   20/10  overlay   +3071 t+3.77 worst  -29056 q05 -10936 ex5  +2105 m+8/-0 | vs live  -8123 t-3.43
+   40/20  overlay   +5991 t+3.69 worst  -58246 q05 -22132 ex5  +4071 m+8/-0 | vs live  -5203 t-3.33
+   60/30  overlay   +8736 t+3.61 worst  -87570 q05 -33588 ex5  +5882 m+8/-0 | vs live  -2459 t-3.22
+   80/40  overlay  +11195 t+3.52 worst -117029 q05 -45304 ex5  +7474 m+8/-0 | vs live     +0 t +nan
+  120/60  overlay  +14906 t+3.35 worst -176349 q05 -68184 ex5  +9873 m+8/-0 | vs live  +3711 t+2.83
+   80/0   overlay   +9256 t+3.37 worst  -99721 q05 -42455 ex5  +6031 m+8/-0 | vs live  -1939 t-3.13
+   80/20  overlay  +10276 t+3.47 worst -108330 q05 -42697 ex5  +6804 m+8/-0 | vs live   -919 t-2.98
+   80/60  overlay  +12009 t+3.52 worst -125817 q05 -48726 ex5  +7951 m+8/-0 | vs live   +814 t+2.66
+   40/40  overlay   +6910 t+3.70 worst  -69488 q05 -25245 ex5  +4639 m+8/-0 | vs live  -4285 t-3.18
+   60/40  overlay   +9183 t+3.62 worst  -91930 q05 -35199 ex5  +6167 m+8/-0 | vs live  -2012 t-3.06
+  120/40  overlay  +14091 t+3.33 worst -167561 q05 -64421 ex5  +9288 m+8/-0 | vs live  +2897 t+2.59
+-- closed-form optimum c* (MW/z, clip ignored), point [bootstrap p10 p50 p90]
+  arch23     day     -7 [ -129   -12   102]   night    134 [   56   138   217]
+  arch24     day     -2 [ -116    -1   112]   night    109 [   38   115   175]
+  r1         day     81 [  -71    78   229]   night    232 [  143   229   331]
+  r2         day    246 [  151   240   338]   night    240 [  181   241   295]
+  r3<=03-31  day    438 [  272   429   590]   night    202 [  105   199   286]
+  r3 04-06   day    335 [   66   331   618]   night    241 [  108   248   375]
+  HIST       day    114 [   54   116   170]   night    187 [  151   188   222]
+  R3         day    413 [  278   412   550]   night    212 [  139   209   287]
+
+===== K = 0.03   overlay = arm minus no-jump book (EUR/day); 'vs live' = arm minus 80/40
+-- arch23 (n 364)
+   20/10  overlay     +97 t+0.27 worst  -45206 q05 -10042 ex5   -248 m+5/-7 | vs live   +412 t+0.38
+   40/20  overlay     +74 t+0.10 worst  -91570 q05 -20290 ex5   -610 m+5/-7 | vs live   +389 t+0.54
+   60/30  overlay     -69 t-0.06 worst -139092 q05 -30744 ex5  -1087 m+5/-7 | vs live   +246 t+0.69
+   80/40  overlay    -315 t-0.22 worst -185349 q05 -41403 ex5  -1660 m+5/-7 | vs live     +0 t +nan
+  120/60  overlay    -818 t-0.40 worst -226608 q05 -63133 ex5  -2755 m+5/-7 | vs live   -503 t-0.79
+   80/0   overlay    -854 t-0.69 worst -183307 q05 -36612 ex5  -1993 m+4/-8 | vs live   -538 t-1.59
+   80/20  overlay    -545 t-0.41 worst -183942 q05 -38860 ex5  -1785 m+4/-8 | vs live   -229 t-1.36
+   80/60  overlay    -166 t-0.11 worst -187528 q05 -45999 ex5  -1637 m+4/-8 | vs live   +149 t+0.89
+   40/40  overlay    +303 t+0.36 worst  -92977 q05 -23601 ex5   -512 m+5/-7 | vs live   +618 t+1.00
+   60/40  overlay     +35 t+0.03 worst -139892 q05 -32408 ex5  -1047 m+5/-7 | vs live   +350 t+1.13
+  120/40  overlay    -967 t-0.50 worst -224429 q05 -59467 ex5  -2808 m+4/-8 | vs live   -652 t-1.21
+-- arch24 (n 365)
+   20/10  overlay    +100 t+0.23 worst  -52828 q05 -11538 ex5   -337 m+8/-4 | vs live   +642 t+0.49
+   40/20  overlay     +43 t+0.05 worst -106105 q05 -23426 ex5   -824 m+8/-4 | vs live   +585 t+0.67
+   60/30  overlay    -171 t-0.13 worst -159830 q05 -35809 ex5  -1460 m+8/-4 | vs live   +371 t+0.86
+   80/40  overlay    -542 t-0.31 worst -214003 q05 -48649 ex5  -2208 m+8/-4 | vs live     +0 t +nan
+  120/60  overlay   -1560 t-0.62 worst -316566 q05 -74106 ex5  -3856 m+6/-6 | vs live  -1018 t-1.29
+   80/0   overlay   -1075 t-0.71 worst -183435 q05 -43095 ex5  -2476 m+5/-7 | vs live   -533 t-1.49
+   80/20  overlay    -756 t-0.46 worst -198569 q05 -44504 ex5  -2278 m+6/-6 | vs live   -214 t-1.20
+   80/60  overlay    -432 t-0.23 worst -229735 q05 -52352 ex5  -2247 m+7/-5 | vs live   +110 t+0.62
+   40/40  overlay    +257 t+0.25 worst -121538 q05 -27041 ex5   -762 m+8/-4 | vs live   +799 t+1.06
+   60/40  overlay     -77 t-0.06 worst -167584 q05 -37950 ex5  -1441 m+8/-4 | vs live   +465 t+1.25
+  120/40  overlay   -1670 t-0.70 worst -300833 q05 -69186 ex5  -3828 m+6/-6 | vs live  -1127 t-1.69
+-- r1 (n 211)
+   20/10  overlay    +674 t+1.08 worst  -28367 q05 -11362 ex5   -131 m+4/-3 | vs live   -990 t-0.54
+   40/20  overlay   +1188 t+0.96 worst  -57484 q05 -23142 ex5   -412 m+4/-3 | vs live   -476 t-0.39
+   60/30  overlay   +1541 t+0.83 worst  -87353 q05 -35339 ex5   -843 m+4/-3 | vs live   -123 t-0.21
+   80/40  overlay   +1665 t+0.68 worst -117973 q05 -47955 ex5  -1439 m+4/-3 | vs live     +0 t +nan
+  120/60  overlay   +1362 t+0.39 worst -159253 q05 -71517 ex5  -2822 m+4/-3 | vs live   -302 t-0.29
+   80/0   overlay    +272 t+0.12 worst -122945 q05 -40268 ex5  -2458 m+4/-3 | vs live  -1393 t-2.49
+   80/20  overlay   +1022 t+0.44 worst -120209 q05 -43776 ex5  -1898 m+4/-3 | vs live   -643 t-2.32
+   80/60  overlay   +2201 t+0.84 worst -116238 q05 -53204 ex5  -1085 m+4/-3 | vs live   +536 t+1.95
+   40/40  overlay   +1831 t+1.29 worst  -55249 q05 -27067 ex5    +17 m+4/-3 | vs live   +167 t+0.15
+   60/40  overlay   +1849 t+0.95 worst  -86298 q05 -37860 ex5   -626 m+4/-3 | vs live   +185 t+0.34
+  120/40  overlay    +826 t+0.25 worst -160988 q05 -67898 ex5  -3182 m+3/-4 | vs live   -838 t-0.90
+-- r2 (n 480)
+   20/10  overlay   +1801 t+3.69 worst  -51491 q05 -10998 ex5  +1291 m+14/-3 | vs live  -4080 t-2.87
+   40/20  overlay   +3396 t+3.49 worst -104062 q05 -22165 ex5  +2385 m+14/-3 | vs live  -2485 t-2.66
+   60/30  overlay   +4767 t+3.28 worst -157712 q05 -33353 ex5  +3273 m+14/-3 | vs live  -1115 t-2.44
+   80/40  overlay   +5881 t+3.08 worst -209740 q05 -44611 ex5  +3968 m+14/-3 | vs live     +0 t +nan
+  120/60  overlay   +7370 t+2.79 worst -270620 q05 -67873 ex5  +4872 m+13/-4 | vs live  +1488 t+1.97
+   80/0   overlay   +4022 t+2.37 worst -195454 q05 -42065 ex5  +2367 m+12/-5 | vs live  -1859 t-4.83
+   80/20  overlay   +5020 t+2.80 worst -202237 q05 -43056 ex5  +3245 m+14/-3 | vs live   -861 t-4.50
+   80/60  overlay   +6605 t+3.25 worst -217963 q05 -50598 ex5  +4555 m+13/-4 | vs live   +723 t+3.82
+   40/40  overlay   +4257 t+3.86 worst -111565 q05 -27160 ex5  +3103 m+15/-2 | vs live  -1624 t-1.96
+   60/40  overlay   +5180 t+3.42 worst -161553 q05 -35575 ex5  +3618 m+14/-3 | vs live   -701 t-1.74
+  120/40  overlay   +6646 t+2.63 worst -262397 q05 -65835 ex5  +4264 m+13/-4 | vs live   +765 t+1.16
+-- r3<=03-31 (n 129)
+   20/10  overlay   +4071 t+3.35 worst  -29073 q05 -15103 ex5  +2457 m+5/-0 | vs live -10170 t-2.91
+   40/20  overlay   +7843 t+3.25 worst  -58352 q05 -30895 ex5  +4646 m+5/-0 | vs live  -6398 t-2.79
+   60/30  overlay  +11286 t+3.14 worst  -87838 q05 -47376 ex5  +6548 m+5/-0 | vs live  -2955 t-2.65
+   80/40  overlay  +14241 t+3.03 worst -117531 q05 -64222 ex5  +8071 m+5/-0 | vs live     +0 t +nan
+  120/60  overlay  +18117 t+2.80 worst -177536 q05 -94016 ex5  +9815 m+5/-0 | vs live  +3876 t+2.10
+   80/0   overlay  +12012 t+3.01 worst -100127 q05 -58066 ex5  +6691 m+5/-0 | vs live  -2229 t-2.38
+   80/20  overlay  +13226 t+3.05 worst -108760 q05 -60471 ex5  +7471 m+5/-0 | vs live  -1015 t-2.18
+   80/60  overlay  +15052 t+2.97 worst -127575 q05 -68437 ex5  +8325 m+5/-0 | vs live   +811 t+1.76
+   40/40  overlay   +8858 t+3.16 worst  -70599 q05 -35064 ex5  +5076 m+5/-0 | vs live  -5383 t-2.77
+   60/40  overlay  +11768 t+3.11 worst  -92241 q05 -49312 ex5  +6759 m+5/-0 | vs live  -2473 t-2.63
+  120/40  overlay  +17307 t+2.83 worst -168627 q05 -89423 ex5  +9411 m+5/-0 | vs live  +3066 t+2.00
+-- r3 04-06 (n 89)
+   20/10  overlay   +1573 t+1.72 worst  -22910 q05  -9753 ex5   +218 m+3/-0 | vs live  -3899 t-1.42
+   40/20  overlay   +3009 t+1.65 worst  -46459 q05 -19828 ex5   +307 m+3/-0 | vs live  -2463 t-1.35
+   60/30  overlay   +4308 t+1.57 worst  -70646 q05 -30227 ex5   +264 m+3/-0 | vs live  -1164 t-1.28
+   80/40  overlay   +5472 t+1.50 worst  -95208 q05 -40948 ex5    +90 m+3/-0 | vs live     +0 t +nan
+  120/60  overlay   +7641 t+1.42 worst -125865 q05 -62213 ex5   -370 m+3/-0 | vs live  +2170 t+1.25
+   80/0   overlay   +4192 t+1.26 worst  -90964 q05 -36902 ex5   -677 m+3/-0 | vs live  -1280 t-1.93
+   80/20  overlay   +4878 t+1.40 worst  -92873 q05 -38115 ex5   -249 m+3/-0 | vs live   -594 t-1.80
+   80/60  overlay   +5975 t+1.56 worst  -97969 q05 -44588 ex5   +341 m+3/-0 | vs live   +503 t+1.54
+   40/40  overlay   +3603 t+1.78 worst  -48794 q05 -23253 ex5   +642 m+3/-0 | vs live  -1868 t-1.12
+   60/40  overlay   +4594 t+1.62 worst  -71867 q05 -31966 ex5   +422 m+3/-0 | vs live   -878 t-1.05
+  120/40  overlay   +7138 t+1.37 worst -123104 q05 -59705 ex5   -621 m+3/-0 | vs live  +1667 t+1.05
+-- HIST (n 1420)
+   20/10  overlay    +759 t+3.17 worst  -52828 q05 -11288 ex5   +580 m+30/-17 | vs live  -1256 t-1.78
+   40/20  overlay   +1354 t+2.83 worst -106105 q05 -22671 ex5   +999 m+30/-17 | vs live   -661 t-1.42
+   60/30  overlay   +1779 t+2.48 worst -159830 q05 -34153 ex5  +1253 m+30/-17 | vs live   -237 t-1.03
+   80/40  overlay   +2015 t+2.13 worst -214003 q05 -45875 ex5  +1344 m+30/-17 | vs live     +0 t +nan
+  120/60  overlay   +2083 t+1.57 worst -316566 q05 -70362 ex5  +1212 m+27/-20 | vs live    +68 t+0.17
+   80/0   overlay    +905 t+1.09 worst -195454 q05 -41326 ex5   +308 m+25/-22 | vs live  -1110 t-5.56
+   80/20  overlay   +1515 t+1.71 worst -202237 q05 -43162 ex5   +882 m+27/-20 | vs live   -500 t-5.03
+   80/60  overlay   +2406 t+2.38 worst -229735 q05 -49982 ex5  +1684 m+27/-20 | vs live   +391 t+3.96
+   40/40  overlay   +1855 t+3.38 worst -121538 q05 -26464 ex5  +1453 m+31/-16 | vs live   -161 t-0.39
+   60/40  overlay   +2015 t+2.69 worst -167584 q05 -36266 ex5  +1471 m+30/-17 | vs live     -0 t-0.00
+  120/40  overlay   +1692 t+1.33 worst -300833 q05 -66771 ex5   +866 m+25/-22 | vs live   -323 t-0.94
+-- R3 (n 218)
+   20/10  overlay   +3051 t+3.76 worst  -29073 q05 -10936 ex5  +2088 m+8/-0 | vs live  -7610 t-3.23
+   40/20  overlay   +5870 t+3.63 worst  -58352 q05 -22417 ex5  +3962 m+8/-0 | vs live  -4791 t-3.09
+   60/30  overlay   +8437 t+3.50 worst  -87838 q05 -34693 ex5  +5612 m+8/-0 | vs live  -2224 t-2.93
+   80/40  overlay  +10661 t+3.37 worst -117531 q05 -47080 ex5  +6984 m+8/-0 | vs live     +0 t +nan
+  120/60  overlay  +13841 t+3.13 worst -177536 q05 -69863 ex5  +8866 m+8/-0 | vs live  +3179 t+2.44
+   80/0   overlay   +8819 t+3.23 worst -100127 q05 -43215 ex5  +5621 m+8/-0 | vs live  -1842 t-2.99
+   80/20  overlay   +9818 t+3.34 worst -108760 q05 -43155 ex5  +6375 m+8/-0 | vs live   -843 t-2.75
+   80/60  overlay  +11346 t+3.34 worst -127575 q05 -49786 ex5  +7343 m+8/-0 | vs live   +685 t+2.26
+   40/40  overlay   +6713 t+3.62 worst  -70599 q05 -25555 ex5  +4461 m+8/-0 | vs live  -3948 t-2.95
+   60/40  overlay   +8839 t+3.50 worst  -92241 q05 -35640 ex5  +5854 m+8/-0 | vs live  -1822 t-2.79
+  120/40  overlay  +13155 t+3.13 worst -168627 q05 -65869 ex5  +8401 m+8/-0 | vs live  +2494 t+2.24
+-- closed-form optimum c* (MW/z, clip ignored), point [bootstrap p10 p50 p90]
+  arch23     day     -4 [  -83    -7    66]   night     87 [   36    90   141]
+  arch24     day     -1 [  -75    -0    73]   night     71 [   25    75   114]
+  r1         day     53 [  -47    51   149]   night    150 [   92   148   215]
+  r2         day    159 [   97   155   219]   night    155 [  116   155   191]
+  r3<=03-31  day    285 [  177   279   384]   night    132 [   68   129   186]
+  r3 04-06   day    224 [   49   221   408]   night    160 [   74   164   247]
+  HIST       day     74 [   35    75   111]   night    121 [   98   122   144]
+  R3         day    271 [  183   269   359]   night    138 [   91   136   188]
