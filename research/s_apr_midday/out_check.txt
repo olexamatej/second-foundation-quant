@@ -1,0 +1,4 @@
+coverage {'v2': np.float64(0.91), 'spre': np.float64(0.88), 'spost': np.float64(0.91), 'sh_log': np.float64(0.8), 'jz': np.float64(0.81), 'b2': np.float64(0.97), 'bv2': np.float64(0.81)}
+bias recon vs log corr 0.97 0.97 2.7
+shape log vs own corr 0.975
+net recon: corr 0.974 mid 0.97 MAE 13.5 n 4032

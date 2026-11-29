@@ -1,0 +1,30 @@
+== F1
+  reclear k0.02 su26 {'n': 179, 'mean': -33, 't': np.float64(-0.37), 'ex5': -56, 'new60': -116, 'worst': -6002, 'months': '-++-+-'}
+  reclear k0.02 su27 {'n': 174, 'mean': 101, 't': np.float64(0.12), 'ex5': 104, 'new60': 342, 'worst': -37610, 'months': '+-+--+'}
+  combined z k0.02: -0.17
+  reclear k0.028 su26 {'n': 179, 'mean': -30, 't': np.float64(-0.34), 'ex5': -54, 'new60': -113, 'worst': -5992, 'months': '-++-+-'}
+  reclear k0.028 su27 {'n': 174, 'mean': 138, 't': np.float64(0.17), 'ex5': 139, 'new60': 404, 'worst': -37632, 'months': '+-+--+'}
+  combined z k0.028: -0.12
+  proxy K0.0195 2028-01..04-25 {'n': 116, 'mean': -567, 't': np.float64(-0.46), 'ex5': 693, 'new60': -2492, 'worst': -64648, 'months': '++-+'}
+  proxy K0.03 2028-01..04-25 {'n': 116, 'mean': -488, 't': np.float64(-0.4), 'ex5': 764, 'new60': -2374, 'worst': -64256, 'months': '++-+'}
+  proxy Apr28 only {'n': 25, 'mean': 2441, 't': np.float64(1.03), 'ex5': -509, 'new60': 2441, 'worst': -18165, 'months': '+'}
+== F2
+  reclear k0.02 su26 {'n': 179, 'mean': 91, 't': np.float64(0.97), 'ex5': -72, 'new60': 85, 'worst': -3486, 'months': '-+-++-'}
+  reclear k0.02 su27 {'n': 174, 'mean': 371, 't': np.float64(0.62), 'ex5': -113, 'new60': 134, 'worst': -22983, 'months': '+-+-++'}
+  combined z k0.02: 1.12
+  reclear k0.028 su26 {'n': 179, 'mean': 92, 't': np.float64(0.98), 'ex5': -70, 'new60': 88, 'worst': -3472, 'months': '-+-++-'}
+  reclear k0.028 su27 {'n': 174, 'mean': 375, 't': np.float64(0.63), 'ex5': -108, 'new60': 137, 'worst': -23200, 'months': '+-+-++'}
+  combined z k0.028: 1.14
+  proxy K0.0195 2028-01..04-25 {'n': 116, 'mean': 88, 't': np.float64(0.18), 'ex5': 144, 'new60': -323, 'worst': -49643, 'months': '++-+'}
+  proxy K0.03 2028-01..04-25 {'n': 116, 'mean': 106, 't': np.float64(0.21), 'ex5': 154, 'new60': -311, 'worst': -49424, 'months': '++-+'}
+  proxy Apr28 only {'n': 25, 'mean': 370, 't': np.float64(1.04), 'ex5': 0, 'new60': 370, 'worst': -3809, 'months': '+'}
+== F3
+  reclear k0.02 su26 {'n': 179, 'mean': -28, 't': np.float64(-0.33), 'ex5': -111, 'new60': 66, 'worst': -3231, 'months': '+---+-'}
+  reclear k0.02 su27 {'n': 174, 'mean': -265, 't': np.float64(-0.61), 'ex5': -184, 'new60': -127, 'worst': -18937, 'months': '+---+-'}
+  combined z k0.02: -0.66
+  reclear k0.028 su26 {'n': 179, 'mean': -24, 't': np.float64(-0.29), 'ex5': -107, 'new60': 70, 'worst': -3228, 'months': '+---+-'}
+  reclear k0.028 su27 {'n': 174, 'mean': -237, 't': np.float64(-0.54), 'ex5': -158, 'new60': -76, 'worst': -18910, 'months': '+---+-'}
+  combined z k0.028: -0.59
+  proxy K0.0195 2028-01..04-25 {'n': 116, 'mean': 349, 't': np.float64(0.77), 'ex5': 525, 'new60': -424, 'worst': -20582, 'months': '++-+'}
+  proxy K0.03 2028-01..04-25 {'n': 116, 'mean': 394, 't': np.float64(0.86), 'ex5': 567, 'new60': -372, 'worst': -20387, 'months': '++-+'}
+  proxy Apr28 only {'n': 25, 'mean': 607, 't': np.float64(0.58), 'ex5': -365, 'new60': 607, 'worst': -5906, 'months': '+'}
