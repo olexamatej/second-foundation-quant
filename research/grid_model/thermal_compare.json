@@ -1,0 +1,24 @@
+{
+  "clean": {
+    "run_id": "20261129T032421Z_dev_grid_total_thermal_5565bc",
+    "daily_mae": 625.289733,
+    "n_days": 107,
+    "status": "BASELINE"
+  },
+  "production": {
+    "run_id": "20261129T032421Z_dev_grid_total_thermal_143b6b",
+    "daily_mae": 489.424028,
+    "n_days": 107,
+    "status": "PASS",
+    "delta": 135.865705,
+    "t": 6.057336,
+    "t_required": 1.659356,
+    "bootstrap_lower": 100.01009,
+    "gate_alpha": 0.05,
+    "verdict": ""
+  },
+  "target": "official total available thermal MW",
+  "clean_forecast": "nuclear offer proxy + predicted remaining thermal availability",
+  "production_forecast": "announced thermal MW + pinned thermal imbalance ridge prediction",
+  "reconstruction_check": "all three other physical predictions match the pinned tape at every tested gate"
+}
