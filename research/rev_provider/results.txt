@@ -1,0 +1,117 @@
+=== validation: OWN re-clear level, NEW level
+OWN hist n728   +2306 t+1.90 ex5  +1444 worst-150068 | fresh n 45   +5134 t+0.49 ex5 -10041 worst-153791
+NEW hist n728  +12212 t+5.64 ex5 +10045 worst-269056 | fresh n 45   +5548 t+0.44 ex5 -12585 worst-222534
+days 773 2025-07-31 2027-09-21 fresh days 45
+
+=== increment variant − NEW, k 0.02
+A28     R2a n238     -32 t-1.05 ex5    -71 worst  -2481 | R2b n232     -40 t-1.46 ex5    -62 worst  -3219 | R3 H1 n129    -190 t-1.70 ex5   -278 worst  -6864 | R3 H2 n129    -114 t-0.89 ex5   -262 worst  -7111 | HIST n728     -77 t-2.34 ex5   -103 worst  -7111 | FRESH n 45    -100 t-0.80 ex5   -258 worst  -3605
+A56     R2a n238     -54 t-2.23 ex5    -82 worst  -2481 | R2b n232     -39 t-1.81 ex5    -55 worst  -2349 | R3 H1 n129     -38 t-0.57 ex5   -126 worst  -3272 | R3 H2 n129     +77 t+0.83 ex5    -38 worst  -6926 | HIST n728     -23 t-1.02 ex5    -48 worst  -6926 | FRESH n 45    -118 t-0.96 ex5   -266 worst  -3625
+B28     R2a n238     +57 t+0.52 ex5    -73 worst  -5217 | R2b n232    -119 t-1.00 ex5   -246 worst -12050 | R3 H1 n129    -443 t-0.65 ex5  -1245 worst -32019 | R3 H2 n129   -1202 t-2.36 ex5  -1805 worst -23858 | HIST n728    -311 t-1.94 ex5   -454 worst -32019 | FRESH n 45    -402 t-1.48 ex5   -723 worst  -8734
+B56     R2a n238     +65 t+0.60 ex5    -65 worst  -5217 | R2b n232    -116 t-0.98 ex5   -239 worst -12050 | R3 H1 n129    -423 t-0.64 ex5  -1179 worst -30832 | R3 H2 n129   -1130 t-2.16 ex5  -1774 worst -24515 | HIST n728    -291 t-1.83 ex5   -434 worst -30832 | FRESH n 45    -369 t-1.34 ex5   -686 worst  -8924
+C28     R2a n238     +36 t+0.34 ex5    -79 worst  -5217 | R2b n232    -138 t-1.12 ex5   -264 worst -12050 | R3 H1 n129    -449 t-0.67 ex5  -1273 worst -29840 | R3 H2 n129   -1232 t-2.33 ex5  -1867 worst -24515 | HIST n728    -330 t-2.06 ex5   -479 worst -29840 | FRESH n 45    -313 t-1.13 ex5   -670 worst  -8178
+C56     R2a n238     +27 t+0.25 ex5   -103 worst  -5217 | R2b n232    -133 t-1.08 ex5   -257 worst -12050 | R3 H1 n129    -446 t-0.67 ex5  -1213 worst -31633 | R3 H2 n129   -1056 t-2.02 ex5  -1686 worst -24515 | HIST n728    -300 t-1.88 ex5   -443 worst -31633 | FRESH n 45    -288 t-1.02 ex5   -641 worst  -8716
+Beq     R2a n238     +62 t+0.58 ex5    -63 worst  -5217 | R2b n232    -121 t-1.03 ex5   -245 worst -12050 | R3 H1 n129    -380 t-0.62 ex5  -1076 worst -28708 | R3 H2 n129   -1025 t-2.11 ex5  -1635 worst -19722 | HIST n728    -267 t-1.80 ex5   -399 worst -28708 | FRESH n 45    -437 t-1.53 ex5   -780 worst  -8884
+C56mix  R2a n238     +41 t+0.68 ex5    -30 worst  -3661 | R2b n232     -70 t-1.05 ex5   -142 worst  -5291 | R3 H1 n129    -310 t-0.81 ex5   -795 worst -20078 | R3 H2 n129    -624 t-2.21 ex5   -914 worst -13480 | HIST n728    -175 t-1.95 ex5   -259 worst -20078 | FRESH n 45    -208 t-0.92 ex5   -467 worst  -7325
+
+=== increment variant − NEW, k 0.0087
+A28     R2a n238     -33 t-1.07 ex5    -72 worst  -2511 | R2b n232     -41 t-1.50 ex5    -64 worst  -3279 | R3 H1 n129    -185 t-1.67 ex5   -274 worst  -6845 | R3 H2 n129    -118 t-0.92 ex5   -265 worst  -7135 | HIST n728     -78 t-2.36 ex5   -103 worst  -7135 | FRESH n 45    -103 t-0.82 ex5   -260 worst  -3679
+A56     R2a n238     -55 t-2.27 ex5    -83 worst  -2511 | R2b n232     -40 t-1.85 ex5    -57 worst  -2366 | R3 H1 n129     -42 t-0.65 ex5   -127 worst  -3076 | R3 H2 n129     +76 t+0.82 ex5    -39 worst  -7135 | HIST n728     -25 t-1.09 ex5    -49 worst  -7135 | FRESH n 45    -119 t-0.96 ex5   -267 worst  -3699
+B28     R2a n238     +57 t+0.52 ex5    -73 worst  -5229 | R2b n232    -123 t-1.03 ex5   -249 worst -12167 | R3 H1 n129    -445 t-0.65 ex5  -1246 worst -31239 | R3 H2 n129   -1259 t-2.45 ex5  -1856 worst -24617 | HIST n728    -322 t-2.01 ex5   -464 worst -31239 | FRESH n 45    -414 t-1.55 ex5   -729 worst  -8516
+B56     R2a n238     +65 t+0.60 ex5    -65 worst  -5229 | R2b n232    -119 t-1.01 ex5   -242 worst -12167 | R3 H1 n129    -425 t-0.64 ex5  -1182 worst -31106 | R3 H2 n129   -1191 t-2.26 ex5  -1827 worst -25288 | HIST n728    -303 t-1.91 ex5   -445 worst -31106 | FRESH n 45    -380 t-1.40 ex5   -694 worst  -8700
+C28     R2a n238     +36 t+0.34 ex5    -80 worst  -5229 | R2b n232    -142 t-1.16 ex5   -269 worst -12167 | R3 H1 n129    -447 t-0.67 ex5  -1270 worst -30032 | R3 H2 n129   -1291 t-2.42 ex5  -1919 worst -25288 | HIST n728    -342 t-2.12 ex5   -489 worst -30032 | FRESH n 45    -319 t-1.17 ex5   -673 worst  -7987
+C56     R2a n238     +26 t+0.24 ex5   -104 worst  -5229 | R2b n232    -137 t-1.11 ex5   -261 worst -12167 | R3 H1 n129    -448 t-0.67 ex5  -1215 worst -30855 | R3 H2 n129   -1112 t-2.11 ex5  -1735 worst -25288 | HIST n728    -312 t-1.95 ex5   -453 worst -30855 | FRESH n 45    -293 t-1.06 ex5   -644 worst  -8498
+Beq     R2a n238     +62 t+0.58 ex5    -64 worst  -5229 | R2b n232    -124 t-1.05 ex5   -248 worst -12167 | R3 H1 n129    -385 t-0.63 ex5  -1080 worst -28391 | R3 H2 n129   -1080 t-2.21 ex5  -1683 worst -20397 | HIST n728    -279 t-1.88 ex5   -409 worst -28391 | FRESH n 45    -453 t-1.62 ex5   -789 worst  -8632
+C56mix  R2a n238     +40 t+0.68 ex5    -31 worst  -3618 | R2b n232     -74 t-1.10 ex5   -145 worst  -5358 | R3 H1 n129    -315 t-0.82 ex5   -802 worst -19727 | R3 H2 n129    -658 t-2.31 ex5   -945 worst -13924 | HIST n728    -183 t-2.04 ex5   -267 worst -19727 | FRESH n 45    -205 t-0.91 ex5   -463 worst  -7143
+
+=== increment variant − NEW, k 0.028
+A28     R2a n238     -32 t-1.04 ex5    -71 worst  -2460 | R2b n232     -39 t-1.43 ex5    -61 worst  -3177 | R3 H1 n129    -193 t-1.72 ex5   -281 worst  -6877 | R3 H2 n129    -111 t-0.87 ex5   -260 worst  -7211 | HIST n728     -77 t-2.33 ex5   -103 worst  -7211 | FRESH n 45     -98 t-0.79 ex5   -258 worst  -3553
+A56     R2a n238     -54 t-2.21 ex5    -81 worst  -2460 | R2b n232     -38 t-1.79 ex5    -55 worst  -2336 | R3 H1 n129     -35 t-0.51 ex5   -125 worst  -3411 | R3 H2 n129     +78 t+0.84 ex5    -38 worst  -6778 | HIST n728     -22 t-0.97 ex5    -47 worst  -6778 | FRESH n 45    -117 t-0.96 ex5   -266 worst  -3572
+B28     R2a n238     +57 t+0.52 ex5    -72 worst  -5209 | R2b n232    -117 t-0.99 ex5   -244 worst -11967 | R3 H1 n129    -442 t-0.65 ex5  -1244 worst -32571 | R3 H2 n129   -1161 t-2.29 ex5  -1769 worst -23320 | HIST n728    -303 t-1.89 ex5   -447 worst -32571 | FRESH n 45    -393 t-1.43 ex5   -722 worst  -8889
+B56     R2a n238     +65 t+0.60 ex5    -64 worst  -5209 | R2b n232    -114 t-0.97 ex5   -238 worst -11967 | R3 H1 n129    -421 t-0.63 ex5  -1177 worst -30637 | R3 H2 n129   -1087 t-2.09 ex5  -1736 worst -23967 | HIST n728    -282 t-1.78 ex5   -427 worst -30637 | FRESH n 45    -361 t-1.29 ex5   -686 worst  -9083
+C28     R2a n238     +37 t+0.35 ex5    -79 worst  -5244 | R2b n232    -134 t-1.10 ex5   -262 worst -11967 | R3 H1 n129    -451 t-0.67 ex5  -1275 worst -29704 | R3 H2 n129   -1191 t-2.26 ex5  -1831 worst -23967 | HIST n728    -322 t-2.01 ex5   -472 worst -29704 | FRESH n 45    -309 t-1.10 ex5   -674 worst  -8313
+C56     R2a n238     +27 t+0.25 ex5   -102 worst  -5209 | R2b n232    -130 t-1.05 ex5   -254 worst -11967 | R3 H1 n129    -445 t-0.67 ex5  -1212 worst -32184 | R3 H2 n129   -1016 t-1.95 ex5  -1651 worst -23967 | HIST n728    -291 t-1.83 ex5   -435 worst -32184 | FRESH n 45    -284 t-0.99 ex5   -646 worst  -8871
+Beq     R2a n238     +62 t+0.58 ex5    -63 worst  -5209 | R2b n232    -118 t-1.01 ex5   -243 worst -11967 | R3 H1 n129    -377 t-0.61 ex5  -1073 worst -29128 | R3 H2 n129    -986 t-2.03 ex5  -1601 worst -19244 | HIST n728    -259 t-1.75 ex5   -391 worst -29128 | FRESH n 45    -426 t-1.47 ex5   -774 worst  -9062
+C56mix  R2a n238     +41 t+0.69 ex5    -30 worst  -3693 | R2b n232     -68 t-1.03 ex5   -140 worst  -5244 | R3 H1 n129    -306 t-0.80 ex5   -790 worst -20327 | R3 H2 n129    -600 t-2.14 ex5   -892 worst -13165 | HIST n728    -169 t-1.89 ex5   -253 worst -20327 | FRESH n 45    -210 t-0.92 ex5   -469 worst  -7454
+
+=== verdict table (k 0.02)
+var      hist/d  t_hist  fresh/d t_fresh  ex5_hist worst_hist   z    TierA TierB  R3hist/d t
+A28         -77  -2.34     -100  -0.80     -103     -7111 -2.22  False False    -152 -1.79
+A56         -23  -1.02     -118  -0.96      -48     -6926 -1.40  False False     +19 +0.34
+B28        -311  -1.94     -402  -1.48     -454    -32019 -2.42  False False    -822 -1.93
+B56        -291  -1.83     -369  -1.34     -434    -30832 -2.24  False False    -777 -1.84
+C28        -330  -2.06     -313  -1.13     -479    -29840 -2.25  False False    -841 -1.97
+C56        -300  -1.88     -288  -1.02     -443    -31633 -2.05  False False    -751 -1.78
+Beq        -267  -1.80     -437  -1.53     -399    -28708 -2.36  False False    -703 -1.79
+C56mix     -175  -1.95     -208  -0.92     -259    -20078 -2.03  False False    -467 -1.96
+
+=== R3 by month, increment k 0.02 (mean/day)
+            A28    A56     B28     B56     C28     C56     Beq  C56mix
+day                                                                   
+2026-11 -1349.0  166.0  3370.0  3237.0  3007.0  3577.0  2828.0  1491.0
+2026-12  -361.0  -85.0  -418.0  -215.0  -395.0  -474.0  -300.0  -472.0
+2027-01  -118.0   91.0   -29.0   -47.0  -111.0   105.0    11.0    73.0
+2027-02    68.0   80.0 -2413.0 -2445.0 -2237.0 -2287.0 -2243.0 -1201.0
+2027-03   -25.0 -280.0   -87.0  -125.0  -120.0  -347.0     5.0  -190.0
+2027-04  -310.0  -74.0 -2773.0 -2750.0 -2682.0 -2480.0 -2681.0 -1416.0
+2027-05  -215.0  137.0 -2959.0 -2841.0 -3190.0 -2859.0 -2401.0 -1527.0
+2027-06   243.0  104.0   384.0   480.0   626.0   457.0   363.0   152.0
+2027-07    57.0   31.0   378.0   443.0   303.0   356.0   487.0    81.0
+2027-08  -403.0  -35.0  -422.0  -428.0  -466.0  -184.0  -376.0  -120.0
+2027-09     8.0  -20.0  -397.0  -318.0  -356.0  -244.0  -542.0  -163.0
+
+fresh worst/best days per variant:
+A28 worst -3605 best 2843 ex5 -258
+A56 worst -3625 best 2843 ex5 -266
+B28 worst -8734 best 3287 ex5 -723
+B56 worst -8924 best 3287 ex5 -686
+C28 worst -8178 best 3596 ex5 -670
+C56 worst -8716 best 3591 ex5 -641
+Beq worst -8884 best 3750 ex5 -780
+C56mix worst -7325 best 2919 ex5 -467
+
+=== informativeness: corr(day revision, mean realised rt − R̂ over jump hours)
+
+wind vs res_w
+             R2a n244  R2b n236  R3H1 n129  R3H2 n129  FRESH n92
+wind_rev1       0.300     0.272      0.254      0.196      0.472
+wind_rev2       0.235     0.270      0.314      0.314      0.421
+wind_rev3       0.268     0.329      0.232      0.348      0.424
+wind_rev4       0.177     0.308      0.249      0.212      0.310
+wind_revw28     0.291     0.341      0.298      0.314      0.470
+wind_revw56     0.289     0.342      0.299      0.319      0.470
+wind_reveq      0.295     0.344      0.298      0.314      0.473
+
+wind vs res_n
+             R2a n244  R2b n236  R3H1 n129  R3H2 n129  FRESH n92
+wind_rev1       0.375     0.387      0.306      0.290      0.582
+wind_rev2       0.319     0.336      0.429      0.429      0.600
+wind_rev3       0.325     0.420      0.381      0.378      0.539
+wind_rev4       0.249     0.377      0.376      0.328      0.464
+wind_revw28     0.376     0.440      0.427      0.416      0.628
+wind_revw56     0.374     0.441      0.427      0.422      0.628
+wind_reveq      0.379     0.445      0.424      0.418      0.631
+
+load vs res_l
+             R2a n244  R2b n236  R3H1 n129  R3H2 n129  FRESH n92
+load_rev1       0.021    -0.011     -0.086      0.149     -0.118
+load_rev2      -0.028    -0.116     -0.181     -0.152     -0.154
+load_rev3      -0.080    -0.112     -0.175      0.025     -0.111
+load_rev4      -0.002    -0.076     -0.083      0.087     -0.016
+load_revw28    -0.034    -0.103     -0.179      0.022     -0.137
+load_revw56    -0.036    -0.105     -0.180      0.025     -0.133
+load_reveq     -0.031    -0.103     -0.189      0.007     -0.128
+
+mean trailing weights by era (N=56)
+         R2a    R2b   R3H1   R3H2  FRESH
+wind1  0.226  0.237  0.245  0.225  0.229
+wind2  0.276  0.284  0.256  0.264  0.260
+wind3  0.231  0.216  0.235  0.250  0.250
+wind4  0.267  0.263  0.263  0.261  0.260
+         R2a    R2b   R3H1   R3H2  FRESH
+load1  0.247  0.233  0.294  0.254  0.214
+load2  0.253  0.253  0.186  0.203  0.308
+load3  0.273  0.261  0.267  0.280  0.269
+load4  0.227  0.253  0.253  0.263  0.209
+
+corr of signals with live signals (all days):
+wind jz56 vs live jz 0.999 | load jlz56 vs live jlz 0.736 | jlz_eq vs jlz 0.768
