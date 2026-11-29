@@ -108,7 +108,22 @@ RHAT_MM_JUMP = False
 #   R3 180 MW (202d) +15,620 (+3.16M) vs +12,562 (+3,058/d, ex5 +4);
 #   All 654d: +11,375 vs +8,900 (Δ +2,474/d, t=+1.99, ex5 +1,482, Shrp +4.08 vs +3.77, DD -382k vs -446k).
 # Zero flags overridden; every change to JUMP/SHAPE/HOLIDAY/BUY_OFF/QMAX propagates automatically. Rollback: 0.0.
-RHAT_UNIFIED_ALPHA = 0.55
+# 2026-11-29 04:4x: off, replaced by RHAT_BLEND below. Independent curve re-clear (released curves, all 24 h, own book
+# stripped, /tmp/sf_lufy/h2h3.py) vs the 8f4436b book 80/40 at k 0.02: 180 MW +5.9k/day but t 1.62 (ex5 +1.4k,
+# DD -263k), 60 MW 2026 -3.5k/day (t -2.33, 3+/8- months), 2025 -1.4k. Fails Tier B and is significantly negative at
+# 60 MW. Code stays. Rollback: 0.55.
+RHAT_UNIFIED_ALPHA = 0.0
+# Book + R_hat MM blend: half of the book sized with jump RHAT_BLEND_JUMP (day/night MW/z) plus half of the R_hat
+# convex MM (strategy_rhat_mm ladder, all 24 h) centred at R_hat + RHAT_BLEND_JUMP_EUR * z * w(h); both legs are netted
+# into one monotone, non-crossing buy + sell ladder per product. MM leg missing (warm-up, error) -> the plain book.
+# Variant fixed before this check (best of the 84-day grid in h2h2.py). Curve re-clear vs book 80/40, k 0.02
+# (/tmp/sf_lufy/h2h3.py): 180 MW +7.4k/day (t 3.17, 5/5 months +, ex5 +4.7k; k 0.0087/0.028 t 3.50/2.92), on the 45 days
+# after the grid window (02-15..03-31) +8.1k (t 2.01); 60 MW 2026 -0.35k (t -0.95), 2025 +0.57k (t 0.90).
+# Rollback: RHAT_BLEND = False.
+RHAT_BLEND = True
+RHAT_BLEND_W = 0.5
+RHAT_BLEND_JUMP = (120.0, 60.0)
+RHAT_BLEND_JUMP_EUR = 60.0
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # Operator override of the 60 MW holiday PnL gate. Rollback: False.
@@ -139,7 +154,9 @@ NAME = (strategy_rhat_mm.NAME if (RHAT_MM_JUMP and strategy_rhat_mm is not None)
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
         + ("-sat-weak-buy0" if SATURDAY_WEAK_BUY_NO_EXTRA and _sat_weak_buy_supported else "")
         + ("-holiday-load" if HOLIDAY_LOAD_ADJUSTMENT else "")
-        + (f"-rhatu{RHAT_UNIFIED_ALPHA:g}" if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None else ""))
+        + (f"-rhatu{RHAT_UNIFIED_ALPHA:g}" if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None else "")
+        + (f"-mmblend{RHAT_BLEND_W:g}j{RHAT_BLEND_JUMP[0]:g}e{RHAT_BLEND_JUMP_EUR:g}"
+           if RHAT_BLEND and strategy_rhat_mm is not None else ""))
 _active = False
 
 
@@ -324,6 +341,58 @@ def _holiday_load_spread_shift(brief: dict[str, Any], spreads: pd.DataFrame) -> 
     return 0.0
 
 
+def _compress(tranches: list[tuple[float, float]], n: int) -> list[tuple[float, float]]:
+    """Merge the closest-priced neighbours (volume-weighted price) until at most n tranches remain."""
+    t = sorted(tranches)
+    while len(t) > max(1, n):
+        i = min(range(len(t) - 1), key=lambda j: t[j + 1][0] - t[j][0])
+        (p1, v1), (p2, v2) = t[i], t[i + 1]
+        t[i:i + 2] = [((p1 * v1 + p2 * v2) / (v1 + v2), v1 + v2)]
+    return t
+
+
+def net_ladder(orders: list[dict[str, Any]], n_max: int, min_mw: float = 0.1) -> list[dict[str, Any]]:
+    """Net all buy/sell orders of each product into one monotone curve and re-express it as non-crossing ladders.
+
+    Net demand N(p) = sum(buy MW with limit >= p) - sum(sell MW with limit <= p) is non-increasing in p, so its
+    positive part is a buy ladder and its negative part a sell ladder, every buy limit below every sell limit.
+    """
+    by_product: dict[Any, list[dict[str, Any]]] = {}
+    for o in orders:
+        by_product.setdefault(o["delivery_utc"], []).append(o)
+    out: list[dict[str, Any]] = []
+    for product, os_ in by_product.items():
+        prices = sorted({float(o["price_eur_mwh"]) for o in os_})
+        def net(p: float) -> float:
+            return (sum(float(o["volume_mw"]) for o in os_ if o["side"] == "buy" and float(o["price_eur_mwh"]) >= p)
+                    - sum(float(o["volume_mw"]) for o in os_ if o["side"] == "sell" and float(o["price_eur_mwh"]) <= p))
+        n = [net(p) for p in prices]
+        buys, sells = [], []
+        for i, p in enumerate(prices):
+            pos_here, pos_above = max(n[i], 0.0), (max(n[i + 1], 0.0) if i + 1 < len(prices) else 0.0)
+            neg_here, neg_below = max(-n[i], 0.0), (max(-n[i - 1], 0.0) if i > 0 else 0.0)
+            if pos_here - pos_above > 1e-9:
+                buys.append((p, pos_here - pos_above))
+            if neg_here - neg_below > 1e-9:
+                sells.append((p, neg_here - neg_below))
+        for side, tr in (("buy", buys), ("sell", sells)):
+            for p, v in _compress(tr, n_max):
+                v = float(np.floor(v * 1000.0) / 1000.0)
+                if v >= min_mw:
+                    out.append({"delivery_utc": product, "side": side, "price_eur_mwh": round(p, 2), "volume_mw": v})
+    return out
+
+
+def _mm_leg(brief: dict[str, Any], spreads: pd.DataFrame, jz: float | None) -> list[dict[str, Any]] | None:
+    """R_hat convex MM orders centred at R_hat + RHAT_BLEND_JUMP_EUR * z * w(h), all 24 h; None when not ready."""
+    if not (RHAT_BLEND and strategy_rhat_mm is not None and hasattr(strategy_rhat_mm, "decide_unified")):
+        return None
+    z = float(jz) if (jz is not None and np.isfinite(jz)) else 0.0
+    shift = {p: RHAT_BLEND_JUMP_EUR * z * jump_weight(pd.Timestamp(p).tz_convert("UTC").hour)
+             for p in brief["products"]}
+    return strategy_rhat_mm.decide_unified(brief, spreads, shift, alpha=1.0, qmax_mw=QMAX_MW)
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     global _active
     if _active:
@@ -338,7 +407,9 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         calls: list[tuple[float, float, float]] = []
         base_ladder = strategy_v2rs.ladder
         jz = (wind_jump_z(brief, store=_live_writer)
-              if (RHAT_MM_JUMP or ((JUMP_MW_PER_Z or NIGHT_JUMP_MW_PER_Z) and SIZE_BETA)) else None)
+              if (RHAT_MM_JUMP or RHAT_BLEND or ((JUMP_MW_PER_Z or NIGHT_JUMP_MW_PER_Z) and SIZE_BETA)) else None)
+        mm_leg = _mm_leg(brief, spreads, jz) if not RHAT_MM_JUMP else None
+        jump_day, jump_night = RHAT_BLEND_JUMP if mm_leg else (JUMP_MW_PER_Z, NIGHT_JUMP_MW_PER_Z)
         if RHAT_MM_JUMP and strategy_rhat_mm is not None:
             mm_orders = strategy_rhat_mm.decide(brief, spreads, jz=jz)
             if mm_orders:
@@ -348,10 +419,10 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                  if SHAPE_MW_PER_EUR and SIZE_BETA else {})
         if SHAPE_MW_PER_EUR and SIZE_BETA:
             print("hour shape: " + (" ".join(f"{h}:{v:+.0f}" for h, v in sorted(shape.items())) or "off"), flush=True)
-        night_jump = bool(NIGHT_JUMP_MW_PER_Z and NIGHT_OFF_UTC and SIZE_BETA and jz is not None)
+        night_jump = bool(jump_night and NIGHT_OFF_UTC and SIZE_BETA and jz is not None)
         if JUMP_MW_PER_Z and SIZE_BETA:
             print(f"wind jump: z={jz:+.2f}" if jz is not None else "wind jump: off", flush=True)
-        tilt_mw = {h: SHAPE_MW_PER_EUR * shape.get(h, 0.0) + (JUMP_MW_PER_Z * jz * jump_weight(h) if jz is not None else 0.0)
+        tilt_mw = {h: SHAPE_MW_PER_EUR * shape.get(h, 0.0) + (jump_day * jz * jump_weight(h) if jz is not None else 0.0)
                    for h in range(24)} if (shape or jz is not None) else {}
 
         def recording_ladder(s_hat, d_hat, cap_mw, n, lo, hi):  # logs inputs only; the book is base_ladder's
@@ -362,7 +433,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                     product = strategy_v2rs.v2.ladder_delivery.get()
                     h = pd.Timestamp(product).tz_convert("UTC").hour if product is not None else None
                     if night_jump and h in NIGHT_OFF_UTC:  # night book = jump alone
-                        s_hat = NIGHT_JUMP_MW_PER_Z * jz * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
+                        s_hat = jump_night * jz * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
                     elif h in tilt_mw and np.isfinite(s_hat):
                         s_hat = s_hat + tilt_mw[h] * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
                 except Exception as error:
@@ -421,6 +492,14 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             )
             if uni:
                 return uni
+        if mm_leg:
+            w = RHAT_BLEND_W
+            mixed = ([dict(o, volume_mw=(1.0 - w) * float(o["volume_mw"])) for o in orders]
+                     + [dict(o, volume_mw=w * float(o["volume_mw"])) for o in mm_leg])
+            n_max = int(brief["order_constraints"].get("max_orders_per_side_per_product") or 1)
+            blended = net_ladder(mixed, n_max)
+            print(f"mm blend: book {len(orders)} + mm {len(mm_leg)} -> {len(blended)} orders", flush=True)
+            return blended
         return orders
     finally:
         _active = False
@@ -429,7 +508,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
 def warm() -> str:
     """Warm the active strategy's caches (called by run.warm_model). Returns its name for the log."""
     strategy_v2rs.warm()
-    if (RHAT_MM_JUMP or RHAT_UNIFIED_ALPHA > 0) and strategy_rhat_mm is not None:
+    if (RHAT_MM_JUMP or RHAT_UNIFIED_ALPHA > 0 or RHAT_BLEND) and strategy_rhat_mm is not None:
         strategy_rhat_mm.warm()
     if FUEL_LIMITS:
         fuel_live.warm()
