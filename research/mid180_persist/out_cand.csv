@@ -1,0 +1,8 @@
+name,rule,hist_t,incr_r3_eur_d,incr_r3_t,ex_top5,months_positive,A,B,t_B,z,tierA,tierB
+L1 live shape14x2 itself,+2 MW per EUR of 14d hour shape ending D-2 (live),1.91,2014,2.07,856,"5/6 months, 7/11 half-months",2586,1481,0.94,2.82,False,True
+L2 restore buys 10-13 (= -BUY_OFF),"add back the buys at 10-13 that BUY_OFF drops (needs S_hat: r1/r2 to 2026-02-17, r3 live)",2.73,-111,-0.12,-1482,"1/5 months, 3/9 half-months",-1955,1119,0.79,1.85,False,False
+E1 residual-shape tilt x2,"+2 MW per EUR of 14d mean residual (non-fundamental) hour shape, D-2",-1.46,2442,3.6,1650,"6/6 months, 10/11 half-months",2125,2737,2.58,1.51,False,False
+E2 swap spread shape -> residual shape,replace shape14x2 by residual-shape14x2,-3.32,-7,-0.01,-1014,"3/6 months, 6/11 half-months",-713,651,0.37,-2.35,False,False
+C5 solar_adapt L=28 c=10,"±10 MW per GW solar shape, sign of trailing 28d solar-shape PnL (D-2)",0.8,5072,2.46,2828,"6/6 months, 10/11 half-months",3353,6630,1.78,2.3,False,True
+C1 static solar-peak short c=10,"-10 MW per GW solar shape (reference, known hist-negative)",-0.97,4638,2.27,2237,"6/6 months, 10/11 half-months",3362,5828,1.55,0.92,False,False
+S7 faster shape (7d instead of 14d),replace shape14x2 by shape7x2 (adapts faster to a fading effect),-0.17,-193,-0.22,-1099,"2/6 months, 6/11 half-months",-588,175,0.12,-0.28,False,False
