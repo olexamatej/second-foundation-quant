@@ -3,7 +3,7 @@
   systemd-run --user --unit=sf-own-pnl -p EnvironmentFile=$PWD/.env .venv/bin/python -u scripts/own_pnl_log.py
 
 On start it backfills our cumulative PnL per settled round from the public scoreboard into
-runs/live/own_pnl_board.json. Then it polls GET api/game/score every 30 s (one light call, the
+runs/live/own_pnl_board.json. Then it polls GET api/game/score every 8 s (one light call, the
 live bot keeps the rate-limit headroom) and appends a row to runs/live/own_pnl.jsonl whenever
 the simulated day advances. Needs SF_HACKATHON_API_KEY; the key never leaves this process.
 """
@@ -26,7 +26,7 @@ from sf_hackathon_client import GameClient  # noqa: E402
 BASE = "https://hackathon.ana.secfo.dev"
 LIVE = ROOT / "runs" / "live"
 BOARD, LOG = LIVE / "own_pnl_board.json", LIVE / "own_pnl.jsonl"
-POLL_S = 30.0
+POLL_S = 8.0
 
 
 def backfill(team_id: str) -> None:
