@@ -1,0 +1,25 @@
+===== exact re-clear on curves, delta vs live book
+H1_KBIN    ALL    -121 t-0.72 n 897 ex5   -277 worst  -63030
+           R2      -29 t-0.43 n 546 ex5    -96 worst  -10748
+           R3     -263 t-0.64 n 351 ex5   -670 worst  -63030
+           S26    -109 t-0.61 n 179 ex5   -318 worst  -10748
+           S27     250 t 0.41 n 174 ex5   -451 worst  -41382
+           M28 n/a
+           N60    -748 t-2.48 n  60 ex5   -997 worst  -11794
+           months+ 11/31  z_comb(R2,R3) -0.75  z_summers -0.14
+H2_DISP    ALL    -308 t-2.55 n 897 ex5   -400 worst  -24192
+           R2      -53 t-0.73 n 546 ex5   -112 worst  -17322
+           R3     -704 t-2.46 n 351 ex5   -948 worst  -24192
+           S26    -221 t-1.21 n 179 ex5   -407 worst  -17322
+           S27    -496 t-1.29 n 174 ex5   -942 worst  -21970
+           M28 n/a
+           N60   -1887 t-3.40 n  60 ex5  -2271 worst  -17830
+           months+ 9/31  z_comb(R2,R3) -2.26  z_summers -1.77
+H3_SHOU    ALL     -45 t-2.07 n 897 ex5    -60 worst   -4765
+           R2       -6 t-0.62 n 546 ex5    -16 worst   -1133
+           R3     -107 t-1.98 n 351 ex5   -145 worst   -4765
+           S26     -19 t-1.39 n 179 ex5    -33 worst    -738
+           S27       8 t 0.22 n 174 ex5    -29 worst   -1220
+           M28 n/a
+           N60    -222 t-2.07 n  60 ex5   -352 worst   -2873
+           months+ 11/31  z_comb(R2,R3) -1.84  z_summers -0.82

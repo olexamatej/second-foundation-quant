@@ -1,0 +1,54 @@
+===== linear proxy K=0.0195
+H1_KBIN    ALL     -93 t-0.59 n 960 ex5   -239 worst  -63050
+           R2      -30 t-0.37 n 480 ex5   -113 worst  -10734
+           R3     -157 t-0.51 n 480 ex5   -451 worst  -63050
+           S26     -99 t-0.53 n 183 ex5   -321 worst  -10734
+           S27     244 t 0.42 n 183 ex5   -420 worst  -41450
+           M28     322 t 0.53 n  16 ex5   -766 worst   -5777
+           N60     221 t 0.57 n  60 ex5   -355 worst  -12743
+           months+ 13/33  z_comb(R2,R3) -0.62  z_summers -0.08
+H2_DISP    ALL    -272 t-2.20 n 960 ex5   -358 worst  -24219
+           R2      -61 t-0.73 n 480 ex5   -129 worst  -17285
+           R3     -482 t-2.08 n 480 ex5   -658 worst  -24219
+           S26    -220 t-1.19 n 183 ex5   -403 worst  -17285
+           S27    -521 t-1.35 n 183 ex5   -947 worst  -22258
+           M28     714 t 0.83 n  16 ex5   -959 worst   -6053
+           N60     561 t 1.15 n  60 ex5   -167 worst   -8716
+           months+ 12/33  z_comb(R2,R3) -1.99  z_summers -1.80
+H3_SHOU    ALL     -36 t-1.68 n 960 ex5    -50 worst   -4793
+           R2       -6 t-0.58 n 480 ex5    -18 worst   -1134
+           R3      -66 t-1.58 n 480 ex5    -93 worst   -4793
+           S26     -19 t-1.42 n 183 ex5    -34 worst    -736
+           S27       1 t 0.03 n 183 ex5    -34 worst   -1225
+           M28      -5 t-0.07 n  16 ex5   -146 worst    -798
+           N60      38 t 0.73 n  60 ex5    -27 worst   -1080
+           months+ 13/33  z_comb(R2,R3) -1.53  z_summers -0.98
+===== linear proxy K=0.03
+H1_KBIN    ALL     -95 t-0.60 n 960 ex5   -240 worst  -63141
+           R2      -26 t-0.31 n 480 ex5   -108 worst  -10707
+           R3     -165 t-0.54 n 480 ex5   -458 worst  -63141
+           S26     -92 t-0.49 n 183 ex5   -315 worst  -10707
+           S27     236 t 0.41 n 183 ex5   -426 worst  -41513
+           M28     309 t 0.51 n  16 ex5   -777 worst   -5819
+           N60     223 t 0.57 n  60 ex5   -352 worst  -12887
+           months+ 13/33  z_comb(R2,R3) -0.60  z_summers -0.06
+H2_DISP    ALL    -271 t-2.19 n 960 ex5   -357 worst  -24241
+           R2      -55 t-0.66 n 480 ex5   -123 worst  -17244
+           R3     -486 t-2.10 n 480 ex5   -661 worst  -24241
+           S26    -212 t-1.15 n 183 ex5   -395 worst  -17244
+           S27    -523 t-1.35 n 183 ex5   -948 worst  -22415
+           M28     708 t 0.83 n  16 ex5   -965 worst   -6065
+           N60     572 t 1.17 n  60 ex5   -153 worst   -8526
+           months+ 12/33  z_comb(R2,R3) -1.95  z_summers -1.77
+H3_SHOU    ALL     -36 t-1.68 n 960 ex5    -50 worst   -4808
+           R2       -6 t-0.53 n 480 ex5    -17 worst   -1131
+           R3      -66 t-1.60 n 480 ex5    -94 worst   -4808
+           S26     -19 t-1.38 n 183 ex5    -33 worst    -734
+           S27       1 t 0.02 n 183 ex5    -34 worst   -1228
+           M28      -6 t-0.07 n  16 ex5   -146 worst    -800
+           N60      40 t 0.77 n  60 ex5    -25 worst   -1083
+           months+ 13/33  z_comb(R2,R3) -1.50  z_summers -0.96
+===== placebo K .0195: circular day shifts of dq (20)
+H1_KBIN    real    -93 placebo     19 sd   113 rank 19/20
+H2_DISP    real   -272 placebo     -0 sd    68 rank 20/20
+H3_SHOU    real    -36 placebo      3 sd    20 rank 19/20
