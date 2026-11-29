@@ -91,7 +91,10 @@ JUMP_MU, JUMP_SD = 300.0, 2300.0
 #   R3 180 MW (150d) +13,600 (+2.04M) vs +9,111 (+4,488/d, t +1.71, ex5 +1,541, Shrp +5.65);
 #   All 602d: +8,476/d (+9,097/+8,476/+8,036 across k=0.0087/0.02/0.028), Δ +4,208/d, t +4.22, ex5 +3,220/d.
 # Rollback: RHAT_MM_JUMP = False (restores exact e2fc631 on the next round).
-RHAT_MM_JUMP = True
+# 2026-11-29 04:1x: off by the user's call. Independent check a3dc656 says HOLD, and the gain above was measured vs
+# e2fc631 (jump 40/20), not vs the live 98f4864 book (jump 60/30). Code stays; flip to True only after a clean
+# comparison against the live book.
+RHAT_MM_JUMP = False
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # A selector hot-reload can precede loading its dependencies from the new checkout.
