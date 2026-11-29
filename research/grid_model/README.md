@@ -33,3 +33,13 @@ python -m research.grid_model.predict --frozen "$out/frozen.json" --official "$o
 ```
 
 For a new gate, pass `--brief opening.json` to the prediction command with the matured panel, gate-available notices and quotes, and the previously released curve feeds. For programmatic use, `sf_harness.strategies.grid_portfolio.forecast_gate` returns the candidate orders, the nine forecast series and the additive contribution of each enabled term.
+
+One post-freeze follow-up keeps the new auction price and its execution policy, then replaces its expected settlement–auction spread with the reconstructed production spread. This tests the economically relevant relative price while keeping the limit-price center fixed. It is a retrospective follow-up to the confirmation-window spread diagnosis.
+
+A separate fresh-context demand analysis distinguishes explanatory power for the level of electricity consumption from incremental accuracy over the organizer's opening forecasts. Its ten prespecified mechanisms are intraday occupancy, weekends, workweek transitions, winter, summer, expected darkness, forecast cloud attenuation, wind exposure, winter–wind interaction and recent same-hour demand. Each is screened against both an expanding settled-load mean and the four-provider opening consensus. The analysis uses the same earlier and later dev windows and cannot change the frozen trading model on the previously observed dates.
+
+## Fresh Round 2 window
+
+After the one-slot comparisons, a read-only status check identified later settled dates in the same game and revision. Before collecting their outcomes, we froze one primary candidate: keep the newly fitted day-ahead forecast and paired-error order policy and substitute the pinned selector's **absolute** settlement forecast. Evaluate 2026-08-28 through 2026-12-12 inclusive against the historical team receipts, the pinned execution policy and the clean-only policy. Coefficients and historical error samples can expand when observations mature. Feature groups, component choice and order settings remain fixed. Report the three incremental RT stress cases, full coverage, monthly signs and drop-top-five, with no reselection on this period.
+
+The [post-freeze transfer report](TRANSFER.md) compares five production outputs directly, measures the PnL change for every accessible substitution and records which incumbent outputs had no like-for-like match. The private VM stores this replay and its hourly data at `data/market_index/grid-r2-study-20260828`. The original model run used the forecast implementation in commit `20add71`.

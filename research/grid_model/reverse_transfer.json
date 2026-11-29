@@ -1,0 +1,23 @@
+{
+  "kind": "observed accepted-book DA limit recentering",
+  "strategy_filter": null,
+  "confirmation_start_utc": "2026-04-19T00:00:00+00:00",
+  "confirmation_stop_utc_exclusive": "2026-08-28T00:00:00+00:00",
+  "center_source": {
+    "state": "unavailable",
+    "filename": "shat_final.jsonl"
+  },
+  "submission_source": {
+    "state": "available",
+    "filename": "bot.jsonl",
+    "sha256": "91fab0868240c1799d033f79c9696ff7939bd26679ac47695d176d890ce6b99b",
+    "rounds": 353,
+    "unusable_rows": 0
+  },
+  "scenarios": {},
+  "status": "no linked decision-time final ladder center archive",
+  "coverage": {
+    "paired": 0,
+    "excluded": 131
+  }
+}

@@ -22,3 +22,7 @@ With controls for expected load, wind, nuclear and other thermal availability an
 ## Gate replay
 
 Starting from the original 2026-08-27 opening brief, matured history and D−2/D−7 public curves reproduced all nine recorded forecasts exactly. Model components sum to their predictions within 2.1 × 10⁻¹². The example generated 13 organizer-kit-validated orders in about 0.23 seconds on the VM for the prediction step. This CLI produces an offline book. [Gate example with attribution](gate-example.json) · [Inference CLI](predict.py)
+
+## Where the trading gap came from
+
+Across all 3,144 confirmation hours the model got the sign of settlement minus auction right 49.30% of the time. Its spread forecast had correlation 0.045 with the realized spread and MAE €46.18/MWh. Settlement MAE was €46.94/MWh. The candidate carried a nonzero net position in 21.3% of hours, versus 66.6% for the team, and averaged 269 versus 836 absolute MWh/day. At the observed spreads, different positions accounted for €468,686 of the €518,374 gap. Re-clearing changed the difference by a further €10,370 and the K = 0.02 incremental settlement adjustment by €39,318. The PnL decomposition closes to rounding. [Diagnostic](diagnosis.json) · [Canonical run](../../runs/summary/20261129T030156Z_dev_grid_trading_paired_error_diagnosis_5c340b.json)

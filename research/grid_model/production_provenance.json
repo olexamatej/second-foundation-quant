@@ -1,0 +1,53 @@
+{
+  "name": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-b0.1-hb14",
+  "source_chain": "bot/run.py \u2192 bot/strategy.py \u2192 strategy_v2rs \u2192 strategy_v2rb \u2192 strategy_v2r",
+  "source_sha256": {
+    "bot/strategy.py": "0bb17b61fea0663581c45140985938700ad40ce84e3428f8e706e37ba5ea2f3e",
+    "bot/strategy_v2rs.py": "71cb49c221653b71bedc833dfb4e3463e99ef15cf8397e86b978b4f56016a2d5",
+    "bot/strategy_v2rb.py": "c96ebd53c121ef5c675d8b826547e02c582e9b08d913fddc329fbc823bf9627b",
+    "bot/strategy_v2rd.py": "ac4a17e794812534969c466cee41f5a4e0ec58ec49eb43c6bf7d608826eba83f",
+    "bot/strategy_v2r.py": "b5431dcff0669db6b20fdd48eda2a03e12209d2a23e4d72808c1e548aeef18cf",
+    "bot/strategy_v2.py": "16790e040248aa214262eb5f4803c28b40a9cc2fd7b843a649066821154685e6",
+    "bot/strategy_v1.py": "647e7a00996b851efe7eb6bed9823e90d8d2b652f89d98247a92112a1e2ee828",
+    "bot/strategy_v0.py": "0e33a534fe4c6645b77548f1532b311fb0fd7ac1a5e68ede77eae8ad72c7a3d2",
+    "bot/_v2rb_core.py": "342c3f67d71356de0b8834b1a99171cba3474f5ecda1686056294fb248252242",
+    "bot/_v2r_core.py": "fb85f5146bbfe2521672bc6c5bb19a2f79a95bb055393cf266a70ae10f21d485",
+    "bot/_v2_core.py": "f6a27df4085cbac980fe030a3ccbc7b437bb384fb94965ace22e2d3dde3168c3",
+    "bot/_v1_core.py": "66de0a009996b29240b7f63a1824328195f88859357a4f8b84f767f487dafd05",
+    "bot/features.py": "1b48d462dca5573d9bf108f970ef287c38f2c91678129f21903e323beb214434",
+    "bot/fuel_live.py": "f79a2a0fe7a5c1c460f6651db8c11dcf3812503958f69a4ebe2c1a7c95d5af6b",
+    "bot/wind_level.py": "2889053da123b66b79b91c0d63231663ff97b40356beb4bbaf1c2d9734ce91ac",
+    "bot/thermal_merit.py": "a9f1976d47a259b66d363827fc9ad805d3c3bb0fe6293b88b854127d40da40e4",
+    "bot/solar_geometry.py": "d9d5fe829609e2de8ff0d880dcca12665cfb316d0b69ce2725baf899fa3a89c7",
+    "bot/run.py": "10c47a28d5dc84e0c534a5e98a2c224986fb72e27001d371a375d5975b62302c"
+  },
+  "configuration": "Pinned source defaults in an isolated process. The historical writer's environment, service configuration and per-round feed failures are unverified.",
+  "archive": {
+    "directory": "bf318d540b5eada3e4afe38afe0c48655caa0b6ba33acfc8f43970ff12353c3f",
+    "manifest_sha256": "c59357fd60986e60908abdd0c1ba06e7a6a7b91875175e0225cbed0bb9704c4f",
+    "visibility_cutoff_utc": "2024-12-31T12:00:00+00:00"
+  },
+  "settings": {
+    "wind_level": false,
+    "thermal_merit": true,
+    "fuel_limits": false,
+    "drift_k": 0.5,
+    "geometry_solar": false,
+    "utc_hour_bias_days": 14,
+    "night_off_utc": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "size_beta": 0.1
+  },
+  "state": "Drift and hour-bias caches rebuilt from chronologically released observations and original briefs. Existing writer caches and retrospectively generated drift seeds are excluded.",
+  "forecast_feeds_sha256": "dfa1684908aa67d9882946a57174d2dd09bd606e63c6b785dd67da81bc53779e",
+  "no_forecast_rows_days": [],
+  "unaligned_or_fallback_days": [],
+  "production_forecasts_sha256": "df47cb87d60515e4aafdb55ce82adf6623aee905e6434ad5b858b6cd674a369b",
+  "production_orders_sha256": "a1f02f819c3cffab344ba487e449c5c1d6455f89bdb70e7621253b72f6e84c9a"
+}
