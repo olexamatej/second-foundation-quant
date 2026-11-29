@@ -842,3 +842,21 @@ missing). History has no crowd. At 60 MW, keep K 0.0195.
 | 60 | 0.028 / 0.044 / 0.08 | t 0.8 / 0.9 / 1.1 | t 1.0 / 1.1 / 1.2 |
 
 Tier B at kr 0.044, cap 180, K' 0.035: hist t 3.5 + live t 2.2 → z 4.0, same sign, ex5 > 0. At kr 0.028 z = 1.3 (fails). So it passes only if our own impact is ≥ ~0.04 (crowd_mech CI 0.033–0.055). Caveat: the 180 MW cells apply cap 180 to 60 MW-era curves, where rivals are still sized for 60. 60 MW: not significant, keep 0.0195. Not deployed; awaiting the user's yes.
+
+### HYPOTHESIS · round2-conditional-execution-payoff
+
+Learn expected payoff and fill probability directly for each eligible limit, then choose the side, price and volume with the best positive expected payoff. Fit sequentially from as-of Round 2 captures only. Expected gain at least one paired MDE in both calendar regimes, with more weekday opportunity. Decision rule and fixed grid recipe in `research/round2_payoff/README.md`.
+
+### HYPOTHESIS · round2-provider-dispersion
+
+Opening provider disagreement may identify hours where a pooled load or renewable level is unreliable. Fit a separate uncertainty-aware abstention rule for high-dispersion hours. Expected gain about one paired MDE in those hours. Open, untested.
+
+### HYPOTHESIS · round2-headroom-ramp
+
+Rapid changes in forecast thermal headroom may reveal a scarcity transition even when the absolute forecast margin still looks adequate. Compare ramp-conditioned same-hour bid direction with the incumbent. Expected gain about one paired MDE on transition days. Open, untested.
+
+### KILL · round2-conditional-execution-payoff
+
+Got `20261129T020037Z_dev_round2_direct_payoff_d38aa4` against `20261129T020002Z_dev_round2_incumbent_9b6682`. On the 86 paired settled 60 MW days the direct payoff model lost €4,386.67/day, with bootstrap p5 −€13,531.32/day and Newey-West t −0.79 against 1.66 required. `GATE[dev]: FAIL`, `NOISE`. Two delivery months were positive and three negative. Flag-off parity and the as-of prefix audit passed.
+
+Kill the preregistered ridge, action grid and sizing recipe against the active incumbent under the captured Round 2 fixed-price proxy. The shipping checks were contingent on a passing dev comparison.
