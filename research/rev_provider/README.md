@@ -91,8 +91,43 @@ Mean N=56 inverse-MSE weights stay within 0.19–0.31 for every provider in ever
 
 **KILL all 8.** These include the 2 pre-registered fixes. Keep the live single-signal jumps: equal-weight wind and load_forecaster_2. Do not add accuracy weighting or the other load providers.
 
+## Addendum 2026-11-29 05:15: mirror extension (pre-registered before computing)
+
+The VM is now off-limits, so this addendum uses only the read-only mirror `sf.krejzac.cz` (`rounds/r3/analysis?format=csv`, 2027-07-01..12-07, cached in `data/rev_provider/mirror/`, not committed). DA curves still end at 2027-09-21 (`data/sf_shadow/curves`), so the paired re-clear and its FRESH window (08-08..09-21, 45 d) **cannot be extended**. The verdicts above stand on that re-clear.
+
+What the extension adds, fixed in advance:
+1. **Vintage check.** Mirror `forecasters_mw` revisions must equal the `sig.parquet` revisions on overlapping days (max abs diff < 1 MW). Otherwise the extension is void.
+2. **Informativeness to 12-07.** Same per-provider correlation as above, with two targets:
+   - `rt − R̂` where R̂ exists (to 11-07);
+   - mean realised spread `rt − da` over the jump hours (R̂-free, available to 12-07).
+
+   Eras: F1 = 08-08..11-07 and F2 = 11-08..12-07. Signals: wind_1..4, equal-weight (live), w56; load_1..4, load_2 (live), equal, w56. The weights are computed exactly as in `reclear.py` (N=56, lag ≥ 2) from the mirror's `realised_mw`.
+3. **Decision rule.** The KILL is reopened only if, in F2 (the only data the original run never saw), the w56 or equal-load signal beats the live signal by ≥ 0.10 in correlation on **both** targets where available. Otherwise the KILL is confirmed. Live-bot-off days 10-19..11-02 do not matter here, because no PnL is involved.
+
+### Addendum results (`diag_mirror.py` → `results_mirror.txt`)
+
+- **Vintage check passes.** On 129 overlapping days (07-02..11-07), the mirror revisions equal the original run's revisions within 0.001 MW, for both wind and load.
+- **F1 (08-08..11-07, n 92), target `rt − R̂`.** Identical to the table above, so the data agree.
+- **F2 (11-08..12-07, n 30, never seen before), target = spread over the jump hours:**
+
+  | signal | F1 | F2 | F all (n 122) |
+  |---|---:|---:|---:|
+  | wind equal (live), nights 00-05 | +.375 | +.064 | +.280 |
+  | wind w56, nights 00-05 | +.369 | +.057 | +.275 |
+  | wind equal (live), 18-23 | +.060 | +.075 | +.061 |
+  | wind w56, 18-23 | +.062 | +.075 | +.063 |
+  | **load_2 (live), 00-11** | −.067 | **−.267** | −.127 |
+  | load equal, 00-11 | −.091 | −.251 | −.139 |
+  | load w56, 00-11 | −.095 | −.251 | −.141 |
+
+  - Wind w56 correlates **0.9994** with the live equal-weight z. The mean w56 weights stay between 0.21 and 0.31.
+  - In F2, load w56 and load equal are **less** informative than load_2 (−.251 vs −.267). The pre-registered ≥ 0.10 improvement is not met.
+- **Verdict: KILL confirmed.** The weighting is indistinguishable for wind and gives no improvement for load.
+- **Watch item, not an action.** The night wind jump's correlation with spread dropped to +.06 in F2. With n 30 this proves nothing, and by `sf-no-recent-window-flips` it is no reason to touch the knob. Re-check once curves after 09-21 allow a paired re-clear.
+
 ## Files
 
 - `prep.py`: harness base, the audit's prep with the R3 tail extended over GET.
 - `reclear.py`: signals, weights and the re-clear, written to `/tmp/rev_provider/{rc,sig,resid}.parquet`.
 - `analyze.py` writes `results.txt`.
+- `diag_mirror.py` writes `results_mirror.txt`, the mirror-only extension of the diagnostic to 2027-12-07 (input cached in `data/rev_provider/mirror/`).

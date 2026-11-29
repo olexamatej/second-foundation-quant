@@ -1,0 +1,67 @@
+/home/dev/projects/personal/second-foundation-quant/research/rev_provider/diag_mirror.py:52: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = S.join(G, how="inner", rsuffix="_g")
+=== 1. vintage check (mirror revision vs sig.parquet), overlap 129 days 2027-07-02 .. 2027-11-07
+wind max abs diff MW: 0.001
+load max abs diff MW: 0.001
+
+=== 2. corr(revision, target) by era; live signals: wind_eq, load_2
+
+-- wind hours, target rt-Rhat
+signal         F1 08-08..11-07     F2 11-08..12-07               F all
+wind_1           +0.582 (n 92)                   -       +0.582 (n 92)
+wind_2           +0.600 (n 92)                   -       +0.600 (n 92)
+wind_3           +0.539 (n 92)                   -       +0.539 (n 92)
+wind_4           +0.464 (n 92)                   -       +0.464 (n 92)
+wind_eq          +0.631 (n 92)                   -       +0.631 (n 92)
+wind_w56         +0.627 (n 92)                   -       +0.627 (n 92)
+
+-- wind hours, target spread
+signal         F1 08-08..11-07     F2 11-08..12-07               F all
+wind_1           +0.414 (n 92)       +0.087 (n 30)       +0.318 (n122)
+wind_2           +0.351 (n 92)       -0.128 (n 30)       +0.203 (n122)
+wind_3           +0.300 (n 92)       +0.124 (n 30)       +0.234 (n122)
+wind_4           +0.216 (n 92)       +0.153 (n 30)       +0.201 (n122)
+wind_eq          +0.375 (n 92)       +0.064 (n 30)       +0.280 (n122)
+wind_w56         +0.369 (n 92)       +0.057 (n 30)       +0.275 (n122)
+
+-- wind_eve hours, target rt-Rhat
+signal         F1 08-08..11-07     F2 11-08..12-07               F all
+wind_1           +0.208 (n 92)                   -       +0.208 (n 92)
+wind_2           +0.114 (n 92)                   -       +0.114 (n 92)
+wind_3           +0.172 (n 92)                   -       +0.172 (n 92)
+wind_4           +0.064 (n 92)                   -       +0.064 (n 92)
+wind_eq          +0.166 (n 92)                   -       +0.166 (n 92)
+wind_w56         +0.166 (n 92)                   -       +0.166 (n 92)
+
+-- wind_eve hours, target spread
+signal         F1 08-08..11-07     F2 11-08..12-07               F all
+wind_1           +0.114 (n 92)       -0.026 (n 30)       +0.066 (n122)
+wind_2           +0.041 (n 92)       +0.069 (n 30)       +0.048 (n122)
+wind_3           +0.054 (n 92)       +0.182 (n 30)       +0.096 (n122)
+wind_4           -0.019 (n 92)       +0.012 (n 30)       -0.011 (n122)
+wind_eq          +0.060 (n 92)       +0.075 (n 30)       +0.061 (n122)
+wind_w56         +0.062 (n 92)       +0.075 (n 30)       +0.063 (n122)
+
+-- load hours, target rt-Rhat
+signal         F1 08-08..11-07     F2 11-08..12-07               F all
+load_1           -0.118 (n 92)                   -       -0.118 (n 92)
+load_2           -0.154 (n 92)                   -       -0.154 (n 92)
+load_3           -0.111 (n 92)                   -       -0.111 (n 92)
+load_4           -0.016 (n 92)                   -       -0.016 (n 92)
+load_eq          -0.128 (n 92)                   -       -0.128 (n 92)
+load_w56         -0.133 (n 92)                   -       -0.133 (n 92)
+
+-- load hours, target spread
+signal         F1 08-08..11-07     F2 11-08..12-07               F all
+load_1           -0.076 (n 92)       -0.241 (n 30)       -0.123 (n122)
+load_2           -0.067 (n 92)       -0.267 (n 30)       -0.127 (n122)
+load_3           -0.141 (n 92)       -0.075 (n 30)       -0.123 (n122)
+load_4           +0.006 (n 92)       -0.221 (n 30)       -0.062 (n122)
+load_eq          -0.091 (n 92)       -0.251 (n 30)       -0.139 (n122)
+load_w56         -0.095 (n 92)       -0.251 (n 30)       -0.141 (n122)
+
+=== mean w56 weights by era
+F1 08-08..11-07 wind [0.229, 0.258, 0.254, 0.259] load [0.215, 0.308, 0.268, 0.21]
+F2 11-08..12-07 wind [0.214, 0.282, 0.238, 0.266] load [0.264, 0.238, 0.263, 0.235]
+F all wind [0.225, 0.264, 0.25, 0.261] load [0.227, 0.291, 0.266, 0.216]
+corr(wind_w56, wind_eq) F all: 0.9994
