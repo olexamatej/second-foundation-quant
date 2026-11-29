@@ -2,6 +2,8 @@
 
 Writes research/scripts/live_impact/cache_feeds/{forecasts,notices}_<day>.json.
 Notices include post-gate revisions; filter published_utc <= gate before use.
+Notices use the live bot's window [D-1, D+1] (bot/run.py:140): outages ending between the D-1 gate and midnight feed
+returning_outage_mw for every hour of D. A cached notices file without "window" was fetched for [D, D+1) and is refetched.
 """
 from __future__ import annotations
 
@@ -28,10 +30,13 @@ def main() -> None:
         while d <= last:
             for kind, fn in (("forecasts", c.get_forecasts), ("notices", c.get_outage_notices)):
                 p = CACHE / f"{kind}_{d}.json"
-                if p.exists():
+                if p.exists() and (kind == "forecasts" or "window" in json.loads(p.read_text())):
                     continue
                 try:
-                    r = fn(delivery_from=d, delivery_to=d + timedelta(days=1))
+                    lo = d - timedelta(days=1) if kind == "notices" else d
+                    r = fn(delivery_from=lo, delivery_to=d + timedelta(days=1))
+                    if kind == "notices":
+                        r["window"] = "D-1..D+1"
                     p.write_text(json.dumps(r, default=str))
                     print(kind, d, len(r.get("rows", [])), flush=True)
                 except Exception as e:  # keep going; report gaps
