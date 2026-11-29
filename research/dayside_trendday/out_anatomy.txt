@@ -1,0 +1,62 @@
+## A1 trend share (T>=0.6) and strong (T>=0.8), mean T
+hist: n=549 trend=0.574 strong=0.401 meanT=0.634 trend dir +:0.517  lag1 autocorr trend flag +0.02 dir|trend lag1 agree 0.714
+live_all: n=581 trend=0.597 strong=0.422 meanT=0.645 trend dir +:0.476  lag1 autocorr trend flag +0.07 dir|trend lag1 agree 0.633
+live60: n=351 trend=0.581 strong=0.419 meanT=0.635 trend dir +:0.510  lag1 autocorr trend flag +0.10 dir|trend lag1 agree 0.548
+
+## by month (trend share, share of trend days that are long)
+hist
+day         2023-07  2023-08  2023-09  2023-10  2023-11  2023-12  2024-01  2024-02  2024-03  2024-04  2024-05  2024-06  2024-07  2024-08  2024-09  2024-10  2024-11  2024-12
+n             31.00    31.00    30.00    31.00    30.00    31.00    31.00    29.00    31.00    30.00    31.00    30.00    31.00    31.00    30.00    31.00    30.00    30.00
+trend          0.45     0.45     0.57     0.61     0.63     0.48     0.61     0.62     0.61     0.50     0.65     0.63     0.55     0.42     0.47     0.74     0.67     0.67
+T              0.56     0.56     0.64     0.68     0.71     0.58     0.70     0.65     0.67     0.58     0.65     0.64     0.58     0.57     0.57     0.73     0.71     0.63
+long|trend     0.64     0.57     0.53     0.37     0.63     0.53     0.63     0.50     0.42     0.33     0.10     0.68     0.35     0.38     0.50     0.70     0.80     0.55
+live_all
+day         2025-01  2025-02  2025-03  2025-04  2025-05  2025-06  2025-07  2025-08  2025-09  2025-10  2025-11  2025-12  2026-01  2026-02  2026-03  2026-04  2026-05  2026-06  2026-07  2026-08
+n             31.00    28.00    31.00    30.00    31.00    30.00    31.00    31.00    30.00    31.00    30.00    31.00    31.00    28.00    31.00    30.00    31.00    30.00    31.00     4.00
+trend          0.81     0.61     0.58     0.43     0.71     0.53     0.68     0.55     0.40     0.65     0.67     0.48     0.84     0.54     0.48     0.57     0.65     0.57     0.61     0.50
+T              0.72     0.65     0.65     0.52     0.71     0.62     0.71     0.64     0.52     0.69     0.70     0.56     0.81     0.59     0.57     0.63     0.66     0.63     0.66     0.69
+long|trend     0.76     0.53     0.28     0.23     0.27     0.25     0.43     0.71     0.58     0.60     0.55     0.73     0.35     0.47     0.60     0.29     0.45     0.41     0.47     1.00
+
+## by calendar month pooled (hist vs live)
+hist {1: 0.61, 2: 0.62, 3: 0.61, 4: 0.5, 5: 0.65, 6: 0.63, 7: 0.5, 8: 0.44, 9: 0.52, 10: 0.68, 11: 0.65, 12: 0.57}
+live_all {1: 0.82, 2: 0.57, 3: 0.53, 4: 0.5, 5: 0.68, 6: 0.55, 7: 0.65, 8: 0.54, 9: 0.4, 10: 0.65, 11: 0.67, 12: 0.48}
+
+## live: krejzac regime vs our trend flag
+trend             0    1
+regime                  
+mixed           234  102
+one_sided_buy     0  117
+one_sided_sell    0  128
+
+## live: dominant spread component on trend vs mixed days (|component day-sum| share, sign agreement w/ dir)
+trend dominant: {'c_wind': 0.576, 'c_solar': 0.199, 'c_load': 0.15, 'c_thermal': 0.04, 'c_residual': 0.035}
+   component day-sum agrees with dir: {'c_wind': 0.867, 'c_solar': 0.677, 'c_load': 0.648, 'c_thermal': 0.484, 'c_residual': 0.441}  mean |comp| share: {'c_wind': 0.382, 'c_solar': 0.197, 'c_load': 0.169, 'c_thermal': 0.122, 'c_residual': 0.13}
+mixed dominant: {'c_solar': 0.363, 'c_wind': 0.299, 'c_load': 0.167, 'c_residual': 0.09, 'c_thermal': 0.081}
+   component day-sum agrees with dir: {'c_wind': 0.521, 'c_solar': 0.645, 'c_load': 0.556, 'c_thermal': 0.56, 'c_residual': 0.5}  mean |comp| share: {'c_wind': 0.257, 'c_solar': 0.242, 'c_load': 0.197, 'c_thermal': 0.147, 'c_residual': 0.156}
+
+## A2 residual e = s - Ŝ: within-day lag-1 autocorr, ICC (day-mean var share), by window and trend flag
+hist   all   days=549 ac1(e)=+0.83 ICC(e)=0.46 ac1(s)=+0.84 sd(r_D)=33.4 sd(e)=49.4 lag1-day corr r_D=+0.26
+hist   trend days=315 ac1(e)=+0.87 ICC(e)=0.58 ac1(s)=+0.87 sd(r_D)=42.0 sd(e)=55.3 lag1-day corr r_D=+0.27
+hist   mixed days=234 ac1(e)=+0.74 ICC(e)=0.15 ac1(s)=+0.73 sd(r_D)=15.3 sd(e)=39.9 lag1-day corr r_D=+0.03
+live   all   days=553 ac1(e)=+0.84 ICC(e)=0.46 ac1(s)=+0.84 sd(r_D)=39.2 sd(e)=57.5 lag1-day corr r_D=-0.06
+live   trend days=327 ac1(e)=+0.87 ICC(e)=0.58 ac1(s)=+0.87 sd(r_D)=48.6 sd(e)=63.6 lag1-day corr r_D=-0.04
+live   mixed days=226 ac1(e)=+0.75 ICC(e)=0.15 ac1(s)=+0.73 sd(r_D)=18.3 sd(e)=47.1 lag1-day corr r_D=+0.06
+live60 all   days=351 ac1(e)=+0.84 ICC(e)=0.47 ac1(s)=+0.84 sd(r_D)=40.2 sd(e)=58.6 lag1-day corr r_D=-0.08
+live60 trend days=204 ac1(e)=+0.87 ICC(e)=0.60 ac1(s)=+0.87 sd(r_D)=50.3 sd(e)=65.2 lag1-day corr r_D=-0.05
+live60 mixed days=147 ac1(e)=+0.75 ICC(e)=0.15 ac1(s)=+0.72 sd(r_D)=18.7 sd(e)=47.8 lag1-day corr r_D=+0.02
+
+## A3 how early is direction set on trend days: P(sign cum spread hours 0..k == dir_D)
+hist h0:0.79 h3:0.83 h5:0.85 h7:0.89 h9:0.94 h11:0.98 h13:0.99 h15:1.00 h17:1.00 h20:1.00 h23:1.00
+   P(hour sign == dir) by hour: 0:0.79 2:0.80 4:0.81 6:0.83 8:0.92 10:0.89 12:0.86 14:0.90 16:0.90 18:0.87 20:0.88 22:0.83
+   dir_D == sign(full D-1 S) on all days 0.596; == sign(m010) 0.577; trend days only m010 0.601
+live_all h0:0.82 h3:0.82 h5:0.83 h7:0.90 h9:0.95 h11:0.99 h13:1.00 h15:1.00 h17:1.00 h20:1.00 h23:1.00
+   P(hour sign == dir) by hour: 0:0.82 2:0.78 4:0.80 6:0.89 8:0.90 10:0.87 12:0.88 14:0.89 16:0.93 18:0.88 20:0.87 22:0.82
+   dir_D == sign(full D-1 S) on all days 0.571; == sign(m010) 0.551; trend days only m010 0.542
+
+## A4 live: our hourly hit rate, net, pnl on trend vs mixed days
+cap=all trend days=347 traded_h/day=20.5 hit=0.504 pnl/day=4140 |net|/day=500 MWh net-sign==dir 0.556 hours-with-dir share 0.513 Ŝ-sign==dir share 0.533
+   trend days: against-dir hours/day 8.1, pnl on those -15265 €/day; flat hours/day 3.5; oracle-capture 0.080
+cap=all mixed days=234 traded_h/day=20.1 hit=0.465 pnl/day=2739 |net|/day=533 MWh net-sign==dir 0.534 hours-with-dir share 0.491 Ŝ-sign==dir share 0.527
+cap=60.0 trend days=198 traded_h/day=21.9 hit=0.452 pnl/day=3275 |net|/day=634 MWh net-sign==dir 0.485 hours-with-dir share 0.456 Ŝ-sign==dir share 0.499
+   trend days: against-dir hours/day 9.3, pnl on those -21547 €/day; flat hours/day 2.1; oracle-capture 0.045
+cap=60.0 mixed days=144 traded_h/day=21.4 hit=0.442 pnl/day=2868 |net|/day=688 MWh net-sign==dir 0.562 hours-with-dir share 0.495 Ŝ-sign==dir share 0.527

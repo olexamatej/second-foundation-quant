@@ -1,0 +1,5 @@
+beta (hist OLS r on dda) = 0.1385 €/MWh per €/MWh; sd(dda) hist 23.7 live 21.9
+hist base €/day 10444 {'n': 549, 'd_per_day': np.float64(491.7), 't': np.float64(1.43), 'ex5_per_day': np.float64(87.4), 'months': '11/7', 't_h1': np.float64(0.08), 't_h2': np.float64(2.16)}
+live base €/day 6381 {'n': 553, 'd_per_day': np.float64(-74.8), 't': np.float64(-0.19), 'ex5_per_day': np.float64(-368.0), 'months': '10/9', 't_h1': np.float64(-1.48), 't_h2': np.float64(1.69)}
+live60 base €/day 4364 {'n': 351, 'd_per_day': np.float64(-164.4), 't': np.float64(-0.31), 'ex5_per_day': np.float64(-574.6), 'months': '7/6', 't_h1': np.float64(-1.86), 't_h2': np.float64(2.35)}
+z = 0.88; Tier B pass = False
