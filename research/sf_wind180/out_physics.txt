@@ -1,0 +1,5 @@
+live hours 16704, scored (ΔŜ≠0, b̂ exists) 12600, days 525 2025-06-30..2026-12-06
+b̂ (MW per €/MWh) quantiles: [-23.4 -20.6 -17.6 -12.2  -3.2]
+2025: n 4440 h / 185 d | MAE ê0 1521.2 MW, ê1 1526.7 MW (gain -5.48, boot 5-95% -11.09..-0.53) | corr ê0 0.3581, ê1 0.3494 | corr(ΔŜ, e−ê0) -0.017 | corr(ΔŜ, spread−Ŝ_frozen) +0.020 | pass False
+2026: n 8160 h / 340 d | MAE ê0 1742.9 MW, ê1 1746.5 MW (gain -3.67, boot 5-95% -9.93..+2.71) | corr ê0 0.2598, ê1 0.2643 | corr(ΔŜ, e−ê0) -0.063 | corr(ΔŜ, spread−Ŝ_frozen) +0.082 | pass False
+Gate 1 FAIL

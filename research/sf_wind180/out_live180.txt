@@ -1,0 +1,7 @@
+days 10 (2026-11-23..2026-12-02), hours 180, logged Ŝ hours 180
+  corr(logged Ŝ′, spread) -0.466  hit 0.339  mean|Ŝ′| 19.0  (n 180)
+  corr(frozen Ŝ′, spread) -0.462  hit 0.350  mean|Ŝ′| 19.9  (n 180)
+  corr(wind   Ŝ′, spread) -0.442  hit 0.356  mean|Ŝ′| 19.7  (n 180)
+  corr(ΔŜ = wind − frozen, spread − frozen) +0.103; mean ΔŜ -0.26, sd 5.69
+  β0.10 px: frozen -36887/d, wind -35358/d, Δ +1529/d (t +0.48, n 10)
+  β0.10 rc_0.02: frozen -34378/d, wind -33335/d, Δ +1043/d (t +0.31, n 10)

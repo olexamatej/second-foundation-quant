@@ -1,0 +1,3 @@
+official days compared 383 (missing rebuilt brief 0); days with any outlook |Δ| > 1e-6: 0
+max |Δ| per column: {'wind_forecaster_1': 0.0, 'wind_forecaster_2': 0.0, 'wind_forecaster_3': 0.0, 'wind_forecaster_4': 0.0, 'solar_forecaster_1': 0.0, 'solar_forecaster_2': 0.0, 'solar_forecaster_3': 0.0, 'solar_forecaster_4': 0.0, 'load_forecaster_1': 0.0, 'load_forecaster_2': 0.0, 'load_forecaster_3': 0.0, 'load_forecaster_4': 0.0, 'wind_installed_mw': 0.0, 'solar_installed_mw': 0.0, 'thermal_announced_mw': 0.0}
+max |Δ| DA / settlement price official vs rebuilt: 0.00e+00

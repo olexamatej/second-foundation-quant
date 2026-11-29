@@ -1,0 +1,75 @@
+primary days 585 (2025-01-10..2026-08-17), re-cleared 585, second-writer 38, official-covered 383; later days 111
+
+=== 180 MW b10 (b10 registered; b05 info) — control frozen re-clear k0.02: 4570k, arm 5002k
+  x1.0 k0.0087 2025 n356 Δ+268k (+753/d) t+1.89 ex5+116k m6+/3- SR+1.91 DD69k
+  x1.0 k0.0087 2026 n229 Δ+182k (+795/d) t+1.01 ex5-63k m3+/5- SR+1.28 DD96k
+  x1.0 k0.0087 all  n585 Δ+450k (+770/d) t+1.97 ex5+198k m9+/8- SR+1.55 DD96k
+  x1.0 k0.02 2025 n356 Δ+257k (+721/d) t+1.82 ex5+107k m6+/3- SR+1.85 DD69k
+  x1.0 k0.02 2026 n229 Δ+174k (+762/d) t+0.97 ex5-70k m3+/5- SR+1.23 DD97k
+  x1.0 k0.02 all  n585 Δ+431k (+737/d) t+1.89 ex5+180k m9+/8- SR+1.49 DD97k
+  x1.0 k0.028 2025 n356 Δ+249k (+699/d) t+1.78 ex5+100k m6+/3- SR+1.80 DD70k
+  x1.0 k0.028 2026 n229 Δ+169k (+738/d) t+0.94 ex5-75k m3+/5- SR+1.19 DD98k
+  x1.0 k0.028 all  n585 Δ+418k (+714/d) t+1.84 ex5+167k m9+/8- SR+1.45 DD98k
+  x1.7 k0.0087 2025 n230 Δ+75k (+327/d) t+0.64 ex5-44k m5+/3- SR+0.81 DD68k
+  x1.7 k0.0087 2026 n214 Δ+56k (+260/d) t+0.35 ex5-141k m3+/5- SR+0.45 DD107k
+  x1.7 k0.0087 all  n444 Δ+131k (+295/d) t+0.66 ex5-71k m8+/8- SR+0.60 DD107k
+  x1.7 k0.02 2025 n230 Δ+64k (+279/d) t+0.55 ex5-54k m5+/3- SR+0.69 DD68k
+  x1.7 k0.02 2026 n214 Δ+48k (+224/d) t+0.30 ex5-148k m2+/6- SR+0.39 DD110k
+  x1.7 k0.02 all  n444 Δ+112k (+253/d) t+0.56 ex5-88k m7+/9- SR+0.51 DD110k
+  x1.7 k0.028 2025 n230 Δ+56k (+245/d) t+0.48 ex5-61k m5+/3- SR+0.61 DD68k
+  x1.7 k0.028 2026 n214 Δ+43k (+199/d) t+0.26 ex5-152k m2+/6- SR+0.34 DD112k
+  x1.7 k0.028 all  n444 Δ+99k (+223/d) t+0.50 ex5-101k m7+/9- SR+0.45 DD112k
+  x2.5 k0.0087 2025 n230 Δ-11k (-49/d) t-0.10 ex5-120k m3+/5- SR-0.12 DD97k
+  x2.5 k0.0087 2026 n214 Δ+9k (+43/d) t+0.05 ex5-185k m1+/7- SR+0.07 DD123k
+  x2.5 k0.0087 all  n444 Δ-2k (-5/d) t-0.01 ex5-197k m4+/12- SR-0.01 DD123k
+  x2.5 k0.02 2025 n230 Δ-22k (-97/d) t-0.19 ex5-130k m3+/5- SR-0.24 DD104k
+  x2.5 k0.02 2026 n214 Δ+1k (+7/d) t+0.01 ex5-192k m1+/7- SR+0.01 DD128k
+  x2.5 k0.02 all  n444 Δ-21k (-47/d) t-0.10 ex5-214k m4+/12- SR-0.09 DD128k
+  x2.5 k0.028 2025 n230 Δ-30k (-131/d) t-0.26 ex5-137k m3+/5- SR-0.33 DD109k
+  x2.5 k0.028 2026 n214 Δ-4k (-19/d) t-0.02 ex5-197k m1+/7- SR-0.03 DD131k
+  x2.5 k0.028 all  n444 Δ-34k (-77/d) t-0.17 ex5-227k m4+/12- SR-0.15 DD131k
+
+=== 180 MW b05 (b10 registered; b05 info) — control frozen re-clear k0.02: 2498k, arm 2717k
+  x1.0 k0.0087 2025 n356 Δ+135k (+379/d) t+1.83 ex5+58k m6+/3- SR+1.85 DD34k
+  x1.0 k0.0087 2026 n229 Δ+88k (+383/d) t+0.97 ex5-35k m3+/5- SR+1.23 DD52k
+  x1.0 k0.0087 all  n585 Δ+223k (+381/d) t+1.91 ex5+96k m9+/8- SR+1.51 DD52k
+  x1.0 k0.02 2025 n356 Δ+133k (+373/d) t+1.81 ex5+56k m6+/3- SR+1.83 DD34k
+  x1.0 k0.02 2026 n229 Δ+86k (+374/d) t+0.95 ex5-37k m3+/5- SR+1.20 DD53k
+  x1.0 k0.02 all  n585 Δ+219k (+374/d) t+1.88 ex5+92k m9+/8- SR+1.49 DD53k
+  x1.0 k0.028 2025 n356 Δ+131k (+369/d) t+1.79 ex5+55k m6+/3- SR+1.82 DD34k
+  x1.0 k0.028 2026 n229 Δ+84k (+368/d) t+0.94 ex5-38k m3+/5- SR+1.18 DD53k
+  x1.0 k0.028 all  n585 Δ+216k (+369/d) t+1.86 ex5+90k m9+/8- SR+1.47 DD53k
+  x1.7 k0.0087 2025 n230 Δ+44k (+189/d) t+0.74 ex5-17k m5+/3- SR+0.93 DD34k
+  x1.7 k0.0087 2026 n214 Δ+25k (+117/d) t+0.31 ex5-74k m2+/6- SR+0.40 DD57k
+  x1.7 k0.0087 all  n444 Δ+68k (+154/d) t+0.69 ex5-33k m7+/9- SR+0.62 DD57k
+  x1.7 k0.02 2025 n230 Δ+41k (+180/d) t+0.70 ex5-19k m5+/3- SR+0.89 DD34k
+  x1.7 k0.02 2026 n214 Δ+23k (+107/d) t+0.28 ex5-76k m2+/6- SR+0.37 DD58k
+  x1.7 k0.02 all  n444 Δ+64k (+145/d) t+0.64 ex5-37k m7+/9- SR+0.58 DD58k
+  x1.7 k0.028 2025 n230 Δ+40k (+173/d) t+0.68 ex5-20k m5+/3- SR+0.85 DD34k
+  x1.7 k0.028 2026 n214 Δ+22k (+101/d) t+0.27 ex5-77k m2+/6- SR+0.35 DD58k
+  x1.7 k0.028 all  n444 Δ+61k (+138/d) t+0.62 ex5-40k m7+/9- SR+0.56 DD58k
+  x2.5 k0.0087 2025 n230 Δ+0k (+0/d) t+0.00 ex5-55k m3+/5- SR+0.00 DD44k
+  x2.5 k0.0087 2026 n214 Δ+1k (+6/d) t+0.02 ex5-97k m2+/6- SR+0.02 DD69k
+  x2.5 k0.0087 all  n444 Δ+1k (+3/d) t+0.01 ex5-97k m5+/11- SR+0.01 DD69k
+  x2.5 k0.02 2025 n230 Δ-2k (-9/d) t-0.04 ex5-57k m3+/5- SR-0.05 DD46k
+  x2.5 k0.02 2026 n214 Δ-1k (-3/d) t-0.01 ex5-98k m2+/6- SR-0.01 DD70k
+  x2.5 k0.02 all  n444 Δ-3k (-6/d) t-0.03 ex5-101k m5+/11- SR-0.02 DD70k
+  x2.5 k0.028 2025 n230 Δ-4k (-16/d) t-0.06 ex5-58k m3+/5- SR-0.08 DD47k
+  x2.5 k0.028 2026 n214 Δ-2k (-9/d) t-0.02 ex5-100k m2+/6- SR-0.03 DD71k
+  x2.5 k0.028 all  n444 Δ-6k (-13/d) t-0.06 ex5-104k m5+/11- SR-0.05 DD71k
+level frozen b10 k0.02 2025: +9144 €/day (n 356)
+level frozen b10 k0.02 2026: +5742 €/day (n 229)
+level frozen b10 k0.02 all: +7813 €/day (n 585)
+level wind b10 k0.02 2025: +9866 €/day (n 356)
+level wind b10 k0.02 2026: +6504 €/day (n 229)
+level wind b10 k0.02 all: +8550 €/day (n 585)
+
+=== official round 2 window 2025-07-31..2026-08-17 (n 383)
+  re-clear, official settlement k0.02: n383 Δ+274k (+715/d) t+1.34 ex5+29k m6+/8- SR+1.31 DD97k
+  re-clear, rebuilt settlement k0.02 : n383 Δ+274k (+715/d) t+1.34 ex5+29k m6+/8- SR+1.31 DD97k
+  fixed-price proxy, official spread : n383 Δ+260k (+680/d) t+1.20 ex5+25k m9+/5- SR+1.17 DD114k
+  levels official re-clear: frozen +5920/d, wind +6635/d
+
+=== later days 2026-08-18..2026-12-06 (not in primary): re-cleared 111: n111 Δ+23k (+208/d) t+0.24 ex5-113k m3+/2- SR+0.43 DD98k | proxy: n111 Δ+28k (+257/d) t+0.29 ex5-109k m2+/3- SR+0.53 DD99k
+
+Gate 2: halves-or-t True, ex5 True, stress False -> False; official Δ>0 True
