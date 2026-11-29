@@ -22,6 +22,13 @@ import urllib.request
 from typing import Any
 
 DEFAULT_HUB = os.environ.get("SF_EVAL_HUB_URL", "http://10.77.42.1/eval-hub")
+HUB_TOKEN = os.environ.get("SF_EVAL_HUB_TOKEN", "").strip()  # needed for a hub published through Cloudflare
+
+
+def _auth(headers: dict[str, str]) -> dict[str, str]:
+    """Add the hub token, plus a User-Agent: Cloudflare rejects Python-urllib's default one (error 1010)."""
+    out = {**headers, "User-Agent": "sf-remote-eval/1"}
+    return {**out, "Authorization": f"Bearer {HUB_TOKEN}"} if HUB_TOKEN else out
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BUNDLE_ROOTS = ("sf_harness", "bot")
 
@@ -30,7 +37,7 @@ def api_request(hub: str, method: str, path: str, payload: dict[str, Any] | None
     url = f"{hub.rstrip('/')}{path}"
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     headers = {"Content-Type": "application/json"} if data is not None else {}
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    req = urllib.request.Request(url, data=data, headers=_auth(headers), method=method)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
@@ -62,7 +69,7 @@ def pull_run_files(hub: str, run_id: str, runs_dir: Path, *, include_artifact: b
         dest = runs_dir / folder / f"{run_id}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
         try:
-            with urllib.request.urlopen(url, timeout=60) as resp:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=_auth({})), timeout=60) as resp:
                 dest.write_bytes(resp.read())
             print(f"Saved {dest}")
         except urllib.error.HTTPError as exc:

@@ -679,11 +679,25 @@ class _BaseHandler(BaseHTTPRequestHandler):
 
 
 class TeamHandler(_BaseHandler):
-    """VPN-only API for teammates and Strategy Lab dashboard."""
+    """Team API for teammates and Strategy Lab dashboard (VPN/loopback; optionally published via cloudflared).
+
+    With EVAL_TEAM_TOKEN set, requests that arrive through Cloudflare (CF-Connecting-IP header) need
+    `Authorization: Bearer <EVAL_TEAM_TOKEN>`; direct loopback/VPN requests stay open.
+    """
+
+    team_token: str = ""
+
+    def _team_authorized(self) -> bool:
+        if not self.team_token or not self.headers.get("CF-Connecting-IP"):
+            return True
+        header = self.headers.get("Authorization", "")
+        return header.startswith("Bearer ") and hmac.compare_digest(header[7:].strip(), self.team_token)
 
     def do_GET(self) -> None:
         url = urlparse(self.path)
         parts = [p for p in url.path.split("/") if p]
+        if parts != ["healthz"] and not self._team_authorized():
+            return self._send_json({"error": "Unauthorized"}, HTTPStatus.UNAUTHORIZED)
         try:
             if parts == ["healthz"]:
                 workers = self.store.list_workers()
@@ -723,6 +737,8 @@ class TeamHandler(_BaseHandler):
     def do_POST(self) -> None:
         url = urlparse(self.path)
         parts = [p for p in url.path.split("/") if p]
+        if not self._team_authorized():
+            return self._send_json({"error": "Unauthorized"}, HTTPStatus.UNAUTHORIZED)
         try:
             if parts == ["api", "jobs"]:
                 body = self._read_json(MAX_TEAM_BODY)
@@ -841,6 +857,7 @@ def main() -> int:
     TeamHandler.store = store
     WorkerHandler.store = store
     WorkerHandler.worker_token = token
+    TeamHandler.team_token = os.environ.get("EVAL_TEAM_TOKEN", "").strip()
 
     team_srv = ThreadingHTTPServer((args.team_host, args.team_port), TeamHandler)
     worker_srv = ThreadingHTTPServer((args.worker_host, args.worker_port), WorkerHandler)
