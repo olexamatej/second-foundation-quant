@@ -25,13 +25,23 @@ Live market (a bid every tick): start with `sf-live`, which runs a fast subset o
 
 ## Hackathon infrastructure
 
+> **VM outage (since 2026-11-28 23:45 UTC).** The VM `sf-hackathon` (`10.77.42.1`, WireGuard via `hackathon-vpn.lufy.cz`) is down. So are everything at `http://10.77.42.1/...`, SSH / `ssh sf-vm`, the VM bot, indexer and PnL services, and note-mcp (`note-mcp.lufy.cz`). Don't try to reach them. Use the failover on padi's Hetzner host ([inventory](docs/INFRASTRUCTURE.md#service-inventory), [evals](docs/INFRASTRUCTURE.md#run-evals-during-the-vm-outage)):
+> - Strategy Lab and agent API: `https://sf.krejzac.cz` (public, no VPN, same routes as `/dashboard/` on the VM). Read-only: it can't submit evals, and our own orders, fills and the per-strategy Oracle split are missing.
+> - Dev evals: `export SF_EVAL_HUB_URL=https://sf-eval.krejzac.cz` plus `SF_EVAL_HUB_TOKEN` (ask padi, never write the value anywhere), then `git pull` and `python3 scripts/remote_eval.py status|eval|replay|pull` (MetaCentrum `meta-hildor4`, 16 slots; submit variants in parallel without `--wait`).
+> - Live market index: `data/market_index/live.sqlite3` on that host, feeding the dashboard and the hub.
+> - Live orders: the team bot runs on ramsay's machine. Nobody else starts `bot/run.py` or calls write endpoints.
+> - Dashboard deploys: pushes to `master` that touch `dashboard/`, `sf_harness/`, `bot/` or `kit/` auto-deploy (`.github/workflows/failover-dashboard.yml`).
+> - Suspended until the VM returns, unless the user decides otherwise: `--zone select` queries, VM-side checks and gating against the VM ledger. Dev evals still gate against a baseline run on the same hub.
+>
+> When the VM returns, delete this note and the "(outage: …)" remarks below.
+
 **Services.** Read the [infrastructure runbook](docs/INFRASTRUCTURE.md) for VM access, deployments, dashboard hosting, or VPN troubleshooting. Use your own [private access bundle and pinned SSH host key](docs/INFRASTRUCTURE.md#connect-to-the-vm). If the bundle is missing, ask the operator where it was extracted. Keep credentials out of Git and tool output.
 
 When adding, changing, moving, or retiring a deployed service, update the [service inventory](docs/INFRASTRUCTURE.md#service-inventory) and affected runbook steps in the same change. Follow the [verification steps](docs/INFRASTRUCTURE.md#keep-the-service-inventory-current) before calling the deployment complete.
 
-- **No local evals or tests (hard rule).** NEVER run `sf-harness eval|ablate|perturb`, bot backtests, pytest, or heavy tests on the local laptop/workstation. Always run them either on **MetaCentrum** (preferred for dev evals via Eval Hub / Dashboard API / `scripts/remote_eval.py`) or over SSH on the **VM** (`sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`).
-- **Main evaluator (VM).** Run select queries, VM-side checks, and fallback dev evals over SSH on `sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`, where canonical `data/` and `runs/` live. Use the VM ledger and baselines for comparisons. The Eval line runs `select` there one query at a time under the existing gate and budget rules.
-- **MetaCentrum remote dev evals (Dashboard & API).** Submit dev evaluations to MetaCentrum either from the dashboard UI (**Testy strategií → Spustit eval na MetaCentru**), via the Dashboard API (`http://10.77.42.1/dashboard/api/eval-jobs`), via the Eval Hub API (`http://10.77.42.1/eval-hub/api/jobs`), or via `python3 scripts/remote_eval.py`.
+- **No local evals or tests (hard rule).** NEVER run `sf-harness eval|ablate|perturb`, bot backtests, pytest, or heavy tests on the local laptop/workstation. Always run them either on **MetaCentrum** (preferred for dev evals via Eval Hub / Dashboard API / `scripts/remote_eval.py`) or over SSH on the **VM** (`sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`). (outage: MetaCentrum through `scripts/remote_eval.py` with `SF_EVAL_HUB_URL=https://sf-eval.krejzac.cz` is the only option.)
+- **Main evaluator (VM).** Run select queries, VM-side checks, and fallback dev evals over SSH on `sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`, where canonical `data/` and `runs/` live. Use the VM ledger and baselines for comparisons. The Eval line runs `select` there one query at a time under the existing gate and budget rules. (outage: unavailable; select queries and VM-ledger comparisons wait for the VM unless the user decides otherwise.)
+- **MetaCentrum remote dev evals (Dashboard & API).** Submit dev evaluations to MetaCentrum either from the dashboard UI (**Testy strategií → Spustit eval na MetaCentru**), via the Dashboard API (`http://10.77.42.1/dashboard/api/eval-jobs`), via the Eval Hub API (`http://10.77.42.1/eval-hub/api/jobs`), or via `python3 scripts/remote_eval.py`. (outage: only `remote_eval.py` against `https://sf-eval.krejzac.cz` with `SF_EVAL_HUB_TOKEN` works; the Dashboard API and `10.77.42.1` URLs below are down, and `https://sf.krejzac.cz/api/eval-jobs` is disabled.)
   - **Datasets:** Every market eval targets either `dataset="historical"` (`problem="market_historical"`, original history archive only) or `dataset="full"` (`problem="market_full"`, original archive + all captured settled live rounds from `live.sqlite3`).
   - **Submit via CLI (auto-bundles local `sf_harness/` + `bot/`):**
     `python3 scripts/remote_eval.py eval --dataset full --strategy sf_harness.strategies.live_bots:v2rs --baseline <run_id> --note "<slug>" --wait`
@@ -40,12 +50,12 @@ When adding, changing, moving, or retiring a deployed service, update the [servi
     `curl -fsS -X POST http://10.77.42.1/dashboard/api/eval-jobs -H 'Content-Type: application/json' -d '{"dataset":"full","strategy":"v2rs","note":"<slug>"}'`
     Then poll `GET http://10.77.42.1/dashboard/api/eval-jobs/{job_id}` until `status` is `done` or `failed`, and read `result.run_id` + `GET http://10.77.42.1/dashboard/api/runs/{run_id}` (note: when submitting uncommitted local code changes, use `scripts/remote_eval.py` or pass `bundle_tar_gz_b64` so the worker receives your overlay).
   - **Check workers & queue:** `GET http://10.77.42.1/dashboard/api/eval-jobs` or `python3 scripts/remote_eval.py status`.
-- **Strategy Lab.** Open [the VPN dashboard](http://10.77.42.1/dashboard/) for market history, MetaCentrum eval submission, **Latest tests**, and harness runs.
-- **Live orders.** Use offline backtests on MetaCentrum or the VM for experiments. Leave the VM order writer off while the team bot is running elsewhere.
+- **Strategy Lab.** Open [the VPN dashboard](http://10.77.42.1/dashboard/) for market history, MetaCentrum eval submission, **Latest tests**, and harness runs. (outage: use https://sf.krejzac.cz, read-only.)
+- **Live orders.** Use offline backtests on MetaCentrum or the VM for experiments. Leave the VM order writer off while the team bot is running elsewhere. (outage: the team bot runs on ramsay's machine; nobody else starts `bot/run.py` or calls write endpoints.)
 
 ### Strategy Lab API for analysis
 
-On WireGuard, start at the [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) with `curl -fsS`. Catalog paths are relative to `http://10.77.42.1/dashboard/`.
+On WireGuard, start at the [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) with `curl -fsS`. Catalog paths are relative to `http://10.77.42.1/dashboard/`. (outage: use https://sf.krejzac.cz/api/agent/v1 with paths relative to `https://sf.krejzac.cz/`, no VPN. `links.execution` and other own-bot views are missing there.)
 
 - To analyze a round, find its ID with `api/agent/v1/rounds?day=YYYY-MM-DD`, open `api/agent/v1/rounds/{round_id}`, then follow `links.execution` for our orders and fills. Check the release and execution status before joining records.
 - For all teams and daily PnL, read `api/agent/v1/teams?days=all`. Join `daily[].published_pnl_eur` to `teams[].team_id`. For a specific day, read `api/teams/day?day=YYYY-MM-DD`.

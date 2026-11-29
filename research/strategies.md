@@ -1,6 +1,6 @@
 # SF hackathon: strategie, gate a live výsledky
 
-Stav k 28. 11. 2026, ~20:45 CET. Rozhodnutí se zapisují do [../FINDINGS.md](../FINDINGS.md). Průběžný stav je v note-mcp `sf-live-status`.
+Stav k 28. 11. 2026, ~20:45 CET. Rozhodnutí se zapisují do [../FINDINGS.md](../FINDINGS.md). Průběžný stav je v note-mcp `sf-live-status` (od 2026-11-28 23:45 UTC nedostupné spolu s VM).
 
 ## Gate @20 MW (`bot/_v2_backtest.py`, walk-forward 2023-07-01..2024-12-31)
 
