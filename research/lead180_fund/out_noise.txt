@@ -1,0 +1,38 @@
+r3 window 2026-11-23..2027-02-11 (task window)
+                         sum_k     mean        sd   n    t
+team                                                      
+Shift Happens            546.7   6749.6   75788.0  81  0.8
+Mixstars                 468.0   5777.5   51233.7  81  1.0
+Meow                     324.1   4000.7   44552.7  81  0.8
+Pastikari                 96.6   1192.8  117012.9  81  0.1
+Lož nemá nohy             83.0   1024.1   63529.2  81  0.1
+Els Quantre Fantàstics    -9.6   -118.1   71873.0  81 -0.0
+qs595                    -70.1   -865.4   28201.8  81 -0.3
+Optimize to Monetize     -80.1   -988.7   48865.7  81 -0.2
+bahnaci.cz              -123.7  -1527.1   34182.6  81 -0.4
+aLLMighty aLLMonds      -174.4  -2152.9   52469.3  81 -0.4
+fritezovane opice       -244.2  -3014.9   67930.5  81 -0.4
+Lambda Mačka            -255.0  -3148.6  139082.8  81 -0.2
+Watt Street             -292.5  -3610.7   81859.5  81 -0.4
+Gaians                  -452.3  -5584.0   42742.4  81 -1.2
+gex                     -575.3  -7102.2   60814.6  81 -1.1
+2Good2BeTrue            -725.0  -8950.4   97502.9  81 -0.8
+Haminka mnaminka        -818.9 -10110.3   62906.3  81 -1.4
+U235                    -950.1 -11730.1   93105.7  81 -1.1
+Bazar                  -1125.3 -13892.2   56327.0  81 -2.2
+Margin Call Me         -1255.4 -15499.0  121651.7  81 -1.1
+nahé op(i)ce           -2007.0 -24778.4  117832.7  81 -1.9
+
+r2 full (480 d):
+                         sum_k    t
+team                               
+Gaians                  2799.0  3.5
+fritezovane opice       2542.0  3.4
+Els Quantre Fantàstics  2508.3  2.9
+2Good2BeTrue            2076.4  4.2
+Meow                    1874.0  3.8
+aLLMighty aLLMonds      1748.6  1.9
+nahé op(i)ce            1698.1  2.0
+Shift Happens           1640.3  2.2
+
+r3 half1 vs half2 team PnL rank corr -0.04

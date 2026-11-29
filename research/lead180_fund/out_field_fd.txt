@@ -1,0 +1,7 @@
+field (mean team) / per-MW-of-cap loading on z(x)*S, controls 1,S,|S| (z within era) -- and tilt return of x
+  2025H2  fund_deveq field   +5.3 MW/SD (t+2.1) =  +8.8% of cap; tilt return  +163 EUR/d/MW (t+2.8) n154
+  2025H2  s_hat      field  +14.3 MW/SD (t+6.6) = +23.9% of cap; tilt return   +69 EUR/d/MW (t+1.1) n154
+  2026    fund_deveq field   +2.3 MW/SD (t+0.9) =  +3.9% of cap; tilt return   +50 EUR/d/MW (t+0.8) n195
+  2026    s_hat      field  +16.2 MW/SD (t+9.2) = +27.1% of cap; tilt return   +34 EUR/d/MW (t+0.6) n195
+  r3      fund_deveq field  +18.5 MW/SD (t+5.1) = +10.3% of cap; tilt return   +22 EUR/d/MW (t+0.2) n101
+  r3      s_hat      field  +31.7 MW/SD (t+10.6) = +17.6% of cap; tilt return   -67 EUR/d/MW (t-0.7) n101
