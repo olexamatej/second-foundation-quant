@@ -1,0 +1,16 @@
+R3       pw0     corr_h -0.03 180sign €/d   -4.9k t -0.8 | R2       pw0     corr_h -0.08 180sign €/d  -11.5k t -2.1 | MCMdays  pw0     corr_h -0.07 180sign €/d  +32.9k t +0.5
+R3       pw1     corr_h +0.02 180sign €/d   +7.4k t +1.2 | R2       pw1     corr_h +0.07 180sign €/d  +10.6k t +1.9 | MCMdays  pw1     corr_h +0.20 180sign €/d  +17.2k t +0.3
+R3       pw2     corr_h +0.03 180sign €/d   +5.8k t +0.9 | R2       pw2     corr_h +0.02 180sign €/d   +6.8k t +1.2 | MCMdays  pw2     corr_h -0.12 180sign €/d   +5.9k t +0.1
+R3       pw3     corr_h +0.01 180sign €/d   +3.1k t +0.5 | R2       pw3     corr_h +0.08 180sign €/d   +9.6k t +1.7 | MCMdays  pw3     corr_h -0.25 180sign €/d  -73.2k t -1.4
+R3       ps0     corr_h -0.01 180sign €/d   -4.0k t -0.8 | R2       ps0     corr_h +0.08 180sign €/d   +8.6k t +1.8 | MCMdays  ps0     corr_h -0.15 180sign €/d  -52.6k t -1.2
+R3       ps1     corr_h -0.01 180sign €/d   +2.9k t +0.5 | R2       ps1     corr_h +0.04 180sign €/d   +6.9k t +1.4 | MCMdays  ps1     corr_h +0.23 180sign €/d  +85.1k t +1.8
+R3       ps2     corr_h -0.01 180sign €/d   -0.1k t -0.0 | R2       ps2     corr_h -0.08 180sign €/d  -10.9k t -2.3 | MCMdays  ps2     corr_h +0.15 180sign €/d  +91.5k t +1.9
+R3       ps3     corr_h +0.04 180sign €/d   +7.2k t +1.6 | R2       ps3     corr_h -0.03 180sign €/d   -5.0k t -1.2 | MCMdays  ps3     corr_h -0.07 180sign €/d  -40.9k t -0.9
+R3       pwm     corr_h +0.03 180sign €/d   +9.0k t +1.4 | R2       pwm     corr_h +0.07 180sign €/d  +11.3k t +2.0 | MCMdays  pwm     corr_h -0.11 180sign €/d  +36.8k t +0.5
+R3       psm     corr_h +0.01 180sign €/d   -1.6k t -0.3 | R2       psm     corr_h +0.02 180sign €/d   +5.2k t +1.1 | MCMdays  psm     corr_h +0.15 180sign €/d  +11.1k t +0.2
+R3       pw_med  corr_h +0.03 180sign €/d   +5.0k t +0.8 | R2       pw_med  corr_h +0.07 180sign €/d  +10.1k t +2.0 | MCMdays  pw_med  corr_h -0.14 180sign €/d  -31.6k t -0.6
+R3       ps_med  corr_h +0.02 180sign €/d   +6.9k t +1.4 | R2       ps_med  corr_h -0.03 180sign €/d   +4.4k t +1.0 | MCMdays  ps_med  corr_h +0.13 180sign €/d  +66.0k t +1.5
+pwm corr w MCM daily 0.37
+psm corr w MCM daily -0.34
+ps_med corr w MCM daily 0.17
+pw_med corr w MCM daily -0.07
