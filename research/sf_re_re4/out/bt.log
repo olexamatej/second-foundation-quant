@@ -1,0 +1,4 @@
+{"variant": "base", "limit": 60.0, "days": 550, "all": 7889550, "secs": 3}
+{"variant": "lvl0.5", "limit": 60.0, "days": 550, "all": 7645522, "secs": 3}
+{"variant": "lvl0.3", "limit": 60.0, "days": 550, "all": 7966167, "secs": 3}
+{"variant": "lvl0.15", "limit": 60.0, "days": 550, "all": 8128470, "secs": 3}
