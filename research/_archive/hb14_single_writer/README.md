@@ -23,3 +23,24 @@ Side agreed on 522/540 active hours. Side and tranche sizes both agreed in 459. 
 Requested after the exact control decision, before inspecting any conditional PnL. Same 30 dates, data and source revisions. Use the official accepted book as the economic baseline. At the gate, run the pinned model with the reconstructed forecast cache and HOUR_DAYS=14. Record the signed difference between that UTC hour's trailing DA forecast error and the existing global correction wherever the live code actually uses the correction. Use zero when the correction falls back. In the scorer only, add the resulting EUR/MWh amount to each accepted limit, round to cents and clip to the original bounds. Keep orders already at either bound fixed because their unrounded prices are unavailable. Freeze all actual sides, quantities, product hours and tranches. This estimates the value of the reconstructed correction on actual exposure. The originating writer's raw forecasts and the fraction of a cent below each rounded quote remain unknown.
 
 Primary metric is paired EUR/day re-cleared against the same stripped curves, with realised price adjusted by minus 0.02 times the change from actual net MW. Also report K_RT 0.0087 and 0.028, total, paired t and interval, ex-best-five, months and regime signs, and the two pre-defined hour/side slices. Verify actual add-back again. An economic dev gate applies only to this conditional policy. An estimated gain supports forward shadowing. It does not supersede the exact-policy HOLD.
+
+## Conditional estimate — positive, dev gate FAIL / NOISE
+
+[Official accepted-book control](../../../runs/summary/20261129T025508Z_dev_hb14_receipt_control_0ed865.json), [default-off parity](../../../runs/summary/20261129T025538Z_dev_hb14_conditional_754db0.json) and [HB14 price-shift run](../../../runs/summary/20261129T025536Z_dev_hb14_conditional_f8d38e.json) each cover all 30 dates, August 10–September 8 inclusive, with 30 live days, zero archive days, fingerprint 2830905b07c6ec64 and causality checked. The job-specific worker ledgers record success. The saved-summary leaderboard and paired artifact diagnose confirm the comparison. Default-off is IDENTICAL to the control. The primary gate and verdict are reproduced below.
+
+```text
+GATE[dev]: FAIL vs 20261129T025508Z_dev_hb14_receipt_control_0ed865 | raw_Δ=+2069.5481 | trimmed_Δ=+2158.8672 | boot_p5=-131.0796 | DM(lag=3) p=0.1173 | risk_adj_Δ=+1096.4501 | tail_Δ=+1475.1548 | cvar_ok=True(info)
+VERDICT: t=1.61 vs req=1.70 (deflate n=1) | shrink_Δ=+2069.5481 (tried #1) | MDE=3200.4942  <- NOISE: t below required, do not chase
+```
+
+| Realised impact K, €/MWh per MW | Mean paired Δ, €/day | Total Δ, € | Δ excluding five best days, €/remaining day |
+|---:|---:|---:|---:|
+| 0.0087 | +2,149 | +64,482 | −743 |
+| 0.0200 | +2,070 | +62,086 | −822 |
+| 0.0280 | +2,013 | +60,391 | −878 |
+
+At K 0.02, accepted-book control averaged −1,283 €/day and the repriced book +787 €/day. Daily wins were 15/30. The unadjusted paired daily t is 1.22, with a 95% Student interval of −1,395 to +5,534 €/day. The harness serial-dependence-adjusted statistic above is 1.61. Two partial months were positive and none negative. August contributed +41,994 € over 22 days and September +20,093 € over eight. Removing the five best days leaves −20,551 € over the remaining 25.
+
+All 5,360 quoted limits moved. Net fills changed in 189 of the 540 active hours. Midday buys added 985 MWh and +19,134 €. Evening sells added 3,325 MWh and +24,357 €. Together these disjoint hours account for 70% of the gain. Their daily samples overlap on 12 dates. Positive-average-spread days averaged +3,742 €/day (16 dates), negative-average-spread days +158 €/day (14 dates). These hindsight slices overlap the execution slices. No regime-specific gate or 180 MW estimate was run.
+
+Decision: HOLD the exact-policy attribution. The conditional estimate supports the proposed fill mechanism and fails the economic dev gate. No deployment or size increase follows from this test. For a transfer test, capture both limit books from the same writer state before the gate, then re-clear them on later settled curves.
