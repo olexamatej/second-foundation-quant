@@ -439,3 +439,23 @@ At K=0.02, same-hour paired-error probability sizing gained 579 EUR/day on the 2
 
 ### KILL grid-fill-payoff-sizing
 Payoff-based sizing gained 655 EUR/day on the earlier 208 days, then lost 2,486/day (t −2.57) on the 17 new days, with −1,446/day after symmetric trimming. Reduced absolute fills cost 42,349 EUR on the forward sample; increased absolute fills gained 93 EUR. Keep original sizes. Evidence: 20261129T041731Z_dev_grid_actual_books_clean_fill_conditioned_sizing_8647dd.
+
+### HYPOTHESIS round3-overlay-grid-full
+
+Extend the prior overlay/Grid benchmark to the 208 receipt-verified 180 MW delivery days from 2026-11-23 through 2027-06-18. Freeze the same writer source, flags, clean Grid fit and blend rule from the 70-day comparison. Test whether the seasonal prior or structural flattening recovers its original edge once the delivery window changes with the parent held fixed. Read the original 20 days, the previous 70-day window, and the latest 27 days as prespecified attribution slices of the full-run scores. A mean gain in a slice cannot override the full paired gate or the original live checks.
+
+### KILL round3-overlay-grid-full · full 208-day replay
+
+The same pinned writer, original Grid recipe and cap-safe blend were re-cleared on 208 settled 180 MW days through 2027-06-18. Writer `20261129T041441Z_dev_round3_current_writer_f57161` averaged €10,544.59/day at K=0.02. The all-off overlay `20261129T041544Z_dev_round3_writer_overlays_481a3f` and blend `20261129T041811Z_dev_round3_grid_equal_blend_af02c4` were IDENTICAL, and the March 14–May 22 score reproduced exactly. All comparisons passed causality. Each row is EUR/day versus the same reconstructed writer, at K=0.02.
+
+| Challenger | Run ID | Original 20 | Prior 70 | Latest 27 | All 208 | Full t | Full drop best and worst 5 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Seasonal prior | `20261129T041617Z_dev_round3_writer_overlays_f7aa3e` | +1,107 | −412 | −203 | −245 | −1.04 | −235 |
+| Structural flattening | `20261129T041652Z_dev_round3_writer_overlays_73b062` | −258 | −99 | −152 | −15 | −0.05 | −57 |
+| Both overlays | `20261129T041727Z_dev_round3_writer_overlays_14ee42` | +698 | −511 | −328 | −277 | −0.66 | −360 |
+| Grid all-clean | `20261129T041802Z_dev_round3_grid_clean_4fae95` | −2,834 | −8,766 | +1,461 | −12,197 | −3.39 | −10,683 |
+| 50/50 writer plus Grid | `20261129T041844Z_dev_round3_grid_equal_blend_7f092b` | −578 | −3,778 | +1,376 | −5,417 | −2.98 | −4,717 |
+
+All rows fail the full dev gate (required t=1.65). Grid and the blend are WORSE. The Grid and blend gains on the latest 27 have descriptive t values 0.13 and 0.24. Grid reproduces its original 20-day absolute PnL (€6,409.72/day). Its +€7,939.57/day against actual receipts on those dates becomes −€2,834.46/day against the later writer replay on the same auctions. On all 208 dates Grid also loses €1,949.78/day against actual receipts. The original seasonal and structural gains used different parents and forecast boundaries. Their same-date transfers are much smaller or adverse. The VM index reached 237 settled days through 2027-07-17 when checked. The last 29 were outside this receipt-verified capture.
+
+The identical 50/50 book beats Grid alone by €6,780.36/day, t 3.81, in `20261129T041920Z_dev_round3_grid_equal_blend_d284c0`. It falls short against the writer, so the blend fails the two-parent comparison.
