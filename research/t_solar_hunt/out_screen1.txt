@@ -1,0 +1,6 @@
+rw_noint_60    IC(se) +0.075 IC(s) +0.015 | unit EUR/d/GW all   -3.36 t-0.28 n928 | R2   24.45 t 1.68 n449 | R3  -29.42 t-1.59 n479 | new60   -8.34 t-0.17 n60 | months+ 17/32
+rw_noint_120   IC(se) +0.049 IC(s) +0.047 | unit EUR/d/GW all  -13.13 t-1.33 n928 | R2   18.24 t 1.51 n449 | R3  -42.55 t-2.79 n479 | new60   -8.70 t-0.25 n60 | months+ 15/32
+rw_int_60      IC(se) +0.106 IC(s) -0.012 | unit EUR/d/GW all    8.35 t 0.66 n928 | R2   46.89 t 2.98 n449 | R3  -27.77 t-1.43 n479 | new60   -3.04 t-0.05 n60 | months+ 16/32
+rw_int_120     IC(se) +0.095 IC(s) +0.009 | unit EUR/d/GW all   -0.51 t-0.05 n928 | R2   42.10 t 3.21 n449 | R3  -40.46 t-2.30 n479 | new60   24.57 t 0.48 n60 | months+ 17/32
+best1_60       IC(se) +0.055 IC(s) -0.015 | unit EUR/d/GW all   11.42 t 0.57 n928 | R2   63.13 t 2.54 n449 | R3  -37.06 t-1.22 n479 | new60  -60.79 t-0.68 n60 | months+ 18/32
+best1_120      IC(se) +0.056 IC(s) -0.007 | unit EUR/d/GW all    5.07 t 0.26 n928 | R2   55.44 t 2.01 n449 | R3  -42.14 t-1.55 n479 | new60  -26.36 t-0.50 n60 | months+ 18/32

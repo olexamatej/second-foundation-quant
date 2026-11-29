@@ -1,0 +1,36 @@
+===== linear proxy K=0.0195
+C1_SHAPE_FLIP          ALL      284 t 1.42 n 960 ex5      92 worst  -32098
+                       R2        -9 t-0.08 n 480 ex5    -103 worst  -11674
+                       R3       576 t 1.49 n 480 ex5     193 worst  -32098
+                       N60      -50 t-0.04 n  60 ex5   -2177 worst  -25258
+                       months+ 21/33  z_comb 1.00
+C2_ENV                 ALL      -79 t-0.35 n 960 ex5    -231 worst  -51013
+                       R2       143 t 1.90 n 480 ex5      59 worst  -11249
+                       R3      -300 t-0.69 n 480 ex5    -610 worst  -51013
+                       N60    -1888 t-1.29 n  60 ex5   -3771 worst  -31968
+                       months+ 12/33  z_comb 0.86
+C3_RW                  ALL     -279 t-1.00 n 960 ex5    -492 worst  -54497
+                       R2       187 t 1.45 n 480 ex5      78 worst  -15975
+                       R3      -745 t-1.37 n 480 ex5   -1179 worst  -54497
+                       N60      558 t 0.43 n  60 ex5   -1202 worst  -35432
+                       months+ 15/33  z_comb 0.06
+===== linear proxy K=0.03
+C1_SHAPE_FLIP          ALL      282 t 1.41 n 960 ex5      90 worst  -32196
+                       R2        -1 t-0.01 n 480 ex5     -96 worst  -11630
+                       R3       565 t 1.46 n 480 ex5     181 worst  -32196
+                       N60      -16 t-0.01 n  60 ex5   -2153 worst  -25121
+                       months+ 20/33  z_comb 1.02
+C2_ENV                 ALL      -93 t-0.42 n 960 ex5    -245 worst  -51202
+                       R2       145 t 1.93 n 480 ex5      60 worst  -11209
+                       R3      -332 t-0.76 n 480 ex5    -640 worst  -51202
+                       N60    -1895 t-1.30 n  60 ex5   -3782 worst  -31897
+                       months+ 12/33  z_comb 0.83
+C3_RW                  ALL     -295 t-1.06 n 960 ex5    -508 worst  -54603
+                       R2       191 t 1.48 n 480 ex5      82 worst  -15940
+                       R3      -781 t-1.44 n 480 ex5   -1214 worst  -54603
+                       N60      559 t 0.43 n  60 ex5   -1205 worst  -35596
+                       months+ 15/33  z_comb 0.03
+===== placebo (K 0.0195): real vs circular day shifts
+C1_SHAPE_FLIP    real     284  placebo mean    -218 sd    111  rank 0/20
+C2_ENV           real     -79  placebo mean    -137 sd    173  rank 8/20
+C3_RW            real    -279  placebo mean    -218 sd    263  rank 9/20
