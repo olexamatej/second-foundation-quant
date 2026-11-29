@@ -1,0 +1,6 @@
+20MW: | h-FE K[others] +0.0591 (+3.0) | day K[others] -0.0074 (-0.1) | h-FE K[tot] +0.0585 (+3.1) | day K[tot] -0.0074 (-0.1) | day err~tot -0.0628 (-1.7) | day err~tot+S -0.0074 (-0.1) | hour DA~tot dayFE -0.0142 (-1.1)
+60a: | h-FE K[others] +0.0078 (+0.9) | day K[others] -0.0005 (-0.0) | h-FE K[tot] +0.0071 (+0.9) | day K[tot] -0.0031 (-0.2) | day err~tot -0.0301 (-3.2) | day err~tot+S -0.0031 (-0.2) | hour DA~tot dayFE +0.0134 (+3.2)
+60b: | h-FE K[others] +0.0056 (+0.9) | day K[others] +0.0021 (+0.1) | h-FE K[tot] +0.0047 (+0.8) | day K[tot] +0.0014 (+0.1) | day err~tot -0.0300 (-2.9) | day err~tot+S +0.0014 (+0.1) | hour DA~tot dayFE +0.0231 (+7.3)
+20MW: day err ~ tot(D-1) -0.0252 (-0.8)  ~ tot(D-2) -0.0157 (-0.5)  spread ~ S + tot(D-1) -0.0038 (-0.1)
+60a: day err ~ tot(D-1) -0.0126 (-1.2)  ~ tot(D-2) -0.0050 (-0.4)  spread ~ S + tot(D-1) -0.0047 (-0.5)
+60b: day err ~ tot(D-1) -0.0158 (-1.3)  ~ tot(D-2) +0.0040 (+0.3)  spread ~ S + tot(D-1) +0.0002 (+0.0)
