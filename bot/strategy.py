@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v2rs, thermal_merit, wind_level
@@ -36,7 +37,12 @@ NIGHT_OFF_UTC = frozenset(range(6))
 # Upper bound on q per product, applied under the game cap. At 180 MW the R2 re-clear (253 days, 07-31..04-25)
 # gives the full-cap book +0.6k EUR/day over 60 MW (t 0.18), ex-top-5 −596k, and −10k EUR/day vs −1.3k if the
 # crowd doubles; worst day about −400k vs −130k. Details: research/deep_audit/r2verify_R2V3.md. Rollback: None.
-QMAX_MW: float | None = 60.0
+QMAX_MW: float | None = None
+# Conviction sizing: q = min(cap, SIZE_BETA·|Ŝ|/(2·K_REAL)) instead of |Ŝ|/(2·K_REAL); prices and tranche split as v2rs.
+# Out-of-sample re-clear on 97 days nobody tuned on (04-26..08-27, research/deep_audit/r3_ext/oos_out.md), cap 180 vs
+# Q60: +4.8k EUR/day (t 3.16, ex-top-5 +160k, both blocks +), crowd x2 +3.1k (t 2.14); β 0.07-0.10 / cap 120-180 all
+# t 2.2-3.5. Mean |net| 38 vs 46 MW. Worst day ~ −190k vs −122k (R2). Rollback: SIZE_BETA = None, QMAX_MW = 60.0.
+SIZE_BETA: float | None = 0.10
 # The old process can reload this selector while its imported modules await restart.
 _wind_active = WIND_LEVEL and hasattr(strategy_v2rb, "wind_level") and strategy_v2rb.K != 0.0
 _thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and strategy_v2rb.K != 0.0
@@ -50,6 +56,7 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else "")
         + ("-nonight" if NIGHT_OFF_UTC else "")
         + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
+        + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else ""))
 _active = False
 
@@ -102,6 +109,22 @@ def drop_hours(orders: list[dict[str, Any]], hours_utc: frozenset[int]) -> list[
     return [o for o in orders if pd.Timestamp(o["delivery_utc"]).tz_convert("UTC").hour not in hours_utc]
 
 
+def beta_ladder(s_hat, d_hat, cap_mw, n, lo, hi, fallback):
+    """strategy_v2rs.ladder with q scaled by SIZE_BETA; any case v2rs does not ladder goes to fallback unchanged."""
+    rs = strategy_v2rs
+    if n < 2 or rs.OFF == 0 or rs.FRAC <= 0 or rs.v2.BETA != 1.0:
+        return fallback(s_hat, d_hat, cap_mw, n, lo, hi)
+    if not (np.isfinite(s_hat) and np.isfinite(d_hat)) or s_hat == 0 or cap_mw <= 0:
+        return []
+    q = min(cap_mw, SIZE_BETA * abs(s_hat) / (2 * rs.v2.K_REAL))
+    na = min(n, max(1, round(n * rs.FRAC)))
+    off = rs.WEAK_OFF if abs(s_hat) < rs.WEAK_S else rs.OFF
+    out = rs._tranches(s_hat, d_hat, q * rs.FRAC, na, lo, hi, off)
+    if na < n and rs.FRAC < 1:
+        out += rs._tranches(s_hat, d_hat, q * (1 - rs.FRAC), n - na, lo, hi, 0.0)
+    return out
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     global _active
     if _active:
@@ -125,6 +148,8 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                 calls.append((float(s_hat), float(d_hat), float(cap_mw)))
             except Exception:
                 pass
+            if SIZE_BETA is not None:
+                return beta_ladder(s_hat, d_hat, cap_mw, n, lo, hi, base_ladder)
             return base_ladder(s_hat, d_hat, cap_mw, n, lo, hi)
 
         strategy_v2rs.ladder = recording_ladder
