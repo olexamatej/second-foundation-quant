@@ -19,7 +19,10 @@ from typing import Any
 from sf_harness.market_index import connect, latest_market, latest_oracle_context, latest_own_results
 
 # Round 2 of the game: first 60 MW delivery day (leaderboard round 212).
-from .teams_analysis import ROUND2_START
+try:  # package import (tests, container) or script run (python dashboard/server.py)
+    from .teams_analysis import ROUND2_START
+except ImportError:
+    from teams_analysis import ROUND2_START
 from sf_harness.oracle_core import (
     COMPONENTS,
     DEFAULT_LIVE_CAP_MW,
