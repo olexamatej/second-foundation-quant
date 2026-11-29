@@ -1,0 +1,7 @@
+C1 FDL10: 10 MW per 10EUR of day-mean fd      r2_25  +1334(t+2.5) r2_26   +255(t+0.5) r3_h1   +871(t+0.8) r3_h2  +1208(t+1.2) | r3 by regime mixed:+549 one_sided_buy:+398 one_sided_sell:+3213
+C1b FDL20 (EQF-size)                          r2_25  +2591(t+2.4) r2_26   +421(t+0.5) r3_h1  +1673(t+0.8) r3_h2  +2339(t+1.1) | r3 by regime mixed:+1019 one_sided_buy:+708 one_sided_sell:+6390
+C1c FDL10 trailing-demeaned                   r2_25  +1482(t+2.8) r2_26   +339(t+0.7) r3_h1  +1059(t+1.0) r3_h2  +1174(t+1.3) | r3 by regime mixed:+486 one_sided_buy:+2195 one_sided_sell:+1657
+C2 FD10 hourly fd (lead180 FD_0.5-like)       r2_25  +1902(t+2.9) r2_26   +691(t+1.3) r3_h1   +748(t+0.7) r3_h2  +1223(t+1.0) | r3 by regime mixed:+628 one_sided_buy:+47 one_sided_sell:+3130
+C3 FDS30 fd_shape only (Meow load)            r2_25  +1562(t+2.0) r2_26  +1152(t+1.9) r3_h1   -550(t-0.6) r3_h2   -130(t-0.1) | r3 by regime mixed:+61 one_sided_buy:-1242 one_sided_sell:-427
+C2' FD5 hourly                                r2_25   +967(t+3.0) r2_26   +363(t+1.4) r3_h1   +392(t+0.7) r3_h2   +629(t+1.0) | r3 by regime mixed:+332 one_sided_buy:+42 one_sided_sell:+1582
+C2'' FD20 hourly                              r2_25  +3680(t+2.9) r2_26  +1241(t+1.2) r3_h1  +1377(t+0.6) r3_h2  +2308(t+0.9) | r3 by regime mixed:+1114 one_sided_buy:-57 one_sided_sell:+6197

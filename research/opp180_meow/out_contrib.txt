@@ -1,0 +1,36 @@
+Meow r3 component EUR/day by month (in-sample, full model, R2 0.31)
+         Ŝ-like (us)  fd lvl+shape  const+wind_lvl  solar/wind/load shape  shape14+mom7+th    resid    total
+day                                                                                                         
+2026-11     -22077.0         363.0          1934.0                -1823.0             91.0   3308.0 -18204.0
+2026-12       5176.0        1541.0         -1111.0                  510.0           -866.0   6572.0  11821.0
+2027-01        611.0         970.0          1982.0                -1763.0           -465.0   3104.0   4440.0
+2027-02      -2460.0        -780.0          2158.0                  -18.0            164.0   2712.0   1775.0
+2027-03       1890.0        7149.0         -4085.0                 2311.0           -225.0   4685.0  11726.0
+2027-04       1096.0        1609.0          -861.0                 2230.0            383.0   6581.0  11038.0
+2027-05       3144.0       -4167.0           986.0                   30.0            -12.0  -6335.0  -6355.0
+2027-06       1780.0        5359.0         -1244.0                 -785.0             93.0  23184.0  28387.0
+
+by regime
+                Ŝ-like (us)  fd lvl+shape  const+wind_lvl  solar/wind/load shape  shape14+mom7+th   resid    total
+mixed                1064.0        1314.0           202.0                   47.0           -246.0  3709.0   6090.0
+one_sided_buy        5386.0       -1753.0         -4898.0                 5053.0             10.0  6830.0  10628.0
+one_sided_sell      -5439.0        6423.0          3973.0                -4652.0             19.0  9058.0   9382.0
+
+all r3
+Ŝ-like (us)               792.0
+fd lvl+shape             1604.0
+const+wind_lvl           -247.0
+solar/wind/load shape     291.0
+shape14+mom7+th          -134.0
+resid                    5494.0
+total                    7801.0
+
+Meow total r3 mean 7801, ex-top-5 5028, ex-top-10 2844, top-5 days:
+day
+2027-03-14    165522.0
+2027-06-23    130021.0
+2026-12-11    118691.0
+2027-01-29    112263.0
+2027-06-26    103101.0
+resid on sum|y|: slope +10.13 EUR per EUR/MWh (corr +0.11)
+resid on |S|: slope +6.60 EUR per EUR/MWh (corr +0.09)
