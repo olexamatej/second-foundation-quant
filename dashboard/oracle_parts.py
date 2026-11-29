@@ -469,7 +469,11 @@ def oracle_parts_payload(runs_dir: Path, market_db: Path, *, query: str = "") ->
         live_logs = _live_logs_path(market_db)
         strategy = settled_strategy_labels(market_db, live_logs, [latest]).get(latest)
         if strategy is None:
-            raise ValueError("No reconciled current strategy is available")
+            # No bot log on this host (e.g. the bot runs elsewhere): show all strategies, say so in meta.
+            live = _live_oracle_parts(market_db, days=days, end=end or None, strategy=None)
+            if live and isinstance(live.get("meta"), dict):
+                live["meta"]["warning"] = "No bot log on this host, so the current strategy is unknown: showing all strategies."
+            return {"live": live, "historical_reports": _load_saved_historical_reports(runs_dir)}
     return {
         "live": _live_oracle_parts(market_db, days=days, end=end or None, strategy=strategy),
         "historical_reports": _load_saved_historical_reports(runs_dir),
