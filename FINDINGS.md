@@ -422,3 +422,8 @@ All 70 days from 2027-03-14 through 2027-05-22 were at 180 MW, receipt-verified,
 | 50/50 writer and Grid | `20261129T041027Z_dev_round3_grid_equal_blend_8bd95b` | −3,773 / −3,778 / −3,782 | −1.39 | −6,386 | −1,463 | 0/3 |
 
 Every comparison above failed with NOISE at t required 1.67. The same blended book against Grid alone `20261129T041045Z_dev_round3_grid_equal_blend_e27f19` passed at t 1.91 with +€4,988/day, but a blend must improve on both parents. The tested options do not improve the pinned writer on this panel. Day exclusions were sensitivities based on realised paired PnL. No live swap or parameter search followed.
+### HYPOTHESIS grid-as-played-all-r3
+Repeat the frozen raw spread-sign filter against actual submitted orders for the whole 180 MW phase. At the request the open delivery day was June 19, 2027. Include every settled delivery from November 23, 2026 through June 18, 2027; report the full paired EUR/day and equal best/worst-five trim, and separate the 27 newly available days. No model refit or parameter selection.
+
+### KILL grid-as-played-all-r3
+The unmodified raw spread veto lost 184.46 EUR/day against actual orders across all 208 settled 180 MW days through June 18 at incremental RT K=0.02 (paired t −0.16). Dropping the five best and five worst gave −311.17 EUR/day; 27 newly settled days averaged −1,044.18. The original 70-day middle-60 result +581.54 EUR/day did not generalize. Evidence: 20261129T041155Z_dev_grid_actual_books_clean_spread_veto_2ddd2a.

@@ -29,3 +29,18 @@ Keep the three order filters out of production. All 70 days and all 1,680 produc
 On the earlier 91 days the respective differences against the frozen selector were −9,233, −5,192 and −4,931 EUR/day. The smaller development losses after calibration did not carry forward. Adding fossil offers gained 189 EUR/day relative to plain calibration on the submitted books (t 0.72), and lost 49 EUR/day on the frozen selector. Every original order-bearing hour in these 70 submitted books had a single side. This sample does not validate the subsequent two-sided market maker. [Development replay](spread_veto_development.json)
 
 The uncalibrated spread correctly predicted the direction in 53.0% of hours, versus 48.0% after calibration and 48.8% with fossil offers. Their respective spread MAEs were 48.36, 48.82 and 48.84 EUR/MWh. The spread targets and labels matched across arms. Calibration supplied no improvement in direction or average absolute error. [Forecast-only runs](spread_skill_forward.json)
+
+## Entire settled 180 MW phase through June 18, 2027
+
+All 208 original team books and 4,992 hourly products passed receipt parity from November 23, 2026 through June 18, 2027. June 19 was open when the sample was frozen. Apply the original raw spread filter to the actual submitted orders at incremental settlement K = 0.02. The team earned 297 EUR/day and the filtered book earned 113 EUR/day, a paired difference of −184 EUR/day (t −0.16), or −38,368 EUR in total. Removing the five best and five worst paired differences left −311 EUR/day over 198 days. Four calendar months gained and four lost. [Full paired replay](spread_veto_all_r3.json)
+
+| Sample | Days | Raw EUR/day difference | Difference after removing both sets of five |
+|---|---:|---:|---:|
+| November 23–March 13 | 111 | −57 | −395 |
+| March 14–May 22 | 70 | −56 | +582 |
+| May 23–June 18 | 27 | −1,044 | −2,424 |
+| All settled days | 208 | −184 | −311 |
+
+The earlier +582 was the mean of the central 60 dates in the 70-day window. They gained 34,892 EUR, the five best gained 100,142 EUR and the five worst lost 138,926 EUR. Only the final 27 dates were new relative to the preceding study.
+
+The separate 91-day price-only e2fc631 replay retained the side and quantity offered at every product. Moving its limit prices left 1,876 of 2,184 hourly net fills exactly unchanged, accounting for 98.3% of the native book's absolute filled MWh. In 123 products a fill started, in 20 it disappeared, and in 165 it changed size without changing side. The day-ahead clearing price changed in 33 hours. The quantity changes gained 5,123 EUR at native spreads, and day-ahead re-clearing and incremental settlement impact reduced this by 301 and 398 EUR, leaving 4,424 EUR over 91 days. [Hourly decomposition from both canonical artifacts](night_price_fills.json)
