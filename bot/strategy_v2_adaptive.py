@@ -54,6 +54,11 @@ def reset_state() -> None:
     _OBS.clear()
 
 
+def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
+    """Plain entry point for live_bots / replay: all adaptive flags off == bot.strategy.decide."""
+    return decide_adaptive(brief, spreads)
+
+
 def _extract_features(
     day: pd.DataFrame,
     lag_y12: np.ndarray,
