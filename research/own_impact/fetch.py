@@ -3,7 +3,7 @@
   uv run python -I research/own_impact/fetch.py [--from 2025-05-16]
 
 Reuses research/scripts/live_impact/cache/curves_*.json (never writes there); new days go to
-research/own_impact/cache/curves_<day>.json. Never calls any write endpoint; 1 request / 4 s, <= 30 days per run, stops on the first 429.
+research/own_impact/cache/curves_<day>.json. Never calls any write endpoint; 1 request / 8 s, <= 15 days per run, stops on the first 429.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def have(d: date) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="start", default="2025-01-01")
-    ap.add_argument("--max-days", type=int, default=30)  # per run; live bot shares the rate limit
+    ap.add_argument("--max-days", type=int, default=15)  # per run; live bot shares the rate limit
     a = ap.parse_args()
     CACHE.mkdir(exist_ok=True)
     for f in ("pnl.jsonl", "bot.jsonl"):
@@ -72,7 +72,7 @@ def main() -> None:
                     n += 1
                 else:
                     print("not available", d)
-                time.sleep(4.0)
+                time.sleep(8.0)
             d += timedelta(days=1)
         # VM unreachable -> our settled orders straight from the API (round id = curves' source_round_id)
         api = CACHE / "pnl_api.jsonl"
@@ -88,7 +88,7 @@ def main() -> None:
             except APIError as exc:
                 print(f"team results {day}: {exc.status_code}")
                 break
-            time.sleep(4.0)
+            time.sleep(8.0)
             if not (tr.get("score") or {}).get("pnl_complete"):
                 continue
             row = {"round": rid, "day": day, "submitted_utc": None, "voided_by": tr.get("voided_by"), "hours": [
@@ -113,7 +113,7 @@ def main() -> None:
                 (CACHE / f"curves_{d}.json").write_text(json.dumps(cv, default=str))
                 n += 1
                 d += timedelta(days=1)
-                time.sleep(4.0)
+                time.sleep(8.0)
     print(f"fetched {n} new curve days, {m} team-result days via API; VM pnl last day {last}")
 
 
