@@ -1,0 +1,6 @@
+K 0.0195 r2      sol  1,531 (t +4.08) | res     -5 (t -0.04) | both  1,525 (t +3.66, ex5  1,087) | corr(daily) +0.21 | corr(hourly c) +0.02
+K 0.0195 r3      sol  1,516 (t +2.57) | res  2,255 (t +4.30) | both  3,767 (t +4.83, ex5  2,847) | corr(daily) -0.02 | corr(hourly c) +0.04
+K 0.0195 May-Jun sol  2,532 (t +1.87) | res  2,963 (t +3.00) | both  5,486 (t +3.20, ex5  2,508) | corr(daily) +0.06 | corr(hourly c) +0.07
+K 0.03 r2      sol  1,482 (t +3.96) | res    -11 (t -0.10) | both  1,470 (t +3.54, ex5  1,034) | corr(daily) +0.21 | corr(hourly c) +0.02
+K 0.03 r3      sol  1,483 (t +2.51) | res  2,205 (t +4.21) | both  3,681 (t +4.73, ex5  2,766) | corr(daily) -0.02 | corr(hourly c) +0.04
+K 0.03 May-Jun sol  2,486 (t +1.84) | res  2,922 (t +2.97) | both  5,395 (t +3.16, ex5  2,434) | corr(daily) +0.06 | corr(hourly c) +0.07
