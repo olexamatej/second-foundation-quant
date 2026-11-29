@@ -459,3 +459,15 @@ The same pinned writer, original Grid recipe and cap-safe blend were re-cleared 
 All rows fail the full dev gate (required t=1.65). Grid and the blend are WORSE. The Grid and blend gains on the latest 27 have descriptive t values 0.13 and 0.24. Grid reproduces its original 20-day absolute PnL (€6,409.72/day). Its +€7,939.57/day against actual receipts on those dates becomes −€2,834.46/day against the later writer replay on the same auctions. On all 208 dates Grid also loses €1,949.78/day against actual receipts. The original seasonal and structural gains used different parents and forecast boundaries. Their same-date transfers are much smaller or adverse. The VM index reached 237 settled days through 2027-07-17 when checked. The last 29 were outside this receipt-verified capture.
 
 The identical 50/50 book beats Grid alone by €6,780.36/day, t 3.81, in `20261129T041920Z_dev_round3_grid_equal_blend_d284c0`. It falls short against the writer, so the blend fails the two-parent comparison.
+
+### HYPOTHESIS grid-marginal-value
+Fit realized counterfactual incremental EUR per changed offered MW for one-tranche size changes around the submitted book. Test book-only, incremental clean auction distance, and settlement-minus-auction edge through nested arms. Freeze before inspecting the 225-day development and 23-day forward scores. Decision rules in research/grid_model/MARGINAL_VALUE.md.
+
+### KILL grid-marginal-value
+At K=0.02 the book, auction and auction+settlement versions gained −€0.001, +€0.592 and +€0.480 total over 23 reserved days. Native prices and both side capacities were effectively fixed by the as-played books. Across all 248 days the forecast variants lost €0.49 and €2.76 per day. Forward gate failed, t=0.98 and 0.92 respectively, runs 20261129T042648Z_dev_grid_actual_books_marginal_execution_95e43a and 20261129T042648Z_dev_grid_actual_books_marginal_execution_5acd2c.
+
+### HYPOTHESIS grid-marginal-allocation
+Reallocate one average submitted tranche between more and less aggressive price levels on the same side with exact native side totals. Use the existing conservative book, auction and settlement learners and honest D−2 labels. July 29–August 12 inclusive, 15 newly settled dates, are a frozen forward comparison. Compare with the unmodified production book and each immediate predecessor. Pre-registration in research/grid_model/MARGINAL_VALUE.md.
+
+### KILL grid-marginal-allocation
+All 263 settled 180 MW dates through August 12 paired. At K=0.02 book-only, plus clean DA, and plus settlement yielded −€33.67, −€36.67 and −€40.60/day against native receipts. All 15 reserved days were flat to the cent for each arm; auction and full models moved volume in 13 and 9 hours but never changed net fills. Hindsight best permitted action or hold was worth €5,855.47/day on those same dates. No deployment. Forward runs 20261129T043024Z_dev_grid_actual_books_tranche_reallocation_cbf20b and 20261129T043024Z_dev_grid_actual_books_tranche_reallocation_b4dbad; full 20261129T043111Z_dev_grid_actual_books_tranche_reallocation_b2fbbe, t=−1.85.
