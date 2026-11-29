@@ -1,0 +1,45 @@
+=== window 2025-07-31..2026-04-25 cap 60 MW: 4484 hours, 253 days (of 269 requested); rebuild-exact share 0.901; Ŝ source: parquet
+
+[1] crowd (decoded team net, all teams incl. us; hours 06-23)
+  sd net hour 495 MW | sd day-mean net 390 | mean net -96 | mean |net| 426 | ambig mean 222 MW/h
+  net ~ Ŝ: 18.7 MW per € (t 81.1), corr 0.77; crowd agrees with sign(Ŝ) 0.77
+
+[2] K (€/MWh per MW of team net; tax share = K·slope)
+  br (fundamentals residual ~ net): hour K +0.0292 (t 59.5, n 4484) | day K +0.0316 (t 26.6, n 253) | tax share 0.54
+  cr (spread ~ Ŝ + net): pooled hour K +0.0028 (t 1.0), b_Ŝ +0.30 | day-FE hour K -0.0006 (t -0.2) | day level K +0.0052 (t 0.4, n 253)
+  naive (spread − Ŝ) ~ net, no Ŝ control (cr's spurious row): K +0.0250 (t 13.6)
+  corr(Ŝ, spread) +0.085 | corr(Ŝ, spread + 0.029·net) +0.258
+
+[3] edge: sign(Ŝ)·spread €/MWh (and our logged PnL €/day share) by cut
+          n  edge  agree_mw  pnl_day
+absb                                
+<5      833  3.13     59.01  -333.66
+5-10    864  3.15    137.78   242.72
+10-13   457  1.58    227.90   -28.23
+13-25  1348  3.29    362.22   993.40
+25+     982  9.25    519.03  2094.23
+               n  edge  agree_mw  pnl_day
+aq                                       
+Q1 against  1121  6.27   -221.39   325.89
+Q2          1121 -2.21    186.30  -638.00
+Q3          1121  6.82    436.74  1641.71
+Q4 with     1121  6.58    731.55  1638.87
+  edge |Ŝ| bucket × agreement quartile:
+aq     Q1 against    Q2     Q3  Q4 with
+absb                                   
+<5           6.04 -1.28   3.64     0.58
+5-10         7.30 -3.59   6.54     0.37
+10-13        3.60 -3.85   4.21     4.55
+13-25        9.05 -4.09   5.74     4.30
+25+         -5.22  4.41  10.22    11.68
+  our logged PnL +2968 €/day over 253 days (hours 06-23 with a full book)
+
+[4] re-clear vs live H13 (paired daily Δ, all three K_self)
+  baseline H13 re-cleared: K0.0087 +3478/d | K0.02 +3462/d | K0.028 +3450/d | logged +2968/d
+  flip |Ŝ|<6             flips 0.23 || K0.0087:    -854/d t -1.15 ex5 -374k d+108/−104 | K0.02:    -959/d t -1.29 ex5 -400k d+107/−105 | K0.028:   -1034/d t -1.39 ex5 -418k d+107/−105
+  flip |Ŝ|<13            flips 0.48 || K0.0087:   -2313/d t -1.59 ex5 -947k d+109/−127 | K0.02:   -2646/d t -1.81 ex5 -1030k d+108/−128 | K0.028:   -2883/d t -1.98 ex5 -1089k d+107/−129
+  cut |Ŝ|<13             flips 0.48 || K0.0087:    -408/d t -0.52 ex5 -299k d+112/−120 | K0.02:    -392/d t -0.50 ex5 -296k d+112/−120 | K0.028:    -380/d t -0.49 ex5 -293k d+112/−120
+  half size (cap/2)      flips 0.00 || K0.0087:   -1597/d t -1.62 ex5 -625k d+118/−135 | K0.02:   -1458/d t -1.48 ex5 -591k d+118/−135 | K0.028:   -1359/d t -1.38 ex5 -566k d+119/−134
+  Ŝ − 0.029·net_hat      flips 0.18 || K0.0087:    +673/d t +0.49 ex5 -231k d+128/−121 | K0.02:    +591/d t +0.43 ex5 -250k d+128/−121 | K0.028:    +533/d t +0.38 ex5 -263k d+128/−121
+  Ŝ − 0.0145·net_hat     flips 0.06 || K0.0087:    +533/d t +1.01 ex5 -27k d+130/−110 | K0.02:    +525/d t +0.99 ex5 -30k d+128/−112 | K0.028:    +519/d t +0.98 ex5 -31k d+128/−112
+  no H13 (WEAK_S 0)      flips 0.00 || K0.0087:    +161/d t +2.17 ex5 +9k d+32/−16 | K0.02:    +159/d t +2.13 ex5 +9k d+32/−16 | K0.028:    +157/d t +2.11 ex5 +8k d+32/−16
