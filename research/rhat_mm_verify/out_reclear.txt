@@ -1,0 +1,253 @@
+frame 2025-01-01 00:00:00+00:00 .. 2027-03-27 23:00:00+00:00  rows 19584
+v2 training end: 2024-12-31 11:00:00.000000001+00:00
+forecast skill on 180 MW window: corr(r_hat, rt) 0.408  MAE r_hat 52.3  MAE DA 49.4  corr(r_hat-da, spread) 0.100
+self-check 60MW: hours 6534, |cp-DA|<0.01 1.000, |q-q_own|<0.5 0.998, median |cp-DA| 0.0000
+self-check 180MW: hours 1512, |cp-DA|<0.01 1.000, |q-q_own|<0.5 0.999, median |cp-DA| 0.0000
+
+===== k_RT=0.0087  (level per day | paired delta vs LIVE_logged)  hours 06-23
+--- 180MW all
+  LIVE_logged        n 84 mean  -1,374 t-0.38 ex5 -5,895 mo2+/2- SR-0.78 DD -277k
+  MM_cap180          n 84 mean  +7,318 t+1.88 ex5 +1,464 mo3+/1- SR+3.93 DD -135k | Δ n 84 mean  +8,692 t+2.43 ex5 +3,308 mo3+/1- SR+5.08 DD  -97k
+  MM_cap120          n 84 mean  +5,081 t+1.94 ex5 +1,132 mo3+/1- SR+4.05 DD  -89k | Δ n 84 mean  +6,455 t+2.08 ex5 +1,793 mo3+/1- SR+4.33 DD -158k
+  MM_v2only180       n 84 mean  +6,884 t+1.62 ex5   +750 mo3+/1- SR+3.37 DD -165k | Δ n 84 mean  +8,259 t+2.27 ex5 +2,748 mo3+/1- SR+4.74 DD -102k
+  LIVE+MM120         n 84 mean  -1,183 t-0.31 ex5 -5,724 mo2+/2- SR-0.65 DD -280k | Δ n 84 mean    +192 t+0.30 ex5   -676 mo3+/1- SR+0.61 DD  -62k
+  LIVE+MM60          n 84 mean  -1,274 t-0.34 ex5 -5,811 mo2+/2- SR-0.72 DD -279k | Δ n 84 mean    +100 t+0.29 ex5   -355 mo2+/2- SR+0.61 DD  -33k
+  sens_5-60-p1.5     n 84 mean  +7,802 t+1.87 ex5 +1,595 mo3+/1- SR+3.90 DD -157k | Δ n 84 mean  +9,176 t+2.47 ex5 +3,618 mo3+/1- SR+5.14 DD -114k
+  sens_20-60-p1.5    n 84 mean  +6,901 t+2.04 ex5 +1,517 mo3+/1- SR+4.25 DD -122k | Δ n 84 mean  +8,275 t+2.48 ex5 +3,105 mo3+/1- SR+5.16 DD -123k
+  sens_10-40-p1.5    n 84 mean +10,991 t+1.57 ex5 +1,251 mo3+/1- SR+3.27 DD -319k | Δ n 84 mean +12,365 t+2.14 ex5 +4,290 mo4+/0- SR+4.45 DD -274k
+  sens_10-90-p1.5    n 84 mean  +4,153 t+2.30 ex5 +1,288 mo3+/1- SR+4.79 DD  -62k | Δ n 84 mean  +5,527 t+1.76 ex5   +591 mo3+/1- SR+3.67 DD -222k
+  sens_10-60-p1.0    n 84 mean  +7,883 t+1.79 ex5 +1,403 mo3+/1- SR+3.74 DD -176k | Δ n 84 mean  +9,257 t+2.39 ex5 +3,505 mo3+/1- SR+4.99 DD -131k
+  sens_10-60-p2.5    n 84 mean  +6,286 t+2.00 ex5 +1,285 mo3+/1- SR+4.17 DD -116k | Δ n 84 mean  +7,660 t+2.33 ex5 +2,627 mo3+/1- SR+4.85 DD -142k
+--- 180MW 1st half
+  LIVE_logged        n 42 mean    -639 t-0.10 ex5-10,000 mo2+/1- SR-0.28 DD -277k
+  MM_cap180          n 42 mean  +4,645 t+0.78 ex5 -6,422 mo2+/1- SR+2.31 DD -135k | Δ n 42 mean  +5,284 t+0.97 ex5 -4,220 mo2+/1- SR+2.86 DD  -97k
+  MM_cap120          n 42 mean  +3,361 t+0.84 ex5 -4,125 mo2+/1- SR+2.48 DD  -89k | Δ n 42 mean  +4,000 t+0.77 ex5 -4,915 mo2+/1- SR+2.28 DD -158k
+  MM_v2only180       n 42 mean  +3,064 t+0.48 ex5 -8,057 mo2+/1- SR+1.40 DD -144k | Δ n 42 mean  +3,704 t+0.70 ex5 -5,146 mo2+/1- SR+2.07 DD -102k
+  LIVE+MM120         n 42 mean    -275 t-0.04 ex5 -9,649 mo2+/1- SR-0.12 DD -280k | Δ n 42 mean    +364 t+0.50 ex5   -866 mo2+/1- SR+1.48 DD  -21k
+  LIVE+MM60          n 42 mean    -388 t-0.06 ex5 -9,761 mo2+/1- SR-0.17 DD -279k | Δ n 42 mean    +251 t+0.65 ex5   -408 mo2+/1- SR+1.90 DD   -9k
+  sens_5-60-p1.5     n 42 mean  +4,741 t+0.74 ex5 -7,211 mo2+/1- SR+2.17 DD -157k | Δ n 42 mean  +5,380 t+0.95 ex5 -4,543 mo2+/1- SR+2.81 DD -114k
+  sens_20-60-p1.5    n 42 mean  +5,217 t+1.02 ex5 -4,592 mo2+/1- SR+3.00 DD  -86k | Δ n 42 mean  +5,856 t+1.12 ex5 -3,457 mo2+/1- SR+3.31 DD -123k
+  sens_10-40-p1.5    n 42 mean  +5,485 t+0.49 ex5-14,133 mo2+/1- SR+1.44 DD -319k | Δ n 42 mean  +6,124 t+0.71 ex5 -9,912 mo3+/0- SR+2.08 DD -274k
+  sens_10-90-p1.5    n 42 mean  +2,301 t+0.89 ex5 -2,558 mo2+/1- SR+2.63 DD  -62k | Δ n 42 mean  +2,940 t+0.54 ex5 -6,208 mo2+/1- SR+1.59 DD -222k
+  sens_10-60-p1.0    n 42 mean  +4,437 t+0.65 ex5 -8,040 mo2+/1- SR+1.92 DD -176k | Δ n 42 mean  +5,076 t+0.87 ex5 -5,205 mo2+/1- SR+2.56 DD -131k
+  sens_10-60-p2.5    n 42 mean  +4,617 t+0.99 ex5 -4,232 mo2+/1- SR+2.92 DD  -80k | Δ n 42 mean  +5,256 t+1.01 ex5 -3,735 mo2+/1- SR+2.98 DD -142k
+--- 180MW 2nd half
+  LIVE_logged        n 42 mean  -2,109 t-0.68 ex5 -6,509 mo1+/1- SR-1.99 DD -229k
+  MM_cap180          n 42 mean  +9,992 t+1.98 ex5 +1,521 mo2+/0- SR+5.84 DD -127k | Δ n 42 mean +12,101 t+2.62 ex5 +4,354 mo2+/0- SR+7.72 DD  -54k
+  MM_cap120          n 42 mean  +6,802 t+2.00 ex5 +1,074 mo2+/0- SR+5.89 DD  -86k | Δ n 42 mean  +8,911 t+2.57 ex5 +2,867 mo2+/0- SR+7.56 DD  -43k
+  MM_v2only180       n 42 mean +10,704 t+1.92 ex5   +872 mo2+/0- SR+5.65 DD -165k | Δ n 42 mean +12,814 t+2.58 ex5 +4,352 mo2+/0- SR+7.62 DD  -71k
+  LIVE+MM120         n 42 mean  -2,090 t-0.61 ex5 -6,800 mo1+/1- SR-1.80 DD -262k | Δ n 42 mean     +19 t+0.02 ex5 -1,280 mo1+/1- SR+0.05 DD  -62k
+  LIVE+MM60          n 42 mean  -2,160 t-0.67 ex5 -6,706 mo1+/1- SR-1.97 DD -248k | Δ n 42 mean     -51 t-0.09 ex5   -719 mo1+/1- SR-0.26 DD  -33k
+  sens_5-60-p1.5     n 42 mean +10,863 t+2.03 ex5 +2,078 mo2+/0- SR+5.97 DD -133k | Δ n 42 mean +12,972 t+2.68 ex5 +4,916 mo2+/0- SR+7.91 DD  -58k
+  sens_20-60-p1.5    n 42 mean  +8,585 t+1.92 ex5   +734 mo2+/0- SR+5.66 DD -122k | Δ n 42 mean +10,695 t+2.54 ex5 +3,635 mo2+/0- SR+7.49 DD  -51k
+  sens_10-40-p1.5    n 42 mean +16,497 t+1.95 ex5 +3,966 mo2+/0- SR+5.75 DD -215k | Δ n 42 mean +18,606 t+2.44 ex5 +7,032 mo2+/0- SR+7.18 DD  -98k
+  sens_10-90-p1.5    n 42 mean  +6,004 t+2.37 ex5 +1,622 mo2+/0- SR+6.98 DD  -47k | Δ n 42 mean  +8,113 t+2.58 ex5 +2,545 mo2+/0- SR+7.62 DD  -34k
+  sens_10-60-p1.0    n 42 mean +11,330 t+2.03 ex5 +2,294 mo2+/0- SR+5.98 DD -131k | Δ n 42 mean +13,439 t+2.66 ex5 +5,080 mo2+/0- SR+7.85 DD  -61k
+  sens_10-60-p2.5    n 42 mean  +7,955 t+1.87 ex5   +448 mo2+/0- SR+5.51 DD -116k | Δ n 42 mean +10,064 t+2.47 ex5 +3,094 mo2+/0- SR+7.27 DD  -49k
+--- 60MW-curves 2025
+  LIVE_logged        n 53 mean  +6,359 t+1.70 ex5   +757 mo2+/0- SR+4.46 DD -127k
+  MM_cap180          n 53 mean  +4,463 t+2.14 ex5   +593 mo2+/0- SR+5.61 DD  -71k | Δ n 53 mean  -1,895 t-0.64 ex5 -5,720 mo0+/2- SR-1.69 DD -151k
+  MM_cap120          n 53 mean  +3,178 t+2.21 ex5   +488 mo2+/0- SR+5.80 DD  -47k | Δ n 53 mean  -3,180 t-1.04 ex5 -7,030 mo0+/2- SR-2.72 DD -221k
+  MM_v2only180       n 53 mean  +4,342 t+1.66 ex5   -366 mo2+/0- SR+4.36 DD  -92k | Δ n 53 mean  -2,016 t-0.68 ex5 -5,922 mo0+/2- SR-1.78 DD -155k
+  LIVE+MM120         n 53 mean  +6,265 t+1.67 ex5   +654 mo2+/0- SR+4.38 DD -127k | Δ n 53 mean     -93 t-1.09 ex5   -171 mo0+/2- SR-2.86 DD   -4k
+  LIVE+MM60          n 53 mean  +6,309 t+1.68 ex5   +702 mo2+/0- SR+4.42 DD -127k | Δ n 53 mean     -50 t-1.16 ex5    -87 mo0+/2- SR-3.03 DD   -2k
+  sens_5-60-p1.5     n 53 mean  +4,953 t+2.17 ex5   +720 mo2+/0- SR+5.69 DD  -83k | Δ n 53 mean  -1,406 t-0.48 ex5 -5,131 mo0+/2- SR-1.27 DD -139k
+  sens_20-60-p1.5    n 53 mean  +3,141 t+1.80 ex5   -135 mo2+/0- SR+4.72 DD  -55k | Δ n 53 mean  -3,217 t-1.03 ex5 -7,419 mo0+/2- SR-2.71 DD -210k
+  sens_10-40-p1.5    n 53 mean  +6,700 t+1.76 ex5   +445 mo2+/0- SR+4.62 DD -143k | Δ n 53 mean    +341 t+0.10 ex5 -4,172 mo1+/1- SR+0.28 DD  -99k
+  sens_10-90-p1.5    n 53 mean  +2,294 t+2.25 ex5   +372 mo2+/0- SR+5.91 DD  -34k | Δ n 53 mean  -4,065 t-1.26 ex5 -8,223 mo0+/2- SR-3.30 DD -270k
+  sens_10-60-p1.0    n 53 mean  +5,328 t+2.19 ex5   +924 mo2+/0- SR+5.76 DD  -86k | Δ n 53 mean  -1,030 t-0.36 ex5 -4,643 mo0+/2- SR-0.94 DD -124k
+  sens_10-60-p2.5    n 53 mean  +3,365 t+2.02 ex5   +181 mo2+/0- SR+5.29 DD  -51k | Δ n 53 mean  -2,993 t-0.97 ex5 -7,131 mo0+/2- SR-2.54 DD -202k
+--- 60MW-curves 2026
+  LIVE_logged        n310 mean  +2,418 t+1.37 ex5   +869 mo8+/3- SR+1.48 DD -281k
+  MM_cap180          n310 mean  +3,402 t+3.00 ex5 +2,059 mo11+/0- SR+3.26 DD -125k | Δ n310 mean    +984 t+0.60 ex5   -510 mo6+/5- SR+0.66 DD -399k
+  MM_cap120          n310 mean  +2,358 t+3.10 ex5 +1,458 mo11+/0- SR+3.37 DD  -81k | Δ n310 mean     -60 t-0.04 ex5 -1,565 mo5+/6- SR-0.04 DD -504k
+  MM_v2only180       n310 mean  +4,381 t+3.18 ex5 +2,853 mo10+/1- SR+3.45 DD -147k | Δ n310 mean  +1,963 t+1.17 ex5   +438 mo9+/2- SR+1.27 DD -324k
+  LIVE+MM120         n310 mean  +2,323 t+1.31 ex5   +774 mo8+/3- SR+1.42 DD -283k | Δ n310 mean     -94 t-0.93 ex5   -206 mo3+/8- SR-1.01 DD  -43k
+  LIVE+MM60          n310 mean  +2,374 t+1.34 ex5   +825 mo8+/3- SR+1.46 DD -282k | Δ n310 mean     -44 t-0.88 ex5    -99 mo3+/8- SR-0.95 DD  -21k
+  sens_5-60-p1.5     n310 mean  +3,520 t+2.81 ex5 +2,067 mo10+/1- SR+3.05 DD -148k | Δ n310 mean  +1,103 t+0.68 ex5   -384 mo6+/5- SR+0.73 DD -392k
+  sens_20-60-p1.5    n310 mean  +3,024 t+3.27 ex5 +1,828 mo11+/0- SR+3.55 DD  -74k | Δ n310 mean    +607 t+0.37 ex5   -910 mo7+/4- SR+0.40 DD -442k
+  sens_10-40-p1.5    n310 mean  +4,850 t+2.31 ex5 +2,590 mo10+/1- SR+2.50 DD -310k | Δ n310 mean  +2,433 t+1.20 ex5   +488 mo8+/3- SR+1.30 DD -449k
+  sens_10-90-p1.5    n310 mean  +1,694 t+3.16 ex5   +989 mo11+/0- SR+3.43 DD  -55k | Δ n310 mean    -723 t-0.45 ex5 -2,254 mo5+/6- SR-0.49 DD -640k
+  sens_10-60-p1.0    n310 mean  +3,753 t+2.83 ex5 +2,261 mo10+/1- SR+3.07 DD -162k | Δ n310 mean  +1,336 t+0.81 ex5   -176 mo8+/3- SR+0.88 DD -380k
+  sens_10-60-p2.5    n310 mean  +2,867 t+3.26 ex5 +1,727 mo11+/0- SR+3.54 DD  -76k | Δ n310 mean    +449 t+0.27 ex5 -1,073 mo5+/6- SR+0.30 DD -457k
+
+===== k_RT=0.02  (level per day | paired delta vs LIVE_logged)  hours 06-23
+--- 180MW all
+  LIVE_logged        n 84 mean  -1,374 t-0.38 ex5 -5,895 mo2+/2- SR-0.78 DD -277k
+  MM_cap180          n 84 mean  +6,906 t+1.78 ex5 +1,093 mo3+/1- SR+3.72 DD -136k | Δ n 84 mean  +8,280 t+2.32 ex5 +2,922 mo3+/1- SR+4.84 DD  -98k
+  MM_cap120          n 84 mean  +4,939 t+1.89 ex5 +1,000 mo3+/1- SR+3.94 DD  -90k | Δ n 84 mean  +6,313 t+2.03 ex5 +1,657 mo3+/1- SR+4.23 DD -160k
+  MM_v2only180       n 84 mean  +6,419 t+1.51 ex5   +333 mo3+/1- SR+3.15 DD -169k | Δ n 84 mean  +7,793 t+2.15 ex5 +2,311 mo3+/1- SR+4.48 DD -105k
+  LIVE+MM120         n 84 mean  -1,210 t-0.32 ex5 -5,753 mo2+/2- SR-0.67 DD -280k | Δ n 84 mean    +164 t+0.25 ex5   -700 mo2+/2- SR+0.52 DD  -63k
+  LIVE+MM60          n 84 mean  -1,282 t-0.35 ex5 -5,820 mo2+/2- SR-0.72 DD -279k | Δ n 84 mean     +92 t+0.27 ex5   -362 mo2+/2- SR+0.56 DD  -34k
+  sens_5-60-p1.5     n 84 mean  +7,353 t+1.77 ex5 +1,193 mo3+/1- SR+3.68 DD -159k | Δ n 84 mean  +8,727 t+2.35 ex5 +3,197 mo3+/1- SR+4.90 DD -116k
+  sens_20-60-p1.5    n 84 mean  +6,558 t+1.95 ex5 +1,211 mo3+/1- SR+4.05 DD -125k | Δ n 84 mean  +7,932 t+2.38 ex5 +2,783 mo3+/1- SR+4.96 DD -124k
+  sens_10-40-p1.5    n 84 mean  +9,718 t+1.39 ex5    +68 mo3+/1- SR+2.90 DD -326k | Δ n 84 mean +11,092 t+1.92 ex5 +3,067 mo4+/0- SR+4.01 DD -281k
+  sens_10-90-p1.5    n 84 mean  +4,099 t+2.27 ex5 +1,245 mo3+/1- SR+4.74 DD  -62k | Δ n 84 mean  +5,473 t+1.74 ex5   +542 mo3+/1- SR+3.63 DD -222k
+  sens_10-60-p1.0    n 84 mean  +7,381 t+1.68 ex5   +950 mo3+/1- SR+3.51 DD -178k | Δ n 84 mean  +8,755 t+2.27 ex5 +3,032 mo3+/1- SR+4.73 DD -133k
+  sens_10-60-p2.5    n 84 mean  +5,978 t+1.91 ex5 +1,011 mo3+/1- SR+3.98 DD -119k | Δ n 84 mean  +7,352 t+2.24 ex5 +2,331 mo3+/1- SR+4.66 DD -143k
+--- 180MW 1st half
+  LIVE_logged        n 42 mean    -639 t-0.10 ex5 -9,999 mo2+/1- SR-0.28 DD -277k
+  MM_cap180          n 42 mean  +4,317 t+0.73 ex5 -6,662 mo2+/1- SR+2.15 DD -136k | Δ n 42 mean  +4,956 t+0.91 ex5 -4,505 mo2+/1- SR+2.68 DD  -98k
+  MM_cap120          n 42 mean  +3,275 t+0.82 ex5 -4,187 mo2+/1- SR+2.42 DD  -90k | Δ n 42 mean  +3,914 t+0.76 ex5 -4,999 mo2+/1- SR+2.23 DD -160k
+  MM_v2only180       n 42 mean  +2,666 t+0.41 ex5 -8,379 mo2+/1- SR+1.22 DD -146k | Δ n 42 mean  +3,305 t+0.63 ex5 -5,517 mo2+/1- SR+1.85 DD -105k
+  LIVE+MM120         n 42 mean    -289 t-0.04 ex5 -9,662 mo2+/1- SR-0.13 DD -280k | Δ n 42 mean    +350 t+0.48 ex5   -873 mo2+/1- SR+1.43 DD  -21k
+  LIVE+MM60          n 42 mean    -392 t-0.06 ex5 -9,765 mo2+/1- SR-0.17 DD -279k | Δ n 42 mean    +247 t+0.64 ex5   -410 mo2+/1- SR+1.88 DD   -9k
+  sens_5-60-p1.5     n 42 mean  +4,379 t+0.68 ex5 -7,481 mo2+/1- SR+2.01 DD -159k | Δ n 42 mean  +5,018 t+0.89 ex5 -4,860 mo2+/1- SR+2.62 DD -116k
+  sens_20-60-p1.5    n 42 mean  +4,944 t+0.97 ex5 -4,784 mo2+/1- SR+2.85 DD  -87k | Δ n 42 mean  +5,583 t+1.07 ex5 -3,734 mo2+/1- SR+3.16 DD -124k
+  sens_10-40-p1.5    n 42 mean  +4,339 t+0.39 ex5-15,049 mo2+/1- SR+1.15 DD -326k | Δ n 42 mean  +4,978 t+0.58 ex5-10,864 mo3+/0- SR+1.70 DD -281k
+  sens_10-90-p1.5    n 42 mean  +2,309 t+0.90 ex5 -2,555 mo2+/1- SR+2.64 DD  -62k | Δ n 42 mean  +2,948 t+0.54 ex5 -6,212 mo2+/1- SR+1.59 DD -222k
+  sens_10-60-p1.0    n 42 mean  +4,027 t+0.59 ex5 -8,351 mo2+/1- SR+1.75 DD -178k | Δ n 42 mean  +4,666 t+0.80 ex5 -5,565 mo2+/1- SR+2.35 DD -133k
+  sens_10-60-p2.5    n 42 mean  +4,380 t+0.94 ex5 -4,399 mo2+/1- SR+2.78 DD  -81k | Δ n 42 mean  +5,019 t+0.97 ex5 -3,979 mo2+/1- SR+2.85 DD -143k
+--- 180MW 2nd half
+  LIVE_logged        n 42 mean  -2,109 t-0.68 ex5 -6,509 mo1+/1- SR-1.99 DD -229k
+  MM_cap180          n 42 mean  +9,496 t+1.89 ex5 +1,115 mo2+/0- SR+5.57 DD -131k | Δ n 42 mean +11,605 t+2.52 ex5 +3,933 mo2+/0- SR+7.43 DD  -55k
+  MM_cap120          n 42 mean  +6,604 t+1.94 ex5   +910 mo2+/0- SR+5.73 DD  -88k | Δ n 42 mean  +8,713 t+2.51 ex5 +2,680 mo2+/0- SR+7.40 DD  -43k
+  MM_v2only180       n 42 mean +10,171 t+1.83 ex5   +464 mo2+/0- SR+5.41 DD -169k | Δ n 42 mean +12,281 t+2.49 ex5 +3,924 mo2+/0- SR+7.35 DD  -72k
+  LIVE+MM120         n 42 mean  -2,131 t-0.62 ex5 -6,845 mo1+/1- SR-1.84 DD -263k | Δ n 42 mean     -22 t-0.02 ex5 -1,317 mo1+/1- SR-0.06 DD  -63k
+  LIVE+MM60          n 42 mean  -2,172 t-0.67 ex5 -6,719 mo1+/1- SR-1.98 DD -248k | Δ n 42 mean     -63 t-0.11 ex5   -730 mo1+/1- SR-0.33 DD  -34k
+  sens_5-60-p1.5     n 42 mean +10,327 t+1.93 ex5 +1,633 mo2+/0- SR+5.70 DD -139k | Δ n 42 mean +12,437 t+2.58 ex5 +4,456 mo2+/0- SR+7.60 DD  -59k
+  sens_20-60-p1.5    n 42 mean  +8,172 t+1.84 ex5   +408 mo2+/0- SR+5.42 DD -125k | Δ n 42 mean +10,281 t+2.45 ex5 +3,244 mo2+/0- SR+7.23 DD  -52k
+  sens_10-40-p1.5    n 42 mean +15,097 t+1.79 ex5 +2,719 mo2+/0- SR+5.27 DD -228k | Δ n 42 mean +17,206 t+2.26 ex5 +5,733 mo2+/0- SR+6.65 DD -105k
+  sens_10-90-p1.5    n 42 mean  +5,890 t+2.34 ex5 +1,543 mo2+/0- SR+6.89 DD  -48k | Δ n 42 mean  +7,999 t+2.56 ex5 +2,444 mo2+/0- SR+7.54 DD  -34k
+  sens_10-60-p1.0    n 42 mean +10,735 t+1.93 ex5 +1,794 mo2+/0- SR+5.68 DD -138k | Δ n 42 mean +12,844 t+2.55 ex5 +4,563 mo2+/0- SR+7.52 DD  -63k
+  sens_10-60-p2.5    n 42 mean  +7,576 t+1.79 ex5   +151 mo2+/0- SR+5.28 DD -119k | Δ n 42 mean  +9,685 t+2.38 ex5 +2,738 mo2+/0- SR+7.03 DD  -50k
+--- 60MW-curves 2025
+  LIVE_logged        n 53 mean  +6,359 t+1.70 ex5   +757 mo2+/0- SR+4.46 DD -127k
+  MM_cap180          n 53 mean  +4,347 t+2.09 ex5   +509 mo2+/0- SR+5.49 DD  -72k | Δ n 53 mean  -2,011 t-0.69 ex5 -5,808 mo0+/2- SR-1.80 DD -156k
+  MM_cap120          n 53 mean  +3,159 t+2.20 ex5   +476 mo2+/0- SR+5.77 DD  -47k | Δ n 53 mean  -3,199 t-1.04 ex5 -7,046 mo0+/2- SR-2.74 DD -221k
+  MM_v2only180       n 53 mean  +4,187 t+1.61 ex5   -474 mo2+/0- SR+4.22 DD  -93k | Δ n 53 mean  -2,172 t-0.73 ex5 -6,049 mo0+/2- SR-1.91 DD -160k
+  LIVE+MM120         n 53 mean  +6,264 t+1.67 ex5   +653 mo2+/0- SR+4.38 DD -127k | Δ n 53 mean     -94 t-1.10 ex5   -172 mo0+/2- SR-2.88 DD   -4k
+  LIVE+MM60          n 53 mean  +6,309 t+1.68 ex5   +702 mo2+/0- SR+4.42 DD -127k | Δ n 53 mean     -50 t-1.16 ex5    -87 mo0+/2- SR-3.05 DD   -2k
+  sens_5-60-p1.5     n 53 mean  +4,819 t+2.12 ex5   +621 mo2+/0- SR+5.56 DD  -84k | Δ n 53 mean  -1,539 t-0.53 ex5 -5,257 mo0+/2- SR-1.39 DD -144k
+  sens_20-60-p1.5    n 53 mean  +3,049 t+1.76 ex5   -197 mo2+/0- SR+4.62 DD  -56k | Δ n 53 mean  -3,309 t-1.06 ex5 -7,487 mo0+/2- SR-2.79 DD -214k
+  sens_10-40-p1.5    n 53 mean  +6,139 t+1.62 ex5    -29 mo2+/0- SR+4.25 DD -150k | Δ n 53 mean    -219 t-0.07 ex5 -4,671 mo1+/1- SR-0.18 DD -116k
+  sens_10-90-p1.5    n 53 mean  +2,307 t+2.26 ex5   +385 mo2+/0- SR+5.94 DD  -34k | Δ n 53 mean  -4,051 t-1.25 ex5 -8,212 mo0+/2- SR-3.29 DD -270k
+  sens_10-60-p1.0    n 53 mean  +5,168 t+2.14 ex5   +800 mo2+/0- SR+5.61 DD  -87k | Δ n 53 mean  -1,190 t-0.41 ex5 -4,798 mo0+/2- SR-1.09 DD -130k
+  sens_10-60-p2.5    n 53 mean  +3,287 t+1.99 ex5   +131 mo2+/0- SR+5.21 DD  -51k | Δ n 53 mean  -3,072 t-0.99 ex5 -7,187 mo0+/2- SR-2.61 DD -206k
+--- 60MW-curves 2026
+  LIVE_logged        n310 mean  +2,418 t+1.37 ex5   +869 mo8+/3- SR+1.48 DD -281k
+  MM_cap180          n310 mean  +3,255 t+2.89 ex5 +1,929 mo10+/1- SR+3.14 DD -127k | Δ n310 mean    +838 t+0.51 ex5   -657 mo6+/5- SR+0.56 DD -412k
+  MM_cap120          n310 mean  +2,325 t+3.07 ex5 +1,429 mo11+/0- SR+3.33 DD  -82k | Δ n310 mean     -93 t-0.06 ex5 -1,599 mo5+/6- SR-0.06 DD -508k
+  MM_v2only180       n310 mean  +4,156 t+3.03 ex5 +2,649 mo10+/1- SR+3.29 DD -150k | Δ n310 mean  +1,738 t+1.04 ex5   +215 mo7+/4- SR+1.13 DD -332k
+  LIVE+MM120         n310 mean  +2,317 t+1.31 ex5   +767 mo8+/3- SR+1.42 DD -283k | Δ n310 mean    -101 t-0.99 ex5   -211 mo3+/8- SR-1.08 DD  -45k
+  LIVE+MM60          n310 mean  +2,372 t+1.34 ex5   +823 mo8+/3- SR+1.46 DD -282k | Δ n310 mean     -46 t-0.91 ex5   -100 mo3+/8- SR-0.99 DD  -21k
+  sens_5-60-p1.5     n310 mean  +3,350 t+2.69 ex5 +1,914 mo10+/1- SR+2.91 DD -152k | Δ n310 mean    +932 t+0.57 ex5   -556 mo6+/5- SR+0.62 DD -400k
+  sens_20-60-p1.5    n310 mean  +2,911 t+3.17 ex5 +1,731 mo11+/0- SR+3.44 DD  -75k | Δ n310 mean    +494 t+0.30 ex5 -1,026 mo6+/5- SR+0.33 DD -451k
+  sens_10-40-p1.5    n310 mean  +4,163 t+1.99 ex5 +1,923 mo9+/2- SR+2.16 DD -323k | Δ n310 mean  +1,745 t+0.86 ex5   -181 mo8+/3- SR+0.93 DD -467k
+  sens_10-90-p1.5    n310 mean  +1,697 t+3.18 ex5   +997 mo11+/0- SR+3.45 DD  -55k | Δ n310 mean    -721 t-0.45 ex5 -2,252 mo5+/6- SR-0.49 DD -641k
+  sens_10-60-p1.0    n310 mean  +3,553 t+2.69 ex5 +2,078 mo10+/1- SR+2.92 DD -165k | Δ n310 mean  +1,135 t+0.69 ex5   -377 mo7+/4- SR+0.75 DD -390k
+  sens_10-60-p2.5    n310 mean  +2,772 t+3.18 ex5 +1,648 mo11+/0- SR+3.45 DD  -77k | Δ n310 mean    +354 t+0.22 ex5 -1,170 mo5+/6- SR+0.24 DD -464k
+
+===== k_RT=0.028  (level per day | paired delta vs LIVE_logged)  hours 06-23
+--- 180MW all
+  LIVE_logged        n 84 mean  -1,374 t-0.38 ex5 -5,895 mo2+/2- SR-0.78 DD -277k
+  MM_cap180          n 84 mean  +6,615 t+1.71 ex5   +829 mo3+/1- SR+3.57 DD -137k | Δ n 84 mean  +7,989 t+2.24 ex5 +2,650 mo3+/1- SR+4.68 DD  -99k
+  MM_cap120          n 84 mean  +4,839 t+1.85 ex5   +907 mo3+/1- SR+3.87 DD  -90k | Δ n 84 mean  +6,213 t+2.00 ex5 +1,562 mo3+/1- SR+4.17 DD -161k
+  MM_v2only180       n 84 mean  +6,089 t+1.44 ex5    +39 mo3+/1- SR+3.00 DD -171k | Δ n 84 mean  +7,463 t+2.06 ex5 +2,002 mo3+/1- SR+4.30 DD -106k
+  LIVE+MM120         n 84 mean  -1,230 t-0.33 ex5 -5,774 mo2+/2- SR-0.68 DD -280k | Δ n 84 mean    +144 t+0.22 ex5   -717 mo2+/2- SR+0.46 DD  -64k
+  LIVE+MM60          n 84 mean  -1,288 t-0.35 ex5 -5,826 mo2+/2- SR-0.72 DD -279k | Δ n 84 mean     +86 t+0.25 ex5   -367 mo2+/2- SR+0.52 DD  -34k
+  sens_5-60-p1.5     n 84 mean  +7,035 t+1.69 ex5   +908 mo3+/1- SR+3.53 DD -160k | Δ n 84 mean  +8,409 t+2.27 ex5 +2,899 mo3+/1- SR+4.73 DD -117k
+  sens_20-60-p1.5    n 84 mean  +6,315 t+1.88 ex5   +995 mo3+/1- SR+3.92 DD -127k | Δ n 84 mean  +7,689 t+2.31 ex5 +2,555 mo3+/1- SR+4.81 DD -125k
+  sens_10-40-p1.5    n 84 mean  +8,817 t+1.27 ex5   -770 mo3+/1- SR+2.64 DD -330k | Δ n 84 mean +10,191 t+1.77 ex5 +2,201 mo4+/0- SR+3.69 DD -286k
+  sens_10-90-p1.5    n 84 mean  +4,061 t+2.26 ex5 +1,213 mo3+/1- SR+4.71 DD  -63k | Δ n 84 mean  +5,435 t+1.73 ex5   +508 mo3+/1- SR+3.61 DD -222k
+  sens_10-60-p1.0    n 84 mean  +7,025 t+1.61 ex5   +629 mo3+/1- SR+3.35 DD -179k | Δ n 84 mean  +8,399 t+2.18 ex5 +2,697 mo3+/1- SR+4.54 DD -135k
+  sens_10-60-p2.5    n 84 mean  +5,760 t+1.85 ex5   +818 mo3+/1- SR+3.85 DD -121k | Δ n 84 mean  +7,134 t+2.17 ex5 +2,122 mo3+/1- SR+4.53 DD -144k
+--- 180MW 1st half
+  LIVE_logged        n 42 mean    -639 t-0.10 ex5 -9,999 mo2+/1- SR-0.28 DD -277k
+  MM_cap180          n 42 mean  +4,085 t+0.69 ex5 -6,832 mo2+/1- SR+2.04 DD -137k | Δ n 42 mean  +4,724 t+0.87 ex5 -4,730 mo2+/1- SR+2.56 DD  -99k
+  MM_cap120          n 42 mean  +3,215 t+0.81 ex5 -4,231 mo2+/1- SR+2.38 DD  -90k | Δ n 42 mean  +3,854 t+0.74 ex5 -5,058 mo2+/1- SR+2.19 DD -161k
+  MM_v2only180       n 42 mean  +2,384 t+0.37 ex5 -8,608 mo2+/1- SR+1.09 DD -147k | Δ n 42 mean  +3,023 t+0.57 ex5 -5,779 mo2+/1- SR+1.69 DD -106k
+  LIVE+MM120         n 42 mean    -299 t-0.04 ex5 -9,673 mo2+/1- SR-0.13 DD -280k | Δ n 42 mean    +340 t+0.47 ex5   -878 mo2+/1- SR+1.39 DD  -21k
+  LIVE+MM60          n 42 mean    -394 t-0.06 ex5 -9,768 mo2+/1- SR-0.17 DD -279k | Δ n 42 mean    +245 t+0.63 ex5   -411 mo2+/1- SR+1.86 DD   -9k
+  sens_5-60-p1.5     n 42 mean  +4,122 t+0.64 ex5 -7,672 mo2+/1- SR+1.90 DD -160k | Δ n 42 mean  +4,761 t+0.84 ex5 -5,085 mo2+/1- SR+2.49 DD -117k
+  sens_20-60-p1.5    n 42 mean  +4,750 t+0.93 ex5 -4,921 mo2+/1- SR+2.75 DD  -88k | Δ n 42 mean  +5,389 t+1.03 ex5 -3,930 mo2+/1- SR+3.04 DD -125k
+  sens_10-40-p1.5    n 42 mean  +3,528 t+0.32 ex5-15,697 mo2+/1- SR+0.93 DD -330k | Δ n 42 mean  +4,167 t+0.48 ex5-11,547 mo3+/0- SR+1.43 DD -286k
+  sens_10-90-p1.5    n 42 mean  +2,314 t+0.90 ex5 -2,553 mo2+/1- SR+2.64 DD  -63k | Δ n 42 mean  +2,953 t+0.54 ex5 -6,215 mo2+/1- SR+1.59 DD -222k
+  sens_10-60-p1.0    n 42 mean  +3,737 t+0.55 ex5 -8,572 mo2+/1- SR+1.62 DD -179k | Δ n 42 mean  +4,376 t+0.75 ex5 -5,819 mo2+/1- SR+2.21 DD -135k
+  sens_10-60-p2.5    n 42 mean  +4,212 t+0.91 ex5 -4,517 mo2+/1- SR+2.68 DD  -82k | Δ n 42 mean  +4,851 t+0.93 ex5 -4,151 mo2+/1- SR+2.75 DD -144k
+--- 180MW 2nd half
+  LIVE_logged        n 42 mean  -2,109 t-0.68 ex5 -6,509 mo1+/1- SR-1.99 DD -229k
+  MM_cap180          n 42 mean  +9,145 t+1.83 ex5   +828 mo2+/0- SR+5.38 DD -135k | Δ n 42 mean +11,254 t+2.45 ex5 +3,635 mo2+/0- SR+7.21 DD  -55k
+  MM_cap120          n 42 mean  +6,463 t+1.90 ex5   +795 mo2+/0- SR+5.61 DD  -89k | Δ n 42 mean  +8,572 t+2.47 ex5 +2,548 mo2+/0- SR+7.29 DD  -44k
+  MM_v2only180       n 42 mean  +9,794 t+1.77 ex5   +176 mo2+/0- SR+5.23 DD -171k | Δ n 42 mean +11,903 t+2.43 ex5 +3,588 mo2+/0- SR+7.15 DD  -75k
+  LIVE+MM120         n 42 mean  -2,161 t-0.63 ex5 -6,877 mo1+/1- SR-1.86 DD -264k | Δ n 42 mean     -51 t-0.05 ex5 -1,343 mo1+/1- SR-0.14 DD  -64k
+  LIVE+MM60          n 42 mean  -2,181 t-0.67 ex5 -6,729 mo1+/1- SR-1.99 DD -248k | Δ n 42 mean     -72 t-0.13 ex5   -738 mo1+/1- SR-0.37 DD  -34k
+  sens_5-60-p1.5     n 42 mean  +9,948 t+1.87 ex5 +1,318 mo2+/0- SR+5.50 DD -144k | Δ n 42 mean +12,057 t+2.50 ex5 +4,130 mo2+/0- SR+7.38 DD  -60k
+  sens_20-60-p1.5    n 42 mean  +7,879 t+1.78 ex5   +177 mo2+/0- SR+5.25 DD -127k | Δ n 42 mean  +9,989 t+2.39 ex5 +2,967 mo2+/0- SR+7.04 DD  -52k
+  sens_10-40-p1.5    n 42 mean +14,105 t+1.67 ex5 +1,837 mo2+/0- SR+4.93 DD -240k | Δ n 42 mean +16,214 t+2.13 ex5 +4,813 mo2+/0- SR+6.27 DD -111k
+  sens_10-90-p1.5    n 42 mean  +5,809 t+2.32 ex5 +1,487 mo2+/0- SR+6.83 DD  -49k | Δ n 42 mean  +7,918 t+2.54 ex5 +2,373 mo2+/0- SR+7.48 DD  -34k
+  sens_10-60-p1.0    n 42 mean +10,313 t+1.86 ex5 +1,439 mo2+/0- SR+5.47 DD -143k | Δ n 42 mean +12,423 t+2.47 ex5 +4,197 mo2+/0- SR+7.28 DD  -64k
+  sens_10-60-p2.5    n 42 mean  +7,307 t+1.73 ex5    -60 mo2+/0- SR+5.11 DD -121k | Δ n 42 mean  +9,416 t+2.32 ex5 +2,486 mo2+/0- SR+6.85 DD  -50k
+--- 60MW-curves 2025
+  LIVE_logged        n 53 mean  +6,359 t+1.70 ex5   +757 mo2+/0- SR+4.46 DD -127k
+  MM_cap180          n 53 mean  +4,265 t+2.06 ex5   +450 mo2+/0- SR+5.41 DD  -73k | Δ n 53 mean  -2,094 t-0.71 ex5 -5,871 mo0+/2- SR-1.87 DD -160k
+  MM_cap120          n 53 mean  +3,146 t+2.19 ex5   +467 mo2+/0- SR+5.76 DD  -47k | Δ n 53 mean  -3,213 t-1.05 ex5 -7,057 mo0+/2- SR-2.75 DD -222k
+  MM_v2only180       n 53 mean  +4,077 t+1.57 ex5   -551 mo2+/0- SR+4.12 DD  -94k | Δ n 53 mean  -2,281 t-0.77 ex5 -6,139 mo0+/2- SR-2.01 DD -164k
+  LIVE+MM120         n 53 mean  +6,263 t+1.67 ex5   +652 mo2+/0- SR+4.38 DD -127k | Δ n 53 mean     -95 t-1.11 ex5   -173 mo0+/2- SR-2.90 DD   -4k
+  LIVE+MM60          n 53 mean  +6,309 t+1.68 ex5   +702 mo2+/0- SR+4.42 DD -127k | Δ n 53 mean     -50 t-1.17 ex5    -87 mo0+/2- SR-3.06 DD   -2k
+  sens_5-60-p1.5     n 53 mean  +4,725 t+2.08 ex5   +551 mo2+/0- SR+5.47 DD  -86k | Δ n 53 mean  -1,634 t-0.56 ex5 -5,347 mo0+/2- SR-1.48 DD -148k
+  sens_20-60-p1.5    n 53 mean  +2,984 t+1.73 ex5   -242 mo2+/0- SR+4.55 DD  -56k | Δ n 53 mean  -3,375 t-1.09 ex5 -7,535 mo0+/2- SR-2.85 DD -217k
+  sens_10-40-p1.5    n 53 mean  +5,743 t+1.52 ex5   -364 mo2+/0- SR+3.98 DD -155k | Δ n 53 mean    -616 t-0.19 ex5 -5,024 mo1+/1- SR-0.50 DD -132k
+  sens_10-90-p1.5    n 53 mean  +2,317 t+2.27 ex5   +393 mo2+/0- SR+5.96 DD  -34k | Δ n 53 mean  -4,042 t-1.25 ex5 -8,204 mo0+/2- SR-3.28 DD -269k
+  sens_10-60-p1.0    n 53 mean  +5,055 t+2.10 ex5   +713 mo2+/0- SR+5.50 DD  -89k | Δ n 53 mean  -1,304 t-0.45 ex5 -4,908 mo0+/2- SR-1.19 DD -135k
+  sens_10-60-p2.5    n 53 mean  +3,231 t+1.96 ex5    +96 mo2+/0- SR+5.15 DD  -52k | Δ n 53 mean  -3,128 t-1.01 ex5 -7,228 mo0+/2- SR-2.65 DD -208k
+--- 60MW-curves 2026
+  LIVE_logged        n310 mean  +2,418 t+1.37 ex5   +869 mo8+/3- SR+1.48 DD -281k
+  MM_cap180          n310 mean  +3,152 t+2.81 ex5 +1,837 mo10+/1- SR+3.05 DD -129k | Δ n310 mean    +734 t+0.45 ex5   -761 mo6+/5- SR+0.49 DD -421k
+  MM_cap120          n310 mean  +2,301 t+3.04 ex5 +1,409 mo11+/0- SR+3.30 DD  -82k | Δ n310 mean    -117 t-0.07 ex5 -1,623 mo5+/6- SR-0.08 DD -513k
+  MM_v2only180       n310 mean  +3,997 t+2.93 ex5 +2,504 mo10+/1- SR+3.18 DD -153k | Δ n310 mean  +1,579 t+0.95 ex5    +58 mo7+/4- SR+1.03 DD -338k
+  LIVE+MM120         n310 mean  +2,312 t+1.31 ex5   +763 mo8+/3- SR+1.42 DD -284k | Δ n310 mean    -105 t-1.04 ex5   -214 mo3+/8- SR-1.13 DD  -45k
+  LIVE+MM60          n310 mean  +2,371 t+1.34 ex5   +822 mo8+/3- SR+1.45 DD -282k | Δ n310 mean     -47 t-0.93 ex5   -101 mo3+/8- SR-1.01 DD  -21k
+  sens_5-60-p1.5     n310 mean  +3,229 t+2.60 ex5 +1,805 mo10+/1- SR+2.82 DD -154k | Δ n310 mean    +811 t+0.50 ex5   -677 mo6+/5- SR+0.54 DD -406k
+  sens_20-60-p1.5    n310 mean  +2,831 t+3.10 ex5 +1,663 mo11+/0- SR+3.37 DD  -76k | Δ n310 mean    +414 t+0.25 ex5 -1,107 mo5+/6- SR+0.27 DD -457k
+  sens_10-40-p1.5    n310 mean  +3,676 t+1.76 ex5 +1,451 mo8+/3- SR+1.91 DD -335k | Δ n310 mean  +1,258 t+0.62 ex5   -656 mo8+/3- SR+0.67 DD -479k
+  sens_10-90-p1.5    n310 mean  +1,699 t+3.19 ex5 +1,002 mo11+/0- SR+3.46 DD  -54k | Δ n310 mean    -719 t-0.45 ex5 -2,250 mo5+/6- SR-0.48 DD -641k
+  sens_10-60-p1.0    n310 mean  +3,411 t+2.59 ex5 +1,949 mo10+/1- SR+2.81 DD -168k | Δ n310 mean    +993 t+0.60 ex5   -519 mo7+/4- SR+0.65 DD -396k
+  sens_10-60-p2.5    n310 mean  +2,704 t+3.12 ex5 +1,591 mo11+/0- SR+3.38 DD  -77k | Δ n310 mean    +287 t+0.18 ex5 -1,238 mo5+/6- SR+0.19 DD -469k
+
+===== crowd stress (realised' = realised - (m-1)*0.029*crowd_h, crowd decoded from curves), k=0.02
+m=1.0 180MW all: LIVE n 84 mean  -1,374 t-0.38 ex5 -5,895 mo2+/2- SR-0.78 DD -277k
+   MM_cap180    n 84 mean  +6,906 t+1.78 ex5 +1,093 mo3+/1- SR+3.72 DD -136k | Δ n 84 mean  +8,280 t+2.32 ex5 +2,922 mo3+/1- SR+4.84 DD  -98k
+   MM_cap120    n 84 mean  +4,939 t+1.89 ex5 +1,000 mo3+/1- SR+3.94 DD  -90k | Δ n 84 mean  +6,313 t+2.03 ex5 +1,657 mo3+/1- SR+4.23 DD -160k
+   LIVE+MM120   n 84 mean  -1,210 t-0.32 ex5 -5,753 mo2+/2- SR-0.67 DD -280k | Δ n 84 mean    +164 t+0.25 ex5   -700 mo2+/2- SR+0.52 DD  -63k
+   LIVE+MM60    n 84 mean  -1,282 t-0.35 ex5 -5,820 mo2+/2- SR-0.72 DD -279k | Δ n 84 mean     +92 t+0.27 ex5   -362 mo2+/2- SR+0.56 DD  -34k
+m=1.0 180MW 1st half: LIVE n 42 mean    -639 t-0.10 ex5 -9,999 mo2+/1- SR-0.28 DD -277k
+   MM_cap180    n 42 mean  +4,317 t+0.73 ex5 -6,662 mo2+/1- SR+2.15 DD -136k | Δ n 42 mean  +4,956 t+0.91 ex5 -4,505 mo2+/1- SR+2.68 DD  -98k
+   MM_cap120    n 42 mean  +3,275 t+0.82 ex5 -4,187 mo2+/1- SR+2.42 DD  -90k | Δ n 42 mean  +3,914 t+0.76 ex5 -4,999 mo2+/1- SR+2.23 DD -160k
+   LIVE+MM120   n 42 mean    -289 t-0.04 ex5 -9,662 mo2+/1- SR-0.13 DD -280k | Δ n 42 mean    +350 t+0.48 ex5   -873 mo2+/1- SR+1.43 DD  -21k
+   LIVE+MM60    n 42 mean    -392 t-0.06 ex5 -9,765 mo2+/1- SR-0.17 DD -279k | Δ n 42 mean    +247 t+0.64 ex5   -410 mo2+/1- SR+1.88 DD   -9k
+m=1.0 180MW 2nd half: LIVE n 42 mean  -2,109 t-0.68 ex5 -6,509 mo1+/1- SR-1.99 DD -229k
+   MM_cap180    n 42 mean  +9,496 t+1.89 ex5 +1,115 mo2+/0- SR+5.57 DD -131k | Δ n 42 mean +11,605 t+2.52 ex5 +3,933 mo2+/0- SR+7.43 DD  -55k
+   MM_cap120    n 42 mean  +6,604 t+1.94 ex5   +910 mo2+/0- SR+5.73 DD  -88k | Δ n 42 mean  +8,713 t+2.51 ex5 +2,680 mo2+/0- SR+7.40 DD  -43k
+   LIVE+MM120   n 42 mean  -2,131 t-0.62 ex5 -6,845 mo1+/1- SR-1.84 DD -263k | Δ n 42 mean     -22 t-0.02 ex5 -1,317 mo1+/1- SR-0.06 DD  -63k
+   LIVE+MM60    n 42 mean  -2,172 t-0.67 ex5 -6,719 mo1+/1- SR-1.98 DD -248k | Δ n 42 mean     -63 t-0.11 ex5   -730 mo1+/1- SR-0.33 DD  -34k
+m=1.7 180MW all: LIVE n 84 mean  -8,604 t-2.28 ex5-12,297 mo1+/3- SR-4.75 DD -630k
+   MM_cap180    n 84 mean    -413 t-0.11 ex5 -5,103 mo1+/3- SR-0.23 DD -221k | Δ n 84 mean  +8,192 t+2.21 ex5 +2,587 mo3+/1- SR+4.61 DD -106k
+   MM_cap120    n 84 mean     +36 t+0.01 ex5 -3,143 mo2+/2- SR+0.03 DD -145k | Δ n 84 mean  +8,640 t+2.62 ex5 +3,346 mo3+/1- SR+5.45 DD -104k
+   LIVE+MM120   n 84 mean  -8,801 t-2.27 ex5-12,542 mo1+/3- SR-4.73 DD -658k | Δ n 84 mean    -196 t-0.30 ex5   -976 mo1+/3- SR-0.62 DD  -75k
+   LIVE+MM60    n 84 mean  -8,701 t-2.28 ex5-12,423 mo1+/3- SR-4.75 DD -644k | Δ n 84 mean     -96 t-0.28 ex5   -506 mo1+/3- SR-0.58 DD  -40k
+m=1.7 180MW 1st half: LIVE n 42 mean -10,330 t-1.51 ex5-18,252 mo1+/2- SR-4.44 DD -394k
+   MM_cap180    n 42 mean  -4,018 t-0.73 ex5-12,995 mo1+/2- SR-2.14 DD -203k | Δ n 42 mean  +6,312 t+1.07 ex5 -3,694 mo2+/1- SR+3.15 DD -106k
+   MM_cap120    n 42 mean  -2,315 t-0.62 ex5 -8,374 mo2+/1- SR-1.84 DD -129k | Δ n 42 mean  +8,014 t+1.42 ex5 -1,742 mo2+/1- SR+4.17 DD -104k
+   LIVE+MM120   n 42 mean -10,146 t-1.46 ex5-18,118 mo2+/1- SR-4.31 DD -407k | Δ n 42 mean    +183 t+0.27 ex5   -967 mo2+/1- SR+0.79 DD  -23k
+   LIVE+MM60    n 42 mean -10,168 t-1.47 ex5-18,119 mo1+/2- SR-4.34 DD -401k | Δ n 42 mean    +161 t+0.44 ex5   -455 mo2+/1- SR+1.30 DD  -11k
+m=1.7 180MW 2nd half: LIVE n 42 mean  -6,879 t-2.12 ex5-10,725 mo0+/2- SR-6.25 DD -366k
+   MM_cap180    n 42 mean  +3,192 t+0.66 ex5 -4,023 mo1+/1- SR+1.95 DD -221k | Δ n 42 mean +10,071 t+2.24 ex5 +2,630 mo2+/0- SR+6.59 DD  -61k
+   MM_cap120    n 42 mean  +2,387 t+0.73 ex5 -2,528 mo1+/1- SR+2.16 DD -145k | Δ n 42 mean  +9,266 t+2.67 ex5 +3,294 mo2+/0- SR+7.86 DD  -39k
+   LIVE+MM120   n 42 mean  -7,455 t-2.09 ex5-11,589 mo0+/2- SR-6.17 DD -423k | Δ n 42 mean    -576 t-0.51 ex5 -1,736 mo0+/2- SR-1.49 DD  -75k
+   LIVE+MM60    n 42 mean  -7,233 t-2.15 ex5-11,212 mo0+/2- SR-6.33 DD -398k | Δ n 42 mean    -354 t-0.60 ex5   -952 mo0+/2- SR-1.75 DD  -40k
+m=2.5 180MW all: LIVE n 84 mean -16,867 t-4.10 ex5-20,092 mo0+/4- SR-8.55 DD-1298k
+   MM_cap180    n 84 mean  -8,777 t-2.33 ex5-12,549 mo0+/4- SR-4.86 DD -709k | Δ n 84 mean  +8,090 t+1.98 ex5 +1,760 mo3+/1- SR+4.14 DD -122k
+   MM_cap120    n 84 mean  -5,569 t-2.21 ex5 -8,133 mo0+/4- SR-4.61 DD -450k | Δ n 84 mean +11,299 t+3.07 ex5 +5,082 mo4+/0- SR+6.39 DD  -52k
+   LIVE+MM120   n 84 mean -17,476 t-4.15 ex5-20,862 mo0+/4- SR-8.66 DD-1357k | Δ n 84 mean    -608 t-0.88 ex5 -1,329 mo0+/4- SR-1.84 DD  -91k
+   LIVE+MM60    n 84 mean -17,179 t-4.14 ex5-20,452 mo0+/4- SR-8.63 DD-1328k | Δ n 84 mean    -311 t-0.86 ex5   -688 mo1+/3- SR-1.79 DD  -49k
+m=2.5 180MW 1st half: LIVE n 42 mean -21,405 t-2.89 ex5-28,445 mo0+/3- SR-8.53 DD -788k
+   MM_cap180    n 42 mean -13,543 t-2.39 ex5-20,840 mo1+/2- SR-7.06 DD -511k | Δ n 42 mean  +7,861 t+1.16 ex5 -2,771 mo2+/1- SR+3.43 DD -122k
+   MM_cap120    n 42 mean  -8,705 t-2.31 ex5-13,629 mo1+/2- SR-6.82 DD -328k | Δ n 42 mean +12,700 t+1.97 ex5 +1,686 mo3+/0- SR+5.82 DD  -52k
+   LIVE+MM120   n 42 mean -21,412 t-2.87 ex5-28,788 mo0+/3- SR-8.45 DD -796k | Δ n 42 mean      -7 t-0.01 ex5 -1,075 mo1+/2- SR-0.03 DD  -26k
+   LIVE+MM60    n 42 mean -21,342 t-2.87 ex5-28,483 mo0+/3- SR-8.46 DD -789k | Δ n 42 mean     +63 t+0.18 ex5   -507 mo2+/1- SR+0.54 DD  -12k
+m=2.5 180MW 2nd half: LIVE n 42 mean -12,330 t-3.45 ex5-15,700 mo0+/2- SR-10.16 DD -551k
+   MM_cap180    n 42 mean  -4,011 t-0.81 ex5-10,050 mo0+/2- SR-2.39 DD -345k | Δ n 42 mean  +8,319 t+1.79 ex5 +1,061 mo2+/0- SR+5.27 DD  -74k
+   MM_cap120    n 42 mean  -2,433 t-0.73 ex5 -6,540 mo0+/2- SR-2.16 DD -229k | Δ n 42 mean  +9,897 t+2.70 ex5 +3,720 mo2+/0- SR+7.95 DD  -44k
+   LIVE+MM120   n 42 mean -13,539 t-3.48 ex5-17,264 mo0+/2- SR-10.26 DD -616k | Δ n 42 mean  -1,209 t-0.99 ex5 -2,264 mo0+/2- SR-2.92 DD  -91k
+   LIVE+MM60    n 42 mean -13,016 t-3.53 ex5-16,560 mo0+/2- SR-10.40 DD -584k | Δ n 42 mean    -686 t-1.08 ex5 -1,225 mo0+/2- SR-3.17 DD  -49k
