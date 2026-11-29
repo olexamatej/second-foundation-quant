@@ -6,6 +6,7 @@ from sf_harness.core import Problem
 from sf_harness.problems.auction_sim import AuctionSimProblem
 from sf_harness.problems.live_market import LiveMarketProblem
 from sf_harness.problems.market_eval import MarketEvalProblem
+from sf_harness.problems.round2_books import Round2Books
 from sf_harness.problems.wind_tail_replay import WindTailReplay
 
 
@@ -13,6 +14,7 @@ def _build_registry() -> dict[str, Problem]:
     return {
         "auction_sim": AuctionSimProblem(),
         "live_market": LiveMarketProblem(),
+        "round2_books": Round2Books(),
         "market_historical": MarketEvalProblem(include_live=False),
         "market_full": MarketEvalProblem(include_live=True),
         "wind_tail_archive": WindTailReplay("archive"),

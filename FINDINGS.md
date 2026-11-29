@@ -877,3 +877,20 @@ Kill the preregistered ridge, action grid and sizing recipe against the active i
 
 ### KILL wind-quarter-ramp · within-hour correction lost on all three dev panels
 - Native 20261129T020803Z_dev_full_feed_native_wind_baf733, off 20261129T020902Z_dev_quarter_ramp_wind_658ff2 [IDENTICAL], on 20261129T020905Z_dev_quarter_ramp_wind_a30d51. At 3,200 gate-low hours native→candidate RMSE 2135.47→2135.87 MW, including 3415.69→3416.02 MW on 734 surprise highs. GATE[dev] FAIL, t=-2.33 vs req=1.65 WORSE. Fitted quarter-hour slope was negative on train, while the native residual association was positive in each evaluation block. Stop this correction; no price or fill attribution. Details in research/wind_quarter_ramp/README.md.
+### HYPOTHESIS · r2-clean-distribution
+Clean-room conditional empirical distribution of DA and matched spread, targeting low/high DA tails. Target 2 MDE relative to reported team fills on the pinned Round 2 dev panel. See research/r2_cleanroom/README.md.
+
+### HYPOTHESIS · r2-clean-online
+Weight historical joint price/spread scenarios by the recent price level, range and spread regime. Target 2 MDE when the regime persists. Same panel and decision rule.
+
+### HYPOTHESIS · r2-clean-fundamentals
+Opening residual load, renewable outlook and thermal headroom explain conditional settlement and DA. Target 2 MDE in ramp and scarcity hours. Same panel and decision rule.
+
+### KILL · r2-clean-distribution
+Against actual team receipts on the 78 paired 60 MW Round 2 days, the empirical distribution implementation gained €460/day, t=0.12 vs 1.66, GATE[dev] FAIL / NOISE. Run 20261129T020701Z_dev_r2_new_distribution_e74716. Retain the research source for replication.
+
+### KILL · r2-clean-online
+On the same captured Round 2 panel the regime-weighted policy gained €686/day vs the team, t=0.17 vs 1.66, GATE[dev] FAIL / NOISE. Run 20261129T020709Z_dev_r2_new_online_d190af.
+
+### KILL · r2-clean-fundamentals
+The opening-outlook model gained €2,948/day vs team receipts, t=0.62 vs 1.66, GATE[dev] FAIL / NOISE, with three positive and two negative months. Removing the five largest gains leaves −€2,884/day. Run 20261129T020706Z_dev_r2_new_fundamentals_12d141 and independent rerun 20261129T020914Z_dev_r2_new_fundamentals_1788fb. All three independent designs remain available as research implementations. No promotion.
