@@ -1,0 +1,12 @@
+Feb-Mar28          C2_12  K0.0195 n47    -165 t-0.14 worst  -24430 mean|dq| 3.1
+Feb-Mar28          C2_12  K0.03 n47    -178 t-0.16 worst  -24332 mean|dq| 3.1
+Feb-Mar28          C2_8   K0.0195 n47     -98 t-0.13 worst  -16245 mean|dq| 2.1
+Feb-Mar28          C2_8   K0.03 n47    -104 t-0.14 worst  -16157 mean|dq| 2.1
+Mar28              C2_12  K0.0195 n18   +1210 t+0.52 worst  -14733 mean|dq| 3.3
+Mar28              C2_12  K0.03 n18   +1173 t+0.50 worst  -14809 mean|dq| 3.3
+Mar28              C2_8   K0.0195 n18    +826 t+0.53 worst   -9811 mean|dq| 2.2
+Mar28              C2_8   K0.03 n18    +804 t+0.51 worst   -9856 mean|dq| 2.2
+Mar27 (cmp, proxy) C2_12  K0.0195 n31    +418 t+0.27 worst  -23300 mean|dq| 6.8
+Mar27 (cmp, proxy) C2_12  K0.03 n31    +387 t+0.25 worst  -23369 mean|dq| 6.8
+Mar27 (cmp, proxy) C2_8   K0.0195 n31    +288 t+0.28 worst  -15506 mean|dq| 4.5
+Mar27 (cmp, proxy) C2_8   K0.03 n31    +273 t+0.27 worst  -15537 mean|dq| 4.5
