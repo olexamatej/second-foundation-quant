@@ -1,0 +1,120 @@
+days 773 2025-07-31..2027-09-21; fresh 45 d; rz q50 1.416 q67 1.820; vr non-nan 773
+validation OWN re-clear vs actual: corr 1.0000 mean +2471 vs +2472
+level L4: R2a +5992 R2b@60 +7012 R3H1 +33297 R3H2 +11881 HIST +12199 R3hist +22589 FRESH +5548
+level L0: R2a +4515 R2b@60 +4880 R3H1 +28945 R3H2 +9763 HIST +9890 R3hist +19354 FRESH +4931
+
+===== k 0.02
+A50    nonlive 50%/60% | R2a   -344 t-0.94 | R2b@60   -971 t-2.57 | R3H1   -478 t-0.35 | R3H2   -527 t-0.36 | HIST   -600 t-1.53 | R3hist   -502 t-0.50 | FRESH   +491 t+0.22
+       ex5 hist -932 fresh -2327 | z -0.93
+       R3hist cand mean  +22087 sd  86997 SR 0.254 worst   -269k maxDD   -360k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +6039 sd  77660 SR 0.078 worst   -218k maxDD   -641k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:-15.1 2026-12:+0.0 2027-01:+1.5 2027-02:+0.7 2027-03:-0.3 2027-04:-0.3 2027-05:-0.6 2027-06:-2.1 2027-07:-0.1 2027-08:+2.4 2027-09:-1.1
+A67    nonlive 67%/64% | R2a   -759 t-1.85 | R2b@60  -1425 t-3.08 | R3H1  -2239 t-1.37 | R3H2  -1351 t-0.75 | HIST  -1338 t-2.83 | R3hist  -1795 t-1.48 | FRESH   -880 t-0.36
+       ex5 hist -1679 fresh -3870 | z -2.25
+       R3hist cand mean  +20794 sd  83530 SR 0.249 worst   -269k maxDD   -360k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +4668 sd  76428 SR 0.061 worst   -218k maxDD   -641k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:-15.6 2026-12:+1.2 2027-01:-2.4 2027-02:+0.4 2027-03:-4.5 2027-04:+1.0 2027-05:-4.3 2027-06:-1.6 2027-07:+0.1 2027-08:-0.4 2027-09:-2.4
+B50    nonlive 30%/56% | R2a   -666 t-2.38 | R2b@60   -284 t-1.17 | R3H1  -1583 t-1.39 | R3H2   -672 t-0.51 | HIST   -708 t-2.15 | R3hist  -1128 t-1.30 | FRESH  -1132 t-0.44
+       ex5 hist -1020 fresh -4692 | z -1.83
+       R3hist cand mean  +21461 sd  88256 SR 0.243 worst   -269k maxDD   -408k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +4416 sd  75191 SR 0.059 worst   -218k maxDD   -658k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:-16.3 2026-12:-0.6 2027-01:+0.2 2027-02:-2.5 2027-03:+0.2 2027-04:-3.1 2027-05:-0.5 2027-06:+3.8 2027-07:-0.1 2027-08:-2.9 2027-09:-2.4
+B100   nonlive 17%/38% | R2a   -386 t-1.68 | R2b@60   -108 t-0.80 | R3H1  -1648 t-1.46 | R3H2   -446 t-0.44 | HIST   -532 t-1.89 | R3hist  -1047 t-1.39 | FRESH   +299 t+0.14
+       ex5 hist -835 fresh -3012 | z -1.23
+       R3hist cand mean  +21542 sd  89846 SR 0.240 worst   -269k maxDD   -411k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +5848 sd  77572 SR 0.075 worst   -218k maxDD   -658k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:-16.3 2026-12:-0.6 2027-01:+0.0 2027-02:-2.6 2027-03:+0.3 2027-04:-1.7 2027-05:-0.1 2027-06:+1.9 2027-07:+1.0 2027-08:-0.8 2027-09:-2.4
+C100   nonlive 52%/58% | R2a   -932 t-2.46 | R2b@60  -1164 t-3.24 | R3H1  -3572 t-1.74 | R3H2   -896 t-0.70 | HIST  -1468 t-3.18 | R3hist  -2234 t-1.84 | FRESH   -570 t-0.25
+       ex5 hist -1854 fresh -3672 | z -2.42
+       R3hist cand mean  +20355 sd  82742 SR 0.246 worst   -269k maxDD   -388k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +4978 sd  75889 SR 0.066 worst   -223k maxDD   -694k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:-16.3 2026-12:+3.1 2027-01:-2.7 2027-02:-1.0 2027-03:-10.2 2027-04:-0.0 2027-05:-0.9 2027-06:-1.3 2027-07:+0.8 2027-08:+0.5 2027-09:-5.4
+C125   nonlive 5%/0% | R2a   -290 t-1.46 | R2b@60     +3 t+0.06 | R3H1   -685 t-1.09 | R3H2    +93 t+1.00 | HIST   -199 t-1.52 | R3hist   -296 t-0.93 | FRESH     +0 t+0.00
+       ex5 hist -328 fresh +0 | z -1.07
+       R3hist cand mean  +22293 sd  92344 SR 0.241 worst   -269k maxDD   -411k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:+0.0 2026-12:-2.9 2027-01:+0.0 2027-02:+0.1 2027-03:+0.0 2027-04:+0.0 2027-05:+0.0 2027-06:+0.0 2027-07:+0.4 2027-08:+0.0 2027-09:+0.0
+Acont  nonlive 58%/64% | R2a   -200 t-0.87 | R2b@60   -395 t-1.84 | R3H1   -841 t-1.01 | R3H2   -795 t-0.97 | HIST   -481 t-2.10 | R3hist   -818 t-1.41 | FRESH   -377 t-0.23
+       ex5 hist -675 fresh -2656 | z -1.64
+       R3hist cand mean  +21771 sd  89233 SR 0.244 worst   -269k maxDD   -405k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +5171 sd  79481 SR 0.065 worst   -227k maxDD   -670k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:-10.0 2026-12:-0.4 2027-01:+0.4 2027-02:-0.3 2027-03:-0.6 2027-04:-0.1 2027-05:-1.8 2027-06:-1.9 2027-07:+0.7 2027-08:+0.3 2027-09:-1.6
+B100c  nonlive 17%/40% | R2a   -642 t-2.35 | R2b@60   -105 t-0.67 | R3H1  -2352 t-1.73 | R3H2   +479 t+0.64 | HIST   -575 t-1.96 | R3hist   -936 t-1.20 | FRESH  +3681 t+1.08
+       ex5 hist -831 fresh -2394 | z -0.62
+       R3hist cand mean  +21653 sd  88824 SR 0.244 worst   -269k maxDD   -411k | LIVE mean  +22589 sd  92992 SR 0.243 worst   -269k maxDD   -411k
+       FRESH  cand mean   +9229 sd  69532 SR 0.133 worst   -145k maxDD   -500k | LIVE mean   +5548 sd  83766 SR 0.066 worst   -223k maxDD   -694k
+       R3 monthly inc: 2026-11:-8.1 2026-12:-4.6 2027-01:+0.0 2027-02:-4.7 2027-03:+1.1 2027-04:+1.2 2027-05:+1.1 2027-06:+1.1 2027-07:+0.5 2027-08:-0.9 2027-09:+6.4
+
+reference WIDE(12/62) − LIVE: hist -2309 t-3.99 | fresh -617 t-0.20
+reference LIVEc(cap 2/3) − LIVE: hist -3644 t-4.93 | fresh +411 t+0.09
+LIVE−WIDE by rz [0.00,1.42): n386 hist +1216 t+1.53 fresh -818 (n27)
+LIVE−WIDE by rz [1.42,1.82): n129 hist +4234 t+2.85 fresh +30859 (n2)
+LIVE−WIDE by rz [1.82,99.00): n258 hist +2920 t+2.88 fresh -741 (n16)
+
+===== k 0.0087
+A50    nonlive 50%/60% | R2a   -381 t-1.04 | R2b@60  -1020 t-2.70 | R3H1   -905 t-0.66 | R3H2  -1067 t-0.72 | HIST   -799 t-2.02 | R3hist   -986 t-0.98 | FRESH    +56 t+0.02
+       ex5 hist -1124 fresh -2724 | z -1.41
+       R3hist cand mean  +24520 sd  87620 SR 0.280 worst   -263k maxDD   -348k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +6474 sd  77665 SR 0.083 worst   -216k maxDD   -637k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+A67    nonlive 67%/64% | R2a   -817 t-1.99 | R2b@60  -1494 t-3.22 | R3H1  -2876 t-1.74 | R3H2  -2107 t-1.17 | HIST  -1626 t-3.41 | R3hist  -2491 t-2.04 | FRESH  -1363 t-0.55
+       ex5 hist -1960 fresh -4320 | z -2.80
+       R3hist cand mean  +23015 sd  84176 SR 0.273 worst   -263k maxDD   -348k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +5055 sd  76369 SR 0.066 worst   -216k maxDD   -637k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+B50    nonlive 29%/56% | R2a   -697 t-2.47 | R2b@60   -441 t-1.74 | R3H1  -1901 t-1.64 | R3H2   -755 t-0.60 | HIST   -839 t-2.57 | R3hist  -1328 t-1.56 | FRESH  -1614 t-0.63
+       ex5 hist -1141 fresh -5099 | z -2.27
+       R3hist cand mean  +24178 sd  89115 SR 0.271 worst   -263k maxDD   -394k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +4803 sd  75141 SR 0.064 worst   -216k maxDD   -653k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+B100   nonlive 16%/38% | R2a   -408 t-1.76 | R2b@60   -114 t-0.84 | R3H1  -1622 t-1.45 | R3H2   -151 t-0.17 | HIST   -484 t-1.81 | R3hist   -886 t-1.25 | FRESH    -26 t-0.01
+       ex5 hist -769 fresh -3262 | z -1.29
+       R3hist cand mean  +24620 sd  91000 SR 0.271 worst   -263k maxDD   -397k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +6392 sd  77560 SR 0.082 worst   -216k maxDD   -653k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+C100   nonlive 52%/58% | R2a   -988 t-2.60 | R2b@60  -1210 t-3.36 | R3H1  -4507 t-2.18 | R3H2  -1363 t-1.06 | HIST  -1749 t-3.76 | R3hist  -2935 t-2.40 | FRESH   -980 t-0.43
+       ex5 hist -2125 fresh -4003 | z -2.96
+       R3hist cand mean  +22571 sd  83305 SR 0.271 worst   -263k maxDD   -371k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +5438 sd  75736 SR 0.072 worst   -220k maxDD   -685k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+C125   nonlive 5%/0% | R2a   -303 t-1.52 | R2b@60     +1 t+0.02 | R3H1   -757 t-1.20 | R3H2    +85 t+1.00 | HIST   -218 t-1.66 | R3hist   -336 t-1.05 | FRESH     +0 t+0.00
+       ex5 hist -342 fresh +0 | z -1.17
+       R3hist cand mean  +25170 sd  92903 SR 0.271 worst   -263k maxDD   -397k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+Acont  nonlive 58%/64% | R2a   -224 t-0.98 | R2b@60   -422 t-1.96 | R3H1  -1116 t-1.32 | R3H2  -1140 t-1.39 | HIST   -607 t-2.62 | R3hist  -1128 t-1.92 | FRESH   -671 t-0.41
+       ex5 hist -796 fresh -2918 | z -2.14
+       R3hist cand mean  +24378 sd  89829 SR 0.271 worst   -263k maxDD   -392k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +5747 sd  79399 SR 0.072 worst   -225k maxDD   -664k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+B100c  nonlive 16%/40% | R2a   -669 t-2.42 | R2b@60   -113 t-0.72 | R3H1  -2266 t-1.74 | R3H2    +70 t+0.10 | HIST   -644 t-2.27 | R3hist  -1098 t-1.47 | FRESH  +3172 t+0.93
+       ex5 hist -886 fresh -2754 | z -0.94
+       R3hist cand mean  +24408 sd  89868 SR 0.272 worst   -263k maxDD   -397k | LIVE mean  +25506 sd  93545 SR 0.273 worst   -263k maxDD   -397k
+       FRESH  cand mean   +9590 sd  69540 SR 0.138 worst   -145k maxDD   -497k | LIVE mean   +6418 sd  83623 SR 0.077 worst   -220k maxDD   -685k
+
+===== k 0.028
+A50    nonlive 50%/60% | R2a   -317 t-0.87 | R2b@60   -936 t-2.49 | R3H1   -175 t-0.13 | R3H2   -145 t-0.10 | HIST   -459 t-1.17 | R3hist   -160 t-0.16 | FRESH   +799 t+0.35
+       ex5 hist -795 fresh -2051 | z -0.58
+       R3hist cand mean  +20364 sd  86581 SR 0.235 worst   -273k maxDD   -368k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +5732 sd  77662 SR 0.074 worst   -219k maxDD   -644k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
+A67    nonlive 67%/64% | R2a   -718 t-1.75 | R2b@60  -1376 t-2.98 | R3H1  -1789 t-1.11 | R3H2   -816 t-0.46 | HIST  -1135 t-2.41 | R3hist  -1302 t-1.08 | FRESH   -539 t-0.22
+       ex5 hist -1481 fresh -3557 | z -1.86
+       R3hist cand mean  +19222 sd  83098 SR 0.231 worst   -273k maxDD   -368k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +4394 sd  76475 SR 0.057 worst   -219k maxDD   -644k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
+B50    nonlive 30%/56% | R2a   -675 t-2.41 | R2b@60   -272 t-1.12 | R3H1  -1847 t-1.51 | R3H2     -7 t-0.01 | HIST   -636 t-1.90 | R3hist   -927 t-1.05 | FRESH   -791 t-0.31
+       ex5 hist -954 fresh -4403 | z -1.56
+       R3hist cand mean  +19597 sd  87862 SR 0.223 worst   -273k maxDD   -442k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +4142 sd  75230 SR 0.055 worst   -219k maxDD   -662k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
+B100   nonlive 18%/44% | R2a   -371 t-1.63 | R2b@60   -105 t-0.77 | R3H1  -1458 t-1.30 | R3H2   -266 t-0.26 | HIST   -460 t-1.65 | R3hist   -862 t-1.15 | FRESH   -870 t-0.35
+       ex5 hist -770 fresh -4410 | z -1.41
+       R3hist cand mean  +19662 sd  89456 SR 0.220 worst   -273k maxDD   -421k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +4063 sd  76355 SR 0.053 worst   -219k maxDD   -662k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
+C100   nonlive 52%/58% | R2a   -893 t-2.36 | R2b@60  -1131 t-3.15 | R3H1  -2910 t-1.42 | R3H2   -566 t-0.44 | HIST  -1268 t-2.76 | R3hist  -1738 t-1.44 | FRESH   -280 t-0.12
+       ex5 hist -1661 fresh -3437 | z -2.04
+       R3hist cand mean  +18786 sd  82364 SR 0.228 worst   -273k maxDD   -409k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +4653 sd  76004 SR 0.061 worst   -224k maxDD   -700k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
+C125   nonlive 5%/0% | R2a   -280 t-1.42 | R2b@60     +4 t+0.10 | R3H1   -633 t-1.01 | R3H2    +98 t+1.00 | HIST   -185 t-1.42 | R3hist   -268 t-0.84 | FRESH     +0 t+0.00
+       ex5 hist -318 fresh +0 | z -1.00
+       R3hist cand mean  +20257 sd  91967 SR 0.220 worst   -273k maxDD   -421k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
+Acont  nonlive 58%/64% | R2a   -183 t-0.80 | R2b@60   -377 t-1.76 | R3H1   -646 t-0.79 | R3H2   -551 t-0.68 | HIST   -392 t-1.72 | R3hist   -598 t-1.04 | FRESH   -169 t-0.10
+       ex5 hist -589 fresh -2470 | z -1.29
+       R3hist cand mean  +19926 sd  88833 SR 0.224 worst   -273k maxDD   -415k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +4764 sd  79545 SR 0.060 worst   -228k maxDD   -674k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
+B100c  nonlive 18%/40% | R2a   -622 t-2.30 | R2b@60   -100 t-0.64 | R3H1  -2038 t-1.53 | R3H2   -103 t-0.11 | HIST   -615 t-2.02 | R3hist  -1070 t-1.32 | FRESH  +4041 t+1.17
+       ex5 hist -881 fresh -2139 | z -0.60
+       R3hist cand mean  +19454 sd  88032 SR 0.221 worst   -273k maxDD   -421k | LIVE mean  +20524 sd  92619 SR 0.222 worst   -273k maxDD   -421k
+       FRESH  cand mean   +8974 sd  69530 SR 0.129 worst   -145k maxDD   -502k | LIVE mean   +4933 sd  83872 SR 0.059 worst   -224k maxDD   -700k
