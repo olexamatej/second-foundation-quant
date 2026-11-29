@@ -347,3 +347,12 @@ Status: full 24 h book stays live. The lead's instruction (00:35 UTC) is not to 
 - **What:** `bot/strategy.py` drops orders for delivery hours 00–05 UTC at any cap (`NIGHT_OFF_UTC`). Live since 00:48 UTC (sim day 2026-03-05): label `v2rs-kguard-nosolar-thermal-nuc-h13-nonight`, 180 orders per round instead of 240, three rounds without errors. Rollback: `NIGHT_OFF_UTC = frozenset()`.
 - **Basis:** the 00:40 correction above (187 full 60 MW days to sim 02-10: night block −406k proxy, t −2.36, lost in 5 of 7 months; full book − night off −2.0..−2.1k/day at 60 MW, −6.3..−8.5k/day at 180 MW with an unscaled crowd). The lead said "switch it off" after seeing these numbers.
 - **Caveats, unchanged:** fails Tier A and Tier B formally (550-day history t −4.1 against a night cut, no crowd in history; the block earned money at 20 MW). December was a +61k night month, and the same filter gave up +28k in its 12-15..01-08 live window. The 180 MW size cap is a separate, open decision.
+### HOLD direct-ridge-shape-8b774cb (20261129T004847Z_dev_direct_shape_audit_c1f09c vs 20261129T003406Z_dev_bot_active_76b32d)
+
+- Flag-off 20261129T004201Z_dev_direct_shape_audit_031d81 matched all orders and scores. Full-branch removal passed on observed prices (+22.14 EUR/day, t 1.68 vs 1.65). Only 7 of 210 days reached that branch, 2 at 60 MW. All 9 side flips were in spring. Removing the five best days reverses its gain to −4.05 EUR/day. The full-branch mechanism stays unresolved.
+- All-hours reference hit 53.31%, its own day mean 53.55%, always-short 53.97%. Centered correlation fell from +0.150 in spring to −0.001 later. Full protocol, same-round benchmarks and overlap in research/direct_ridge_shape/README.md.
+
+### KILL direct-ridge-shape-v2-fallback (20261129T004849Z_dev_direct_shape_audit_9b1b29 vs 20261129T003406Z_dev_bot_active_76b32d)
+
+- Flattening only the fallback direct shape failed on the same 210 days (+18.54 EUR/day, t 0.05 vs 1.65, NOISE, MDE 843.69). On the 203 exposed V2 days it changed 337 sides and 864 signed fills. Original shape won in spring and lost later. Its pooled 95% day-block interval excludes a native gain as large as one MDE. Decision applies to this one-change removal on captured no-extras books.
+- The structural column accounted for 90.35% of fitted hourly shape, sharing inputs with the direct path. Next test its centered contribution on fresh, gate-complete 60/180 MW books with actual curve re-clearing. No select query, holdout use, order or policy change.
