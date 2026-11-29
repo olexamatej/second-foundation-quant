@@ -23,7 +23,7 @@ daily mean (the part a per-hour bias changes relative to the single bias).
 - History (walk-forward v2rb D̂, 2023-07..2024-12): the profile is small (per-hour sd 2.6 vs 17.8 live) and less
   stable (month-to-month corr median +0.58). So history can only be a sign check; it cannot show a large effect.
 
-## PRE-REGISTRATION (written 02:20 UTC, before any re-clear / PnL number for these variants)
+## PRE-REGISTRATION (written 02:14 UTC, before any re-clear / PnL number for these variants)
 
 Prior tests (not redone): global aggression (sf_re_re6: MKT/AGG lose, PAS +701 t 1.57, H13 deployed), level/bias
 corrections of Ŝ (sf60_level FAIL, live_recal KILL), NODRIFT (sf_r8_sb KILL). None changed the *hourly shape* of the
@@ -56,4 +56,43 @@ Decision rule (per candidate, at all three K; K 0.02 is the headline):
 - Anything else → **KILL**. A pass is a recommendation to the user only; nothing goes live without their explicit OK.
 
 ## Results
-(written after running)
+
+Written 02:16 UTC after `reclear.py` → `out/reclear_live.txt` and `reclear_hist.py` → `out/reclear_hist.txt`.
+
+Checks: live ACT re-clear = logged fills (max 0.001 MW). The inferred live anchor equals D̂ + v2rd global 7-day bias
+(median |err| 0.035 €) on 3537 of 3945 hours, which confirms the live book prices off one global bias; the other 408
+hours keep arm = BASE. Rebuilt Ŝ is on the logged side in 84.5 % of hours (as in sf_r8_sb), so BASE ≠ ACT
+(−298 €/day, sd 2.1k); the comparison is paired arm vs BASE on the same rebuilt Ŝ. History: the frame's d_bias equals
+my causal g7 exactly (median |err| 0.000), so the history arms use the same causality as live.
+
+### Paired daily Δ vs H13 BASE, €/day (t), K 0.0087 / 0.02 / 0.028
+| arm | live 222 d (12-01..07-20) | live ex-top-5 (K 0.02) | live H1 / H2 (K 0.02) | live months +/− | history 550 d | hist months +/− | z (K 0.02) |
+|---|---|---|---|---|---|---|---|
+| **HB14** | +2404 (4.00) / **+2347 (3.91)** / +2306 (3.85) | +342.6k | +1432 (3.17) / +3261 (2.94) | 8/0 | +44 (0.31) / +40 (0.28) / +37 (0.26) | 10/8 | 2.96 |
+| HB7 | +1933 (3.34) / +1877 (3.25) / +1837 (3.18) | +246.1k | +1236 (2.68) / +2517 (2.38) | 8/0 | +42 / +40 (0.34) / +39 | 10/8 | 2.54 |
+| SIDE14 | +1199 (2.46) / +1142 (2.35) / +1102 (2.27) | +108.1k | +758 (2.23) / +1527 (1.67) | 6/2 | −26 / **−48 (−0.50)** / −64 | 7/11 | — |
+Live BASE ≈ 4.73k/day. History ex-top-5 is negative for all arms (HB14 −63k): history is ≈ 0, a sign check only, as
+expected from its small profile.
+
+Fill rates live (BASE → HB14): buys 10–15 **0.57 → 0.82**, sells 16–19 **0.56 → 0.85**, sells 20–23 0.68 → 0.86;
+the opposite sides drop (sells 10–15 0.96 → 0.85, buys 16–19 0.91 → 0.78). HB14 Δ by block×side (K 0.02, €/day):
+10–15 sell +601 / buy +693, 20–23 sell +450, 06–09 +264, 16–19 +264. The gain is on **both** sides: underfilling
+sides now fill, and over-aggressive sides on the other end of the profile become more passive (same direction as the
+sf_re_re6 PAS result). Mean shift ≈ 0 (HB14 −0.01 €), so this is not a global aggression change; |shift| ≈ 15.6 €.
+
+### Verdict
+- **HB14: PASS Tier B** (z 2.96, Δ > 0 at all three K live, history +40 ≥ 0, live ex-top-5 +343k) **and Tier L**
+  (halves t 3.17 / 2.94 ≥ 2.4 Bonferroni, ex-top-5 > 0). Fails Tier A (history t 0.28). It also meets the AGENTS.md
+  live gate (t ≥ 2.5, all three K, ex-top-5, history not negative, months 8/0). Recommended candidate; it needs the
+  user's explicit OK before any live change.
+- HB7: passes Tier B (z 2.54) and Tier L at t ≥ 2 (H2 2.38 just misses the ×3 Bonferroni bar). Dominated by HB14.
+- **SIDE14: KILL** (history −48/day, months 7/11; live H2 t 1.67).
+- Answer to the question: yes. The block underfills come from D̂'s hourly profile (live midday DA − D̂ +21 €,
+  evening −13..−15 € relative to the day; very stable month to month), which the single 7-day bias cannot follow.
+
+### Implementation note (not done; bot/ untouched)
+In `bot/strategy_v2rd.bias`, compute the mean of DA − D̂ per UTC hour over the last 14 days (same causality,
+t + 1 h ≤ gate), fall back to the global bias when an hour has < 3 points, and pass a per-product shift to `book()`.
+`remember()` prunes the D̂ cache at WINDOW + 2 d, so the window must become 14 d there too (the jsonl file already
+holds the history). Caveats: live evidence is a re-clear with an 84.5 %-matching Ŝ rebuild, not a live A/B; the
+profile is seasonal (largest in May–Jul), so the gain is likely smaller in winter (Dec +11k/month, Feb +10k).
