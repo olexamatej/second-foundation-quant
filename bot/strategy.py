@@ -60,6 +60,14 @@ BUY_OFF_UTC = frozenset(range(10, 14))
 # Rollback: SHAPE_MW_PER_EUR = 0.0.
 SHAPE_DAYS = 14
 SHAPE_MW_PER_EUR = 2.0
+# Midnight wind-forecast jump: providers reset their forecast each delivery day while realised wind is continuous, so
+# z = (mean over providers of forecast(D, 00) - forecast(D-1, 23) - 300) / 2300 carries day D's wind error. D-1's
+# 23:00 forecasts come from the previous round's brief (WIND_H23_LOG), no extra API call. q += JUMP_MW_PER_Z * z * w(h),
+# w = 1 for 00-11, 0.5 for 12-17, 0 after. Overlay vs b0.025+nobuy+shape14x2 at 20 MW/z: R2a +1.0k/day (t 1.0),
+# R2b +2.2 (2.1), R2c +1.1 (2.0), R3a +1.9 (1.0), R3b +3.0 (1.9); flat w also + everywhere. Our S_hat corr -0.17 with it.
+# Only the wind leg is gate-known (the brief has no D DA price). /tmp/sf_lufy/midjump_ov.py. Rollback: JUMP_MW_PER_Z = 0.0.
+JUMP_MW_PER_Z = 20.0
+JUMP_MU, JUMP_SD = 300.0, 2300.0
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # A selector hot-reload can precede loading its dependencies from the new checkout.
@@ -79,6 +87,7 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("-nonight" if NIGHT_OFF_UTC else "")
         + (f"-nobuy{min(BUY_OFF_UTC)}-{max(BUY_OFF_UTC)}" if BUY_OFF_UTC else "")
         + (f"-shape{SHAPE_DAYS}x{SHAPE_MW_PER_EUR:g}" if SHAPE_MW_PER_EUR and SIZE_BETA else "")
+        + (f"-jump{JUMP_MW_PER_Z:g}" if JUMP_MW_PER_Z and SIZE_BETA else "")
         + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
         + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
@@ -180,6 +189,49 @@ def hour_shape(spreads: pd.DataFrame, delivery_day: Any, days: int) -> dict[int,
         return {}
 
 
+WIND_H23_LOG = Path(__file__).resolve().parent.parent / "runs" / "live" / "wind_h23.json"
+
+
+def _wind_rows(brief: dict[str, Any]) -> dict[int, list[float]]:
+    """UTC hour -> the four provider wind forecasts from the brief outlook."""
+    out = {}
+    for r in brief.get("outlook") or []:
+        f = [r.get(f"wind_forecaster_{i}") for i in range(1, 5)]
+        if all(isinstance(v, (int, float)) and np.isfinite(v) for v in f):
+            out[pd.Timestamp(r["delivery_utc"]).tz_convert("UTC").hour] = [float(v) for v in f]
+    return out
+
+
+def wind_jump_z(brief: dict[str, Any], path: Path = WIND_H23_LOG, store: bool = False) -> float | None:
+    """z of the provider-mean wind forecast jump D 00:00 vs D-1 23:00; stores D's 23:00 row for the next round."""
+    import json
+
+    try:
+        day = str(brief.get("delivery_day"))[:10]
+        rows = _wind_rows(brief)
+        try:
+            saved = json.loads(path.read_text())
+        except (OSError, ValueError):
+            saved = {}
+        prev = saved.get(str((pd.Timestamp(day) - pd.Timedelta(days=1)).date()))
+        if store and 23 in rows:
+            saved[day] = rows[23]
+            keep = dict(sorted(saved.items())[-30:])
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(keep))
+            tmp.replace(path)
+        if prev is None or 0 not in rows or len(prev) != 4:
+            return None
+        return (float(np.mean(np.array(rows[0]) - np.array(prev))) - JUMP_MU) / JUMP_SD
+    except Exception as error:
+        print(f"wind jump: {type(error).__name__}", flush=True)
+        return None
+
+
+def jump_weight(h: int) -> float:
+    return 1.0 if h < 12 else 0.5 if h < 18 else 0.0
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     global _active
     if _active:
@@ -197,18 +249,23 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                  if SHAPE_MW_PER_EUR and SIZE_BETA else {})
         if SHAPE_MW_PER_EUR and SIZE_BETA:
             print("hour shape: " + (" ".join(f"{h}:{v:+.0f}" for h, v in sorted(shape.items())) or "off"), flush=True)
+        jz = wind_jump_z(brief, store=_live_writer) if JUMP_MW_PER_Z and SIZE_BETA else None
+        if JUMP_MW_PER_Z and SIZE_BETA:
+            print(f"wind jump: z={jz:+.2f}" if jz is not None else "wind jump: off", flush=True)
+        tilt_mw = {h: SHAPE_MW_PER_EUR * shape.get(h, 0.0) + (JUMP_MW_PER_Z * jz * jump_weight(h) if jz is not None else 0.0)
+                   for h in range(24)} if (shape or jz is not None) else {}
 
         def recording_ladder(s_hat, d_hat, cap_mw, n, lo, hi):  # logs inputs only; the book is base_ladder's
             if QMAX_MW is not None:
                 cap_mw = min(cap_mw, QMAX_MW)
-            if shape:  # q += SHAPE_MW_PER_EUR * shape_h, expressed as a shift of Ŝ through the beta sizing
+            if tilt_mw:  # q += shape and jump MW, expressed as a shift of Ŝ through the beta sizing
                 try:
                     product = strategy_v2rs.v2.ladder_delivery.get()
                     h = pd.Timestamp(product).tz_convert("UTC").hour if product is not None else None
-                    if h in shape and np.isfinite(s_hat):
-                        s_hat = s_hat + SHAPE_MW_PER_EUR * shape[h] * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
+                    if h in tilt_mw and np.isfinite(s_hat):
+                        s_hat = s_hat + tilt_mw[h] * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
                 except Exception as error:
-                    print(f"hour shape tilt: {type(error).__name__}", flush=True)
+                    print(f"hour tilt: {type(error).__name__}", flush=True)
             try:
                 if len(calls) >= len(brief.get("products") or []):  # a fallback re-run starts a fresh pass
                     calls.clear()
