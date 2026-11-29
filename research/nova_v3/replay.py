@@ -42,8 +42,14 @@ def load_panel(round_name):
         split = official.load_split("dev")
     frame = split.test_df
     expected_cap = 60 if round_name == "r2" else 180
-    start = frame.delivery_utc.iloc[0] if round_name == "r2" else R3_CONFIRM
-    stop = R3_START if round_name == "r2" else R3_STOP
+    start = frame.delivery_utc.iloc[0] if round_name == "r2" else pd.Timestamp(
+        os.environ.get("SF_NOVA_R3_START", R3_CONFIRM.date().isoformat()), tz="UTC",
+    )
+    stop = R3_START if round_name == "r2" else pd.Timestamp(
+        os.environ.get("SF_NOVA_R3_STOP", R3_STOP.date().isoformat()), tz="UTC",
+    )
+    if round_name == "r3" and not R3_START <= start < stop <= pd.Timestamp(official.snapshot["manifest"]["stop"], tz="UTC"):
+        raise ValueError("Round 3 window must fall within the official snapshot and start at or after Round 3")
     warm_start = start if round_name == "r2" else R3_START - 60 * DAY
     frame = frame.loc[frame.delivery_utc.ge(warm_start) & frame.delivery_utc.lt(stop)].reset_index(drop=True)
     replays, feed_digests, exclusions = {}, {}, {}

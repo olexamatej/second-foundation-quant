@@ -324,3 +324,9 @@ The frozen −334.5436 MW correction may improve the pinned production spread es
 All five selected 60 MW days matched the accepted fills and pinned selector book. The holiday adjustment gained €2,798.40 / €2,457.30 / €2,215.81 at incremental settlement K = 0.0087 / 0.02 / 0.028. At primary K = 0.02, the dev gate failed, removing the best day left −€14,582.00, and one month gained while two lost. The forecast benchmark remains a load diagnostic.
 
 Primary run `20261129T035509Z_dev_grid_thermal_demand_pinned_ladder_demand_a8efe4`. `VERDICT: t=0.08 vs req=2.13 (deflate n=1) | shrink_Δ=+491.4591 (tried #1) | MDE=16210.8661  <- NOISE: t below required, do not chase`. See research/holiday_load/README.md.
+
+### HYPOTHESIS nova-v3-weak-signal-r3-expanded
+Replay the fixed |Ŝ| < 25 EUR/MWh cut on the same 0.05 parent and all complete 180 MW dates from 2026-11-23 through 2027-04-25 UTC. Use the dates from 2027-02-24 onward as the primary confirmation window because the previous study ended on Feb 23. Expect losses avoided on weak-signal fills and positive paired daily PnL. Keep the threshold and decision gate frozen. Require receipt add-back and report all three impact settings, the drop-top-five comparison and month signs.
+
+### KILL nova-v3-weak-signal-r3-expanded
+The unchanged global 25 EUR/MWh cut on the 0.05 parent lost €909.60/day on 61 new Round 3 days (2027-02-24 through 2027-04-25, t −0.97, FAIL/NOISE) and €168.58/day on all 154 complete Round 3 days (t −0.28, FAIL/NOISE) at K=0.02. It lost at all three impact settings in both windows. On the new days the drop-top-five result was −€2,270.02/day and all three month slices were negative. Original overlapping daily scores matched exactly. Runs `20261129T035559Z_dev_nova_v3_90e331` and `20261129T035603Z_dev_nova_v3_e734d5`. Keep the global cutoff disabled on this parent.

@@ -52,3 +52,16 @@ The [standalone sizing eval](../../runs/summary/20261129T034622Z_dev_nova_v3_239
 The all-flags-off configuration was identical to the pinned active strategy in [Round 2](../../runs/summary/20261129T034519Z_dev_bot_active_10fc58.json) and [Round 3](../../runs/summary/20261129T034442Z_dev_bot_active_fc90cf.json).
 
 The pinned baseline predates upstream commits `6a07af4`, `72b19ae` and `9b3d97f`, which added the 0.025 sizing and 10–13 UTC BUY veto, the hourly shape adjustment, and the wind jump adjustment. The results apply to the 0.05 parent. The earlier change from 0.10 to 0.05 is recorded in `fb5181c`; its first effective writer round was outside the available process telemetry. No candidate qualified for a history sign check or live promotion.
+
+## Expanded Round 3 weak-signal benchmark
+
+The benchmark froze the original `<25 EUR/MWh` rule and `0.05` parent. The additional-data window starts the day after the prior study. The full window covers every complete Round 3 day indexed when the benchmark was pinned. All included hourly auctions passed accepted-book and fill reproduction. The overlapping days reproduce the original control and candidate scores exactly.
+
+| UTC delivery dates | Days | Δ €/day at K = 0.0087 / 0.02 / 0.028 | t at K = 0.02 | Ex-top-five €/day at K = 0.02 | Positive / negative months | Dev gate |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [2027-02-24 through 2027-04-25](../../runs/summary/20261129T035559Z_dev_nova_v3_90e331.json) | 61 | −926.12 / −909.60 / −897.89 | −0.97 | −2,270.02 | 0 / 3 | FAIL, NOISE |
+| [2026-11-23 through 2027-04-25](../../runs/summary/20261129T035603Z_dev_nova_v3_e734d5.json) | 154 | −170.17 / −168.58 / −167.45 | −0.28 | −758.82 | 2 / 4 | FAIL, NOISE |
+
+The fresh-window loss was largest in 15–18 UTC at −€450.21/day at K = 0.02. The cutoff also lost in 06–08 and 09–14 UTC, on weekdays and on weekends. Fresh-window CVaR10 improved from −€40,030.37 to −€33,038.53 per day. The fresh and full windows agree on every shared day's score, with [fresh control](../../runs/summary/20261129T035532Z_dev_bot_active_110bdf.json) and [full control](../../runs/summary/20261129T035532Z_dev_bot_active_5fc826.json) evaluated independently. The expanded evidence supports leaving the global cutoff disabled on this parent.
+
+To reproduce, use the same frozen setup with the official and feed snapshots through April 25. Set `SF_NOVA_R3_START` to `2027-02-24` for the additional days or `2026-11-23` for all Round 3, and `SF_NOVA_R3_STOP=2027-04-26` for both. Run the active control and the single `cut_weak` flag with separate paired baselines for each window.
