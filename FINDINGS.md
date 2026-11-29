@@ -289,3 +289,16 @@ Night gate caveats. Against our **actual** night PnL on traded nights 07-31..12-
 ### HYPOTHESIS direct-ridge-shape-8b774cb (2026-11-29, dev)
 - Reconstruct the pinned thermal/no-wind/no-solar V2RS spread at its book and remove only the centered noncalendar direct ridge. Expect native over flat by at least one paired MDE if hourly selection survives both spring and later spread regimes. The selector, model fits, level, structural features, stores, order and fill rules stay frozen.
 - Compare captured live rounds only, 2025-04-01 through 2025-10-27 UTC, against matched trailing-day and hour-of-week references. Require flag-off parity, consistent within-day alignment and economic gain after dropping five best days. Missing coverage or wide uncertainty leaves the mechanism unresolved. Protocol and slices are in research/direct_ridge_shape/README.md.
+
+## [01:40 CET] AUDIT wrong-side-fix-online-refit (v2a_pure_fast / v2a_fast) — causal OK, deployable, gates still missing
+
+- Causality: `sf_harness/problems/live_market.py` builds each gate's `spreads` from releases with `end <= gate` AND
+  `seen <= brief.first_seen_utc`, so the Round 2 replay sees only data published before that round. No leak of
+  unsettled hours. The `t+1h <= gate` filter in `_gather_causal_training` is redundant, not leaky.
+- Live warm-up: `_OBS` is in-memory only. After a deploy or restart the online fit is off until 720 matched hours
+  (30 game days + ~3-day settlement lag), i.e. ~33 rounds (~17 min at 30 s, ~11 min at 20 s). Until then it is
+  identical to `active` (smoke test on runs/live/diag/brief_r0.json: same 24 orders, same net, writes patched off).
+  Harness warm-up covers all days before the start, so the replay's first ~30 days are more favourable than live.
+- Risk: best of 9 variants on one 60-day slice, no paired t reported. R1 + 549-day archive gates (01:15 rule) not run;
+  no local market DB for the current game and live briefs are not saved, so it cannot be replayed on today's game.
+- Effect size: +613k vs −8k over ~60 d (~+10k/day). It targets the diagnosed cause (frozen weights inverted live).
