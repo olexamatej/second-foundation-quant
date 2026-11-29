@@ -241,3 +241,14 @@ the last 30 days. Reason: the net slope β − K·b is only 0.03–0.25, so the 
 
 **Leaderboard** (as_of sim 2025-12-06): rank 8 of 21, 1.12M EUR; gex 1.79M, aLLMighty aLLMonds 1.74M. Between
 04-09 and 12-01 we made 1.9k/day, aLLMonds 4.8k/day, Els Quantre 3.5k/day; the night block alone cost us ~2.2k/day.
+
+## 2026-11-29 00:21 UTC — CORRECTION: night filter reverted, original book restored
+
+The night filter from the entry above was live for sim 2025-12-15..2026-01-08 (plain switch-off 12-15..12-27,
+`|S-hat| >= 20` threshold 12-28..01-08) and lost against the original book. Live data 12-15..01-05 (22 days):
+hours 00–05 UTC had S-hat sign hit rate 0.58 and the average other team made +2,536 EUR/day there; we made −699.
+Estimated cost of the filter about 70k EUR (3.2k/day gap in the block). The July–November night loss
+(t −2.6 on our own PnL) did not carry into winter; at the 20 MW cap in January–June 2025 the block also worked
+(hit 0.57–0.61). The 5-month sample was one season, and the rule went live without a holdout from another season.
+`bot/strategy.py` is back to the pre-`1051662` content (label `v2rs-kguard-nosolar-thermal-nuc`, 240 orders/round,
+verified on two live rounds). Any season- or regime-conditional night rule needs a test across both regimes first.
