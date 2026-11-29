@@ -37,3 +37,26 @@ bias, and their own Ŝ_v2r store for the v2rb drift shift. Thermal adjustment st
 - Tier B (R3 only, the small tweak): Stouffer z = Σ t_window / √4 ≥ 2 over the 4 windows, all-days t > 0, and no
   catastrophic window (no window t ≤ −2 and no window Δ < −50 % of |total Δ|).
 - If two arms pass, the higher all-days t wins. No conclusion from the NEW window alone.
+
+## Amendment 1 (2026-11-29 ~02:55 UTC, on a steer from the lead thread; committed before R4' is scored)
+State at amendment time: R3 `wind` has been scored at 60 MW (seen). R1/R2 are computing and have not been seen.
+R4 `hl180` was stopped before it finished; none of its output was read. It is **dropped** and replaced, so there
+are still 4 arms.
+
+- **R4' `prov`: provider-weight-only refit on physical actuals.** The model stays frozen except for the solar,
+  wind and load imbalance predictions inside s_struct.
+  - For each tech, fit OLS of e = (actual − DA view)/1000 on [1, (f_p − DA view)/1000 for p = 1..4]. Use live rows
+    in the trailing 180 days before the cutoff. The fit is gate-legal and needs ≥ 60 live days, else ΔŜ = 0.
+  - ê′ replaces the frozen ridge's ê. The c coefficients, the thermal imbalance, the final ridge and D̂ stay frozen.
+    So ΔŜ = (β_struct/σ_struct)·Σ_tech c_tech·(ê′_tech − ê_tech).
+  - The intercept absorbs the DA-view bias (wind +931 MW in 2026-05..07, per STATE.md). The fit uses physical
+    actuals, not the spread (STATE.md dead end: a naive refit on the crowded spread).
+  - This differs from the dead-end sf_r6_pv (flat inverse-MSE weights), because here the weights are a regression
+    on the imbalance itself.
+- **Second book: 180 MW with β = 0.10 conviction sizing.** This is live since 3ae1c1e:
+  q = min(180, 0.10·|Ŝ′|/(2·0.0195)), split with `strategy.beta_ladder` (v2rs FRAC/OFF/H13), 10 orders, hours 06–23.
+  It uses the same Ŝ′, limit reference and re-clear as the 60 MW book. Proxy fallback:
+  q·spread − 0.02q² with that q.
+- **Tiers.** They are evaluated per book. An arm counts as passing, and gets a deploy write-up, only if it passes
+  (A, or B for R3/R4′) at **both** 60 MW and 180 MW β.
+  - Tier B is now open to R4′ as well, since it is also a small tweak.
