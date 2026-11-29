@@ -252,3 +252,10 @@ Estimated cost of the filter about 70k EUR (3.2k/day gap in the block). The July
 (hit 0.57–0.61). The 5-month sample was one season, and the rule went live without a holdout from another season.
 `bot/strategy.py` is back to the pre-`1051662` content (label `v2rs-kguard-nosolar-thermal-nuc`, 240 orders/round,
 verified on two live rounds). Any season- or regime-conditional night rule needs a test across both regimes first.
+
+### HYPOTHESIS wind-native-timing-one-slope · dev physical attribution
+- A signed within-day slope of the gate-known DA wind blend predicts the demeaned native MW residual on rising and falling ramps. One zero-mean shape correction, one bounded coefficient fitted from 30 previously released complete days. Original all-hours selector 8b774cb6822c, frozen price mapping and execution. Protocol and stop rule: research/wind_native_timing/README.md. Retrospective Aug 29–Sep 26, 2025 is feasibility only. Remote dev only.
+
+### KILL wind-native-timing-one-slope · captured no-extras wind head
+- Native 20261129T002512Z_dev_native_wind_MW_2e2baa, all-off [IDENTICAL] 20261129T002541Z_dev_native_wind_ramp_timing_114bfe, on 20261129T002622Z_dev_native_wind_ramp_timing_2ba1dc. MetaCentrum dev, 29 matched dates/696 hours, fingerprint 54e402f7788dd96b, causality checked. GATE[dev]: FAIL. VERDICT: t=-1.00 vs req=1.70 (deflate n=1) | shrink_Δ=-8282.4885 (tried #1) | MDE=20616.9713 | NOISE. Paired gain in daily demeaned wind MSE (MW²) −8,282, moving-day-block 95% interval [−27,257, +5,069]. Shape RMSE 1,203.80 → 1,207.23 MW. Rising and falling steep-hour MSE both worsened; strongest signed ramp timing did not improve. No price or order test under the pre-registered stop rule.
+- Scope: all 696 physical predictions changed, daily mean stayed equal to numerical precision. No scored day had separate forecast-feed extras or sufficient D−1 morning prices in the strict captured index. Full-feed and fresh-round performance remain unmeasured; this retrospective window overlaps the prior wind-level replay. No select, holdout, orders or production change.
