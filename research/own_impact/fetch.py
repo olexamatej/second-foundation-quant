@@ -47,7 +47,11 @@ def main() -> None:
     a = ap.parse_args()
     CACHE.mkdir(exist_ok=True)
     for f in ("pnl.jsonl", "bot.jsonl"):
-        subprocess.run(["scp", "-q", VM + f, str(CACHE / f)], check=True, timeout=60)
+        try:
+            subprocess.run(["scp", "-q", "-o", "ConnectTimeout=10", VM + f, str(CACHE / f) + ".tmp"], check=True, timeout=60)
+            (CACHE / (f + ".tmp")).replace(CACHE / f)
+        except (subprocess.SubprocessError, OSError) as exc:
+            print(f"scp {f} failed ({type(exc).__name__}), using cached copy")
     key = os.environ.get("SF_HACKATHON_API_KEY") or KEYFILE.read_text().strip()
     days = sorted({json.loads(x)["day"] for x in (CACHE / "pnl.jsonl").read_text().splitlines()})
     last = date.fromisoformat(days[-1])
