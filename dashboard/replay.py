@@ -39,7 +39,10 @@ def _remote_bundle() -> str:
 
 
 def _eval_hub_url() -> str:
-    return os.environ.get("SF_EVAL_HUB_URL", "").strip().rstrip("/")
+    """Hub for replay offload. SF_REPLAY_HUB_URL lets a public dashboard offload replays (bot names only)
+    without SF_EVAL_HUB_URL, which would also open eval-jobs (arbitrary strategy paths) to the internet."""
+    url = os.environ.get("SF_REPLAY_HUB_URL") or os.environ.get("SF_EVAL_HUB_URL", "")
+    return url.strip().rstrip("/")
 
 
 def _hub_json(url: str, *, payload: dict | None = None, timeout: float = 3.0) -> dict | None:
@@ -282,8 +285,11 @@ class ReplayJobs:
                         continue
                     if time.time() < record["retry_after"]:
                         continue
-                # The VM has the authoritative market index and exactly this bot revision.
-                self._start(directory, history, database, day, 1, settings, runner="local",
+                # The VM has the authoritative market index and exactly this bot revision. A host without the
+                # compute for ~40 bots per day sets SF_REPLAY_AUTO_RUNNER=remote to send them to MetaCentrum.
+                auto_runner = os.environ.get("SF_REPLAY_AUTO_RUNNER", "local")
+                self._start(directory, history, database, day, 1, settings,
+                            runner=auto_runner if auto_runner in RUNNERS else "local",
                             automatic=(game, release))
                 break
 
