@@ -30,13 +30,14 @@ export function useThemeState(): [Theme, () => void] {
 export const ThemeContext = createContext<Theme>("light");
 export const useTheme = () => useContext(ThemeContext);
 
-// ---- hash routing: #/market  ·  #/day/<date>  ·  #/teams/<date>  ·  #/oracle  ·  #/weather  ·  #/puzzles/<id>  ·  #/  ·  #/run/<id>  ·  #/compare/<baseline>/<candidate>
+// ---- hash routing: #/market  ·  #/day/<date>  ·  #/teams/<date>  ·  #/oracle  ·  #/weather  ·  #/pnl  ·  #/puzzles/<id>  ·  #/  ·  #/run/<id>  ·  #/compare/<baseline>/<candidate>
 export type Route =
   | { page: "market" }
   | { page: "day"; day?: string }
   | { page: "teams"; day?: string }
   | { page: "oracle" }
   | { page: "weather" }
+  | { page: "pnl" }
   | { page: "puzzles"; id?: string }
   | { page: "overview" }
   | { page: "run"; runId: string }
@@ -49,6 +50,7 @@ export function parseRoute(hash: string, pathname = ""): Route {
   if (parts[0] === "teams") return { page: "teams", day: parts[1] };
   if (parts[0] === "oracle") return { page: "oracle" };
   if (parts[0] === "weather") return { page: "weather" };
+  if (parts[0] === "pnl") return { page: "pnl" };
   if (parts[0] === "puzzles") return { page: "puzzles", id: parts[1] };
   if (parts[0] === "run" && parts[1]) return { page: "run", runId: parts[1] };
   if (parts[0] === "compare") return { page: "compare", a: parts[1] ?? null, b: parts[2] ?? null };
@@ -68,6 +70,7 @@ export const href = {
   teams: (date?: string) => date ? `#/teams/${encodeURIComponent(date)}` : "#/teams",
   oracle: () => "#/oracle",
   weather: () => "#/weather",
+  pnl: () => "#/pnl",
   puzzles: (id?: string) => id ? `#/puzzles/${encodeURIComponent(id)}` : "#/puzzles",
   overview: () => "#/",
   run: (id: string) => `#/run/${encodeURIComponent(id)}`,

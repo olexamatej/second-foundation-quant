@@ -8,6 +8,7 @@ import { ComparePage } from "@/pages/Compare";
 import { DayAnalysisPage } from "@/pages/DayAnalysis";
 import { MarketHistory } from "@/pages/MarketHistory";
 import { OraclePartsPage } from "@/pages/OracleParts";
+import { OwnPnlPage } from "@/pages/OwnPnl";
 import { PuzzlesPage } from "@/pages/Puzzles";
 import { Overview } from "@/pages/Overview";
 import { RunDetailPage } from "@/pages/RunDetail";
@@ -30,6 +31,7 @@ export default function App() {
               Strategy Lab
             </a>
             <nav className="flex max-w-full gap-1 overflow-x-auto text-sm whitespace-nowrap">
+              <NavLink to={href.pnl()} active={route.page === "pnl"}>Naše PnL</NavLink>
               <NavLink to={href.market()} active={route.page === "market"}>Trh</NavLink>
               <NavLink to={href.day()} active={route.page === "day"}>Analýza dne</NavLink>
               <NavLink to={href.teams()} active={route.page === "teams"}>Týmy</NavLink>
@@ -48,7 +50,8 @@ export default function App() {
             <DayAnalysisPage key={route.day ?? ""} day={route.day} /> : route.page === "teams" ?
             <TeamsPage day={route.day} /> : route.page === "oracle" ?
             <OraclePartsPage /> : route.page === "weather" ?
-            <WeatherPage /> : route.page === "puzzles" ?
+            <WeatherPage /> : route.page === "pnl" ?
+            <OwnPnlPage /> : route.page === "puzzles" ?
             <PuzzlesPage id={route.id} /> : <RunsPage route={route} />}
         </main>
       </div>

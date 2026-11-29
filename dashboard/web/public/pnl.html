@@ -52,6 +52,10 @@
   </div>
 </main>
 <script>
+// ?theme=dark|light follows the dashboard toggle; ?embed=1 hides the title inside the dashboard tab.
+const qs = new URLSearchParams(location.search);
+if (qs.get("theme") === "dark" || qs.get("theme") === "light") document.documentElement.dataset.theme = qs.get("theme");
+if (qs.get("embed")) document.querySelector("h1").remove();
 const eur = (v) => (v / 1e6).toFixed(3) + " M €";
 const k = (v) => (v >= 0 ? "+" : "") + (v / 1e3).toFixed(1) + " k €";
 const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "muted");
