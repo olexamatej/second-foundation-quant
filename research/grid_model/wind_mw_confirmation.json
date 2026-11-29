@@ -1,0 +1,17 @@
+{
+  "target": "wind_mw",
+  "start_utc_inclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025155Z_dev_grid_component_wind_mw_confirmation_raw_3a7ed1",
+    "daily_mae": 1779.762465,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "candidate": {
+    "run_id": "20261129T025155Z_dev_grid_component_wind_mw_confirmation_raw_3a7ed1",
+    "daily_mae": 1779.762465,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "frozen_groups": []
+}

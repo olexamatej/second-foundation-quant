@@ -1,0 +1,25 @@
+{
+  "target": "da",
+  "start_utc_inclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025155Z_dev_grid_component_da_confirmation_raw_c30b10",
+    "daily_mae": 26.079644,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "candidate": {
+    "run_id": "20261129T025155Z_dev_grid_component_da_confirmation_frozen_a91304",
+    "daily_mae": 8.916229,
+    "n_days": 131,
+    "status": "PASS",
+    "delta": 17.163415,
+    "t": 12.912468,
+    "t_required": 1.656659,
+    "bootstrap_lower": 14.834551,
+    "gate_alpha": 0.05,
+    "verdict": ""
+  },
+  "frozen_groups": [
+    "repriced_mature_curves"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "schema": 1,
+    "game": "652d07ba-9d1d-4f63-80e6-b2dd3c6cd9de",
+    "start_utc": "2025-07-31T00:00:00+00:00",
+    "selection_stop_utc_exclusive": "2026-04-19T00:00:00+00:00",
+    "stop_utc_exclusive": "2026-08-28T00:00:00+00:00",
+    "input_sha256": "3e524ff309f3f1424ed76a2dc81352ec53e1ac11ccd6c4abec962c2615a51123",
+    "code_sha256": "6f8b4bd325f6239abf1926e8cc90ffee5bdd0fdc86578ffb84f44f36850d1b9c",
+    "runs_dir": "/srv/hackathon/apps/second-foundation-quant/runs",
+    "selection_days": 262,
+    "targets": [
+      "demand_mw",
+      "solar_mw",
+      "wind_mw",
+      "nuclear_offer_mw",
+      "other_thermal_mw",
+      "fossil_cleared_mw",
+      "flex_cleared_mw",
+      "da",
+      "settlement"
+    ]
+  },
+  "selection_days": 262,
+  "groups": {
+    "demand_mw": [],
+    "solar_mw": [],
+    "wind_mw": [],
+    "nuclear_offer_mw": [],
+    "other_thermal_mw": [
+      "nuclear_split"
+    ],
+    "fossil_cleared_mw": [
+      "system_balance",
+      "solar_controls",
+      "solar_displacement",
+      "auction_memory"
+    ],
+    "flex_cleared_mw": [],
+    "da": [
+      "repriced_mature_curves"
+    ],
+    "settlement": [
+      "auction_settlement_basis",
+      "repriced_mature_curves",
+      "current_auction_and_basis"
+    ]
+  }
+}

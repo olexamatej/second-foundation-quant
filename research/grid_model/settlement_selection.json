@@ -1,0 +1,178 @@
+{
+  "target": "settlement",
+  "cutoff_utc_exclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025153Z_dev_grid_component_settlement_selection_raw_837e5f",
+    "daily_mae": 68.234001,
+    "n_days": 262,
+    "status": "BASELINE"
+  },
+  "groups": {
+    "calendar": {
+      "run_id": "20261129T025153Z_dev_grid_component_settlement_selection_calendar_e84104",
+      "daily_mae": 69.763928,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -1.529926,
+      "t": -0.898972,
+      "t_required": 2.658518,
+      "bootstrap_lower": -5.826074,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "renewable_displacement": {
+      "run_id": "20261129T025153Z_dev_grid_component_settlement_selection_renewable_displacement_b446a1",
+      "daily_mae": 68.48377,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -0.249769,
+      "t": -0.168824,
+      "t_required": 2.658518,
+      "bootstrap_lower": -4.58865,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "nuclear_baseload": {
+      "run_id": "20261129T025153Z_dev_grid_component_settlement_selection_nuclear_baseload_f4a986",
+      "daily_mae": 67.404486,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 0.829515,
+      "t": 1.056084,
+      "t_required": 2.658518,
+      "bootstrap_lower": -1.191671,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "fossil_scarcity": {
+      "run_id": "20261129T025153Z_dev_grid_component_settlement_selection_fossil_scarcity_3f3e14",
+      "daily_mae": 67.993322,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 0.240679,
+      "t": 0.258597,
+      "t_required": 2.658518,
+      "bootstrap_lower": -2.040736,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "fuel_merit": {
+      "run_id": "20261129T025153Z_dev_grid_component_settlement_selection_fuel_merit_da5229",
+      "daily_mae": 68.490049,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -0.256047,
+      "t": -0.33887,
+      "t_required": 2.658518,
+      "bootstrap_lower": -1.971031,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "intraday_shape": {
+      "run_id": "20261129T025153Z_dev_grid_component_settlement_selection_intraday_shape_a5778f",
+      "daily_mae": 68.478351,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -0.244349,
+      "t": -0.833651,
+      "t_required": 2.658518,
+      "bootstrap_lower": -1.060721,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "forecast_disagreement": {
+      "run_id": "20261129T025154Z_dev_grid_component_settlement_selection_forecast_disagreement_3b39e7",
+      "daily_mae": 69.680659,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -1.446658,
+      "t": -1.616463,
+      "t_required": 2.658518,
+      "bootstrap_lower": -3.725828,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "lagged_market": {
+      "run_id": "20261129T025154Z_dev_grid_component_settlement_selection_lagged_market_af213f",
+      "daily_mae": 68.268562,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -0.034561,
+      "t": -0.113243,
+      "t_required": 2.658518,
+      "bootstrap_lower": -0.874539,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "auction_settlement_basis": {
+      "run_id": "20261129T025154Z_dev_grid_component_settlement_selection_auction_settlement_basis_e95801",
+      "daily_mae": 54.673056,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 13.560945,
+      "t": 6.771214,
+      "t_required": 2.658518,
+      "bootstrap_lower": 8.808941,
+      "gate_alpha": 0.004167,
+      "verdict": ""
+    },
+    "cleared_quantities": {
+      "run_id": "20261129T025154Z_dev_grid_component_settlement_selection_cleared_quantities_73a43c",
+      "daily_mae": 68.427732,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -0.193731,
+      "t": -0.355611,
+      "t_required": 2.658518,
+      "bootstrap_lower": -1.559998,
+      "gate_alpha": 0.004167,
+      "verdict": "NOISE"
+    },
+    "repriced_mature_curves": {
+      "run_id": "20261129T025154Z_dev_grid_component_settlement_selection_repriced_mature_curves_0118a0",
+      "daily_mae": 61.354029,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 6.879973,
+      "t": 4.97033,
+      "t_required": 2.658518,
+      "bootstrap_lower": 3.38061,
+      "gate_alpha": 0.004167,
+      "verdict": ""
+    },
+    "current_auction_and_basis": {
+      "run_id": "20261129T025154Z_dev_grid_component_settlement_selection_current_auction_and_basis_8ec81a",
+      "daily_mae": 45.278108,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 22.955893,
+      "t": 12.625187,
+      "t_required": 2.658518,
+      "bootstrap_lower": 18.377996,
+      "gate_alpha": 0.004167,
+      "verdict": ""
+    }
+  },
+  "combined": {
+    "run_id": "20261129T025154Z_dev_grid_component_settlement_selection_combined_bf253d",
+    "daily_mae": 46.582125,
+    "n_days": 262,
+    "status": "PASS",
+    "delta": 21.651877,
+    "t": 10.922027,
+    "t_required": 2.658518,
+    "bootstrap_lower": 16.906009,
+    "gate_alpha": 0.004167,
+    "verdict": "",
+    "groups": [
+      "auction_settlement_basis",
+      "repriced_mature_curves",
+      "current_auction_and_basis"
+    ]
+  },
+  "frozen_groups": [
+    "auction_settlement_basis",
+    "repriced_mature_curves",
+    "current_auction_and_basis"
+  ]
+}

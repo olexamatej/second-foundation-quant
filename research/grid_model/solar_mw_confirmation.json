@@ -1,0 +1,17 @@
+{
+  "target": "solar_mw",
+  "start_utc_inclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025154Z_dev_grid_component_solar_mw_confirmation_raw_8e2a82",
+    "daily_mae": 1314.040195,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "candidate": {
+    "run_id": "20261129T025154Z_dev_grid_component_solar_mw_confirmation_raw_8e2a82",
+    "daily_mae": 1314.040195,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "frozen_groups": []
+}

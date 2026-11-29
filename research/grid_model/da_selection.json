@@ -1,0 +1,150 @@
+{
+  "target": "da",
+  "cutoff_utc_exclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025152Z_dev_grid_component_da_selection_raw_e94275",
+    "daily_mae": 29.293869,
+    "n_days": 262,
+    "status": "BASELINE"
+  },
+  "groups": {
+    "calendar": {
+      "run_id": "20261129T025152Z_dev_grid_component_da_selection_calendar_c43464",
+      "daily_mae": 32.180826,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -2.886957,
+      "t": -1.744819,
+      "t_required": 2.594797,
+      "bootstrap_lower": -7.897033,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "renewable_displacement": {
+      "run_id": "20261129T025152Z_dev_grid_component_da_selection_renewable_displacement_66a4a4",
+      "daily_mae": 28.039041,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 1.254827,
+      "t": 0.907857,
+      "t_required": 2.594797,
+      "bootstrap_lower": -2.789274,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "nuclear_baseload": {
+      "run_id": "20261129T025152Z_dev_grid_component_da_selection_nuclear_baseload_4133e7",
+      "daily_mae": 27.96162,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 1.332249,
+      "t": 2.53341,
+      "t_required": 2.594797,
+      "bootstrap_lower": 0.252871,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "fossil_scarcity": {
+      "run_id": "20261129T025152Z_dev_grid_component_da_selection_fossil_scarcity_0a80e8",
+      "daily_mae": 29.189849,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 0.10402,
+      "t": 0.151831,
+      "t_required": 2.594797,
+      "bootstrap_lower": -1.276007,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "fuel_merit": {
+      "run_id": "20261129T025152Z_dev_grid_component_da_selection_fuel_merit_83697b",
+      "daily_mae": 30.590659,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -1.29679,
+      "t": -1.946412,
+      "t_required": 2.594797,
+      "bootstrap_lower": -2.568598,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "intraday_shape": {
+      "run_id": "20261129T025152Z_dev_grid_component_da_selection_intraday_shape_243a9e",
+      "daily_mae": 29.886978,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -0.593109,
+      "t": -2.590744,
+      "t_required": 2.594797,
+      "bootstrap_lower": -1.074357,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "forecast_disagreement": {
+      "run_id": "20261129T025152Z_dev_grid_component_da_selection_forecast_disagreement_3d164a",
+      "daily_mae": 32.223205,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -2.929336,
+      "t": -3.082537,
+      "t_required": 2.594797,
+      "bootstrap_lower": -6.003036,
+      "gate_alpha": 0.005,
+      "verdict": "WORSE"
+    },
+    "lagged_market": {
+      "run_id": "20261129T025153Z_dev_grid_component_da_selection_lagged_market_f51a48",
+      "daily_mae": 29.284144,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 0.009724,
+      "t": 0.030978,
+      "t_required": 2.594797,
+      "bootstrap_lower": -0.65269,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "cleared_quantities": {
+      "run_id": "20261129T025153Z_dev_grid_component_da_selection_cleared_quantities_a24a8b",
+      "daily_mae": 30.536374,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -1.242505,
+      "t": -2.196443,
+      "t_required": 2.594797,
+      "bootstrap_lower": -2.764927,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "repriced_mature_curves": {
+      "run_id": "20261129T025153Z_dev_grid_component_da_selection_repriced_mature_curves_ac70f7",
+      "daily_mae": 9.474157,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 19.819711,
+      "t": 21.108025,
+      "t_required": 2.594797,
+      "bootstrap_lower": 17.744992,
+      "gate_alpha": 0.005,
+      "verdict": ""
+    }
+  },
+  "combined": {
+    "run_id": "20261129T025153Z_dev_grid_component_da_selection_repriced_mature_curves_ac70f7",
+    "daily_mae": 9.474157,
+    "n_days": 262,
+    "status": "PASS",
+    "delta": 19.819711,
+    "t": 21.108025,
+    "t_required": 2.594797,
+    "bootstrap_lower": 17.744992,
+    "gate_alpha": 0.005,
+    "verdict": "",
+    "groups": [
+      "repriced_mature_curves"
+    ]
+  },
+  "frozen_groups": [
+    "repriced_mature_curves"
+  ]
+}

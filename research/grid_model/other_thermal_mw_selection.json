@@ -1,0 +1,66 @@
+{
+  "target": "other_thermal_mw",
+  "cutoff_utc_exclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025150Z_dev_grid_component_other_thermal_mw_selection_raw_54926d",
+    "daily_mae": 1062.169002,
+    "n_days": 262,
+    "status": "BASELINE"
+  },
+  "groups": {
+    "announced_availability": {
+      "run_id": "20261129T025150Z_dev_grid_component_other_thermal_mw_selection_announced_availability_2dd970",
+      "daily_mae": 1037.526872,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 24.64213,
+      "t": 0.286144,
+      "t_required": 2.139373,
+      "bootstrap_lower": -123.99915,
+      "gate_alpha": 0.016667,
+      "verdict": "NOISE"
+    },
+    "other_outages": {
+      "run_id": "20261129T025151Z_dev_grid_component_other_thermal_mw_selection_other_outages_5c5210",
+      "daily_mae": 1098.313617,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -36.144615,
+      "t": -0.32612,
+      "t_required": 2.139373,
+      "bootstrap_lower": -261.524707,
+      "gate_alpha": 0.016667,
+      "verdict": "NOISE"
+    },
+    "nuclear_split": {
+      "run_id": "20261129T025151Z_dev_grid_component_other_thermal_mw_selection_nuclear_split_aa92c4",
+      "daily_mae": 814.586993,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 247.582009,
+      "t": 3.075202,
+      "t_required": 2.139373,
+      "bootstrap_lower": 108.735143,
+      "gate_alpha": 0.016667,
+      "verdict": ""
+    }
+  },
+  "combined": {
+    "run_id": "20261129T025151Z_dev_grid_component_other_thermal_mw_selection_nuclear_split_aa92c4",
+    "daily_mae": 814.586993,
+    "n_days": 262,
+    "status": "PASS",
+    "delta": 247.582009,
+    "t": 3.075202,
+    "t_required": 2.139373,
+    "bootstrap_lower": 108.735143,
+    "gate_alpha": 0.016667,
+    "verdict": "",
+    "groups": [
+      "nuclear_split"
+    ]
+  },
+  "frozen_groups": [
+    "nuclear_split"
+  ]
+}

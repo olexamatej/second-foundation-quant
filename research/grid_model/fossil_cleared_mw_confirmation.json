@@ -1,0 +1,28 @@
+{
+  "target": "fossil_cleared_mw",
+  "start_utc_inclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025155Z_dev_grid_component_fossil_cleared_mw_confirmation_raw_7ac178",
+    "daily_mae": 3106.485714,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "candidate": {
+    "run_id": "20261129T025155Z_dev_grid_component_fossil_cleared_mw_confirmation_frozen_88df72",
+    "daily_mae": 1165.031846,
+    "n_days": 131,
+    "status": "PASS",
+    "delta": 1941.453868,
+    "t": 10.577915,
+    "t_required": 1.656659,
+    "bootstrap_lower": 1650.151913,
+    "gate_alpha": 0.05,
+    "verdict": ""
+  },
+  "frozen_groups": [
+    "system_balance",
+    "solar_controls",
+    "solar_displacement",
+    "auction_memory"
+  ]
+}

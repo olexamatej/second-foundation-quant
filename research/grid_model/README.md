@@ -13,3 +13,23 @@ Record associations with forecast solar via conditional displacement, compare al
 The order policy optimizes conservative conditional filled spread using historical paired errors and a declared 0.028 EUR/MWh per MW impact scale. Compare to the sign-of-predicted-basis book. After the whole recipe is frozen, compare the frozen portfolio to the submitted team book on common parity-verified hours/days, with exact day-ahead re-clearing. The incremental RT sensitivity moves the observed settlement by −K times the change in signed team MWh. Evaluate K at 0.0087, 0.02, 0.028. Report dates, coverage, paired differences, drop-top-five and monthly signs. Compare any accessible production component one slot at a time only after isolation. Evidence of improved forecast accuracy alone does not promote a trading model. A live swap requires the repository's separate promotion gates.
 
 The auction tests also re-clear the last fully mature book and the same weekday's prior public book after shifting by the opening forecast change in system net demand. The settlement tests include the contemporaneous structural auction forecast and the matured auction–settlement basis. Forecasts of flexible demand and fossil-priced offers use independent screens. A separate paired diagnostic compares common demand, wind, nuclear and thermal controls with and without expected solar.
+
+## Results and reproduction
+
+The [component report](COMPONENTS.md) gives all ten demand tests and all nine forecast outcomes. The [trading report](TRADING.md) gives the execution comparison, monthly signs, stress cases and solar displacement.
+
+Run on the evaluation VM from a checkout with the pinned official dataset and supplemental data accessible. The supplemental archive is under `data/market_index/grid-r2-feeds-20260828`. The input capture modules accept a new destination and use read-only organizer endpoints.
+
+```sh
+export PYTHONPATH=.:kit
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+official=data/market_index/r2-official-20260828
+feeds=data/market_index/grid-r2-feeds-20260828
+out=data/grid-study-replay
+python -m research.grid_model.study --official "$official" --feeds "$feeds" --outdir "$out" --runs-dir runs
+python -m research.grid_model.interactions --study-dir "$out" --feeds "$feeds"
+python -m research.grid_model.trading --study-dir "$out" --official "$official" --feeds "$feeds" --runs-dir runs
+python -m research.grid_model.predict --frozen "$out/frozen.json" --official "$official" --feeds "$feeds" --replay-day 2026-08-27
+```
+
+For a new gate, pass `--brief opening.json` to the prediction command with the matured panel, gate-available notices and quotes, and the previously released curve feeds. For programmatic use, `sf_harness.strategies.grid_portfolio.forecast_gate` returns the candidate orders, the nine forecast series and the additive contribution of each enabled term.

@@ -1,0 +1,134 @@
+{
+  "target": "demand_mw",
+  "cutoff_utc_exclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025148Z_dev_grid_component_demand_mw_selection_raw_071627",
+    "daily_mae": 839.650665,
+    "n_days": 262,
+    "status": "BASELINE"
+  },
+  "groups": {
+    "intraday_cycle": {
+      "run_id": "20261129T025148Z_dev_grid_component_demand_mw_selection_intraday_cycle_ca8ab6",
+      "daily_mae": 842.667457,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -3.016791,
+      "t": -0.810608,
+      "t_required": 2.594797,
+      "bootstrap_lower": -13.648696,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "weekend_schedule": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_weekend_schedule_fce89e",
+      "daily_mae": 843.538831,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -3.888165,
+      "t": -0.864158,
+      "t_required": 2.594797,
+      "bootstrap_lower": -16.069225,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "winter_calendar_heating": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_winter_calendar_heating_6f3812",
+      "daily_mae": 899.023852,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -59.373187,
+      "t": -1.416939,
+      "t_required": 2.594797,
+      "bootstrap_lower": -197.50652,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "summer_calendar_cooling": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_summer_calendar_cooling_9837bb",
+      "daily_mae": 845.396167,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -5.745501,
+      "t": -1.250098,
+      "t_required": 2.594797,
+      "bootstrap_lower": -19.554945,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "provider_contrasts": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_provider_contrasts_a73373",
+      "daily_mae": 853.166481,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -13.515815,
+      "t": -1.216076,
+      "t_required": 2.594797,
+      "bootstrap_lower": -42.759365,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "provider_disagreement": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_provider_disagreement_123d4d",
+      "daily_mae": 849.242821,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -9.592156,
+      "t": -0.653714,
+      "t_required": 2.594797,
+      "bootstrap_lower": -49.321227,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "daily_load_shape": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_daily_load_shape_1fc774",
+      "daily_mae": 849.03239,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -9.381724,
+      "t": -0.651027,
+      "t_required": 2.594797,
+      "bootstrap_lower": -49.022056,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "solar_yield_outlook": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_solar_yield_outlook_2701c3",
+      "daily_mae": 850.770961,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -11.120295,
+      "t": -1.308724,
+      "t_required": 2.594797,
+      "bootstrap_lower": -36.772358,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "wind_output_outlook": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_wind_output_outlook_985e4b",
+      "daily_mae": 864.288338,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -24.637673,
+      "t": -1.206246,
+      "t_required": 2.594797,
+      "bootstrap_lower": -84.510119,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    },
+    "lag2d_error_persistence": {
+      "run_id": "20261129T025149Z_dev_grid_component_demand_mw_selection_lag2d_error_persistence_fd845a",
+      "daily_mae": 838.30904,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 1.341625,
+      "t": 0.27253,
+      "t_required": 2.594797,
+      "bootstrap_lower": -10.790319,
+      "gate_alpha": 0.005,
+      "verdict": "NOISE"
+    }
+  },
+  "combined": null,
+  "frozen_groups": []
+}

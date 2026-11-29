@@ -1,0 +1,86 @@
+{
+  "target": "flex_cleared_mw",
+  "cutoff_utc_exclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025151Z_dev_grid_component_flex_cleared_mw_selection_raw_dc073b",
+    "daily_mae": 376.624017,
+    "n_days": 262,
+    "status": "BASELINE"
+  },
+  "groups": {
+    "system_balance": {
+      "run_id": "20261129T025151Z_dev_grid_component_flex_cleared_mw_selection_system_balance_0f8670",
+      "daily_mae": 420.138817,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -43.5148,
+      "t": -2.789809,
+      "t_required": 2.40951,
+      "bootstrap_lower": -84.574746,
+      "gate_alpha": 0.008333,
+      "verdict": "WORSE"
+    },
+    "solar_controls": {
+      "run_id": "20261129T025151Z_dev_grid_component_flex_cleared_mw_selection_solar_controls_484764",
+      "daily_mae": 380.77932,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -4.155303,
+      "t": -0.325545,
+      "t_required": 2.40951,
+      "bootstrap_lower": -33.497988,
+      "gate_alpha": 0.008333,
+      "verdict": "NOISE"
+    },
+    "solar_displacement": {
+      "run_id": "20261129T025151Z_dev_grid_component_flex_cleared_mw_selection_solar_displacement_a8f737",
+      "daily_mae": 398.046451,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -21.422434,
+      "t": -2.135416,
+      "t_required": 2.40951,
+      "bootstrap_lower": -50.182646,
+      "gate_alpha": 0.008333,
+      "verdict": "NOISE"
+    },
+    "fuel_and_outages": {
+      "run_id": "20261129T025152Z_dev_grid_component_flex_cleared_mw_selection_fuel_and_outages_09dd5e",
+      "daily_mae": 432.318069,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -55.694052,
+      "t": -2.942747,
+      "t_required": 2.40951,
+      "bootstrap_lower": -101.188265,
+      "gate_alpha": 0.008333,
+      "verdict": "WORSE"
+    },
+    "auction_memory": {
+      "run_id": "20261129T025152Z_dev_grid_component_flex_cleared_mw_selection_auction_memory_0b80ab",
+      "daily_mae": 369.004229,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": 7.619788,
+      "t": 2.288407,
+      "t_required": 2.40951,
+      "bootstrap_lower": 0.03258,
+      "gate_alpha": 0.008333,
+      "verdict": "NOISE"
+    },
+    "demand_response": {
+      "run_id": "20261129T025152Z_dev_grid_component_flex_cleared_mw_selection_demand_response_1bb3fe",
+      "daily_mae": 417.736331,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -41.112315,
+      "t": -2.32814,
+      "t_required": 2.40951,
+      "bootstrap_lower": -86.533397,
+      "gate_alpha": 0.008333,
+      "verdict": "NOISE"
+    }
+  },
+  "combined": null,
+  "frozen_groups": []
+}

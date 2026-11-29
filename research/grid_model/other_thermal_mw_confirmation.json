@@ -1,0 +1,25 @@
+{
+  "target": "other_thermal_mw",
+  "start_utc_inclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025155Z_dev_grid_component_other_thermal_mw_confirmation_raw_323ce9",
+    "daily_mae": 1461.961045,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "candidate": {
+    "run_id": "20261129T025155Z_dev_grid_component_other_thermal_mw_confirmation_frozen_ef5991",
+    "daily_mae": 829.540072,
+    "n_days": 131,
+    "status": "PASS",
+    "delta": 632.420974,
+    "t": 6.054065,
+    "t_required": 1.656659,
+    "bootstrap_lower": 482.18794,
+    "gate_alpha": 0.05,
+    "verdict": ""
+  },
+  "frozen_groups": [
+    "nuclear_split"
+  ]
+}

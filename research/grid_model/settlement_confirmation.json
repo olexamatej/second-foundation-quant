@@ -1,0 +1,27 @@
+{
+  "target": "settlement",
+  "start_utc_inclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025155Z_dev_grid_component_settlement_confirmation_raw_a72793",
+    "daily_mae": 72.021096,
+    "n_days": 131,
+    "status": "BASELINE"
+  },
+  "candidate": {
+    "run_id": "20261129T025155Z_dev_grid_component_settlement_confirmation_frozen_7cc334",
+    "daily_mae": 46.940795,
+    "n_days": 131,
+    "status": "PASS",
+    "delta": 25.080301,
+    "t": 10.453023,
+    "t_required": 1.656659,
+    "bootstrap_lower": 21.537433,
+    "gate_alpha": 0.05,
+    "verdict": ""
+  },
+  "frozen_groups": [
+    "auction_settlement_basis",
+    "repriced_mature_curves",
+    "current_auction_and_basis"
+  ]
+}

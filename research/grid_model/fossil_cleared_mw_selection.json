@@ -1,0 +1,96 @@
+{
+  "target": "fossil_cleared_mw",
+  "cutoff_utc_exclusive": "2026-04-19T00:00:00+00:00",
+  "baseline": {
+    "run_id": "20261129T025151Z_dev_grid_component_fossil_cleared_mw_selection_raw_a94310",
+    "daily_mae": 3285.586285,
+    "n_days": 262,
+    "status": "BASELINE"
+  },
+  "groups": {
+    "system_balance": {
+      "run_id": "20261129T025151Z_dev_grid_component_fossil_cleared_mw_selection_system_balance_781be6",
+      "daily_mae": 2884.802841,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 400.783444,
+      "t": 8.430619,
+      "t_required": 2.34072,
+      "bootstrap_lower": 290.722167,
+      "gate_alpha": 0.01,
+      "verdict": ""
+    },
+    "solar_controls": {
+      "run_id": "20261129T025151Z_dev_grid_component_fossil_cleared_mw_selection_solar_controls_5807c7",
+      "daily_mae": 2777.208631,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 508.377654,
+      "t": 9.034606,
+      "t_required": 2.34072,
+      "bootstrap_lower": 397.930412,
+      "gate_alpha": 0.01,
+      "verdict": ""
+    },
+    "solar_displacement": {
+      "run_id": "20261129T025151Z_dev_grid_component_fossil_cleared_mw_selection_solar_displacement_bbd21b",
+      "daily_mae": 3079.520432,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 206.065853,
+      "t": 9.498347,
+      "t_required": 2.34072,
+      "bootstrap_lower": 163.603981,
+      "gate_alpha": 0.01,
+      "verdict": ""
+    },
+    "fuel_and_outages": {
+      "run_id": "20261129T025151Z_dev_grid_component_fossil_cleared_mw_selection_fuel_and_outages_e357ae",
+      "daily_mae": 3346.88536,
+      "n_days": 262,
+      "status": "FAIL",
+      "delta": -61.299075,
+      "t": -1.637489,
+      "t_required": 2.34072,
+      "bootstrap_lower": -128.928286,
+      "gate_alpha": 0.01,
+      "verdict": "NOISE"
+    },
+    "auction_memory": {
+      "run_id": "20261129T025151Z_dev_grid_component_fossil_cleared_mw_selection_auction_memory_015836",
+      "daily_mae": 3152.954001,
+      "n_days": 262,
+      "status": "PASS",
+      "delta": 132.632284,
+      "t": 2.52093,
+      "t_required": 2.34072,
+      "bootstrap_lower": 30.685975,
+      "gate_alpha": 0.01,
+      "verdict": ""
+    }
+  },
+  "combined": {
+    "run_id": "20261129T025151Z_dev_grid_component_fossil_cleared_mw_selection_combined_b1c8a2",
+    "daily_mae": 1117.447304,
+    "n_days": 262,
+    "status": "PASS",
+    "delta": 2168.13898,
+    "t": 15.689387,
+    "t_required": 2.34072,
+    "bootstrap_lower": 1864.602364,
+    "gate_alpha": 0.01,
+    "verdict": "",
+    "groups": [
+      "system_balance",
+      "solar_controls",
+      "solar_displacement",
+      "auction_memory"
+    ]
+  },
+  "frozen_groups": [
+    "system_balance",
+    "solar_controls",
+    "solar_displacement",
+    "auction_memory"
+  ]
+}
