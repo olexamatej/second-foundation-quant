@@ -1,0 +1,2788 @@
+{
+  "delivery_day": "2026-12-12",
+  "simulated_gate_utc": "2026-12-11T12:00:00+00:00",
+  "frozen_config_sha256": "2275ef2173b4ad5148ce346a132648a907a5f53adfb982bd0108765b568fa5d7",
+  "production_origin": "e8c7c4e61f0017a078771e08acc1069e11e25410",
+  "production_rebuild_seconds": 79.561523,
+  "gate_prediction_seconds": 79.859426,
+  "production_rebuild_days": 500,
+  "released_previous_day_price_hours": 12,
+  "order_count": 24,
+  "order_validator": "organizer_kit_and_limits",
+  "max_attribution_error": 3.637978807091713e-12,
+  "max_trading_spread_reconstruction_error_eur_mwh": 1.4210854715202004e-14,
+  "production_parity": {
+    "reference_sha256": "bd599c5d48987a4be055b922ede2c6f4b76e92a9830d842a5907be9917fa8b9f",
+    "max_absolute_difference": 0.0
+  },
+  "orders": [
+    {
+      "delivery_utc": "2026-12-12T00:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 94.74571456154484,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T01:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 95.01846121970031,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T02:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 96.00352420132603,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T03:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 91.0067275329612,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T04:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 88.58258584963474,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T05:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 97.822495372494,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T06:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 118.3750719959687,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T07:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 93.53588238453565,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T08:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 100.01975754943103,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T09:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 108.45181128411629,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T10:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 81.36858852644743,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T11:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 64.52219371742119,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T12:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 86.11349722519546,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T13:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 92.24514062850749,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T14:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 102.37108277797496,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T15:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 117.97590580707138,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T16:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 144.04263340540612,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T17:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 152.3554047703166,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T18:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 139.25464600687135,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T19:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 132.35891858392188,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T20:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 123.60516676121114,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T21:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 123.3262967195669,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T22:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 126.57895739250026,
+      "volume_mw": 180.0
+    },
+    {
+      "delivery_utc": "2026-12-12T23:00:00+00:00",
+      "side": "buy",
+      "price_eur_mwh": 88.53772029276466,
+      "volume_mw": 180.0
+    }
+  ],
+  "products": [
+    {
+      "delivery_utc": "2026-12-12T00:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T00:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 94.74571456154484,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T01:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T01:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 95.01846121970031,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T02:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T02:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 96.00352420132603,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T03:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T03:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 91.0067275329612,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T04:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T04:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 88.58258584963474,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T05:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T05:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 97.822495372494,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T06:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T06:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 118.3750719959687,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T07:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T07:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 93.53588238453565,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T08:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T08:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 100.01975754943103,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T09:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T09:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 108.45181128411629,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T10:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T10:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 81.36858852644743,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T11:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T11:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 64.52219371742119,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T12:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T12:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 86.11349722519546,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T13:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T13:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 92.24514062850749,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T14:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T14:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 102.37108277797496,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T15:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T15:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 117.97590580707138,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T16:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T16:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 144.04263340540612,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T17:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T17:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 152.3554047703166,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T18:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T18:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 139.25464600687135,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T19:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T19:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 132.35891858392188,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T20:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T20:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 123.60516676121114,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T21:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T21:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 123.3262967195669,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T22:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T22:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 126.57895739250026,
+          "volume_mw": 180.0
+        }
+      ]
+    },
+    {
+      "delivery_utc": "2026-12-12T23:00:00+00:00",
+      "orders": [
+        {
+          "delivery_utc": "2026-12-12T23:00:00+00:00",
+          "side": "buy",
+          "price_eur_mwh": 88.53772029276466,
+          "volume_mw": 180.0
+        }
+      ]
+    }
+  ],
+  "forecasts": [
+    {
+      "demand_hat": 14738.113771532917,
+      "solar_hat": 0.0,
+      "wind_hat": 3720.9169461390734,
+      "nuclear_hat": 9226.0,
+      "other_thermal_hat": 23885.597672808184,
+      "fossil_hat": 4921.429503555404,
+      "flex_hat": 4430.531000000001,
+      "da_hat": 43.77269925880837,
+      "settlement_hat": 114.22387875452218,
+      "delivery_utc": "2026-12-12T00:00:00Z"
+    },
+    {
+      "demand_hat": 14169.19959938277,
+      "solar_hat": 0.0,
+      "wind_hat": 2817.049166208564,
+      "nuclear_hat": 9208.0,
+      "other_thermal_hat": 23884.205862652434,
+      "fossil_hat": 5197.4703727570995,
+      "flex_hat": 4210.487000000001,
+      "da_hat": 43.95105573397181,
+      "settlement_hat": 127.11259186280387,
+      "delivery_utc": "2026-12-12T01:00:00Z"
+    },
+    {
+      "demand_hat": 14165.645890224734,
+      "solar_hat": 0.0,
+      "wind_hat": 3457.5066392870353,
+      "nuclear_hat": 9226.0,
+      "other_thermal_hat": 23885.597672808184,
+      "fossil_hat": 4761.1083204588085,
+      "flex_hat": 4682.986000000003,
+      "da_hat": 43.45462542118279,
+      "settlement_hat": 117.56287850869788,
+      "delivery_utc": "2026-12-12T02:00:00Z"
+    },
+    {
+      "demand_hat": 14264.635161473518,
+      "solar_hat": 0.0,
+      "wind_hat": 3767.3768432746137,
+      "nuclear_hat": 9226.0,
+      "other_thermal_hat": 23885.597672808184,
+      "fossil_hat": 4530.4025203108695,
+      "flex_hat": 4486.466999999999,
+      "da_hat": 42.88855243435455,
+      "settlement_hat": 108.5344470503222,
+      "delivery_utc": "2026-12-12T03:00:00Z"
+    },
+    {
+      "demand_hat": 14545.817441463776,
+      "solar_hat": 0.0,
+      "wind_hat": 4632.097118428016,
+      "nuclear_hat": 9235.071999999998,
+      "other_thermal_hat": 23886.29914512668,
+      "fossil_hat": 4088.083487101459,
+      "flex_hat": 4149.305,
+      "da_hat": 41.53924302037719,
+      "settlement_hat": 103.01286307502103,
+      "delivery_utc": "2026-12-12T04:00:00Z"
+    },
+    {
+      "demand_hat": 15075.941180202164,
+      "solar_hat": 0.0,
+      "wind_hat": 3417.3952774060135,
+      "nuclear_hat": 9208.0,
+      "other_thermal_hat": 23884.205862652434,
+      "fossil_hat": 5786.86027178656,
+      "flex_hat": 3946.115,
+      "da_hat": 48.81532161950086,
+      "settlement_hat": 111.5619482797761,
+      "delivery_utc": "2026-12-12T05:00:00Z"
+    },
+    {
+      "demand_hat": 15957.930364609403,
+      "solar_hat": 0.0,
+      "wind_hat": 1607.7636686742803,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 8710.790633181417,
+      "flex_hat": 4445.692999999999,
+      "da_hat": 74.35977904954821,
+      "settlement_hat": 131.6516037874643,
+      "delivery_utc": "2026-12-12T06:00:00Z"
+    },
+    {
+      "demand_hat": 17361.098123282194,
+      "solar_hat": 16.131617641981425,
+      "wind_hat": 3497.548025124893,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 8469.972813555036,
+      "flex_hat": 4366.882000000001,
+      "da_hat": 71.4299228823018,
+      "settlement_hat": 125.34607478551877,
+      "delivery_utc": "2026-12-12T07:00:00Z"
+    },
+    {
+      "demand_hat": 18656.08263406824,
+      "solar_hat": 1459.8070137788293,
+      "wind_hat": 4062.8225071525394,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 8069.572387698007,
+      "flex_hat": 4797.833000000002,
+      "da_hat": 62.412330184403814,
+      "settlement_hat": 108.8646676884515,
+      "delivery_utc": "2026-12-12T08:00:00Z"
+    },
+    {
+      "demand_hat": 19449.858060570925,
+      "solar_hat": 4401.56502387412,
+      "wind_hat": 2259.713815225864,
+      "nuclear_hat": 9190.000000000002,
+      "other_thermal_hat": 23347.814052496688,
+      "fossil_hat": 7425.334989276194,
+      "flex_hat": 4508.564999999999,
+      "da_hat": 57.819902899698036,
+      "settlement_hat": 119.84882325829143,
+      "delivery_utc": "2026-12-12T09:00:00Z"
+    },
+    {
+      "demand_hat": 19567.433223352327,
+      "solar_hat": 6706.3177922276445,
+      "wind_hat": 3117.658549644726,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 4773.597006273855,
+      "flex_hat": 4408.576000000001,
+      "da_hat": 39.185710533519874,
+      "settlement_hat": 82.82199947331405,
+      "delivery_utc": "2026-12-12T10:00:00Z"
+    },
+    {
+      "demand_hat": 19325.112281966183,
+      "solar_hat": 7500.280723998499,
+      "wind_hat": 2405.206316751067,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 4540.622433304558,
+      "flex_hat": 4194.884999999998,
+      "da_hat": 38.91936095011127,
+      "settlement_hat": 86.73269098523943,
+      "delivery_utc": "2026-12-12T11:00:00Z"
+    },
+    {
+      "demand_hat": 19079.194623655236,
+      "solar_hat": 7537.536005275004,
+      "wind_hat": 2264.570222003889,
+      "nuclear_hat": 9208.0,
+      "other_thermal_hat": 23349.205862652434,
+      "fossil_hat": 4347.649693667077,
+      "flex_hat": 4182.485000000001,
+      "da_hat": 39.299533437721244,
+      "settlement_hat": 88.52046002356978,
+      "delivery_utc": "2026-12-12T12:00:00Z"
+    },
+    {
+      "demand_hat": 18674.83734227228,
+      "solar_hat": 6710.370274905132,
+      "wind_hat": 1734.046890896836,
+      "nuclear_hat": 9225.999999999998,
+      "other_thermal_hat": 23350.59767280818,
+      "fossil_hat": 5120.632319490973,
+      "flex_hat": 3933.0999999999985,
+      "da_hat": 40.78205988403358,
+      "settlement_hat": 98.74276063181507,
+      "delivery_utc": "2026-12-12T13:00:00Z"
+    },
+    {
+      "demand_hat": 18336.313185804145,
+      "solar_hat": 4309.406874963134,
+      "wind_hat": 2517.0275663159027,
+      "nuclear_hat": 9208.0,
+      "other_thermal_hat": 23349.205862652434,
+      "fossil_hat": 6181.414552077561,
+      "flex_hat": 3882.469000000001,
+      "da_hat": 51.578450541558894,
+      "settlement_hat": 104.31522334840855,
+      "delivery_utc": "2026-12-12T14:00:00Z"
+    },
+    {
+      "demand_hat": 18233.9257989131,
+      "solar_hat": 1473.9910758770216,
+      "wind_hat": 1987.710852354839,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 9481.314346290954,
+      "flex_hat": 4386.603000000003,
+      "da_hat": 74.72360594936887,
+      "settlement_hat": 126.13099240493105,
+      "delivery_utc": "2026-12-12T15:00:00Z"
+    },
+    {
+      "demand_hat": 18725.882512700653,
+      "solar_hat": 33.589354367755675,
+      "wind_hat": 958.2827876469461,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 11979.812263161382,
+      "flex_hat": 4385.9180000000015,
+      "da_hat": 83.3710828221679,
+      "settlement_hat": 155.32153097347583,
+      "delivery_utc": "2026-12-12T16:00:00Z"
+    },
+    {
+      "demand_hat": 19387.942195892443,
+      "solar_hat": 0.0,
+      "wind_hat": 544.0058295222428,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 12961.162846171932,
+      "flex_hat": 4567.905999999999,
+      "da_hat": 89.19650800474638,
+      "settlement_hat": 164.06814598199387,
+      "delivery_utc": "2026-12-12T17:00:00Z"
+    },
+    {
+      "demand_hat": 19964.763299616454,
+      "solar_hat": 0.0,
+      "wind_hat": 1137.9350996950384,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 12986.026107238831,
+      "flex_hat": 4437.664999999997,
+      "da_hat": 87.18275718000753,
+      "settlement_hat": 148.3612305288579,
+      "delivery_utc": "2026-12-12T18:00:00Z"
+    },
+    {
+      "demand_hat": 19970.849951267017,
+      "solar_hat": 0.0,
+      "wind_hat": 1339.8373672486669,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 12803.501958532534,
+      "flex_hat": 4279.153999999999,
+      "da_hat": 85.8387314188766,
+      "settlement_hat": 149.74681277243218,
+      "delivery_utc": "2026-12-12T19:00:00Z"
+    },
+    {
+      "demand_hat": 19186.348460835616,
+      "solar_hat": 0.0,
+      "wind_hat": 2177.9885767812675,
+      "nuclear_hat": 9190.0,
+      "other_thermal_hat": 23347.814052496684,
+      "fossil_hat": 11013.768171702102,
+      "flex_hat": 3836.976999999999,
+      "da_hat": 80.90233968505636,
+      "settlement_hat": 130.63612596948067,
+      "delivery_utc": "2026-12-12T20:00:00Z"
+    },
+    {
+      "demand_hat": 17898.93299770711,
+      "solar_hat": 0.0,
+      "wind_hat": 1538.0969094992195,
+      "nuclear_hat": 9208.0,
+      "other_thermal_hat": 23349.205862652434,
+      "fossil_hat": 10351.367120776225,
+      "flex_hat": 3728.040000000001,
+      "da_hat": 78.6289903995022,
+      "settlement_hat": 142.36525303709107,
+      "delivery_utc": "2026-12-12T21:00:00Z"
+    },
+    {
+      "demand_hat": 16692.957310664384,
+      "solar_hat": 0.0,
+      "wind_hat": 1487.2015333620523,
+      "nuclear_hat": 9208.0,
+      "other_thermal_hat": 23349.205862652434,
+      "fossil_hat": 9238.065297195028,
+      "flex_hat": 3738.8860000000022,
+      "da_hat": 74.97462369359417,
+      "settlement_hat": 142.51415573778905,
+      "delivery_utc": "2026-12-12T22:00:00Z"
+    },
+    {
+      "demand_hat": 15376.405451602408,
+      "solar_hat": 0.0,
+      "wind_hat": 2732.7184072701957,
+      "nuclear_hat": 9226.0,
+      "other_thermal_hat": 23350.597672808184,
+      "fossil_hat": 6780.085010893407,
+      "flex_hat": 3706.199999999999,
+      "da_hat": 58.312003201694154,
+      "settlement_hat": 112.63674312939254,
+      "delivery_utc": "2026-12-12T23:00:00Z"
+    }
+  ],
+  "attribution": {
+    "demand_mw": [
+      {
+        "anchor": 14738.113771532917,
+        "physical_bound": 0.0,
+        "prediction": 14738.113771532917,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 14169.19959938277,
+        "physical_bound": 0.0,
+        "prediction": 14169.19959938277,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 14165.645890224734,
+        "physical_bound": 0.0,
+        "prediction": 14165.645890224734,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 14264.635161473518,
+        "physical_bound": 0.0,
+        "prediction": 14264.635161473518,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 14545.817441463776,
+        "physical_bound": 0.0,
+        "prediction": 14545.817441463776,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 15075.941180202164,
+        "physical_bound": 0.0,
+        "prediction": 15075.941180202164,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 15957.930364609403,
+        "physical_bound": 0.0,
+        "prediction": 15957.930364609403,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 17361.098123282194,
+        "physical_bound": 0.0,
+        "prediction": 17361.098123282194,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 18656.08263406824,
+        "physical_bound": 0.0,
+        "prediction": 18656.08263406824,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 19449.858060570925,
+        "physical_bound": 0.0,
+        "prediction": 19449.858060570925,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 19567.433223352327,
+        "physical_bound": 0.0,
+        "prediction": 19567.433223352327,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 19325.112281966183,
+        "physical_bound": 0.0,
+        "prediction": 19325.112281966183,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 19079.194623655236,
+        "physical_bound": 0.0,
+        "prediction": 19079.194623655236,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 18674.83734227228,
+        "physical_bound": 0.0,
+        "prediction": 18674.83734227228,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 18336.313185804145,
+        "physical_bound": 0.0,
+        "prediction": 18336.313185804145,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 18233.9257989131,
+        "physical_bound": 0.0,
+        "prediction": 18233.9257989131,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 18725.882512700653,
+        "physical_bound": 0.0,
+        "prediction": 18725.882512700653,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 19387.942195892443,
+        "physical_bound": 0.0,
+        "prediction": 19387.942195892443,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 19964.763299616454,
+        "physical_bound": 0.0,
+        "prediction": 19964.763299616454,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 19970.849951267017,
+        "physical_bound": 0.0,
+        "prediction": 19970.849951267017,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 19186.348460835616,
+        "physical_bound": 0.0,
+        "prediction": 19186.348460835616,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 17898.93299770711,
+        "physical_bound": 0.0,
+        "prediction": 17898.93299770711,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 16692.957310664384,
+        "physical_bound": 0.0,
+        "prediction": 16692.957310664384,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 15376.405451602408,
+        "physical_bound": 0.0,
+        "prediction": 15376.405451602408,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "solar_mw": [
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 16.131617641981425,
+        "physical_bound": 0.0,
+        "prediction": 16.131617641981425,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 1459.8070137788293,
+        "physical_bound": 0.0,
+        "prediction": 1459.8070137788293,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 4401.56502387412,
+        "physical_bound": 0.0,
+        "prediction": 4401.56502387412,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 6706.3177922276445,
+        "physical_bound": 0.0,
+        "prediction": 6706.3177922276445,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 7500.280723998499,
+        "physical_bound": 0.0,
+        "prediction": 7500.280723998499,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 7537.536005275004,
+        "physical_bound": 0.0,
+        "prediction": 7537.536005275004,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 6710.370274905132,
+        "physical_bound": 0.0,
+        "prediction": 6710.370274905132,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 4309.406874963134,
+        "physical_bound": 0.0,
+        "prediction": 4309.406874963134,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 1473.9910758770216,
+        "physical_bound": 0.0,
+        "prediction": 1473.9910758770216,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 33.589354367755675,
+        "physical_bound": 0.0,
+        "prediction": 33.589354367755675,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 0.0,
+        "physical_bound": 0.0,
+        "prediction": 0.0,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "wind_mw": [
+      {
+        "anchor": 3720.9169461390734,
+        "physical_bound": 0.0,
+        "prediction": 3720.9169461390734,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 2817.049166208564,
+        "physical_bound": 0.0,
+        "prediction": 2817.049166208564,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 3457.5066392870353,
+        "physical_bound": 0.0,
+        "prediction": 3457.5066392870353,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 3767.3768432746137,
+        "physical_bound": 0.0,
+        "prediction": 3767.3768432746137,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 4632.097118428016,
+        "physical_bound": 0.0,
+        "prediction": 4632.097118428016,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 3417.3952774060135,
+        "physical_bound": 0.0,
+        "prediction": 3417.3952774060135,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 1607.7636686742803,
+        "physical_bound": 0.0,
+        "prediction": 1607.7636686742803,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 3497.548025124893,
+        "physical_bound": 0.0,
+        "prediction": 3497.548025124893,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 4062.8225071525394,
+        "physical_bound": 0.0,
+        "prediction": 4062.8225071525394,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 2259.713815225864,
+        "physical_bound": 0.0,
+        "prediction": 2259.713815225864,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 3117.658549644726,
+        "physical_bound": 0.0,
+        "prediction": 3117.658549644726,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 2405.206316751067,
+        "physical_bound": 0.0,
+        "prediction": 2405.206316751067,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 2264.570222003889,
+        "physical_bound": 0.0,
+        "prediction": 2264.570222003889,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 1734.046890896836,
+        "physical_bound": 0.0,
+        "prediction": 1734.046890896836,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 2517.0275663159027,
+        "physical_bound": 0.0,
+        "prediction": 2517.0275663159027,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 1987.710852354839,
+        "physical_bound": 0.0,
+        "prediction": 1987.710852354839,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 958.2827876469461,
+        "physical_bound": 0.0,
+        "prediction": 958.2827876469461,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 544.0058295222428,
+        "physical_bound": 0.0,
+        "prediction": 544.0058295222428,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 1137.9350996950384,
+        "physical_bound": 0.0,
+        "prediction": 1137.9350996950384,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 1339.8373672486669,
+        "physical_bound": 0.0,
+        "prediction": 1339.8373672486669,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 2177.9885767812675,
+        "physical_bound": 0.0,
+        "prediction": 2177.9885767812675,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 1538.0969094992195,
+        "physical_bound": 0.0,
+        "prediction": 1538.0969094992195,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 1487.2015333620523,
+        "physical_bound": 0.0,
+        "prediction": 1487.2015333620523,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 2732.7184072701957,
+        "physical_bound": 0.0,
+        "prediction": 2732.7184072701957,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "nuclear_offer_mw": [
+      {
+        "anchor": 9226.0,
+        "physical_bound": 0.0,
+        "prediction": 9226.0,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 9208.0,
+        "physical_bound": 0.0,
+        "prediction": 9208.0,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 9226.0,
+        "physical_bound": 0.0,
+        "prediction": 9226.0,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 9226.0,
+        "physical_bound": 0.0,
+        "prediction": 9226.0,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 9235.071999999998,
+        "physical_bound": 0.0,
+        "prediction": 9235.071999999998,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 9208.0,
+        "physical_bound": 0.0,
+        "prediction": 9208.0,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 9190.000000000002,
+        "physical_bound": 0.0,
+        "prediction": 9190.000000000002,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 9208.0,
+        "physical_bound": 0.0,
+        "prediction": 9208.0,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 9225.999999999998,
+        "physical_bound": 0.0,
+        "prediction": 9225.999999999998,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 9208.0,
+        "physical_bound": 0.0,
+        "prediction": 9208.0,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 9190.0,
+        "physical_bound": 0.0,
+        "prediction": 9190.0,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 9208.0,
+        "physical_bound": 0.0,
+        "prediction": 9208.0,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 9208.0,
+        "physical_bound": 0.0,
+        "prediction": 9208.0,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 9226.0,
+        "physical_bound": 0.0,
+        "prediction": 9226.0,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "other_thermal_mw": [
+      {
+        "anchor": 24699.0,
+        "nuclear_split": -813.4023271918159,
+        "physical_bound": 0.0,
+        "prediction": 23885.597672808184,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 24717.0,
+        "nuclear_split": -832.794137347566,
+        "physical_bound": 0.0,
+        "prediction": 23884.205862652434,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 24699.0,
+        "nuclear_split": -813.4023271918159,
+        "physical_bound": 0.0,
+        "prediction": 23885.597672808184,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 24699.0,
+        "nuclear_split": -813.4023271918159,
+        "physical_bound": 0.0,
+        "prediction": 23885.597672808184,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 24689.928,
+        "nuclear_split": -803.6288548733191,
+        "physical_bound": 0.0,
+        "prediction": 23886.29914512668,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 24717.0,
+        "nuclear_split": -832.794137347566,
+        "physical_bound": 0.0,
+        "prediction": 23884.205862652434,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033143,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496688,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 24182.0,
+        "nuclear_split": -832.794137347566,
+        "physical_bound": 0.0,
+        "prediction": 23349.205862652434,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 24164.0,
+        "nuclear_split": -813.4023271918177,
+        "physical_bound": 0.0,
+        "prediction": 23350.59767280818,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 24182.0,
+        "nuclear_split": -832.794137347566,
+        "physical_bound": 0.0,
+        "prediction": 23349.205862652434,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 24200.0,
+        "nuclear_split": -852.1859475033161,
+        "physical_bound": 0.0,
+        "prediction": 23347.814052496684,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 24182.0,
+        "nuclear_split": -832.794137347566,
+        "physical_bound": 0.0,
+        "prediction": 23349.205862652434,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 24182.0,
+        "nuclear_split": -832.794137347566,
+        "physical_bound": 0.0,
+        "prediction": 23349.205862652434,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 24164.0,
+        "nuclear_split": -813.4023271918159,
+        "physical_bound": 0.0,
+        "prediction": 23350.597672808184,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "fossil_cleared_mw": [
+      {
+        "anchor": 4851.5,
+        "system_balance": 888.0641224797602,
+        "solar_controls": 3683.793074759039,
+        "solar_displacement": 0.0,
+        "auction_memory": -4501.927693683394,
+        "physical_bound": 0.0,
+        "prediction": 4921.429503555404,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 4869.499999999998,
+        "system_balance": 1150.8824502906743,
+        "solar_controls": 3692.83499685171,
+        "solar_displacement": 0.0,
+        "auction_memory": -4515.747074385284,
+        "physical_bound": 0.0,
+        "prediction": 5197.4703727570995,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 5843.0,
+        "system_balance": 658.1685542558097,
+        "solar_controls": 3626.398588127914,
+        "solar_displacement": 0.0,
+        "auction_memory": -5366.458821924915,
+        "physical_bound": 0.0,
+        "prediction": 4761.1083204588085,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 5455.999999999998,
+        "system_balance": 501.3026630221307,
+        "solar_controls": 3604.989523925906,
+        "solar_displacement": 0.0,
+        "auction_memory": -5031.889666637166,
+        "physical_bound": 0.0,
+        "prediction": 4530.4025203108695,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 5847.536000000002,
+        "system_balance": 60.34758123491633,
+        "solar_controls": 3551.068833780823,
+        "solar_displacement": 0.0,
+        "auction_memory": -5370.868927914283,
+        "physical_bound": 0.0,
+        "prediction": 4088.083487101459,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 8560.0,
+        "system_balance": 1378.7977852050008,
+        "solar_controls": 3762.034791699539,
+        "solar_displacement": 0.0,
+        "auction_memory": -7913.972305117981,
+        "physical_bound": 0.0,
+        "prediction": 5786.86027178656,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 12064.999999999998,
+        "system_balance": 3498.530725892087,
+        "solar_controls": 4179.251714325443,
+        "solar_displacement": 0.0,
+        "auction_memory": -11031.99180703611,
+        "physical_bound": 0.0,
+        "prediction": 8710.790633181417,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 14544.599999999999,
+        "system_balance": 3124.5564369237586,
+        "solar_controls": 4172.446099159455,
+        "solar_displacement": -1.1048913000752103,
+        "auction_memory": -13370.524831228102,
+        "physical_bound": 0.0,
+        "prediction": 8469.972813555036,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 14152.499999999998,
+        "system_balance": 2593.466156691906,
+        "solar_controls": 4305.904680247628,
+        "solar_displacement": -99.98551323925919,
+        "auction_memory": -12882.312936002265,
+        "physical_bound": 0.0,
+        "prediction": 8069.572387698007,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 9643.0,
+        "system_balance": 2336.928262645257,
+        "solar_controls": 4642.529587352739,
+        "solar_displacement": -301.4732316080673,
+        "auction_memory": -8895.649629113736,
+        "physical_bound": 0.0,
+        "prediction": 7425.334989276194,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 8195.314000000002,
+        "system_balance": 71.78355006028283,
+        "solar_controls": 4559.027303462835,
+        "solar_displacement": -459.3310075046997,
+        "auction_memory": -7593.196839744565,
+        "physical_bound": 0.0,
+        "prediction": 4773.597006273855,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 8288.945,
+        "system_balance": -169.10185479750487,
+        "solar_controls": 4605.971415820852,
+        "solar_displacement": -513.7113402998968,
+        "auction_memory": -7671.480787418892,
+        "physical_bound": 0.0,
+        "prediction": 4540.622433304558,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 7594.024000000001,
+        "system_balance": -288.7890487743192,
+        "solar_controls": 4594.609408746479,
+        "solar_displacement": -516.2630395205096,
+        "auction_memory": -7035.931626784574,
+        "physical_bound": 0.0,
+        "prediction": 4347.649693667077,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 7479.648000000001,
+        "system_balance": 406.6965957447171,
+        "solar_controls": 4604.938810385419,
+        "solar_displacement": -459.6085712898968,
+        "auction_memory": -6911.042515349268,
+        "physical_bound": 0.0,
+        "prediction": 5120.632319490973,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 8696.0,
+        "system_balance": 1372.0943860222355,
+        "solar_controls": 4449.681860668234,
+        "solar_displacement": -295.1611097103977,
+        "auction_memory": -8041.20058490251,
+        "physical_bound": 0.0,
+        "prediction": 6181.414552077561,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 14170.500000000002,
+        "system_balance": 3812.4821771127795,
+        "solar_controls": 4486.5432822383855,
+        "solar_displacement": -100.95701201637094,
+        "auction_memory": -12887.254101043842,
+        "physical_bound": 0.0,
+        "prediction": 9481.314346290954,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 14245.728,
+        "system_balance": 6015.636691525853,
+        "solar_controls": 4684.731261116,
+        "solar_displacement": -2.300611522027001,
+        "auction_memory": -12963.983077958443,
+        "physical_bound": 0.0,
+        "prediction": 11979.812263161382,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 14225.750000000002,
+        "system_balance": 6841.266245868235,
+        "solar_controls": 4836.329909917484,
+        "solar_displacement": 0.0,
+        "auction_memory": -12942.183309613787,
+        "physical_bound": 0.0,
+        "prediction": 12961.162846171932,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 14584.026999999998,
+        "system_balance": 6828.540165124432,
+        "solar_controls": 4855.217593477111,
+        "solar_displacement": 0.0,
+        "auction_memory": -13281.75865136271,
+        "physical_bound": 0.0,
+        "prediction": 12986.026107238831,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 14299.871000000001,
+        "system_balance": 6682.880760515514,
+        "solar_controls": 4832.225734842318,
+        "solar_displacement": 0.0,
+        "auction_memory": -13011.475536825299,
+        "physical_bound": 0.0,
+        "prediction": 12803.501958532534,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 11181.703999999998,
+        "system_balance": 5475.854318452738,
+        "solar_controls": 4611.42538020573,
+        "solar_displacement": 0.0,
+        "auction_memory": -10255.215526956365,
+        "physical_bound": 0.0,
+        "prediction": 11013.768171702102,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 10689.346000000001,
+        "system_balance": 4980.52752964787,
+        "solar_controls": 4498.019296765322,
+        "solar_displacement": 0.0,
+        "auction_memory": -9816.525705636968,
+        "physical_bound": 0.0,
+        "prediction": 10351.367120776225,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 9998.016,
+        "system_balance": 4121.309486255077,
+        "solar_controls": 4317.363554521507,
+        "solar_displacement": 0.0,
+        "auction_memory": -9198.623743581556,
+        "physical_bound": 0.0,
+        "prediction": 9238.065297195028,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 7993.548999999999,
+        "system_balance": 2201.8292950142213,
+        "solar_controls": 3975.9451507918807,
+        "solar_displacement": 0.0,
+        "auction_memory": -7391.238434912694,
+        "physical_bound": 0.0,
+        "prediction": 6780.085010893407,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "flex_cleared_mw": [
+      {
+        "anchor": 4430.531000000001,
+        "physical_bound": 0.0,
+        "prediction": 4430.531000000001,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 4210.487000000001,
+        "physical_bound": 0.0,
+        "prediction": 4210.487000000001,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 4682.986000000003,
+        "physical_bound": 0.0,
+        "prediction": 4682.986000000003,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 4486.466999999999,
+        "physical_bound": 0.0,
+        "prediction": 4486.466999999999,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 4149.305,
+        "physical_bound": 0.0,
+        "prediction": 4149.305,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 3946.115,
+        "physical_bound": 0.0,
+        "prediction": 3946.115,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 4445.692999999999,
+        "physical_bound": 0.0,
+        "prediction": 4445.692999999999,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 4366.882000000001,
+        "physical_bound": 0.0,
+        "prediction": 4366.882000000001,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 4797.833000000002,
+        "physical_bound": 0.0,
+        "prediction": 4797.833000000002,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 4508.564999999999,
+        "physical_bound": 0.0,
+        "prediction": 4508.564999999999,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 4408.576000000001,
+        "physical_bound": 0.0,
+        "prediction": 4408.576000000001,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 4194.884999999998,
+        "physical_bound": 0.0,
+        "prediction": 4194.884999999998,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 4182.485000000001,
+        "physical_bound": 0.0,
+        "prediction": 4182.485000000001,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 3933.0999999999985,
+        "physical_bound": 0.0,
+        "prediction": 3933.0999999999985,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 3882.469000000001,
+        "physical_bound": 0.0,
+        "prediction": 3882.469000000001,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 4386.603000000003,
+        "physical_bound": 0.0,
+        "prediction": 4386.603000000003,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 4385.9180000000015,
+        "physical_bound": 0.0,
+        "prediction": 4385.9180000000015,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 4567.905999999999,
+        "physical_bound": 0.0,
+        "prediction": 4567.905999999999,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 4437.664999999997,
+        "physical_bound": 0.0,
+        "prediction": 4437.664999999997,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 4279.153999999999,
+        "physical_bound": 0.0,
+        "prediction": 4279.153999999999,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 3836.976999999999,
+        "physical_bound": 0.0,
+        "prediction": 3836.976999999999,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 3728.040000000001,
+        "physical_bound": 0.0,
+        "prediction": 3728.040000000001,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 3738.8860000000022,
+        "physical_bound": 0.0,
+        "prediction": 3738.8860000000022,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 3706.199999999999,
+        "physical_bound": 0.0,
+        "prediction": 3706.199999999999,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "da": [
+      {
+        "anchor": 42.42822515109443,
+        "repriced_mature_curves": 1.3444741077139442,
+        "physical_bound": 0.0,
+        "prediction": 43.77269925880837,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 42.42822515109443,
+        "repriced_mature_curves": 1.5228305828773803,
+        "physical_bound": 0.0,
+        "prediction": 43.95105573397181,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 43.25925417366808,
+        "repriced_mature_curves": 0.1953712475147042,
+        "physical_bound": 0.0,
+        "prediction": 43.45462542118279,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 42.94680545274127,
+        "repriced_mature_curves": -0.05825301838671884,
+        "physical_bound": 0.0,
+        "prediction": 42.88855243435455,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 43.25925417366808,
+        "repriced_mature_curves": -1.7200111532908882,
+        "physical_bound": 0.0,
+        "prediction": 41.53924302037719,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 70.7,
+        "repriced_mature_curves": -21.884678380499146,
+        "physical_bound": 0.0,
+        "prediction": 48.81532161950086,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 81.85356277822957,
+        "repriced_mature_curves": -7.493783728681367,
+        "physical_bound": 0.0,
+        "prediction": 74.35977904954821,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 108.9,
+        "repriced_mature_curves": -37.47007711769821,
+        "physical_bound": 0.0,
+        "prediction": 71.4299228823018,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 87.41725974210304,
+        "repriced_mature_curves": -25.00492955769923,
+        "physical_bound": 0.0,
+        "prediction": 62.412330184403814,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 75.9,
+        "repriced_mature_curves": -18.08009710030197,
+        "physical_bound": 0.0,
+        "prediction": 57.819902899698036,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 69.13271050984076,
+        "repriced_mature_curves": -29.94699997632089,
+        "physical_bound": 0.0,
+        "prediction": 39.185710533519874,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 69.38348953927834,
+        "repriced_mature_curves": -30.46412858916708,
+        "physical_bound": 0.0,
+        "prediction": 38.91936095011127,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 64.84033738890957,
+        "repriced_mature_curves": -25.54080395118833,
+        "physical_bound": 0.0,
+        "prediction": 39.299533437721244,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 61.689332063407754,
+        "repriced_mature_curves": -20.907272179374175,
+        "physical_bound": 0.0,
+        "prediction": 40.78205988403358,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 71.79460420013103,
+        "repriced_mature_curves": -20.216153658572143,
+        "physical_bound": 0.0,
+        "prediction": 51.578450541558894,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 87.41725974210304,
+        "repriced_mature_curves": -12.693653792734166,
+        "physical_bound": 0.0,
+        "prediction": 74.72360594936887,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 87.41725974210304,
+        "repriced_mature_curves": -4.046176919935134,
+        "physical_bound": 0.0,
+        "prediction": 83.3710828221679,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 87.41725974210304,
+        "repriced_mature_curves": 1.7792482626433406,
+        "physical_bound": 0.0,
+        "prediction": 89.19650800474638,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 90.892978898024,
+        "repriced_mature_curves": -3.710221718016476,
+        "physical_bound": 0.0,
+        "prediction": 87.18275718000753,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 87.41725974210304,
+        "repriced_mature_curves": -1.5785283232264344,
+        "physical_bound": 0.0,
+        "prediction": 85.8387314188766,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 80.0252753786164,
+        "repriced_mature_curves": 0.8770643064399629,
+        "physical_bound": 0.0,
+        "prediction": 80.90233968505636,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 78.23576623910455,
+        "repriced_mature_curves": 0.3932241603976456,
+        "physical_bound": 0.0,
+        "prediction": 78.6289903995022,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 75.62527775597121,
+        "repriced_mature_curves": -0.6506540623770424,
+        "physical_bound": 0.0,
+        "prediction": 74.97462369359417,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 65.9093,
+        "repriced_mature_curves": -7.5972967983058455,
+        "physical_bound": 0.0,
+        "prediction": 58.312003201694154,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ],
+    "settlement": [
+      {
+        "anchor": 86.1158833503303,
+        "auction_settlement_basis": -8.929126634075637,
+        "repriced_mature_curves": 0.501422653571003,
+        "current_auction_and_basis": -27.06458906231189,
+        "physical_bound": 0.0,
+        "prediction": 114.22387875452218,
+        "pinned_settlement_minus_clean_settlement": 63.6002884470084,
+        "delivery_utc": "2026-12-12T00:00:00Z"
+      },
+      {
+        "anchor": 103.11879688019118,
+        "auction_settlement_basis": -20.419054347335834,
+        "repriced_mature_curves": 0.6227108355095938,
+        "current_auction_and_basis": -35.352739505829774,
+        "physical_bound": 0.0,
+        "prediction": 127.11259186280387,
+        "pinned_settlement_minus_clean_settlement": 79.1428780002687,
+        "delivery_utc": "2026-12-12T01:00:00Z"
+      },
+      {
+        "anchor": 84.0744959092939,
+        "auction_settlement_basis": -11.448464145789712,
+        "repriced_mature_curves": -0.17352375502023584,
+        "current_auction_and_basis": -26.17114450122695,
+        "physical_bound": 0.0,
+        "prediction": 117.56287850869788,
+        "pinned_settlement_minus_clean_settlement": 71.28151500144088,
+        "delivery_utc": "2026-12-12T02:00:00Z"
+      },
+      {
+        "anchor": 57.97961388561545,
+        "auction_settlement_basis": 3.964308756366651,
+        "repriced_mature_curves": -0.1670536690979485,
+        "current_auction_and_basis": -13.552801123226713,
+        "physical_bound": 0.0,
+        "prediction": 108.5344470503222,
+        "pinned_settlement_minus_clean_settlement": 60.31037920066476,
+        "delivery_utc": "2026-12-12T03:00:00Z"
+      },
+      {
+        "anchor": 79.40270742612523,
+        "auction_settlement_basis": -7.242963632071335,
+        "repriced_mature_curves": -1.18466885062726,
+        "current_auction_and_basis": -24.540554889908677,
+        "physical_bound": 0.0,
+        "prediction": 103.01286307502103,
+        "pinned_settlement_minus_clean_settlement": 56.578343021503066,
+        "delivery_utc": "2026-12-12T04:00:00Z"
+      },
+      {
+        "anchor": 139.34593182757428,
+        "auction_settlement_basis": -23.954247571666187,
+        "repriced_mature_curves": -11.654464909762327,
+        "current_auction_and_basis": -51.418825240951726,
+        "physical_bound": 0.0,
+        "prediction": 111.5619482797761,
+        "pinned_settlement_minus_clean_settlement": 59.24355417458206,
+        "delivery_utc": "2026-12-12T05:00:00Z"
+      },
+      {
+        "anchor": 117.25773101425546,
+        "auction_settlement_basis": -8.40395091018907,
+        "repriced_mature_curves": -3.65726163310513,
+        "current_auction_and_basis": -31.70496835360571,
+        "physical_bound": 0.0,
+        "prediction": 131.6516037874643,
+        "pinned_settlement_minus_clean_settlement": 58.16005367010875,
+        "delivery_utc": "2026-12-12T06:00:00Z"
+      },
+      {
+        "anchor": 178.30101992110747,
+        "auction_settlement_basis": -24.90438367834299,
+        "repriced_mature_curves": -19.7437668248898,
+        "current_auction_and_basis": -62.66035179678876,
+        "physical_bound": 0.0,
+        "prediction": 125.34607478551877,
+        "pinned_settlement_minus_clean_settlement": 54.35355716443284,
+        "delivery_utc": "2026-12-12T07:00:00Z"
+      },
+      {
+        "anchor": 92.3139991130117,
+        "auction_settlement_basis": 10.937333161895602,
+        "repriced_mature_curves": -11.347177991402086,
+        "current_auction_and_basis": -23.587415489097634,
+        "physical_bound": 0.0,
+        "prediction": 108.8646676884515,
+        "pinned_settlement_minus_clean_settlement": 40.54792889404392,
+        "delivery_utc": "2026-12-12T08:00:00Z"
+      },
+      {
+        "anchor": 80.63498140298725,
+        "auction_settlement_basis": 9.041784839174717,
+        "repriced_mature_curves": -8.013468371240235,
+        "current_auction_and_basis": -19.45921701512692,
+        "physical_bound": 0.0,
+        "prediction": 119.84882325829143,
+        "pinned_settlement_minus_clean_settlement": 57.64474240249662,
+        "delivery_utc": "2026-12-12T09:00:00Z"
+      },
+      {
+        "anchor": 77.60138317853502,
+        "auction_settlement_basis": 5.09031222510228,
+        "repriced_mature_curves": -16.462309739689104,
+        "current_auction_and_basis": -24.435547067385077,
+        "physical_bound": 0.0,
+        "prediction": 82.82199947331405,
+        "pinned_settlement_minus_clean_settlement": 41.02816087675094,
+        "delivery_utc": "2026-12-12T10:00:00Z"
+      },
+      {
+        "anchor": 122.03515152932079,
+        "auction_settlement_basis": -18.683619561296233,
+        "repriced_mature_curves": -16.673352956750932,
+        "current_auction_and_basis": -46.34844144417053,
+        "physical_bound": 0.0,
+        "prediction": 86.73269098523943,
+        "pinned_settlement_minus_clean_settlement": 46.402953418136335,
+        "delivery_utc": "2026-12-12T11:00:00Z"
+      },
+      {
+        "anchor": 128.66648268530457,
+        "auction_settlement_basis": -24.31035715572135,
+        "repriced_mature_curves": -13.944763056239225,
+        "current_auction_and_basis": -49.479591001581525,
+        "physical_bound": 0.0,
+        "prediction": 88.52046002356978,
+        "pinned_settlement_minus_clean_settlement": 47.58868855180731,
+        "delivery_utc": "2026-12-12T12:00:00Z"
+      },
+      {
+        "anchor": 155.25239274131138,
+        "auction_settlement_basis": -38.00403059317353,
+        "repriced_mature_curves": -11.469556595045152,
+        "current_auction_and_basis": -62.02632814276808,
+        "physical_bound": 0.0,
+        "prediction": 98.74276063181507,
+        "pinned_settlement_minus_clean_settlement": 54.99028322149046,
+        "delivery_utc": "2026-12-12T13:00:00Z"
+      },
+      {
+        "anchor": 125.11925883978981,
+        "auction_settlement_basis": -16.328720669278194,
+        "repriced_mature_curves": -9.784563068607726,
+        "current_auction_and_basis": -43.47331985651482,
+        "physical_bound": 0.0,
+        "prediction": 104.31522334840855,
+        "pinned_settlement_minus_clean_settlement": 48.782568103019486,
+        "delivery_utc": "2026-12-12T14:00:00Z"
+      },
+      {
+        "anchor": 195.03926025078158,
+        "auction_settlement_basis": -44.03187631162995,
+        "repriced_mature_curves": -5.618295576297086,
+        "current_auction_and_basis": -69.76886979950098,
+        "physical_bound": 0.0,
+        "prediction": 126.13099240493105,
+        "pinned_settlement_minus_clean_settlement": 50.510773841577475,
+        "delivery_utc": "2026-12-12T15:00:00Z"
+      },
+      {
+        "anchor": 82.90727910081071,
+        "auction_settlement_basis": 12.748866791064223,
+        "repriced_mature_curves": -1.8975056521564508,
+        "current_auction_and_basis": -11.705708890741057,
+        "physical_bound": 0.0,
+        "prediction": 155.32153097347583,
+        "pinned_settlement_minus_clean_settlement": 73.2685996244984,
+        "delivery_utc": "2026-12-12T16:00:00Z"
+      },
+      {
+        "anchor": 126.42683997868781,
+        "auction_settlement_basis": -12.398351954244688,
+        "repriced_mature_curves": 1.6517536621965723,
+        "current_auction_and_basis": -31.059205699295767,
+        "physical_bound": 0.0,
+        "prediction": 164.06814598199387,
+        "pinned_settlement_minus_clean_settlement": 79.44710999464994,
+        "delivery_utc": "2026-12-12T17:00:00Z"
+      },
+      {
+        "anchor": 88.37603509906279,
+        "auction_settlement_basis": 11.589497907814343,
+        "repriced_mature_curves": -1.669618797669689,
+        "current_auction_and_basis": -13.065797992670879,
+        "physical_bound": 0.0,
+        "prediction": 148.3612305288579,
+        "pinned_settlement_minus_clean_settlement": 63.131114312321344,
+        "delivery_utc": "2026-12-12T18:00:00Z"
+      },
+      {
+        "anchor": 76.8476474824061,
+        "auction_settlement_basis": 17.03291802797944,
+        "repriced_mature_curves": -0.420303755544129,
+        "current_auction_and_basis": -7.8748527021850885,
+        "physical_bound": 0.0,
+        "prediction": 149.74681277243218,
+        "pinned_settlement_minus_clean_settlement": 64.16140371977585,
+        "delivery_utc": "2026-12-12T19:00:00Z"
+      },
+      {
+        "anchor": 105.60861555858939,
+        "auction_settlement_basis": -5.056023402488988,
+        "repriced_mature_curves": 0.7167226465559231,
+        "current_auction_and_basis": -23.719763128937814,
+        "physical_bound": 0.0,
+        "prediction": 130.63612596948067,
+        "pinned_settlement_minus_clean_settlement": 53.08657429576216,
+        "delivery_utc": "2026-12-12T20:00:00Z"
+      },
+      {
+        "anchor": 99.60489340062938,
+        "auction_settlement_basis": 0.054574979231223786,
+        "repriced_mature_curves": 0.6052581495580179,
+        "current_auction_and_basis": -21.561592176742828,
+        "physical_bound": 0.0,
+        "prediction": 142.36525303709107,
+        "pinned_settlement_minus_clean_settlement": 63.662118684415276,
+        "delivery_utc": "2026-12-12T21:00:00Z"
+      },
+      {
+        "anchor": 102.8627477229044,
+        "auction_settlement_basis": -2.3137795689034553,
+        "repriced_mature_curves": 0.16624851698377943,
+        "current_auction_and_basis": -24.4313418917905,
+        "physical_bound": 0.0,
+        "prediction": 142.51415573778905,
+        "pinned_settlement_minus_clean_settlement": 66.23028095859482,
+        "delivery_utc": "2026-12-12T22:00:00Z"
+      },
+      {
+        "anchor": 112.83754071103635,
+        "auction_settlement_basis": -13.35740830061323,
+        "repriced_mature_curves": -2.3243043957489693,
+        "current_auction_and_basis": -35.116899583280315,
+        "physical_bound": 0.0,
+        "prediction": 112.63674312939254,
+        "pinned_settlement_minus_clean_settlement": 50.5978146979987,
+        "delivery_utc": "2026-12-12T23:00:00Z"
+      }
+    ]
+  },
+  "trading_spread_attribution": [
+    {
+      "clean_da_eur_mwh": 43.77269925880837,
+      "production_da_eur_mwh": 76.36771635635499,
+      "production_settlement_eur_mwh": 114.22387875452218,
+      "production_spread_eur_mwh": 37.856162398167186,
+      "production_da_minus_clean_da_eur_mwh": 32.59501709754662,
+      "expected_trading_spread_eur_mwh": 70.4511794957138,
+      "delivery_utc": "2026-12-12T00:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 43.95105573397181,
+      "production_da_eur_mwh": 79.9763535897435,
+      "production_settlement_eur_mwh": 127.11259186280387,
+      "production_spread_eur_mwh": 47.13623827306037,
+      "production_da_minus_clean_da_eur_mwh": 36.02529785577168,
+      "expected_trading_spread_eur_mwh": 83.16153612883205,
+      "delivery_utc": "2026-12-12T01:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 43.45462542118279,
+      "production_da_eur_mwh": 74.10960730660065,
+      "production_settlement_eur_mwh": 117.56287850869788,
+      "production_spread_eur_mwh": 43.45327120209723,
+      "production_da_minus_clean_da_eur_mwh": 30.65498188541786,
+      "expected_trading_spread_eur_mwh": 74.1082530875151,
+      "delivery_utc": "2026-12-12T02:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 42.88855243435455,
+      "production_da_eur_mwh": 70.89308307026988,
+      "production_settlement_eur_mwh": 108.5344470503222,
+      "production_spread_eur_mwh": 37.64136398005232,
+      "production_da_minus_clean_da_eur_mwh": 28.00453063591533,
+      "expected_trading_spread_eur_mwh": 65.64589461596765,
+      "delivery_utc": "2026-12-12T03:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 41.53924302037719,
+      "production_da_eur_mwh": 63.14958656493501,
+      "production_settlement_eur_mwh": 103.01286307502103,
+      "production_spread_eur_mwh": 39.863276510086024,
+      "production_da_minus_clean_da_eur_mwh": 21.610343544557814,
+      "expected_trading_spread_eur_mwh": 61.47362005464384,
+      "delivery_utc": "2026-12-12T04:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 48.81532161950086,
+      "production_da_eur_mwh": 70.80667336019272,
+      "production_settlement_eur_mwh": 111.5619482797761,
+      "production_spread_eur_mwh": 40.755274919583385,
+      "production_da_minus_clean_da_eur_mwh": 21.99135174069186,
+      "expected_trading_spread_eur_mwh": 62.74662666027525,
+      "delivery_utc": "2026-12-12T05:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 74.35977904954821,
+      "production_da_eur_mwh": 76.30095795045547,
+      "production_settlement_eur_mwh": 131.6516037874643,
+      "production_spread_eur_mwh": 55.350645837008834,
+      "production_da_minus_clean_da_eur_mwh": 1.9411789009072606,
+      "expected_trading_spread_eur_mwh": 57.29182473791609,
+      "delivery_utc": "2026-12-12T06:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 71.4299228823018,
+      "production_da_eur_mwh": 72.42547454065783,
+      "production_settlement_eur_mwh": 125.34607478551877,
+      "production_spread_eur_mwh": 52.92060024486093,
+      "production_da_minus_clean_da_eur_mwh": 0.9955516583560353,
+      "expected_trading_spread_eur_mwh": 53.91615190321697,
+      "delivery_utc": "2026-12-12T07:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 62.412330184403814,
+      "production_da_eur_mwh": 59.58415870795563,
+      "production_settlement_eur_mwh": 108.8646676884515,
+      "production_spread_eur_mwh": 49.280508980495874,
+      "production_da_minus_clean_da_eur_mwh": -2.8281714764481833,
+      "expected_trading_spread_eur_mwh": 46.45233750404769,
+      "delivery_utc": "2026-12-12T08:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 57.819902899698036,
+      "production_da_eur_mwh": 66.22721928349452,
+      "production_settlement_eur_mwh": 119.84882325829143,
+      "production_spread_eur_mwh": 53.62160397479691,
+      "production_da_minus_clean_da_eur_mwh": 8.407316383796484,
+      "expected_trading_spread_eur_mwh": 62.028920358593396,
+      "delivery_utc": "2026-12-12T09:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 39.185710533519874,
+      "production_da_eur_mwh": 41.06688246375738,
+      "production_settlement_eur_mwh": 82.82199947331405,
+      "production_spread_eur_mwh": 41.75511700955667,
+      "production_da_minus_clean_da_eur_mwh": 1.8811719302375067,
+      "expected_trading_spread_eur_mwh": 43.63628893979418,
+      "delivery_utc": "2026-12-12T10:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 38.91936095011127,
+      "production_da_eur_mwh": 40.59596774649263,
+      "production_settlement_eur_mwh": 86.73269098523943,
+      "production_spread_eur_mwh": 46.13672323874679,
+      "production_da_minus_clean_da_eur_mwh": 1.676606796381364,
+      "expected_trading_spread_eur_mwh": 47.81333003512816,
+      "delivery_utc": "2026-12-12T11:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 39.299533437721244,
+      "production_da_eur_mwh": 42.44618498855289,
+      "production_settlement_eur_mwh": 88.52046002356978,
+      "production_spread_eur_mwh": 46.07427503501689,
+      "production_da_minus_clean_da_eur_mwh": 3.146651550831649,
+      "expected_trading_spread_eur_mwh": 49.22092658584854,
+      "delivery_utc": "2026-12-12T12:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 40.78205988403358,
+      "production_da_eur_mwh": 47.776056040646566,
+      "production_settlement_eur_mwh": 98.74276063181507,
+      "production_spread_eur_mwh": 50.96670459116851,
+      "production_da_minus_clean_da_eur_mwh": 6.993996156612987,
+      "expected_trading_spread_eur_mwh": 57.960700747781495,
+      "delivery_utc": "2026-12-12T13:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 51.578450541558894,
+      "production_da_eur_mwh": 57.25277700367975,
+      "production_settlement_eur_mwh": 104.31522334840855,
+      "production_spread_eur_mwh": 47.06244634472879,
+      "production_da_minus_clean_da_eur_mwh": 5.67432646212086,
+      "expected_trading_spread_eur_mwh": 52.73677280684966,
+      "delivery_utc": "2026-12-12T14:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 74.72360594936887,
+      "production_da_eur_mwh": 79.06525823086184,
+      "production_settlement_eur_mwh": 126.13099240493105,
+      "production_spread_eur_mwh": 47.06573417406921,
+      "production_da_minus_clean_da_eur_mwh": 4.341652281492969,
+      "expected_trading_spread_eur_mwh": 51.407386455562175,
+      "delivery_utc": "2026-12-12T15:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 83.3710828221679,
+      "production_da_eur_mwh": 105.73534268484428,
+      "production_settlement_eur_mwh": 155.32153097347583,
+      "production_spread_eur_mwh": 49.58618828863153,
+      "production_da_minus_clean_da_eur_mwh": 22.364259862676377,
+      "expected_trading_spread_eur_mwh": 71.95044815130792,
+      "delivery_utc": "2026-12-12T16:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 89.19650800474638,
+      "production_da_eur_mwh": 118.3779537063976,
+      "production_settlement_eur_mwh": 164.06814598199387,
+      "production_spread_eur_mwh": 45.69019227559625,
+      "production_da_minus_clean_da_eur_mwh": 29.181445701651228,
+      "expected_trading_spread_eur_mwh": 74.87163797724749,
+      "delivery_utc": "2026-12-12T17:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 87.18275718000753,
+      "production_da_eur_mwh": 115.32351323520619,
+      "production_settlement_eur_mwh": 148.3612305288579,
+      "production_spread_eur_mwh": 33.037717293651696,
+      "production_da_minus_clean_da_eur_mwh": 28.140756055198665,
+      "expected_trading_spread_eur_mwh": 61.178473348850375,
+      "delivery_utc": "2026-12-12T18:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 85.8387314188766,
+      "production_da_eur_mwh": 119.39810414088359,
+      "production_settlement_eur_mwh": 149.74681277243218,
+      "production_spread_eur_mwh": 30.348708631548583,
+      "production_da_minus_clean_da_eur_mwh": 33.559372722006984,
+      "expected_trading_spread_eur_mwh": 63.90808135355557,
+      "delivery_utc": "2026-12-12T19:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 80.90233968505636,
+      "production_da_eur_mwh": 106.80321686853132,
+      "production_settlement_eur_mwh": 130.63612596948067,
+      "production_spread_eur_mwh": 23.832909100949344,
+      "production_da_minus_clean_da_eur_mwh": 25.90087718347496,
+      "expected_trading_spread_eur_mwh": 49.73378628442431,
+      "delivery_utc": "2026-12-12T20:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 78.6289903995022,
+      "production_da_eur_mwh": 109.33424168058437,
+      "production_settlement_eur_mwh": 142.36525303709107,
+      "production_spread_eur_mwh": 33.03101135650671,
+      "production_da_minus_clean_da_eur_mwh": 30.70525128108217,
+      "expected_trading_spread_eur_mwh": 63.736262637588865,
+      "delivery_utc": "2026-12-12T21:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 74.97462369359417,
+      "production_da_eur_mwh": 109.56207305382283,
+      "production_settlement_eur_mwh": 142.51415573778905,
+      "production_spread_eur_mwh": 32.95208268396623,
+      "production_da_minus_clean_da_eur_mwh": 34.58744936022866,
+      "expected_trading_spread_eur_mwh": 67.53953204419489,
+      "delivery_utc": "2026-12-12T22:00:00Z"
+    },
+    {
+      "clean_da_eur_mwh": 58.312003201694154,
+      "production_da_eur_mwh": 90.49151720720478,
+      "production_settlement_eur_mwh": 112.63674312939254,
+      "production_spread_eur_mwh": 22.145225922187766,
+      "production_da_minus_clean_da_eur_mwh": 32.179514005510626,
+      "expected_trading_spread_eur_mwh": 54.32473992769839,
+      "delivery_utc": "2026-12-12T23:00:00Z"
+    }
+  ],
+  "production_forecast": [
+    {
+      "demand_mw": 14820.395293392574,
+      "solar_mw": -45.296534721972925,
+      "wind_mw": 3744.366950216566,
+      "da": 76.36771635635499,
+      "spread_hat": 37.856162398167186,
+      "ladder_cap_mw": 180.0,
+      "settlement": 114.22387875452218,
+      "delivery_utc": "2026-12-12T00:00:00Z"
+    },
+    {
+      "demand_mw": 14339.809919832214,
+      "solar_mw": -14.220302415489268,
+      "wind_mw": 2428.0091949005155,
+      "da": 79.9763535897435,
+      "spread_hat": 47.13623827306037,
+      "ladder_cap_mw": 180.0,
+      "settlement": 127.11259186280387,
+      "delivery_utc": "2026-12-12T01:00:00Z"
+    },
+    {
+      "demand_mw": 14449.304194965745,
+      "solar_mw": 16.390722091885102,
+      "wind_mw": 3596.559982202205,
+      "da": 74.10960730660065,
+      "spread_hat": 43.45327120209723,
+      "ladder_cap_mw": 180.0,
+      "settlement": 117.56287850869788,
+      "delivery_utc": "2026-12-12T02:00:00Z"
+    },
+    {
+      "demand_mw": 14426.12645977243,
+      "solar_mw": 21.898125567811203,
+      "wind_mw": 3959.5550914852442,
+      "da": 70.89308307026988,
+      "spread_hat": 37.64136398005232,
+      "ladder_cap_mw": 180.0,
+      "settlement": 108.5344470503222,
+      "delivery_utc": "2026-12-12T03:00:00Z"
+    },
+    {
+      "demand_mw": 14665.087027992326,
+      "solar_mw": 29.081729916015433,
+      "wind_mw": 4701.587595762006,
+      "da": 63.14958656493501,
+      "spread_hat": 39.863276510086024,
+      "ladder_cap_mw": 180.0,
+      "settlement": 103.01286307502103,
+      "delivery_utc": "2026-12-12T04:00:00Z"
+    },
+    {
+      "demand_mw": 15296.281124437974,
+      "solar_mw": 46.26681916676144,
+      "wind_mw": 3525.2234967997856,
+      "da": 70.80667336019272,
+      "spread_hat": 40.755274919583385,
+      "ladder_cap_mw": 180.0,
+      "settlement": 111.5619482797761,
+      "delivery_utc": "2026-12-12T05:00:00Z"
+    },
+    {
+      "demand_mw": 16572.067860612686,
+      "solar_mw": 20.59675745964548,
+      "wind_mw": 1596.8718751828683,
+      "da": 76.30095795045547,
+      "spread_hat": 55.350645837008834,
+      "ladder_cap_mw": 180.0,
+      "settlement": 131.6516037874643,
+      "delivery_utc": "2026-12-12T06:00:00Z"
+    },
+    {
+      "demand_mw": 18154.142234268067,
+      "solar_mw": -75.89474014960639,
+      "wind_mw": 3963.6875321102975,
+      "da": 72.42547454065783,
+      "spread_hat": 52.92060024486093,
+      "ladder_cap_mw": 180.0,
+      "settlement": 125.34607478551877,
+      "delivery_utc": "2026-12-12T07:00:00Z"
+    },
+    {
+      "demand_mw": 19311.188363599726,
+      "solar_mw": 1338.4745053676725,
+      "wind_mw": 4496.822544035458,
+      "da": 59.58415870795563,
+      "spread_hat": 49.280508980495874,
+      "ladder_cap_mw": 180.0,
+      "settlement": 108.8646676884515,
+      "delivery_utc": "2026-12-12T08:00:00Z"
+    },
+    {
+      "demand_mw": 19929.55295457087,
+      "solar_mw": 4272.509041824175,
+      "wind_mw": 2112.0278051727005,
+      "da": 66.22721928349452,
+      "spread_hat": 53.62160397479691,
+      "ladder_cap_mw": 180.0,
+      "settlement": 119.84882325829143,
+      "delivery_utc": "2026-12-12T09:00:00Z"
+    },
+    {
+      "demand_mw": 19791.584326230142,
+      "solar_mw": 6661.482259066692,
+      "wind_mw": 3359.7596149732685,
+      "da": 41.06688246375738,
+      "spread_hat": 41.75511700955667,
+      "ladder_cap_mw": 180.0,
+      "settlement": 82.82199947331405,
+      "delivery_utc": "2026-12-12T10:00:00Z"
+    },
+    {
+      "demand_mw": 19470.58042532765,
+      "solar_mw": 7263.712697379067,
+      "wind_mw": 2559.448122341649,
+      "da": 40.59596774649263,
+      "spread_hat": 46.13672323874679,
+      "ladder_cap_mw": 180.0,
+      "settlement": 86.73269098523943,
+      "delivery_utc": "2026-12-12T11:00:00Z"
+    },
+    {
+      "demand_mw": 19166.73442272532,
+      "solar_mw": 7321.12814244449,
+      "wind_mw": 2615.9176609415094,
+      "da": 42.44618498855289,
+      "spread_hat": 46.07427503501689,
+      "ladder_cap_mw": 180.0,
+      "settlement": 88.52046002356978,
+      "delivery_utc": "2026-12-12T12:00:00Z"
+    },
+    {
+      "demand_mw": 18936.044905323157,
+      "solar_mw": 6478.329597823851,
+      "wind_mw": 1772.6662271286007,
+      "da": 47.776056040646566,
+      "spread_hat": 50.96670459116851,
+      "ladder_cap_mw": 180.0,
+      "settlement": 98.74276063181507,
+      "delivery_utc": "2026-12-12T13:00:00Z"
+    },
+    {
+      "demand_mw": 18683.794797829352,
+      "solar_mw": 4061.5208047394685,
+      "wind_mw": 3096.9601779919517,
+      "da": 57.25277700367975,
+      "spread_hat": 47.06244634472879,
+      "ladder_cap_mw": 180.0,
+      "settlement": 104.31522334840855,
+      "delivery_utc": "2026-12-12T14:00:00Z"
+    },
+    {
+      "demand_mw": 18667.436988753125,
+      "solar_mw": 1342.2246801178758,
+      "wind_mw": 2376.14152313178,
+      "da": 79.06525823086184,
+      "spread_hat": 47.06573417406921,
+      "ladder_cap_mw": 180.0,
+      "settlement": 126.13099240493105,
+      "delivery_utc": "2026-12-12T15:00:00Z"
+    },
+    {
+      "demand_mw": 19176.513698524035,
+      "solar_mw": 32.01781758601399,
+      "wind_mw": 931.5631177049893,
+      "da": 105.73534268484428,
+      "spread_hat": 49.58618828863153,
+      "ladder_cap_mw": 180.0,
+      "settlement": 155.32153097347583,
+      "delivery_utc": "2026-12-12T16:00:00Z"
+    },
+    {
+      "demand_mw": 19642.03149668745,
+      "solar_mw": 69.07728299610262,
+      "wind_mw": 359.49519810728725,
+      "da": 118.3779537063976,
+      "spread_hat": 45.69019227559625,
+      "ladder_cap_mw": 180.0,
+      "settlement": 164.06814598199387,
+      "delivery_utc": "2026-12-12T17:00:00Z"
+    },
+    {
+      "demand_mw": 20047.101544346922,
+      "solar_mw": 68.20240809393438,
+      "wind_mw": 1328.612382802474,
+      "da": 115.32351323520619,
+      "spread_hat": 33.037717293651696,
+      "ladder_cap_mw": 180.0,
+      "settlement": 148.3612305288579,
+      "delivery_utc": "2026-12-12T18:00:00Z"
+    },
+    {
+      "demand_mw": 20094.51911182232,
+      "solar_mw": 44.83553278105526,
+      "wind_mw": 1554.9539501244685,
+      "da": 119.39810414088359,
+      "spread_hat": 30.348708631548583,
+      "ladder_cap_mw": 180.0,
+      "settlement": 149.74681277243218,
+      "delivery_utc": "2026-12-12T19:00:00Z"
+    },
+    {
+      "demand_mw": 19328.44664197694,
+      "solar_mw": 84.01994832249838,
+      "wind_mw": 2648.7871608081905,
+      "da": 106.80321686853132,
+      "spread_hat": 23.832909100949344,
+      "ladder_cap_mw": 180.0,
+      "settlement": 130.63612596948067,
+      "delivery_utc": "2026-12-12T20:00:00Z"
+    },
+    {
+      "demand_mw": 18141.729711190357,
+      "solar_mw": 62.23110808629687,
+      "wind_mw": 1664.1320033628867,
+      "da": 109.33424168058437,
+      "spread_hat": 33.03101135650671,
+      "ladder_cap_mw": 180.0,
+      "settlement": 142.36525303709107,
+      "delivery_utc": "2026-12-12T21:00:00Z"
+    },
+    {
+      "demand_mw": 16835.239462790887,
+      "solar_mw": 56.260042260958016,
+      "wind_mw": 1478.506109096032,
+      "da": 109.56207305382283,
+      "spread_hat": 32.95208268396623,
+      "ladder_cap_mw": 180.0,
+      "settlement": 142.51415573778905,
+      "delivery_utc": "2026-12-12T22:00:00Z"
+    },
+    {
+      "demand_mw": 15453.446104376855,
+      "solar_mw": 20.326122034732553,
+      "wind_mw": 3100.9022393907035,
+      "da": 90.49151720720478,
+      "spread_hat": 22.145225922187766,
+      "ladder_cap_mw": 180.0,
+      "settlement": 112.63674312939254,
+      "delivery_utc": "2026-12-12T23:00:00Z"
+    }
+  ],
+  "production_provenance": {
+    "name": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-b0.1-hb14",
+    "source_chain": "bot/run.py \u2192 bot/strategy.py \u2192 strategy_v2rs \u2192 strategy_v2rb \u2192 strategy_v2r",
+    "source_sha256": {
+      "bot/strategy.py": "0bb17b61fea0663581c45140985938700ad40ce84e3428f8e706e37ba5ea2f3e",
+      "bot/strategy_v2rs.py": "71cb49c221653b71bedc833dfb4e3463e99ef15cf8397e86b978b4f56016a2d5",
+      "bot/strategy_v2rb.py": "c96ebd53c121ef5c675d8b826547e02c582e9b08d913fddc329fbc823bf9627b",
+      "bot/strategy_v2rd.py": "ac4a17e794812534969c466cee41f5a4e0ec58ec49eb43c6bf7d608826eba83f",
+      "bot/strategy_v2r.py": "b5431dcff0669db6b20fdd48eda2a03e12209d2a23e4d72808c1e548aeef18cf",
+      "bot/strategy_v2.py": "16790e040248aa214262eb5f4803c28b40a9cc2fd7b843a649066821154685e6",
+      "bot/strategy_v1.py": "647e7a00996b851efe7eb6bed9823e90d8d2b652f89d98247a92112a1e2ee828",
+      "bot/strategy_v0.py": "0e33a534fe4c6645b77548f1532b311fb0fd7ac1a5e68ede77eae8ad72c7a3d2",
+      "bot/_v2rb_core.py": "342c3f67d71356de0b8834b1a99171cba3474f5ecda1686056294fb248252242",
+      "bot/_v2r_core.py": "fb85f5146bbfe2521672bc6c5bb19a2f79a95bb055393cf266a70ae10f21d485",
+      "bot/_v2_core.py": "f6a27df4085cbac980fe030a3ccbc7b437bb384fb94965ace22e2d3dde3168c3",
+      "bot/_v1_core.py": "66de0a009996b29240b7f63a1824328195f88859357a4f8b84f767f487dafd05",
+      "bot/features.py": "1b48d462dca5573d9bf108f970ef287c38f2c91678129f21903e323beb214434",
+      "bot/fuel_live.py": "f79a2a0fe7a5c1c460f6651db8c11dcf3812503958f69a4ebe2c1a7c95d5af6b",
+      "bot/wind_level.py": "2889053da123b66b79b91c0d63231663ff97b40356beb4bbaf1c2d9734ce91ac",
+      "bot/thermal_merit.py": "a9f1976d47a259b66d363827fc9ad805d3c3bb0fe6293b88b854127d40da40e4",
+      "bot/solar_geometry.py": "d9d5fe829609e2de8ff0d880dcca12665cfb316d0b69ce2725baf899fa3a89c7",
+      "bot/run.py": "10c47a28d5dc84e0c534a5e98a2c224986fb72e27001d371a375d5975b62302c"
+    },
+    "configuration": "Pinned source defaults in an isolated process. The historical writer's environment, service configuration and per-round feed failures are unverified.",
+    "comparison_scope": "Retrospective code comparison on date-censored inputs. The pinned policy includes settings chosen using delivery periods overlapping the confirmation window.",
+    "archive": {
+      "directory": "bf318d540b5eada3e4afe38afe0c48655caa0b6ba33acfc8f43970ff12353c3f",
+      "manifest_sha256": "c59357fd60986e60908abdd0c1ba06e7a6a7b91875175e0225cbed0bb9704c4f",
+      "visibility_cutoff_utc": "2024-12-31T12:00:00+00:00"
+    },
+    "settings": {
+      "wind_level": false,
+      "thermal_merit": true,
+      "fuel_limits": false,
+      "drift_k": 0.5,
+      "geometry_solar": false,
+      "utc_hour_bias_days": 14,
+      "night_off_utc": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "size_beta": 0.1
+    },
+    "state": "Drift and hour-bias caches rebuilt from chronologically released observations and original briefs. Existing writer caches and retrospectively generated drift seeds are excluded.",
+    "forecast_feeds_sha256": "f572f5ce9582b0cb4a2ecb8a3f8b79e711969dc6fe72d40c5769e25fcd86d608",
+    "no_forecast_rows_days": [],
+    "unaligned_or_fallback_days": []
+  }
+}

@@ -1,5 +1,7 @@
 # Modular Round 2 electricity auction model
 
+**Independent result across 107 fresh days:** the combined book lost €4,110/day versus €615/day for the real team at K = 0.02. The new day-ahead forecast cut MAE to €5.60/MWh versus €13.94/MWh for the pinned producer. [500-day model and forward decision](FORWARD.md) · [Ten demand mechanisms](LOAD.md) · [Component comparisons](COMPONENTS.md)
+
 ## Protocol recorded before evaluation
 
 Use the 393 complete original Round 2 delivery days from 2025-07-31 through 2026-08-27. Use the first 262 days to screen component mechanics, freeze the entire architecture, then confirm once on the last 131 days. Both windows are harness dev experiments. The actual published 60 MW cap determines all orders. Round 1 and the historical archive are optional transfer checks and do not enter fitting or feature selection here.
