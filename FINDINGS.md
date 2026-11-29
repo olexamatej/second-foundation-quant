@@ -830,3 +830,15 @@ missing). History has no crowd. At 60 MW, keep K 0.0195.
 
 ### KEEP wind-native-versus-da-bias · incumbent wind forecast adds physical skill
 - On 204 matched dev days native 20261129T014908Z_dev_full_feed_native_wind_4e8dda beat raw DA 20261129T014814Z_dev_raw_wind_DA_ae6623 and the train-bias control 20261129T014809Z_dev_unconditional_DA_bias_96d1b4 in all three date panels. Pooled RMSE 2415.48 / 2334.47 / 2233.46 MW (raw / bias / native). GATE[dev] PASS vs bias, t=3.33 vs req=1.65, ex-five mean MSE gain +268683 MW². Keep native as the physical baseline. This attributes the existing head, with overlapping prior dev data and reconstructed earlier vintages; no change to strategy defaults or orders.
+
+## [03:00 CET] size-k 0.035 @180 MW — live re-clear passes (krejzac mirror)
+`research/size_k/reclear_krejzac.py live`: same re-clear, own net/DA/realised from data/krejzac/days instead of the missing live.sqlite3. Live curves 2025-07-31..2026-02-22, 177 days, replay matches traded net in 41.8 % of hours (same as the 01:05 KILL run). Paired Δ vs K 0.0195, matched hours, summed over the window:
+
+| cap | kr | K' 0.035 | K' 0.05 |
+|---|---|---|---|
+| 180 | 0.028 | +179k (t 1.5, ex5 +198k) | +410k (t 2.0) |
+| 180 | 0.044 | **+263k (t 2.2, ex5 +277k)** | +586k (t 2.8) |
+| 180 | 0.08 | +451k (t 3.8) | +981k (t 4.6) |
+| 60 | 0.028 / 0.044 / 0.08 | t 0.8 / 0.9 / 1.1 | t 1.0 / 1.1 / 1.2 |
+
+Tier B at kr 0.044, cap 180, K' 0.035: hist t 3.5 + live t 2.2 → z 4.0, same sign, ex5 > 0. At kr 0.028 z = 1.3 (fails). So it passes only if our own impact is ≥ ~0.04 (crowd_mech CI 0.033–0.055). Caveat: the 180 MW cells apply cap 180 to 60 MW-era curves, where rivals are still sized for 60. 60 MW: not significant, keep 0.0195. Not deployed; awaiting the user's yes.
