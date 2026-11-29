@@ -400,3 +400,25 @@ Adding fossil shape gained 189 EUR/day against plain calibration on as-played bo
 
 ### KILL grid-as-played-spread-veto
 All unchanged as-played baseline books reproduced the recorded PnL. All three filters had lower mean PnL than the unfiltered team books on the fresh period at K=0.02. No live change. See research/grid_model/SPREAD_VETO.md.
+
+### HYPOTHESIS round3-overlay-grid-comparison
+
+Freeze the active R̂ selector source and compare the archived two-harmonic load prior and the demeaned structural spread term at that selector's actual raw forecast boundary. Each is an independent, default-off flag. Score the all-off control, each flag and the joint configuration on matched, settled 180 MW auction curves. Expect about one paired MDE from a cheaper daily level correction or from reduced hourly structural bias, or from their combination. Use the latest contiguous receipt-verified organizer extension as dev. Preserve each day's native reference book and make no use of outcome-based day exclusions. Then compare the frozen all-clean Grid book and one 50/50 order allocation to the best gate-passing overlay configuration, or to the all-off incumbent if none passes. The blend must beat both parents. Scale capacity before clearing, respect per-side quote counts, and omit the €8 offset. Promotion requires the standing live checks, separately from this dev comparison.
+
+### RESULT round3-overlay-grid-comparison · writer source pinned before scoring
+
+The VM order log identifies the running selector as V2RS with the wind-jump, HB14, weak-buy Saturday and holiday-load changes. R̂ market making is disabled in the writer checkout. The comparison uses this installed selector, source-tree SHA-256 `db2585e99fec9aff8d7f94f1df918eab5a5c1a8c89261bb67ba98c59510dedee`, with replay-local state and the same working branch for each overlay. The matching market features use organizer publication at product end and publication-stamped forecast and notice feeds.
+
+### KILL round3-overlay-grid-comparison · keep the current writer on this panel
+
+All 70 days from 2027-03-14 through 2027-05-22 were at 180 MW, receipt-verified, and scored with passing causality checks. The pinned VM writer `20261129T040807Z_dev_round3_current_writer_3660ff` earned €6,643.47/day at incremental settlement K=0.02. Overlay all-off `20261129T040856Z_dev_round3_writer_overlays_23c230` and blend all-off `20261129T041009Z_dev_round3_grid_equal_blend_31394f` were IDENTICAL to the reference.
+
+| Variant | Run ID | Δ EUR/day at K=.0087 / .02 / .028 | t at .02 | Drop best five | Drop both tails | Months +/− |
+|---|---|---:|---:|---:|---:|---:|
+| Seasonal prior | `20261129T040913Z_dev_round3_writer_overlays_2050b4` | −408 / −412 / −415 | −0.88 | −1,055 | −502 | 0/3 |
+| Structural flattening | `20261129T040931Z_dev_round3_writer_overlays_34a233` | −96 / −99 / −100 | −0.15 | −941 | −75 | 1/2 |
+| Both overlays | `20261129T040949Z_dev_round3_writer_overlays_35323d` | −505 / −511 / −516 | −0.52 | −1,685 | −718 | 1/2 |
+| Grid all-clean | `20261129T041006Z_dev_round3_grid_clean_d401d0` | −8,046 / −8,766 / −9,275 | −1.64 | −13,999 | −4,250 | 0/3 |
+| 50/50 writer and Grid | `20261129T041027Z_dev_round3_grid_equal_blend_8bd95b` | −3,773 / −3,778 / −3,782 | −1.39 | −6,386 | −1,463 | 0/3 |
+
+Every comparison above failed with NOISE at t required 1.67. The same blended book against Grid alone `20261129T041045Z_dev_round3_grid_equal_blend_e27f19` passed at t 1.91 with +€4,988/day, but a blend must improve on both parents. The tested options do not improve the pinned writer on this panel. Day exclusions were sensitivities based on realised paired PnL. No live swap or parameter search followed.
