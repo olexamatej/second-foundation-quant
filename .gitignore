@@ -13,3 +13,6 @@ final/
 *.png
 # Uncomment the next line if running solo and you don't want even tiny run summaries in git:
 # runs/summary/
+
+# Retrospective live feeds pulled by research/scripts/live_impact/fetch_feeds.py (regenerable, ~240 MB)
+research/scripts/live_impact/cache_feeds/
