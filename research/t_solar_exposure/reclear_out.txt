@@ -1,0 +1,28 @@
+
+===== curve re-clear k=0.02, Δ vs BASE (live net re-cleared), days 578
+ A 60MW 26-05..11       Δ n201 mean  -1,018 t-1.51 ex5 -1,809 mo1+/6- SR-2.03 DD -314k | sd  31.0-> 24.9k worst  -93.9-> -81.7k
+ A 180MW 26-11..27-12   Δ n377 mean     +34 t+0.05 ex5   -793 mo4+/10- SR+0.05 DD -237k | sd  52.5-> 46.1k worst -163.0->-163.0k
+ A 180 sunny 27-04..09  Δ n183 mean      +3 t+0.00 ex5 -1,725 mo3+/3- SR+0.00 DD -237k | sd  47.7-> 31.2k worst -153.8-> -86.1k
+ A Feb-Apr 2027         Δ n 89 mean    +146 t+0.32 ex5   -425 mo2+/1- SR+0.64 DD  -46k | sd  17.3-> 15.4k worst  -65.9-> -65.9k
+ B 60MW 26-05..11       Δ n201 mean    -142 t-0.66 ex5   -392 mo3+/4- SR-0.89 DD  -63k | sd  31.0-> 30.3k worst  -93.9-> -93.9k
+ B 180MW 26-11..27-12   Δ n377 mean     -18 t-0.06 ex5   -384 mo4+/10- SR-0.05 DD -139k | sd  52.5-> 50.5k worst -163.0->-165.2k
+ B 180 sunny 27-04..09  Δ n183 mean     -76 t-0.12 ex5   -842 mo3+/3- SR-0.17 DD -139k | sd  47.7-> 43.2k worst -153.8->-165.2k
+ B Feb-Apr 2027         Δ n 89 mean    +661 t+1.56 ex5    -21 mo2+/1- SR+3.16 DD  -18k | sd  17.3-> 16.8k worst  -65.9-> -65.9k
+ C 60MW 26-05..11       Δ n201 mean    -343 t-0.67 ex5 -1,025 mo3+/4- SR-0.90 DD -101k | sd  31.0-> 29.8k worst  -93.9-> -88.2k
+ C 180MW 26-11..27-12   Δ n377 mean    +921 t+1.76 ex5   +233 mo6+/8- SR+1.73 DD -159k | sd  52.5-> 52.9k worst -163.0->-195.9k
+ C 180 sunny 27-04..09  Δ n183 mean  +2,318 t+2.34 ex5   +943 mo6+/0- SR+3.31 DD -134k | sd  47.7-> 47.6k worst -153.8->-195.9k
+ C Feb-Apr 2027         Δ n 89 mean    -693 t-0.66 ex5 -2,206 mo1+/2- SR-1.33 DD -105k | sd  17.3-> 21.2k worst  -65.9-> -71.0k
+
+===== curve re-clear k=0.028, Δ vs BASE (live net re-cleared), days 578
+ A 60MW 26-05..11       Δ n201 mean    -993 t-1.47 ex5 -1,785 mo1+/6- SR-1.99 DD -310k | sd  31.0-> 24.9k worst  -93.9-> -81.7k
+ A 180MW 26-11..27-12   Δ n377 mean     +92 t+0.13 ex5   -738 mo4+/10- SR+0.13 DD -225k | sd  52.5-> 46.1k worst -163.0->-163.0k
+ A 180 sunny 27-04..09  Δ n183 mean    +123 t+0.09 ex5 -1,611 mo3+/3- SR+0.12 DD -225k | sd  47.7-> 31.2k worst -153.8-> -85.8k
+ A Feb-Apr 2027         Δ n 89 mean    +154 t+0.34 ex5   -418 mo2+/1- SR+0.68 DD  -45k | sd  17.3-> 15.4k worst  -65.9-> -65.9k
+ B 60MW 26-05..11       Δ n201 mean    -138 t-0.64 ex5   -388 mo3+/4- SR-0.86 DD  -63k | sd  31.0-> 30.3k worst  -93.9-> -93.9k
+ B 180MW 26-11..27-12   Δ n377 mean      +2 t+0.01 ex5   -365 mo4+/10- SR+0.01 DD -136k | sd  52.5-> 50.5k worst -163.0->-165.3k
+ B 180 sunny 27-04..09  Δ n183 mean     -36 t-0.06 ex5   -805 mo3+/3- SR-0.08 DD -136k | sd  47.7-> 43.2k worst -153.8->-165.3k
+ B Feb-Apr 2027         Δ n 89 mean    +664 t+1.57 ex5    -19 mo2+/1- SR+3.17 DD  -18k | sd  17.3-> 16.8k worst  -65.9-> -65.9k
+ C 60MW 26-05..11       Δ n201 mean    -347 t-0.67 ex5 -1,028 mo3+/4- SR-0.91 DD -102k | sd  31.0-> 29.8k worst  -93.9-> -88.2k
+ C 180MW 26-11..27-12   Δ n377 mean    +899 t+1.71 ex5   +211 mo6+/8- SR+1.69 DD -164k | sd  52.5-> 52.9k worst -163.0->-196.3k
+ C 180 sunny 27-04..09  Δ n183 mean  +2,281 t+2.30 ex5   +905 mo6+/0- SR+3.25 DD -136k | sd  47.7-> 47.6k worst -153.8->-196.3k
+ C Feb-Apr 2027         Δ n 89 mean    -732 t-0.69 ex5 -2,243 mo1+/2- SR-1.40 DD -106k | sd  17.3-> 21.2k worst  -65.9-> -71.1k
