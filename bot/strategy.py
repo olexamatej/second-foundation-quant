@@ -18,6 +18,11 @@ from dateutil.easter import easter
 from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v2rs, thermal_merit, wind_level
 
 try:
+    from bot import solar_bias
+except Exception:
+    solar_bias = None
+
+try:
     from bot import strategy_rhat_mm
     if getattr(strategy_rhat_mm, "VERSION", "") != "ew5-nel-8-44":
         strategy_rhat_mm = importlib.reload(strategy_rhat_mm)
@@ -137,6 +142,13 @@ SATURDAY_WEAK_BUY_NO_EXTRA = True
 # Operator override of the 60 MW holiday PnL gate. Rollback: False.
 HOLIDAY_LOAD_ADJUSTMENT = True
 HOLIDAY_LOAD_MW = -334.5436
+# C2_12 summer solar-bias leg (bot/solar_bias.py, research/s_c2_reclear): months 4-9, q += clip(-12*b3*w_h, +-60) MW,
+# b3 = D-4..D-2 mean 08-15 UTC realised - DA-view solar (GW). Market-order increment netted into the unified ladder.
+# Exact curve re-clear k 0.02: S26 60 MW +535/d (t 1.74), S27 180 MW +2,514/d (t 2.20, ex5 +903), newest-60 +3,419/d,
+# placebo 0/19, PASS_A. Approved by the user 2026-11-29 for summer 2028. Rollback: SOLAR_BIAS_GAIN = 0.0.
+SOLAR_BIAS_GAIN = 12.0
+if solar_bias is not None:
+    solar_bias.tap()
 # A selector hot-reload can precede loading its dependencies from the new checkout.
 _sat_weak_buy_supported = (hasattr(strategy_v2rs, "aggressive_offset")
                           and hasattr(strategy_v2rs.v2, "ladder_for_product"))
@@ -165,7 +177,8 @@ NAME = (strategy_rhat_mm.NAME if (RHAT_MM_JUMP and strategy_rhat_mm is not None)
         + (f"-rhatu{RHAT_UNIFIED_ALPHA:g}-{getattr(strategy_rhat_mm, 'VERSION', 'v1')}"
            if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None else "")
         + (f"-mmblend{RHAT_BLEND_W:g}j{RHAT_BLEND_JUMP[0]:g}e{RHAT_BLEND_JUMP_EUR:g}"
-           if RHAT_BLEND and strategy_rhat_mm is not None else ""))
+           if RHAT_BLEND and strategy_rhat_mm is not None else "")
+        + (f"-sb{SOLAR_BIAS_GAIN:g}" if SOLAR_BIAS_GAIN > 0 and solar_bias is not None else ""))
 _active = False
 
 
@@ -392,6 +405,70 @@ def net_ladder(orders: list[dict[str, Any]], n_max: int, min_mw: float = 0.1) ->
     return out
 
 
+def _with_solar_bias(brief: dict[str, Any], orders: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Add the summer solar-bias leg as a market order per product, netted exactly into the non-crossing ladder.
+
+    The net position at every clearing price shifts by the leg and is clipped to the side caps (deepest tranches go
+    first), which is how the re-clear scored it. Any failure returns the book unchanged.
+    """
+    if SOLAR_BIAS_GAIN <= 0 or solar_bias is None or not orders:
+        return orders
+    try:
+        legs = solar_bias.legs(brief, SOLAR_BIAS_GAIN)
+        if not legs:
+            return orders
+        lim = brief["order_constraints"]
+        lo, hi = float(lim["price_floor_eur_mwh"]), float(lim["price_cap_eur_mwh"])
+        n_max = int(lim.get("max_orders_per_side_per_product") or 1)
+        caps = {"buy": float(lim.get("max_buy_mw_per_product") or 0.0),
+                "sell": float(lim.get("max_sell_mw_per_product") or 0.0)}
+        if QMAX_MW is not None:
+            caps = {k: min(v, float(QMAX_MW)) for k, v in caps.items()}
+        out: list[dict[str, Any]] = []
+        for product in dict.fromkeys(o["delivery_utc"] for o in orders):
+            book = [o for o in orders if o["delivery_utc"] == product]
+            leg = legs.get(product, 0.0)
+            if abs(leg) < 1.0:
+                out += book
+                continue
+            side, other = ("buy", "sell") if leg > 0 else ("sell", "buy")
+            sgn = 1.0 if leg > 0 else -1.0
+            own = [(float(o["price_eur_mwh"]), float(o["volume_mw"])) for o in book if o["side"] == side]
+            opp = sorted(((float(o["price_eur_mwh"]), float(o["volume_mw"])) for o in book if o["side"] == other),
+                         reverse=(other == "buy"))
+            # A market order of |leg| on `side` nets against our nearest opposite tranches: each consumed tranche
+            # becomes a `side` tranche one cent inside its price, which keeps the net position at every clearing
+            # price equal to book + leg with no crossing.
+            rest, kept_opp = abs(leg), []
+            for price, vol in opp:
+                take = min(vol, rest)
+                if take > 1e-9:
+                    own.append((round(price - 0.01 * sgn, 2), take))
+                    rest -= take
+                if vol - take > 1e-9:
+                    kept_opp.append((price, vol - take))
+            if rest > 1e-9:
+                own.append((hi if leg > 0 else lo, rest))
+            for sd, levels in ((side, own), (other, kept_opp)):
+                levels = sorted(levels, reverse=(sd == "buy"))
+                kept, used = [], 0.0
+                for price, vol in levels:  # nearest the money first; trim the deepest beyond the cap
+                    vol = min(vol, caps[sd] - used)
+                    if vol <= 1e-9:
+                        break
+                    kept.append((price, vol))
+                    used += vol
+                for price, vol in _compress(kept, n_max):
+                    vol = float(np.floor(vol * 1000.0) / 1000.0)
+                    if vol >= 0.1:
+                        out.append({"delivery_utc": product, "side": sd,
+                                    "price_eur_mwh": round(min(hi, max(lo, price)), 2), "volume_mw": vol})
+        return out
+    except Exception as exc:
+        print(f"solar_bias netting off: {type(exc).__name__}: {exc}", flush=True)
+        return orders
+
+
 def _mm_leg(brief: dict[str, Any], spreads: pd.DataFrame, jz: float | None) -> list[dict[str, Any]] | None:
     """R_hat convex MM orders centred at R_hat + RHAT_BLEND_JUMP_EUR * z * w(h), all 24 h; None when not ready."""
     if not (RHAT_BLEND and strategy_rhat_mm is not None and hasattr(strategy_rhat_mm, "decide_unified")):
@@ -501,7 +578,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                 qmax_mw=QMAX_MW, buy_off_utc=BUY_OFF_UTC,
             )
             if uni:
-                return uni
+                return _with_solar_bias(brief, uni)
         if mm_leg:
             w = RHAT_BLEND_W
             mixed = ([dict(o, volume_mw=(1.0 - w) * float(o["volume_mw"])) for o in orders]
