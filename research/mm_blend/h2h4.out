@@ -1,0 +1,198 @@
+/tmp/sf_lufy/h2h4.py:29: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  _j = _old.join(Q, rsuffix="_n", how="inner")
+Q check vs curq: 12786 {'s': 0.9264, 'sh': 1.0, 'jz': 0.9925}
+(k 0.0087 below)
+
+===== k=0.0087  24h, Δ vs CUR
+--- 180 NEW 04-05..: CUR n 90 mean  +7,112 t+1.84 ex5 +2,078 mo4+/0- SR+3.70 DD -239k
+   UNI55     n 90 mean  +9,075 t+1.51 ex5   +956 mo4+/0- SR+3.04 DD -291k | Δ n 90 mean  +1,963 t+0.43 ex5 -4,039 mo2+/2- SR+0.86 DD -250k
+   UNI100    n 90 mean +11,793 t+1.58 ex5 +2,249 mo4+/0- SR+3.19 DD -468k | Δ n 90 mean  +4,682 t+0.96 ex5 -1,461 mo3+/1- SR+1.94 DD -260k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -3,017 t-1.43 ex5 -4,921 mo2+/2- SR-2.89 DD -315k
+   BL_c120_mJ60 n 90 mean +12,125 t+2.45 ex5 +4,979 mo4+/0- SR+4.94 DD -206k | Δ n 90 mean  +5,013 t+2.56 ex5 +2,580 mo3+/1- SR+5.16 DD  -90k
+--- 180 Apr: CUR n 26 mean  +8,157 t+1.16 ex5 -3,835 mo1+/0- SR+4.34 DD -105k
+   UNI55     n 26 mean  +6,792 t+0.67 ex5-13,180 mo1+/0- SR+2.53 DD -178k | Δ n 26 mean  -1,365 t-0.16 ex5-12,543 mo0+/1- SR-0.60 DD -220k
+   UNI100    n 26 mean  +7,792 t+0.60 ex5-16,092 mo1+/0- SR+2.23 DD -192k | Δ n 26 mean    -365 t-0.04 ex5-15,455 mo0+/1- SR-0.15 DD -197k
+   OWN       n 26 mean  +2,499 t+0.81 ex5 -3,200 mo1+/0- SR+3.05 DD  -40k | Δ n 26 mean  -5,659 t-1.04 ex5-13,665 mo0+/1- SR-3.90 DD -163k
+   BL_c120_mJ60 n 26 mean +16,262 t+1.68 ex5   -564 mo1+/0- SR+6.29 DD -118k | Δ n 26 mean  +8,104 t+2.45 ex5 +1,935 mo1+/0- SR+9.18 DD  -35k
+--- 180 May: CUR n 31 mean +10,935 t+1.77 ex5   -607 mo1+/0- SR+6.06 DD  -50k
+   UNI55     n 31 mean +16,015 t+1.72 ex5   +390 mo1+/0- SR+5.92 DD  -92k | Δ n 31 mean  +5,079 t+0.77 ex5 -6,280 mo1+/0- SR+2.65 DD -127k
+   UNI100    n 31 mean +22,611 t+1.82 ex5   +326 mo1+/0- SR+6.25 DD -139k | Δ n 31 mean +11,676 t+1.60 ex5 -1,005 mo1+/0- SR+5.49 DD -107k
+   OWN       n 31 mean  +5,990 t+1.87 ex5   +258 mo1+/0- SR+6.42 DD  -37k | Δ n 31 mean  -4,945 t-1.29 ex5-10,058 mo0+/1- SR-4.43 DD -224k
+   BL_c120_mJ60 n 31 mean +13,455 t+1.52 ex5 -3,471 mo1+/0- SR+5.23 DD  -88k | Δ n 31 mean  +2,519 t+0.68 ex5 -4,285 mo1+/0- SR+2.33 DD  -86k
+--- 180 Jun: CUR n 30 mean  +1,727 t+0.23 ex5-11,728 mo1+/0- SR+0.79 DD -239k
+   UNI55     n 30 mean  +3,876 t+0.30 ex5-15,930 mo1+/0- SR+1.06 DD -210k | Δ n 30 mean  +2,149 t+0.22 ex5-13,197 mo1+/0- SR+0.77 DD -241k
+   UNI100    n 30 mean  +3,453 t+0.24 ex5-18,664 mo1+/0- SR+0.83 DD -400k | Δ n 30 mean  +1,726 t+0.17 ex5-13,718 mo1+/0- SR+0.60 DD -167k
+   OWN       n 30 mean  +2,330 t+0.33 ex5-10,470 mo1+/0- SR+1.15 DD -198k | Δ n 30 mean    +604 t+0.54 ex5 -1,052 mo1+/0- SR+1.87 DD  -18k
+   BL_c120_mJ60 n 30 mean  +7,844 t+0.94 ex5 -6,513 mo1+/0- SR+3.26 DD -206k | Δ n 30 mean  +6,118 t+1.82 ex5 +1,674 mo1+/0- SR+6.36 DD  -81k
+--- 180 02-15..04-04: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 ..02-14: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 all: CUR n 90 mean  +7,112 t+1.84 ex5 +2,078 mo4+/0- SR+3.70 DD -239k
+   UNI55     n 90 mean  +9,075 t+1.51 ex5   +956 mo4+/0- SR+3.04 DD -291k | Δ n 90 mean  +1,963 t+0.43 ex5 -4,039 mo2+/2- SR+0.86 DD -250k
+   UNI100    n 90 mean +11,793 t+1.58 ex5 +2,249 mo4+/0- SR+3.19 DD -468k | Δ n 90 mean  +4,682 t+0.96 ex5 -1,461 mo3+/1- SR+1.94 DD -260k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -3,017 t-1.43 ex5 -4,921 mo2+/2- SR-2.89 DD -315k
+   BL_c120_mJ60 n 90 mean +12,125 t+2.45 ex5 +4,979 mo4+/0- SR+4.94 DD -206k | Δ n 90 mean  +5,013 t+2.56 ex5 +2,580 mo3+/1- SR+5.16 DD  -90k
+--- 180 H1: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 H2: CUR n 90 mean  +7,112 t+1.84 ex5 +2,078 mo4+/0- SR+3.70 DD -239k
+   UNI55     n 90 mean  +9,075 t+1.51 ex5   +956 mo4+/0- SR+3.04 DD -291k | Δ n 90 mean  +1,963 t+0.43 ex5 -4,039 mo2+/2- SR+0.86 DD -250k
+   UNI100    n 90 mean +11,793 t+1.58 ex5 +2,249 mo4+/0- SR+3.19 DD -468k | Δ n 90 mean  +4,682 t+0.96 ex5 -1,461 mo3+/1- SR+1.94 DD -260k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -3,017 t-1.43 ex5 -4,921 mo2+/2- SR-2.89 DD -315k
+   BL_c120_mJ60 n 90 mean +12,125 t+2.45 ex5 +4,979 mo4+/0- SR+4.94 DD -206k | Δ n 90 mean  +5,013 t+2.56 ex5 +2,580 mo3+/1- SR+5.16 DD  -90k
+--- 60 2026H1: CUR n  7 mean +22,016 t+1.14 ex5-26,676 mo1+/0- SR+8.25 DD  -42k
+   UNI55     n  7 mean +11,837 t+1.32 ex5-13,674 mo1+/0- SR+9.51 DD  -16k | Δ n  7 mean -10,179 t-0.56 ex5-61,745 mo0+/1- SR-4.02 DD -108k
+   UNI100    n  7 mean +17,010 t+1.41 ex5-19,295 mo1+/0- SR+10.19 DD  -25k | Δ n  7 mean  -5,006 t-0.32 ex5-55,029 mo0+/1- SR-2.34 DD  -85k
+   OWN       n  7 mean  +1,907 t+0.10 ex5-50,510 mo1+/0- SR+0.72 DD  -94k | Δ n  7 mean -20,109 t-0.71 ex5-97,549 mo0+/1- SR-5.10 DD -159k
+   BL_c120_mJ60 n  7 mean +25,157 t+1.56 ex5-21,065 mo1+/0- SR+11.28 DD  -29k | Δ n  7 mean  +3,140 t+0.64 ex5-11,372 mo1+/0- SR+4.63 DD  -25k
+--- 60 2026H2: CUR n 31 mean  +5,577 t+1.29 ex5 -1,346 mo2+/0- SR+4.43 DD  -79k
+   UNI55     n 31 mean  +4,291 t+1.83 ex5   -255 mo1+/1- SR+6.29 DD  -33k | Δ n 31 mean  -1,286 t-0.43 ex5 -6,505 mo0+/2- SR-1.47 DD  -67k
+   UNI100    n 31 mean  +5,486 t+1.45 ex5 -1,449 mo1+/1- SR+4.97 DD  -72k | Δ n 31 mean     -92 t-0.05 ex5 -3,172 mo1+/1- SR-0.16 DD  -49k
+   OWN       n 31 mean +13,872 t+2.67 ex5 +5,397 mo2+/0- SR+9.16 DD  -53k | Δ n 31 mean  +8,294 t+1.49 ex5   -495 mo2+/0- SR+5.11 DD -105k
+   BL_c120_mJ60 n 31 mean  +5,389 t+1.37 ex5 -1,429 mo2+/0- SR+4.69 DD  -64k | Δ n 31 mean    -188 t-0.19 ex5 -1,699 mo0+/2- SR-0.64 DD  -20k
+--- 60 2026: CUR n 38 mean  +8,606 t+1.74 ex5   +202 mo3+/0- SR+5.39 DD  -79k
+   UNI55     n 38 mean  +5,681 t+2.27 ex5 +1,039 mo2+/1- SR+7.03 DD  -33k | Δ n 38 mean  -2,925 t-0.73 ex5 -8,526 mo0+/3- SR-2.25 DD -156k
+   UNI100    n 38 mean  +7,608 t+2.01 ex5 +1,044 mo2+/1- SR+6.22 DD  -72k | Δ n 38 mean    -997 t-0.32 ex5 -4,853 mo1+/2- SR-0.99 DD -103k
+   OWN       n 38 mean +11,668 t+2.16 ex5 +3,558 mo3+/0- SR+6.69 DD  -94k | Δ n 38 mean  +3,062 t+0.44 ex5 -7,056 mo2+/1- SR+1.37 DD -159k
+   BL_c120_mJ60 n 38 mean  +9,030 t+2.04 ex5   +905 mo3+/0- SR+6.32 DD  -64k | Δ n 38 mean    +425 t+0.35 ex5 -1,223 mo1+/2- SR+1.10 DD  -47k
+
+===== k=0.02  24h, Δ vs CUR
+--- 180 NEW 04-05..: CUR n 90 mean  +6,867 t+1.78 ex5 +1,841 mo4+/0- SR+3.58 DD -240k
+   UNI55     n 90 mean  +7,991 t+1.33 ex5    -82 mo4+/0- SR+2.69 DD -300k | Δ n 90 mean  +1,124 t+0.25 ex5 -4,806 mo2+/2- SR+0.49 DD -256k
+   UNI100    n 90 mean  +9,836 t+1.32 ex5   +362 mo4+/0- SR+2.67 DD -490k | Δ n 90 mean  +2,969 t+0.61 ex5 -3,118 mo3+/1- SR+1.23 DD -280k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -2,773 t-1.32 ex5 -4,694 mo2+/2- SR-2.66 DD -299k
+   BL_c120_mJ60 n 90 mean +11,416 t+2.31 ex5 +4,310 mo4+/0- SR+4.66 DD -208k | Δ n 90 mean  +4,549 t+2.33 ex5 +2,158 mo3+/1- SR+4.69 DD -104k
+--- 180 Apr: CUR n 26 mean  +7,731 t+1.10 ex5 -4,261 mo1+/0- SR+4.12 DD -108k
+   UNI55     n 26 mean  +5,447 t+0.55 ex5-14,307 mo1+/0- SR+2.04 DD -191k | Δ n 26 mean  -2,285 t-0.27 ex5-13,385 mo0+/1- SR-1.01 DD -226k
+   UNI100    n 26 mean  +5,444 t+0.42 ex5-18,181 mo1+/0- SR+1.57 DD -202k | Δ n 26 mean  -2,287 t-0.26 ex5-17,137 mo0+/1- SR-0.97 DD -226k
+   OWN       n 26 mean  +2,499 t+0.81 ex5 -3,200 mo1+/0- SR+3.05 DD  -40k | Δ n 26 mean  -5,233 t-0.96 ex5-13,263 mo0+/1- SR-3.61 DD -158k
+   BL_c120_mJ60 n 26 mean +15,146 t+1.57 ex5 -1,646 mo1+/0- SR+5.88 DD -123k | Δ n 26 mean  +7,414 t+2.26 ex5 +1,337 mo1+/0- SR+8.48 DD  -37k
+--- 180 May: CUR n 31 mean +10,627 t+1.72 ex5   -920 mo1+/0- SR+5.89 DD  -51k
+   UNI55     n 31 mean +14,973 t+1.62 ex5   -507 mo1+/0- SR+5.57 DD  -97k | Δ n 31 mean  +4,347 t+0.67 ex5 -6,862 mo1+/0- SR+2.29 DD -137k
+   UNI100    n 31 mean +20,627 t+1.67 ex5 -1,487 mo1+/0- SR+5.73 DD -151k | Δ n 31 mean +10,001 t+1.38 ex5 -2,532 mo1+/0- SR+4.74 DD -119k
+   OWN       n 31 mean  +5,990 t+1.87 ex5   +257 mo1+/0- SR+6.42 DD  -37k | Δ n 31 mean  -4,637 t-1.21 ex5 -9,772 mo0+/1- SR-4.17 DD -216k
+   BL_c120_mJ60 n 31 mean +12,668 t+1.43 ex5 -4,146 mo1+/0- SR+4.92 DD  -94k | Δ n 31 mean  +2,041 t+0.55 ex5 -4,729 mo1+/0- SR+1.88 DD  -97k
+--- 180 Jun: CUR n 30 mean  +1,676 t+0.22 ex5-11,779 mo1+/0- SR+0.77 DD -240k
+   UNI55     n 30 mean  +2,874 t+0.23 ex5-16,770 mo1+/0- SR+0.79 DD -216k | Δ n 30 mean  +1,198 t+0.12 ex5-13,862 mo1+/0- SR+0.43 DD -246k
+   UNI100    n 30 mean  +1,746 t+0.12 ex5-20,258 mo1+/0- SR+0.42 DD -415k | Δ n 30 mean     +70 t+0.01 ex5-15,280 mo1+/0- SR+0.02 DD -181k
+   OWN       n 30 mean  +2,330 t+0.33 ex5-10,470 mo1+/0- SR+1.15 DD -198k | Δ n 30 mean    +655 t+0.58 ex5 -1,021 mo1+/0- SR+2.01 DD  -18k
+   BL_c120_mJ60 n 30 mean  +7,528 t+0.90 ex5 -6,754 mo1+/0- SR+3.14 DD -208k | Δ n 30 mean  +5,852 t+1.75 ex5 +1,472 mo1+/0- SR+6.10 DD  -81k
+--- 180 02-15..04-04: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 ..02-14: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 all: CUR n 90 mean  +6,867 t+1.78 ex5 +1,841 mo4+/0- SR+3.58 DD -240k
+   UNI55     n 90 mean  +7,991 t+1.33 ex5    -82 mo4+/0- SR+2.69 DD -300k | Δ n 90 mean  +1,124 t+0.25 ex5 -4,806 mo2+/2- SR+0.49 DD -256k
+   UNI100    n 90 mean  +9,836 t+1.32 ex5   +362 mo4+/0- SR+2.67 DD -490k | Δ n 90 mean  +2,969 t+0.61 ex5 -3,118 mo3+/1- SR+1.23 DD -280k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -2,773 t-1.32 ex5 -4,694 mo2+/2- SR-2.66 DD -299k
+   BL_c120_mJ60 n 90 mean +11,416 t+2.31 ex5 +4,310 mo4+/0- SR+4.66 DD -208k | Δ n 90 mean  +4,549 t+2.33 ex5 +2,158 mo3+/1- SR+4.69 DD -104k
+--- 180 H1: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 H2: CUR n 90 mean  +6,867 t+1.78 ex5 +1,841 mo4+/0- SR+3.58 DD -240k
+   UNI55     n 90 mean  +7,991 t+1.33 ex5    -82 mo4+/0- SR+2.69 DD -300k | Δ n 90 mean  +1,124 t+0.25 ex5 -4,806 mo2+/2- SR+0.49 DD -256k
+   UNI100    n 90 mean  +9,836 t+1.32 ex5   +362 mo4+/0- SR+2.67 DD -490k | Δ n 90 mean  +2,969 t+0.61 ex5 -3,118 mo3+/1- SR+1.23 DD -280k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -2,773 t-1.32 ex5 -4,694 mo2+/2- SR-2.66 DD -299k
+   BL_c120_mJ60 n 90 mean +11,416 t+2.31 ex5 +4,310 mo4+/0- SR+4.66 DD -208k | Δ n 90 mean  +4,549 t+2.33 ex5 +2,158 mo3+/1- SR+4.69 DD -104k
+--- 60 2026H1: CUR n  7 mean +21,689 t+1.13 ex5-27,136 mo1+/0- SR+8.13 DD  -43k
+   UNI55     n  7 mean +11,837 t+1.32 ex5-13,625 mo1+/0- SR+9.53 DD  -16k | Δ n  7 mean  -9,852 t-0.54 ex5-61,361 mo0+/1- SR-3.89 DD -107k
+   UNI100    n  7 mean +16,928 t+1.41 ex5-19,250 mo1+/0- SR+10.18 DD  -25k | Δ n  7 mean  -4,761 t-0.31 ex5-54,673 mo0+/1- SR-2.23 DD  -85k
+   OWN       n  7 mean  +1,907 t+0.10 ex5-50,510 mo1+/0- SR+0.72 DD  -94k | Δ n  7 mean -19,782 t-0.69 ex5-97,188 mo0+/1- SR-5.01 DD -159k
+   BL_c120_mJ60 n  7 mean +24,907 t+1.55 ex5-21,406 mo1+/0- SR+11.18 DD  -30k | Δ n  7 mean  +3,218 t+0.66 ex5-11,241 mo1+/0- SR+4.77 DD  -25k
+--- 60 2026H2: CUR n 31 mean  +5,359 t+1.24 ex5 -1,587 mo2+/0- SR+4.25 DD  -80k
+   UNI55     n 31 mean  +4,313 t+1.84 ex5   -238 mo1+/1- SR+6.31 DD  -33k | Δ n 31 mean  -1,045 t-0.35 ex5 -6,294 mo0+/2- SR-1.19 DD  -65k
+   UNI100    n 31 mean  +5,415 t+1.43 ex5 -1,525 mo1+/1- SR+4.89 DD  -73k | Δ n 31 mean     +57 t+0.03 ex5 -3,051 mo1+/1- SR+0.10 DD  -48k
+   OWN       n 31 mean +13,872 t+2.67 ex5 +5,397 mo2+/0- SR+9.16 DD  -53k | Δ n 31 mean  +8,513 t+1.53 ex5   -300 mo2+/0- SR+5.25 DD -104k
+   BL_c120_mJ60 n 31 mean  +5,218 t+1.32 ex5 -1,598 mo2+/0- SR+4.53 DD  -64k | Δ n 31 mean    -141 t-0.14 ex5 -1,667 mo0+/2- SR-0.47 DD  -19k
+--- 60 2026: CUR n 38 mean  +8,367 t+1.69 ex5    -24 mo3+/0- SR+5.23 DD  -80k
+   UNI55     n 38 mean  +5,699 t+2.28 ex5 +1,058 mo2+/1- SR+7.05 DD  -33k | Δ n 38 mean  -2,668 t-0.66 ex5 -8,302 mo0+/3- SR-2.05 DD -154k
+   UNI100    n 38 mean  +7,536 t+1.99 ex5   +985 mo2+/1- SR+6.16 DD  -73k | Δ n 38 mean    -831 t-0.27 ex5 -4,723 mo1+/2- SR-0.83 DD -100k
+   OWN       n 38 mean +11,668 t+2.16 ex5 +3,558 mo3+/0- SR+6.69 DD  -94k | Δ n 38 mean  +3,301 t+0.48 ex5 -6,863 mo2+/1- SR+1.48 DD -159k
+   BL_c120_mJ60 n 38 mean  +8,845 t+1.99 ex5   +731 mo3+/0- SR+6.18 DD  -64k | Δ n 38 mean    +478 t+0.40 ex5 -1,170 mo1+/2- SR+1.23 DD  -46k
+(k 0.028 below)
+
+===== k=0.028  24h, Δ vs CUR
+--- 180 NEW 04-05..: CUR n 90 mean  +6,694 t+1.73 ex5 +1,674 mo4+/0- SR+3.49 DD -241k
+   UNI55     n 90 mean  +7,224 t+1.21 ex5   -818 mo4+/0- SR+2.44 DD -307k | Δ n 90 mean    +530 t+0.12 ex5 -5,350 mo2+/2- SR+0.23 DD -279k
+   UNI100    n 90 mean  +8,451 t+1.14 ex5   -990 mo4+/0- SR+2.30 DD -506k | Δ n 90 mean  +1,757 t+0.36 ex5 -4,290 mo2+/2- SR+0.73 DD -305k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -2,600 t-1.24 ex5 -4,533 mo2+/2- SR-2.50 DD -288k
+   BL_c120_mJ60 n 90 mean +10,915 t+2.21 ex5 +3,836 mo4+/0- SR+4.46 DD -209k | Δ n 90 mean  +4,221 t+2.16 ex5 +1,859 mo3+/1- SR+4.35 DD -115k
+--- 180 Apr: CUR n 26 mean  +7,430 t+1.06 ex5 -4,562 mo1+/0- SR+3.96 DD -110k
+   UNI55     n 26 mean  +4,494 t+0.45 ex5-15,105 mo1+/0- SR+1.69 DD -200k | Δ n 26 mean  -2,935 t-0.35 ex5-13,981 mo0+/1- SR-1.31 DD -237k
+   UNI100    n 26 mean  +3,782 t+0.29 ex5-19,661 mo1+/0- SR+1.09 DD -226k | Δ n 26 mean  -3,648 t-0.42 ex5-18,327 mo0+/1- SR-1.56 DD -246k
+   OWN       n 26 mean  +2,499 t+0.81 ex5 -3,200 mo1+/0- SR+3.05 DD  -40k | Δ n 26 mean  -4,931 t-0.91 ex5-12,978 mo0+/1- SR-3.40 DD -154k
+   BL_c120_mJ60 n 26 mean +14,355 t+1.49 ex5 -2,411 mo1+/0- SR+5.59 DD -126k | Δ n 26 mean  +6,926 t+2.12 ex5   +915 mo1+/0- SR+7.96 DD  -39k
+--- 180 May: CUR n 31 mean +10,408 t+1.68 ex5 -1,140 mo1+/0- SR+5.78 DD  -51k
+   UNI55     n 31 mean +14,236 t+1.55 ex5 -1,142 mo1+/0- SR+5.32 DD -101k | Δ n 31 mean  +3,828 t+0.59 ex5 -7,333 mo1+/0- SR+2.03 DD -145k
+   UNI100    n 31 mean +19,223 t+1.56 ex5 -2,772 mo1+/0- SR+5.36 DD -160k | Δ n 31 mean  +8,815 t+1.22 ex5 -3,613 mo1+/0- SR+4.20 DD -131k
+   OWN       n 31 mean  +5,990 t+1.87 ex5   +257 mo1+/0- SR+6.42 DD  -37k | Δ n 31 mean  -4,418 t-1.16 ex5 -9,569 mo0+/1- SR-3.98 DD -210k
+   BL_c120_mJ60 n 31 mean +12,111 t+1.37 ex5 -4,625 mo1+/0- SR+4.70 DD -101k | Δ n 31 mean  +1,703 t+0.45 ex5 -5,043 mo1+/0- SR+1.56 DD -105k
+--- 180 Jun: CUR n 30 mean  +1,639 t+0.22 ex5-11,815 mo1+/0- SR+0.75 DD -241k
+   UNI55     n 30 mean  +2,164 t+0.17 ex5-17,365 mo1+/0- SR+0.60 DD -220k | Δ n 30 mean    +525 t+0.05 ex5-14,333 mo1+/0- SR+0.19 DD -250k
+   UNI100    n 30 mean    +537 t+0.04 ex5-21,386 mo1+/0- SR+0.13 DD -426k | Δ n 30 mean  -1,102 t-0.11 ex5-16,385 mo0+/1- SR-0.39 DD -192k
+   OWN       n 30 mean  +2,330 t+0.33 ex5-10,470 mo1+/0- SR+1.15 DD -198k | Δ n 30 mean    +691 t+0.61 ex5   -998 mo1+/0- SR+2.11 DD  -18k
+   BL_c120_mJ60 n 30 mean  +7,303 t+0.87 ex5 -6,925 mo1+/0- SR+3.05 DD -209k | Δ n 30 mean  +5,664 t+1.70 ex5 +1,329 mo1+/0- SR+5.92 DD  -81k
+--- 180 02-15..04-04: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 ..02-14: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 all: CUR n 90 mean  +6,694 t+1.73 ex5 +1,674 mo4+/0- SR+3.49 DD -241k
+   UNI55     n 90 mean  +7,224 t+1.21 ex5   -818 mo4+/0- SR+2.44 DD -307k | Δ n 90 mean    +530 t+0.12 ex5 -5,350 mo2+/2- SR+0.23 DD -279k
+   UNI100    n 90 mean  +8,451 t+1.14 ex5   -990 mo4+/0- SR+2.30 DD -506k | Δ n 90 mean  +1,757 t+0.36 ex5 -4,290 mo2+/2- SR+0.73 DD -305k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -2,600 t-1.24 ex5 -4,533 mo2+/2- SR-2.50 DD -288k
+   BL_c120_mJ60 n 90 mean +10,915 t+2.21 ex5 +3,836 mo4+/0- SR+4.46 DD -209k | Δ n 90 mean  +4,221 t+2.16 ex5 +1,859 mo3+/1- SR+4.35 DD -115k
+--- 180 H1: CUR n0
+   UNI55     n0 | Δ n0
+   UNI100    n0 | Δ n0
+   OWN       n0 | Δ n0
+   BL_c120_mJ60 n0 | Δ n0
+--- 180 H2: CUR n 90 mean  +6,694 t+1.73 ex5 +1,674 mo4+/0- SR+3.49 DD -241k
+   UNI55     n 90 mean  +7,224 t+1.21 ex5   -818 mo4+/0- SR+2.44 DD -307k | Δ n 90 mean    +530 t+0.12 ex5 -5,350 mo2+/2- SR+0.23 DD -279k
+   UNI100    n 90 mean  +8,451 t+1.14 ex5   -990 mo4+/0- SR+2.30 DD -506k | Δ n 90 mean  +1,757 t+0.36 ex5 -4,290 mo2+/2- SR+0.73 DD -305k
+   OWN       n 90 mean  +4,094 t+1.48 ex5   +320 mo4+/0- SR+2.99 DD -198k | Δ n 90 mean  -2,600 t-1.24 ex5 -4,533 mo2+/2- SR-2.50 DD -288k
+   BL_c120_mJ60 n 90 mean +10,915 t+2.21 ex5 +3,836 mo4+/0- SR+4.46 DD -209k | Δ n 90 mean  +4,221 t+2.16 ex5 +1,859 mo3+/1- SR+4.35 DD -115k
+--- 60 2026H1: CUR n  7 mean +21,457 t+1.11 ex5-27,461 mo1+/0- SR+8.05 DD  -43k
+   UNI55     n  7 mean +11,836 t+1.32 ex5-13,590 mo1+/0- SR+9.54 DD  -16k | Δ n  7 mean  -9,621 t-0.53 ex5-61,090 mo0+/1- SR-3.80 DD -107k
+   UNI100    n  7 mean +16,870 t+1.41 ex5-19,219 mo1+/0- SR+10.17 DD  -25k | Δ n  7 mean  -4,587 t-0.30 ex5-54,421 mo0+/1- SR-2.15 DD  -84k
+   OWN       n  7 mean  +1,907 t+0.10 ex5-50,510 mo1+/0- SR+0.72 DD  -94k | Δ n  7 mean -19,550 t-0.68 ex5-96,932 mo0+/1- SR-4.94 DD -158k
+   BL_c120_mJ60 n  7 mean +24,730 t+1.54 ex5-21,647 mo1+/0- SR+11.10 DD  -30k | Δ n  7 mean  +3,273 t+0.67 ex5-11,147 mo1+/0- SR+4.87 DD  -24k
+--- 60 2026H2: CUR n 31 mean  +5,204 t+1.20 ex5 -1,762 mo2+/0- SR+4.11 DD  -80k
+   UNI55     n 31 mean  +4,329 t+1.84 ex5   -227 mo1+/1- SR+6.33 DD  -33k | Δ n 31 mean    -875 t-0.29 ex5 -6,144 mo0+/2- SR-1.00 DD  -63k
+   UNI100    n 31 mean  +5,366 t+1.41 ex5 -1,579 mo1+/1- SR+4.84 DD  -73k | Δ n 31 mean    +162 t+0.08 ex5 -2,965 mo1+/1- SR+0.28 DD  -47k
+   OWN       n 31 mean +13,872 t+2.67 ex5 +5,397 mo2+/0- SR+9.16 DD  -53k | Δ n 31 mean  +8,667 t+1.56 ex5   -161 mo2+/0- SR+5.35 DD -103k
+   BL_c120_mJ60 n 31 mean  +5,097 t+1.29 ex5 -1,718 mo2+/0- SR+4.41 DD  -64k | Δ n 31 mean    -107 t-0.10 ex5 -1,644 mo0+/2- SR-0.36 DD  -19k
+--- 60 2026: CUR n 38 mean  +8,198 t+1.65 ex5   -183 mo3+/0- SR+5.12 DD  -80k
+   UNI55     n 38 mean  +5,712 t+2.28 ex5 +1,072 mo2+/1- SR+7.07 DD  -33k | Δ n 38 mean  -2,486 t-0.62 ex5 -8,144 mo0+/3- SR-1.91 DD -152k
+   UNI100    n 38 mean  +7,485 t+1.97 ex5   +943 mo2+/1- SR+6.12 DD  -73k | Δ n 38 mean    -713 t-0.23 ex5 -4,631 mo1+/2- SR-0.71 DD  -99k
+   OWN       n 38 mean +11,668 t+2.16 ex5 +3,558 mo3+/0- SR+6.69 DD  -94k | Δ n 38 mean  +3,469 t+0.50 ex5 -6,727 mo2+/1- SR+1.55 DD -158k
+   BL_c120_mJ60 n 38 mean  +8,714 t+1.96 ex5   +609 mo3+/0- SR+6.09 DD  -64k | Δ n 38 mean    +516 t+0.43 ex5 -1,132 mo1+/2- SR+1.33 DD  -46k
+
+===== k=0.02 by hour block, 180 MW, mean/day
+CUR {'00-05': 1406, '06-11': 1955, '12-17': 2914, '18-23': 631}
+UNI55 {'00-05': 979, '06-11': 2676, '12-17': 3579, '18-23': 806}
+UNI100 {'00-05': 1832, '06-11': 3531, '12-17': 3439, '18-23': 1084}
+OWN {'00-05': 809, '06-11': 362, '12-17': 2133, '18-23': 824}
+BL_c120_mJ60 {'00-05': 2616, '06-11': 4431, '12-17': 3989, '18-23': 429}
