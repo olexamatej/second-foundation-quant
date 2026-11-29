@@ -87,6 +87,21 @@ def summary_row(summary: dict) -> dict:
     return {k: v for k, v in summary.items() if k not in PERIOD_FIELDS}
 
 
+def own_pnl(runs_dir: Path) -> dict:
+    """Our team's PnL for pnl.html: scoreboard backfill plus the score log from scripts/own_pnl_log.py."""
+    live = runs_dir / "live"
+    board = read_json(live / "own_pnl_board.json") or []
+    log_path = live / "own_pnl.jsonl"
+    updates: list[dict] = []
+    if log_path.exists():
+        for line in log_path.read_text(encoding="utf-8").splitlines():
+            try:
+                updates.append(json.loads(line))
+            except ValueError:
+                continue
+    return {"board": board, "updates": updates}
+
+
 def list_runs(runs_dir: Path, query: str = "") -> dict:
     """Saved runs (summary) plus failed attempts, holdout excluded, with optional filtering."""
     rows: list[dict] = []
@@ -479,6 +494,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(list_runs(self.runs_dir, url.query))
                 except ValueError as error:
                     return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            if parts == ["api", "own-pnl"]:
+                return self.send_json(own_pnl(self.runs_dir))
             if parts == ["api", "eval-jobs"]:
                 try:
                     params = parse_qs(url.query, keep_blank_values=True, max_num_fields=1)
