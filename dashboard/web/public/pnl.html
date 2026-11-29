@@ -31,8 +31,9 @@
 
   /* Bahňák (the woodcock from the team artifact): dances by default, hops and chirps after a winning
      round, slumps and cries after a losing one. Mood comes from the last round's PnL change. */
-  .bird-card { display:flex; align-items:center; gap:16px; }
-  .bird-card svg.stage { width:min(100%, 340px); height:auto; flex:none; overflow:visible; }
+  .bird-card { position:relative; padding:0; overflow:hidden; }
+  .bird-side { position:absolute; top:16px; right:16px; align-items:flex-end; }
+  .bird-card svg.stage { display:block; width:100%; height:auto; max-height:320px; }
   .bird-side { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
   .bird-side .v { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
   .bird-side button { background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
@@ -75,8 +76,9 @@
   .worm.loss { animation:breathe 2.4s ease-in-out infinite alternate; }
   @keyframes wiggle { from { transform:rotate(-12deg) scaleY(.96); } to { transform:rotate(12deg) scaleY(1.04); } }
   @keyframes breathe { from { transform:scaleX(1); } to { transform:scaleX(1.06); } }
+  .kratom { transform-box:fill-box; transform-origin:50% 100%; animation:sway 4s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform:rotate(-2deg); } to { transform:rotate(2deg); } }
   #confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
-  @media (max-width: 560px) { .bird-card { flex-direction:column; } }
 </style>
 </head>
 <body>
@@ -90,10 +92,11 @@
     <div class="stat"><div class="v" id="age">…</div><div class="k">poslední aktualizace</div></div>
   </div>
   <div class="card bird-card" id="birdcard" data-mood="dance">
-    <svg class="stage" viewBox="120 110 960 760" role="img" aria-label="Bahňák">
+    <svg class="stage" viewBox="100 -10 2000 910" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Bahňák">
       <g class="cloud"><ellipse cx="560" cy="170" rx="120" ry="48" fill="#8a8f98"/><ellipse cx="480" cy="190" rx="80" ry="40" fill="#9aa0a8"/><ellipse cx="650" cy="192" rx="86" ry="40" fill="#9aa0a8"/>
         <path class="drop" d="M470 240v24"/><path class="drop" d="M530 250v24"/><path class="drop" d="M590 240v24"/><path class="drop" d="M650 250v24"/></g>
-      <rect class="mud" x="100" y="812" width="1000" height="70" rx="18"/><rect class="mud-top" x="100" y="806" width="1000" height="14" rx="7"/>
+      <path class="mud" d="M60 812 Q140 786 230 806 T410 800 T600 808 T800 798 T1000 806 T1200 800 T1400 808 T1600 798 T1800 806 T2000 800 T2200 806 T2400 800 T2600 806 T2800 800 T3000 806 V900 H60 Z"/><path class="mud-top" d="M60 812 Q140 786 230 806 T410 800 T600 808 T800 798 T1000 806 T1200 800 T1400 808 T1600 798 T1800 806 T2000 800 T2200 806 T2400 800 T2600 806 T2800 800 T3000 806 V818 Q2400 822 2000 818 Q2000 822 1800 812 T1400 818 T1000 812 T600 818 T60 826 Z"/><ellipse cx="330" cy="850" rx="16" ry="9" fill="#8d6a4c"/><ellipse cx="720" cy="862" rx="12" ry="7" fill="#8d6a4c"/><ellipse cx="1240" cy="852" rx="14" ry="8" fill="#8d6a4c"/><ellipse cx="1820" cy="860" rx="18" ry="9" fill="#8d6a4c"/><ellipse cx="1500" cy="848" rx="90" ry="14" fill="#3d6f8c"/><ellipse cx="1960" cy="866" rx="50" ry="9" fill="#3d6f8c"/>
+      <g class="kratom"><title>kratom</title><path d="M1790 812 C1780 700 1800 620 1790 520 M1790 640 C1740 600 1700 560 1660 540 M1792 600 C1840 560 1880 520 1930 500 M1790 520 C1770 470 1760 420 1750 380 M1792 540 C1820 480 1850 440 1870 400" stroke="#5a3d25" stroke-width="26" fill="none" stroke-linecap="round"/><g transform="translate(1790 430) rotate(-30)"><ellipse rx="77" ry="37" fill="#3f7d3a"/><ellipse rx="71" ry="30" fill="#4d9443"/><path d="M-77 0H77M-31 0l19 -22M-31 0l19 22M12 0l19 -22M12 0l19 22" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1700 500) rotate(-60)"><ellipse rx="70" ry="34" fill="#3f7d3a"/><ellipse rx="64" ry="27" fill="#4d9443"/><path d="M-70 0H70M-28 0l18 -20M-28 0l18 20M10 0l18 -20M10 0l18 20" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1880 470) rotate(20)"><ellipse rx="74" ry="36" fill="#3f7d3a"/><ellipse rx="68" ry="29" fill="#4d9443"/><path d="M-74 0H74M-29 0l18 -21M-29 0l18 21M11 0l18 -21M11 0l18 21" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1650 600) rotate(-80)"><ellipse rx="63" ry="31" fill="#3f7d3a"/><ellipse rx="58" ry="24" fill="#4d9443"/><path d="M-63 0H63M-25 0l16 -18M-25 0l16 18M9 0l16 -18M9 0l16 18" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1930 560) rotate(40)"><ellipse rx="66" ry="32" fill="#3f7d3a"/><ellipse rx="61" ry="26" fill="#4d9443"/><path d="M-66 0H66M-27 0l17 -19M-27 0l17 19M10 0l17 -19M10 0l17 19" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1760 350) rotate(-5)"><ellipse rx="70" ry="34" fill="#3f7d3a"/><ellipse rx="64" ry="27" fill="#4d9443"/><path d="M-70 0H70M-28 0l18 -20M-28 0l18 20M10 0l18 -20M10 0l18 20" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1860 380) rotate(15)"><ellipse rx="63" ry="31" fill="#3f7d3a"/><ellipse rx="58" ry="24" fill="#4d9443"/><path d="M-63 0H63M-25 0l16 -18M-25 0l16 18M9 0l16 -18M9 0l16 18" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1610 520) rotate(-70)"><ellipse rx="60" ry="29" fill="#3f7d3a"/><ellipse rx="55" ry="23" fill="#4d9443"/><path d="M-60 0H60M-24 0l15 -17M-24 0l15 17M9 0l15 -17M9 0l15 17" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1980 470) rotate(55)"><ellipse rx="60" ry="29" fill="#3f7d3a"/><ellipse rx="55" ry="23" fill="#4d9443"/><path d="M-60 0H60M-24 0l15 -17M-24 0l15 17M9 0l15 -17M9 0l15 17" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(1720 430) rotate(-40)"><ellipse rx="63" ry="31" fill="#3f7d3a"/><ellipse rx="58" ry="24" fill="#4d9443"/><path d="M-63 0H63M-25 0l16 -18M-25 0l16 18M9 0l16 -18M9 0l16 18" stroke="#b8323a" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
       <g id="worms"></g>
       <g id="bird">
 <g class="kind" data-kind="american"><g id="b-american">
@@ -307,7 +310,7 @@ function drawWorms(points) {
   const maxAbs = Math.max(1, ...deltas.map(Math.abs));
   g.innerHTML = "";
   deltas.forEach((d, i) => {
-    const x = 150 + i * 110, base = 812, win = d > 0, w = document.createElementNS(SVGNS, "g");
+    const x = 170 + i * 175, base = 812, win = d > 0, w = document.createElementNS(SVGNS, "g");
     w.setAttribute("class", "worm " + (win ? "win" : "loss"));
     w.style.animationDelay = (i * 0.13).toFixed(2) + "s";
     const size = 0.35 + 0.65 * Math.abs(d) / maxAbs;
