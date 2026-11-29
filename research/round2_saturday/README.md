@@ -61,3 +61,60 @@ VERDICT: t=-1.08 vs req=1.75 (deflate n=1) | shrink_Δ=-3.4269 (tried #2) | MDE=
 The scope audit found zero later days with an effective hourly HB14 correction. Earlier replay orders had effective per-hour corrections on two days, but none coincided with a Saturday weak buy. Thus this capture verifies the flag's execution through the HB14 selector and its effect under fallback pricing. It supplies no joint exposure to the weak-buy rule and an effective HB14 correction. The two fresh Saturdays lack reconciled accepted books, so the report uses fixed-price fills. The failed dev gate ends the research before the shipping checks.
 
 The earlier HB14 diagnostic `20261129T022752Z_dev_round2_saturday_weak_buy_b1ba27` against `20261129T022533Z_dev_round2_transfer_incumbent_e4dba9` also returned `FAIL / NOISE` over 151 viewed days. It moved mean PnL by −€10.60/day, with t −0.26 versus 1.66 required. **KILL** the frozen Saturday adjustment on the evaluated H13 and HB14 references.
+
+## Full-window extension preregistration
+
+Freeze the same HB14 selector at `1b2ef600694d1ccd99ff82e63d0a2e65f082eac7` and the identical default-off flag from `c48ddbd`. Pool every eligible complete captured Round 2 60 MW day in a pinned full-window comparison. Start at 2025-07-31. Keep the July-to-August diagnostic and the later 17-day result as previously viewed evidence, and use any added coverage for this full-window diagnostic without changing the rule. Preserve all gate capture cutoffs and the code-state warmup. Require flag-off book and score parity, the same limit-only scope, and prefix invariance. Record actual Saturdays, changed offers and fixed-price fills, and whether the weak-buy trigger coincides with a nonzero hourly correction.
+
+Audit the wider logged and mirror sources before scoring. When there are released curves, an attributable accepted book that can be removed, and contemporaneous or reconstructible gate, forecast and limit inputs, run the same flag off and on through a paired re-clear. Any logged-book reconstruction has to identify its source strategy and verify round and replay coverage. Report its result as a reconstruction. A diagnostic pass can support holding the flag for untouched evidence, and a failed gate or NOISE retains KILL for the evaluated panel.
+
+The organizer panel in `6d88303` supplies a separate, continuous replay from immutable opening briefs and settled markets. Evaluate it with the same frozen selector and flag. Its gate history uses the organizer's simulated product-end publication convention. The VM capture instead requires actual observation by the target brief. Keep both sets of scores separate. The curve check uses released Saturday curves and the organizer's final accepted order-level books. It rejects hours where the released clearing price or the replay of the accepted book fails reconciliation. Re-clear both hypothetical HB14 books against the same residual curves with `clear_book` and realized-price self-impact coefficients 0.0087, 0.02 and 0.028 EUR/MWh per MW.
+
+If the pinned captured panel extends beyond the organizer snapshot, verify the game, revision and overlapping published prices, then append only complete captured dates after the organizer cutoff. Use the product-end convention for the joined history. The original 193-day capture comparison continues to apply the stricter observation clock.
+
+### Full observed-window fixed-price results
+
+The current VM snapshot retained the original 168 eligible dates and added 25, for **193 settled days and 28 Saturdays**. The official opening and settlement snapshot had 393 dates through August 27. The two sources agreed on overlapping published prices under the same game and history revision. Appending 31 complete dates after the official cutoff produced **424 settled days and 61 Saturdays** through September 27. Those 424 dates are one chronological panel with no duplicate days. The extrapolated publication convention is the organizer's simulated product clock. The 193-day panel keeps the stricter capture observation dates.
+
+| Panel | Unpatched baseline | Flag off | Flag on | Paired Δ EUR/day | Saturday Δ EUR/day | Dev gate |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| VM dual-clock capture | `20261129T023254Z_dev_round2_transfer_incumbent_8e52ab` | `20261129T023344Z_dev_round2_saturday_weak_buy_8735bb` | `20261129T023401Z_dev_round2_saturday_weak_buy_9eaa87` | −5.62 | −38.75 | FAIL / NOISE |
+| Organizer and capture join | `20261129T023552Z_dev_round2_transfer_incumbent_ad2666` | `20261129T023642Z_dev_round2_saturday_weak_buy_cf219d` | `20261129T023700Z_dev_round2_saturday_weak_buy_e72261` | +45.21 | +314.23 | FAIL / NOISE |
+
+The two flag-off runs were identical to their unpatched references. Order and forecast scope, quantity preservation, and prefix invariance passed on both panels. The 193-day replay changed 161 product books and 22 filled product hours across 13 Saturdays. It removed 276.445 MWh of profitable and 239.345 MWh of losing buys. No eligible Saturday weak buy had a nonzero HB14 hourly correction. The 424-day run changed 279 product books and 54 filled product hours across 27 Saturdays, removing 531.360 MWh of profitable buys and 900.395 MWh of losing buys. The scope audit found 265 Saturday weak-buy products with a distinct per-hour HB14 correction. This provides the interaction coverage that the strict capture lacked.
+
+```text
+GATE[dev]: FAIL vs 20261129T023254Z_dev_round2_transfer_incumbent_8e52ab | raw_Δ=-5.6214 | trimmed_Δ=+0.0000 | boot_p5=-51.9864 | DM(lag=4) p=0.8606 | risk_adj_Δ=-1.3478 | tail_Δ=+0.0000 | cvar_ok=True(info)
+VERDICT: t=-0.18 vs req=1.65 (deflate n=1) | shrink_Δ=-43.1559 (tried #2) | MDE=79.4687  <- NOISE: t below required, do not chase
+GATE[dev]: FAIL vs 20261129T023552Z_dev_round2_transfer_incumbent_ad2666 | raw_Δ=+45.2081 | trimmed_Δ=+0.0000 | boot_p5=-5.4050 | DM(lag=5) p=0.2914 | risk_adj_Δ=+71.4596 | tail_Δ=+330.9689 | cvar_ok=True(info)
+VERDICT: t=1.06 vs req=1.65 (deflate n=1) | shrink_Δ=-5.1234 (tried #2) | MDE=106.3758  <- NOISE: t below required, do not chase
+```
+
+After removing the five most favorable days, paired PnL was −€48.70/day on the capture and −€15.86/day on the organizer-clock panel. The earlier 17-day test and its −€28.25 total remain a separate observation on overlapping dates.
+
+The R2V3 253-day and April 26–August 27 97-day analyses point to a private working directory and untracked curve, order and forecast caches. They were absent on the VM. The public mirror covers dates in those windows, but supplies published market and team aggregates. The September 9 HB14 proxy also depends on private local forecast and book logs. The organizer snapshot and read-only retrieval of released curves and final books provide an independent route to wider coverage.
+
+The curve and hourly market endpoints have separate version hashes. Pair them by game, history revision, round ID and delivery product, and verify recorded clearing prices and accepted-book fills. The run fingerprint pins the actual bytes of each accepted curve bundle alongside the market replay fingerprint.
+
+### Released-curve result
+
+Organizer GET endpoints supplied released curves and final accepted books on all 61 Saturdays. Exactly 848 of 1,098 products from 06:00 through 23:00 UTC reproduced the recorded price and accepted fills after subtracting and reinserting the actual book. The other 250 did not produce a valid residual curve before reinsertion. The resulting paired sample covers 59 Saturdays, from August 2, 2025 through September 26, 2026, with two fully matched 18-hour Saturdays. Fixed-price scores elsewhere are excluded from this curve comparison.
+
+The flag-off baseline `20261129T024044Z_dev_round2_saturday_weak_buy_9cbf64` and enabled run `20261129T024103Z_dev_round2_saturday_weak_buy_7640a9` share fingerprint `f8c850b7235f7a41`, periods and validated hours. The accepted books identify the team orders removed from the released curves. Both evaluated HB14 books are hypothetical, reconstructed from the frozen selector and organizer-clock histories.
+
+| Realized self-impact coefficient (EUR/MWh per MW) | Paired gain on matched products (EUR) | Gain per scored Saturday (EUR) |
+| --- | ---: | ---: |
+| 0.0087 | +23,804.29 | +403.46 |
+| 0.02 | +24,060.05 | +407.80 |
+| 0.028 | +24,241.12 | +410.87 |
+
+```text
+GATE[dev]: PASS vs 20261129T024044Z_dev_round2_saturday_weak_buy_9cbf64 | raw_Δ=+407.7974 | trimmed_Δ=+329.8793 | boot_p5=+46.3580 | DM(lag=3) p=0.08458 | risk_adj_Δ=+683.4773 | tail_Δ=+1846.4265 | cvar_ok=True(info)
+VERDICT: t=1.75 vs req=1.67 (deflate n=1) | shrink_Δ=+407.7974 (tried #1) | MDE=578.6969
+```
+
+At the primary coefficient of 0.02, net fills changed in 41 hours and PnL in 42 hours across 25 Saturdays. Nine months were positive, three negative and two flat. Both calendar years were positive. The five best Saturdays contributed 94% of net gain. Removing them leaves +€27.72 per scored Saturday.
+
+**HOLD for untouched evidence.** The broader curve subset clears the dev gate and all three impact-coefficient signs are positive. It reuses viewed dates, covers a partial set of hours and falls below the 2.5 shipping t threshold. The fixed-price gates fail on both full windows. The existing flag stays default-off and the original 17-day result remains part of the evidence.
+
+The VM replay inputs were pinned in `/tmp/sf-round2-payoff.rw9owU/saturday-full/data/round2.sqlite3` and `/tmp/sf-round2-payoff.rw9owU/saturday-official/curves`, together with the canonical organizer snapshot `data/market_index/r2-official-20260828`. The curve fetch helper accepts JSON request rows with a UTC delivery day, organizer round ID, game, history revision, market version and a `fetch_book` boolean. The re-clear scorer expects one gzip-compressed JSON response per requested Saturday.

@@ -91,3 +91,13 @@ Against the actual team on all 393 consecutive official 60 MW days, fundamentals
 - **Size K 0.04:** `20261129T022629Z_dev_r2_variants_16131b`, mean 2512.624777, Δ −16.383927, t −0.618299, total Δ −5489; ex-top5 −38.10; 4/2 months; 8 days; buy/sell/mixed −31.6/−75.2/+9.3; risk_adj +8.17, tail +22.13. KILL: smaller slope reduces both mean and sell performance. Observed-price sizing only; no live self-impact conclusion beyond this replay.
 - **Residual MAE risk shrink 0.5 (valid corrected arm):** `20261129T023450Z_dev_r2_variants_0d8c2f`, mean 2445.280353, Δ −83.728350, t −0.832964, bootstrap p5 −211.3579, total Δ −28048.997; ex-top5 −178.1768; 2/6 months; 12 days; buy/sell/mixed −4.2/−441.3/+11.4; risk_adj −110.55, tail −218.76. Halves −45.7327/−121.9515. KILL: shrinking after larger past forecast errors loses in both halves, primarily sell. Premise rejected for this exact risk proxy; do not retry parameter grids on this inspected window.
 - **Next:** no KEEP, select, holdout or deployment. This batch shows naive day-level guards and residual shrink are not the buy-side solution; do not tune thresholds on R2. A structurally different hypothesis needs a fresh, pre-registered signal and independent evidence.
+
+### HYPOTHESIS · round2-saturday-hb14-full-window
+
+Run the frozen HB14 Saturday weak-buy flag across the full eligible captured Round 2 panel under the same gate-time release rules. The original hypothesis expects about one paired MDE from skipping adverse Saturday buy fills. Count the affected fills and effective HB14 overlap. Audit the larger official and logged curve sources and re-clear matched inputs where available. The expanded and reconstructed panels are diagnostics and leave the earlier prospective result intact.
+
+### HOLD · round2-saturday-hb14-full-window
+
+The 193-day strict capture run `20261129T023401Z_dev_round2_saturday_weak_buy_9eaa87` lost €5.62/day. The 424-day organizer-clock run `20261129T023700Z_dev_round2_saturday_weak_buy_e72261` gained €45.21/day. Both read `FAIL / NOISE`. The wider panel had 61 Saturdays and 265 eligible weak buys with effective HB14 correction. Exact flag-off parity and the target-only and prefix audits passed.
+
+Paired re-clear `20261129T024103Z_dev_round2_saturday_weak_buy_7640a9` against `20261129T024044Z_dev_round2_saturday_weak_buy_9cbf64` gained €407.80 per scored Saturday at 0.02 EUR/MWh per MW. `GATE[dev]: PASS`, t 1.75 versus 1.67 required, bootstrap p5 €46.36. The gain was positive at all three impact coefficients. The 59 Saturdays contain 848 validated hours. The top five supplied 94% of net gain and dropping them leaves €27.72 per scored Saturday. HOLD the observed-window mechanism for untouched confirmation. The 17-day result and its decision scope are unchanged.
