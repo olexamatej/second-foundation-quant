@@ -813,3 +813,20 @@ days. Paired Δ vs the live sizing (K 0.0195):
 
 K' 0.035 at cap 180 is ≥ 0 in every kr world tested. Live re-clear is not possible locally (data/market_index
 missing). History has no crowd. At 60 MW, keep K 0.0195.
+### HYPOTHESIS wind-high-capacity · signed MW bias at high opening wind
+- Compare a single train-fitted signed hinge on the opening DA wind capacity factor against the same unconditional bias control and raw pinned native. Train April–June 2025, score Feb 10–Apr 24 2026 on new dates for the wind line. Aim for one dev MDE and positive gain among high-forecast hours; require positive slope for the underestimate mechanism. Frozen protocol in research/wind_high_capacity/README.md.
+
+### HYPOTHESIS wind-high-capacity-conditioning · gate selection versus realised selection
+- With native predictions fixed, compare high wind identified at opening and after delivery using one frozen absolute capacity-factor threshold. Check whether the conditional signed MW bias changes between selections, whether native already corrects the DA blend and how this varies across the three fixed dev windows. Require native hourly parity with both prior controls. This post-primary diagnostic adds no trading variant.
+
+### HYPOTHESIS wind-native-versus-da-bias · attribution of the pinned wind head
+- On the same 204 scored dates compare native wind with the raw DA blend and with that blend plus one unconditional wind bias fitted on the 89 released training days. Require paired native PASS versus bias, lower MSE in each panel and positive ex-five gain for a repeatable physical contribution. Retrospective follow-up to the conditioning diagnostic.
+
+### KILL wind-high-capacity · high opening wind did not warrant an extra uplift
+- Native 20261129T014402Z_dev_full_feed_native_wind_7ff4c4, bias 20261129T014402Z_dev_constant_wind_bias_a52361, off 20261129T014453Z_dev_high_capacity_wind_13134d [IDENTICAL], on 20261129T014454Z_dev_high_capacity_wind_b0ab73. The 30.485% capacity-factor hinge worsened bias-control RMSE 2298.76→2304.18 MW on 74 new wind-study days. GATE[dev] FAIL, t=-0.84 vs req=1.67 NOISE. In 633 exposed hours native already overestimated by 228 MW on average. No economic comparison.
+
+### HOLD wind-high-capacity-conditioning · persistent hindsight bias, weak opening bias
+- Native scorecard 20261129T014635Z_dev_full_feed_native_wind_a3b98a exactly matched both saved controls across 204 days. Selecting realised high wind gave native underpredictions of 2308/1427/1444 MW across summer/winter/spring. Selecting high wind at the gate yielded +96/+264/−228 MW signed errors, each four-day-block 95% interval spanning zero. On the new 74 days 272 high hours were unexpected at opening and 135 expected high hours failed to materialise. These overlapping marginal groups cannot justify an unconditional uplift.
+
+### KEEP wind-native-versus-da-bias · incumbent wind forecast adds physical skill
+- On 204 matched dev days native 20261129T014908Z_dev_full_feed_native_wind_4e8dda beat raw DA 20261129T014814Z_dev_raw_wind_DA_ae6623 and the train-bias control 20261129T014809Z_dev_unconditional_DA_bias_96d1b4 in all three date panels. Pooled RMSE 2415.48 / 2334.47 / 2233.46 MW (raw / bias / native). GATE[dev] PASS vs bias, t=3.33 vs req=1.65, ex-five mean MSE gain +268683 MW². Keep native as the physical baseline. This attributes the existing head, with overlapping prior dev data and reconstructed earlier vintages; no change to strategy defaults or orders.
