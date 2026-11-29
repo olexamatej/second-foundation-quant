@@ -1,0 +1,44 @@
+
+######## 60 MW days n=301: Σ L·fb +1898k, Σ L̂·fb +1170k, Σ u=(L−L̂)·fb +728k, Σ L_us·fb +1011k
+
+== by drv_sum (argmax |day-sum component|)
+driver   | days | Σu k€ | share Σu | mean u €/d (t)  | mean L−L̂ | Σ L̂·fb k€ | Σ L_us·fb k€ | 1-sided d | Σu 1-sided k€ | corr(L−L̂, own comp)
+load     |   40 |   +12 | +0.02    |   +304 (+0.10) | +0.142   |   +118    |    +36       |  12       |   -56         | -0.01
+residual |   23 |   +29 | +0.04    |  +1277 (+0.75) | +0.129   |   -280    |   -296       |   6       |   +26         | +0.11
+solar    |   79 |  +227 | +0.31    |  +2874 (+1.32) | +0.101   |   +220    |   +488       |  23       |  +128         | +0.12
+thermal  |   12 |    +4 | +0.00    |   +300 (+0.10) | -0.126   |   +113    |   +146       |   1       |   +13         | +0.20
+wind     |  147 |  +456 | +0.63    |  +3099 (+1.70) | -0.026   |   +998    |   +636       |  82       |  +275         | +0.10
+
+== by drv_hours (majority hourly dominant_driver)
+driver   | days | Σu k€ | share Σu | mean u €/d (t)  | mean L−L̂ | Σ L̂·fb k€ | Σ L_us·fb k€ | 1-sided d | Σu 1-sided k€ | corr(L−L̂, own comp)
+load     |   36 |   -65 | -0.09    |  -1795 (-0.62) | +0.078   |    +66    |    -20       |  13       |   -87         | -0.02
+residual |   29 |   -52 | -0.07    |  -1796 (-0.53) | -0.109   |   -255    |   -121       |  12       |    -5         | +0.03
+solar    |   49 |  +270 | +0.37    |  +5508 (+1.77) | +0.076   |   +304    |   +336       |  18       |  +194         | +0.20
+thermal  |    2 |   +19 | +0.03    |  +9637 (+nan) | +0.256   |    +34    |    +50       |   0       |    +0         | +nan
+wind     |  185 |  +555 | +0.76    |  +3001 (+2.04) | +0.040   |  +1020    |   +767       |  81       |  +284         | +0.10
+
+corr(L−L̂, component day-mean) all days: wind +0.081, solar +0.148, load -0.033, thermal -0.057, residual -0.103
+corr(L_us − L̂, component): wind -0.028, solar +0.060, load -0.081, thermal -0.058, residual +0.046
+day share by drv_sum: {'wind': 0.49, 'solar': 0.26, 'load': 0.13, 'residual': 0.08, 'thermal': 0.04}
+
+######## 20 MW days n=70: Σ L·fb +48k, Σ L̂·fb -12k, Σ u=(L−L̂)·fb +60k, Σ L_us·fb +173k
+
+== by drv_sum (argmax |day-sum component|)
+driver   | days | Σu k€ | share Σu | mean u €/d (t)  | mean L−L̂ | Σ L̂·fb k€ | Σ L_us·fb k€ | 1-sided d | Σu 1-sided k€ | corr(L−L̂, own comp)
+load     |   10 |   +34 | +0.57    |  +3443 (+1.31) | +0.298   |     -1    |    +15       |   4       |    +9         | +0.27
+residual |    3 |   -10 | -0.17    |  -3329 (-1.81) | +0.148   |     -6    |    -16       |   0       |    +0         | +nan
+solar    |   17 |   -34 | -0.56    |  -1989 (-1.33) | +0.004   |    -74    |    -62       |  11       |   -29         | -0.22
+thermal  |    7 |   +15 | +0.24    |  +2096 (+1.08) | +0.165   |     +7    |    +34       |   3       |    +2         | -0.41
+wind     |   33 |   +55 | +0.91    |  +1661 (+1.20) | -0.112   |    +61    |   +202       |  22       |   +49         | +0.23
+
+== by drv_hours (majority hourly dominant_driver)
+driver   | days | Σu k€ | share Σu | mean u €/d (t)  | mean L−L̂ | Σ L̂·fb k€ | Σ L_us·fb k€ | 1-sided d | Σu 1-sided k€ | corr(L−L̂, own comp)
+load     |    8 |   +25 | +0.41    |  +3091 (+1.74) | +0.140   |    +36    |    +71       |   5       |   +21         | +0.24
+residual |    6 |   -14 | -0.23    |  -2314 (-1.06) | +0.023   |    -39    |    -43       |   5       |    -9         | -0.64
+solar    |   10 |   -24 | -0.39    |  -2366 (-1.10) | -0.051   |     -6    |     -3       |   6       |   -19         | -0.39
+thermal  |    1 |    -1 | -0.01    |   -751 (+nan) | -0.487   |     -0    |     +2       |   0       |    +0         | +nan
+wind     |   45 |   +74 | +1.23    |  +1637 (+1.39) | +0.015   |     -2    |   +147       |  24       |   +39         | +0.30
+
+corr(L−L̂, component day-mean) all days: wind +0.227, solar -0.070, load +0.058, thermal +0.036, residual -0.374
+corr(L_us − L̂, component): wind +0.132, solar +0.126, load -0.104, thermal +0.458, residual +0.026
+day share by drv_sum: {'wind': 0.47, 'solar': 0.24, 'load': 0.14, 'thermal': 0.1, 'residual': 0.04}

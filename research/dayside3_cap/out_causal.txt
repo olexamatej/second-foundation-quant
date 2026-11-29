@@ -1,0 +1,84 @@
+days per era: {'hist': 549, '60a': 386, '20': 211, '60f': 56}
+sd shm / sd R per era: {'20': {'sd_shm': 19.78, 'sd_R': 7.68, 'mean_R': 3.42}, '60a': {'sd_shm': 17.78, 'sd_R': 16.13, 'mean_R': 3.5}, '60f': {'sd_shm': 14.89, 'sd_R': 14.17, 'mean_R': -5.68}, 'hist': {'sd_shm': 15.61, 'sd_R': 6.63, 'mean_R': 0.3}}
+
+### P1 daily: slope of R on shm by era, field model b_e = b_hist − κ·cap
+  hist n  549  b +0.079  95% [+0.037, +0.126]
+  20   n  211  b -0.131  95% [-0.195, -0.067]
+  60a  n  386  b -0.628  95% [-0.689, -0.565]
+  60f  n   56  b -0.638  95% [-0.814, -0.442]
+  κ̂ (20 MW only, hist anchor) = 0.01049/MW  95% [0.00651, 0.01446]
+  predict 60a : b̂ -0.550 [-0.764, -0.335]  observed -0.628  inside=True  z(obs−pred) -0.67
+  predict 60f : b̂ -0.550 [-0.764, -0.335]  observed -0.638  inside=True  z(obs−pred) -0.61
+  predict 180 : b̂ -1.810 [-2.494, -1.116]  (no data)
+  sensitivity anchor b0=0: κ̂0 0.00653, predict 60 -0.392, 180 -1.176
+
+### P1 daily, 20 MW without July 2025: slope of R on shm by era, field model b_e = b_hist − κ·cap
+  hist n  549  b +0.079  95% [+0.036, +0.126]
+  20   n  181  b -0.119  95% [-0.184, -0.048]
+  60a  n  386  b -0.628  95% [-0.688, -0.566]
+  60f  n   56  b -0.638  95% [-0.816, -0.447]
+  κ̂ (20 MW only, hist anchor) = 0.00994/MW  95% [0.00566, 0.01396]
+  predict 60a : b̂ -0.517 [-0.737, -0.276]  observed -0.628  inside=True  z(obs−pred) -0.92
+  predict 60f : b̂ -0.517 [-0.737, -0.276]  observed -0.638  inside=True  z(obs−pred) -0.81
+  predict 180 : b̂ -1.709 [-2.422, -0.954]  (no data)
+  sensitivity anchor b0=0: κ̂0 0.00597, predict 60 -0.358, 180 -1.075
+
+  reference slope y|shm by era: 20 +0.647  60a +0.328  60f +0.136  hist +0.850
+
+### P2 hourly: slope R_res_h on Ŝ_h, pooled and within-day
+  pooled    : hist +0.048  20 -0.134  60a -0.618  60f -0.671 | κ̂ 0.00906
+     predict 60a: -0.496 [-0.674, -0.336] observed -0.618 inside=True
+     predict 60f: -0.496 [-0.674, -0.336] observed -0.671 inside=True
+     predict 180: -1.583 [-2.153, -1.070] observed +nan inside=False
+  within-day: hist -0.012  20 -0.142  60a -0.595  60f -0.724 | κ̂ 0.00652
+     predict 60a: -0.403 [-0.579, -0.206] observed -0.595 inside=False
+     predict 60f: -0.403 [-0.579, -0.206] observed -0.724 inside=False
+     predict 180: -1.186 [-1.742, -0.562] observed +nan inside=False
+
+### P3 where: signed residual m = mean(sign(shm)·R), δ = m_e − m_hist
+  |shm| tercile cut points (pooled live) [ 8.12 17.61]; hist m +0.39
+ era   n   T1 δ  T1 n  T1 slope    T2 δ  T2 n  T2 slope    T3 δ  T3 n  T3 slope
+hist 549  0.000   235    -0.189   0.000   179     0.020   0.000   135     0.109
+  20 211 -0.179    66    -0.074  -3.228    69    -0.200  -6.864    76    -0.125
+ 60a 386  0.065   127    -0.277  -9.271   131    -0.717 -19.267   128    -0.621
+ 60f  56 -1.488    25    -0.466 -10.049    17    -0.842 -18.186    14    -0.586
+  consensus split at pooled live median 0.889
+ era  low n  low δ  low slope  high n  high δ  high slope
+hist    309  0.000     -0.055     240   0.000       0.100
+  20     92 -0.677     -0.149     119  -5.633      -0.128
+ 60a    187 -2.497     -0.500     199 -15.846      -0.649
+ 60f     31 -1.639     -0.303      25 -16.540      -0.704
+  joint OLS per era: sR ~ 1 + |shm| + cons (coef, t)
+    hist |shm| +0.171 (t +3.96)  cons -1.20 (t -0.49)
+    20   |shm| +0.017 (t +0.27)  cons -9.33 (t -2.09)
+    60a  |shm| -0.435 (t -4.78)  cons -15.03 (t -2.78)
+    60f  |shm| -0.387 (t -1.44)  cons -21.53 (t -1.56)
+  hourly: signed by sign(Ŝ_h), hours agreeing vs disagreeing with the day sign: mean sign(Ŝ_h)·R_res_h
+       mean         size      
+agree False  True  False True 
+era                           
+20    -2.01  -3.64   566  3232
+60a   -7.21 -12.29  1239  5709
+60f   -9.01 -12.33   210   798
+hist   0.23   0.55  1987  7901
+  (field impact via hourly signals: both negative and scaling with cap; via a day-level field bet: agreeing hours negative, disagreeing hours positive)
+
+### P4 field volume: decoded crowd net (other teams' filled MW) as regressor
+  crowd coverage by era (hours): {'20': 1368, '60a': 6678, '60f': 828}
+  crowd net per era: sd, mean, slope crowd|Ŝ_h (MW per €), corr(crowd, Ŝ_h), gross buy+sell mean
+    20   sd  154.3 mean  -159.8 slope  +5.74 corr +0.681 gross  305.4
+    60a  sd  464.8 mean  -160.2 slope +15.93 corr +0.731 gross  761.0
+    60f  sd  466.1 mean   -46.9 slope +15.10 corr +0.623 gross  792.3
+  K̂ hourly 20  : +28.3 €/MWh per GW  95% [+18.2, +36.4]  within-day +3.7  controlling Ŝ_h: +16.5
+  K̂ hourly 60a : +33.1 €/MWh per GW  95% [+31.2, +34.7]  within-day +26.4  controlling Ŝ_h: +26.8
+  K̂ hourly 60f : +34.4 €/MWh per GW  95% [+31.4, +37.0]  within-day +27.8  controlling Ŝ_h: +29.0
+  day-level prediction b̂_e = b_hist − K̂20·cov(crowd_D, shm)/var(shm)  (b_hist +0.079)
+    20   n  76 crowd|shm   +5.8 MW/€  b̂ -0.084 [-0.131, -0.026]  observed -0.263 [-0.350, -0.178]  inside=False  day-K̂ +42.8/GW
+    60a  n 371 crowd|shm  +16.4 MW/€  b̂ -0.383 [-0.516, -0.218]  observed -0.620 [-0.687, -0.559]  inside=False  day-K̂ +36.8/GW
+    60f  n  46 crowd|shm  +13.7 MW/€  b̂ -0.307 [-0.418, -0.169]  observed -0.633 [-0.810, -0.432]  inside=False  day-K̂ +40.8/GW
+  P4b mediation, day level: R_D = a + b·shm + c·crowd_D  (b, t | −c per GW, t)
+    20   b_shm -0.033 (t -0.47)  K +39.7/GW (t +4.46)
+    60a  b_shm -0.047 (t -1.20)  K +35.1/GW (t +18.99)
+    60f  b_shm -0.124 (t -2.27)  K +37.2/GW (t +14.75)
+    60 MW low field response   n 179 crowd/shm median  +3.4 MW/€  slope R|shm -0.298
+    60 MW high field response  n 179 crowd/shm median +30.0 MW/€  slope R|shm -0.959

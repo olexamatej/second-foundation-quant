@@ -1,0 +1,85 @@
+=== EXACT MULTIPLE-TESTING ADJUSTMENT (sf_harness.stats shrink_delta & Bonferroni) ===
+
+  WITH_FEEDS | v2_n1_180MW | C_a2 - A (ALL 700d): raw=+833.0 EUR/d, SE(NW)=442.3, plain_t=+1.84, NW_t=+1.88
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=   -94.2 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -240.3 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -394.4 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -470.7 EUR/d
+
+  WITH_FEEDS | v2_n1_180MW | C_warm - A (ALL 700d): raw=+806.6 EUR/d, SE(NW)=438.2, plain_t=+1.81, NW_t=+1.84
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -112.0 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -256.8 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -409.4 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -485.0 EUR/d
+
+  WITH_FEEDS | v2_n10_180MW | C_warm - A (ALL 700d): raw=+593.5 EUR/d, SE(NW)=394.2, plain_t=+1.48, NW_t=+1.50
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -232.9 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -363.1 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -500.4 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -568.4 EUR/d
+
+  WITH_FEEDS | v2rs_n10_180MW | C_warm - A (ALL 700d): raw=+331.0 EUR/d, SE(NW)=409.5, plain_t=+0.79, NW_t=+0.81
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -527.4 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -662.7 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -805.3 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -876.0 EUR/d
+
+  WITH_FEEDS | v2rs_n10_60MW | C_warm - A (ALL 700d): raw=-59.8 EUR/d, SE(NW)=160.9, plain_t=-0.37, NW_t=-0.37
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -397.1 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -450.3 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -506.3 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -534.0 EUR/d
+
+  WITHOUT_FEEDS | v2_n1_180MW | C_a2 - A (ALL 700d): raw=+367.2 EUR/d, SE(NW)=449.3, plain_t=+0.82, NW_t=+0.82
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -574.7 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -723.1 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -879.6 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -957.1 EUR/d
+
+  WITHOUT_FEEDS | v2_n1_180MW | C_warm - A (ALL 700d): raw=+395.3 EUR/d, SE(NW)=445.4, plain_t=+0.89, NW_t=+0.89
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -538.4 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -685.6 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -840.7 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -917.5 EUR/d
+
+  WITHOUT_FEEDS | v2_n10_180MW | C_warm - A (ALL 700d): raw=+510.2 EUR/d, SE(NW)=405.8, plain_t=+1.24, NW_t=+1.26
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -340.5 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -474.6 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -615.9 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -685.9 EUR/d
+
+  WITHOUT_FEEDS | v2rs_n10_180MW | C_warm - A (ALL 700d): raw=+213.1 EUR/d, SE(NW)=511.7, plain_t=+0.44, NW_t=+0.42
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -859.6 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ= -1028.6 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ= -1206.8 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ= -1295.1 EUR/d
+
+  WITHOUT_FEEDS | v2rs_n10_60MW | C_warm - A (ALL 700d): raw=+136.7 EUR/d, SE(NW)=214.5, plain_t=+0.65, NW_t=+0.64
+    N= 9 (test_fixes only          ): req_t=2.55 | sqrt(2lnN)=2.10 | shrink_Δ=  -313.0 EUR/d
+    N=19 (spring_check union       ): req_t=2.80 | sqrt(2lnN)=2.43 | shrink_Δ=  -383.8 EUR/d
+    N=47 (drift-shift family       ): req_t=3.08 | sqrt(2lnN)=2.77 | shrink_Δ=  -458.5 EUR/d
+    N=77 (all drift+overlay unique ): req_t=3.23 | sqrt(2lnN)=2.95 | shrink_Δ=  -495.5 EUR/d
+
+  [Live seed weight on 2025-03-17] n_seed=43, n_fresh=1, seed_weight_share=62.31%, shift(all)=15.00, shift(live_only)=None
+
+  [Live seed weight on 2025-03-22] n_seed=43, n_fresh=6, seed_weight_share=18.70%, shift(all)=-9.20, shift(live_only)=-12.35
+
+  [Live seed weight on 2025-04-06] n_seed=43, n_fresh=21, seed_weight_share=3.48%, shift(all)=-8.96, shift(live_only)=-9.45
+
+  [Live seed weight on 2025-04-10] n_seed=43, n_fresh=25, seed_weight_share=2.48%, shift(all)=-8.15, shift(live_only)=-8.47
+
+  [Live seed weight on 2025-04-12] n_seed=43, n_fresh=27, seed_weight_share=2.11%, shift(all)=-5.89, shift(live_only)=-6.12
+
+=== MECHANICAL DECOMPOSITION OF C_warm - A (WITH_FEEDS @ 180 MW): v2_n1 vs v2_n10 vs v2rs_n10 ===
+  v2_n1_hi1200    : C-A ALL= +564,636 | 09-15= +574,754 (spr= +419,624, non-spr= +155,130) | off-peak=  -10,118 (spr= -104,730, non-spr=  +94,612) | mid_cap_hrs(n=196)= +23,654
+                    B-A ALL= -345,186 | 09-15=     +990 | off-peak= -346,177
+                    mean_fill(09-15): A=75.6%, C=74.6% | mean_fill(off): A=69.9%, C=69.8% | total_MWh: A=1,923,764, C=1,916,565
+  v2_n1_hi4000    : C-A ALL= +564,636 | 09-15= +574,754 (spr= +419,624, non-spr= +155,130) | off-peak=  -10,118 (spr= -104,730, non-spr=  +94,612) | mid_cap_hrs(n=196)= +23,654
+                    B-A ALL= -345,186 | 09-15=     +990 | off-peak= -346,177
+                    mean_fill(09-15): A=75.6%, C=74.6% | mean_fill(off): A=69.9%, C=69.8% | total_MWh: A=1,923,764, C=1,916,565
+  v2_n10_hi4000   : C-A ALL= +415,445 | 09-15= +439,987 (spr= +326,538, non-spr= +113,449) | off-peak=  -24,542 (spr=  -84,724, non-spr=  +60,182) | mid_cap_hrs(n=196)=  +5,099
+                    B-A ALL= -420,649 | 09-15=  +24,778 | off-peak= -445,427
+                    mean_fill(09-15): A=75.5%, C=74.5% | mean_fill(off): A=69.8%, C=69.6% | total_MWh: A=1,921,199, C=1,910,022
+  v2rs_n10_hi4000 : C-A ALL= +231,700 | 09-15= +171,534 (spr= +204,866, non-spr=  -33,332) | off-peak=  +60,166 (spr=   -1,826, non-spr=  +61,992) | mid_cap_hrs(n=196)=  -7,853
+                    B-A ALL= -370,492 | 09-15=  -87,213 | off-peak= -283,278
+                    mean_fill(09-15): A=86.1%, C=85.4% | mean_fill(off): A=81.7%, C=81.6% | total_MWh: A=2,188,077, C=2,183,419
