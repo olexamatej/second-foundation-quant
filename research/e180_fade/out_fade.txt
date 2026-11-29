@@ -1,0 +1,73 @@
+/home/dev/projects/personal/second-foundation-quant/research/e180_fade/fade.py:74: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  r2=res_l2.loc[d].values, dow=pd.Timestamp(d).dayofweek)))
+/home/dev/projects/personal/second-foundation-quant/research/e180_fade/fade.py:74: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  r2=res_l2.loc[d].values, dow=pd.Timestamp(d).dayofweek)))
+/home/dev/projects/personal/second-foundation-quant/research/e180_fade/fade.py:74: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  r2=res_l2.loc[d].values, dow=pd.Timestamp(d).dayofweek)))
+/home/dev/projects/personal/second-foundation-quant/research/e180_fade/fade.py:74: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  r2=res_l2.loc[d].values, dow=pd.Timestamp(d).dayofweek)))
+/home/dev/projects/personal/second-foundation-quant/research/e180_fade/fade.py:74: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  r2=res_l2.loc[d].values, dow=pd.Timestamp(d).dayofweek)))
+/home/dev/projects/personal/second-foundation-quant/research/e180_fade/fade.py:74: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  r2=res_l2.loc[d].values, dow=pd.Timestamp(d).dayofweek)))
+K own 0.0195; rows 37188; eras {'hist': 700, 'r1': 239, 'r2': 452, 'r3': 159}
+
+## Forecast quality, hours 06-23 (corr with realised residual | with decoded crowd | with spread y)
+  F_stat  | hist res +0.034 crowd +nan y -0.001 | r1 res +0.133 crowd -0.302 y -0.087 | r2 res +0.334 crowd -0.288 y -0.025 | r3 res +0.327 crowd +nan y +0.099
+  F_dev   | hist res +0.035 crowd +nan y -0.019 | r1 res +0.101 crowd -0.251 y -0.053 | r2 res +0.195 crowd -0.210 y -0.002 | r3 res +0.168 crowd +nan y +0.074
+  F_lvl   | hist res +0.038 crowd +nan y +0.066 | r1 res +0.039 crowd -0.024 y -0.077 | r2 res +0.241 crowd -0.163 y -0.003 | r3 res +0.329 crowd +nan y +0.046
+  F_S     | hist res +0.015 crowd +nan y +0.135 | r1 res +0.289 crowd -0.692 y -0.085 | r2 res +0.605 crowd -0.691 y -0.097 | r3 res +0.534 crowd +nan y +0.006
+  F_all   | hist res +0.037 crowd +nan y +0.045 | r1 res +0.281 crowd -0.709 y -0.082 | r2 res +0.602 crowd -0.694 y -0.092 | r3 res +0.518 crowd +nan y +0.001
+  SHAPE   | hist res -0.025 crowd +nan y +0.032 | r1 res -0.024 crowd +0.086 y +0.050 | r2 res -0.085 crowd +0.088 y +0.020 | r3 res -0.022 crowd +nan y +0.056
+
+## Fade signals vs the live SHAPE tilt (corr over 06-23, era r3 | r2)
+  F_stat  r3 +0.280 r2 -0.097 hist +0.133
+  F_dev   r3 +0.374 r2 -0.084 hist +0.146
+  F_lvl   r3 +0.026 r2 -0.096 hist +0.028
+  F_S     r3 -0.124 r2 -0.014 hist +0.016
+  F_all   r3 -0.061 r2 -0.013 hist +0.010
+
+## Increment over logged live book, EUR/day (pre-registered c=2.0)
+F_stat           hist    +11 (t+0.09) | r1  -1184 (t-4.10) | r2   -749 (t-1.40) | r3  +3334 (t+1.82, n159, halves +1.56/+0.99, ex5 +201k, worst -60k) z +1.35 PROMISING
+                 r3 months k€/d 26-11:+8.6 26-12:-0.2 27-01:+6.8 27-02:+1.9 27-03:+6.3 27-04:+0.2 (5/6 +)
+F_dev            hist   -117 (t-2.21) | r1   -638 (t-5.21) | r2   -292 (t-1.01) | r3  +1481 (t+2.57, n159, halves +2.55/+1.04, ex5 +115k, worst -21k) z +0.26 KILL
+                 r3 months k€/d 26-11:+2.6 26-12:+1.3 27-01:+1.3 27-02:+3.5 27-03:+0.8 27-04:+0.4 (6/6 +)
+F_lvl            hist   +426 (t+2.45) | r1  -1249 (t-3.76) | r2   -372 (t-0.60) | r3  +1259 (t+0.73, n159, halves +0.75/+0.24, ex5 -115k, worst -64k) z +2.25 PASS_B
+                 r3 months k€/d 26-11:+9.5 26-12:+1.8 27-01:+1.1 27-02:-2.8 27-03:+2.5 27-04:+1.2 (5/6 +)
+F_fld            hist     +0 (t +nan) | r1  -1583 (t-3.31) | r2    -34 (t-0.05) | r3  +5289 (t+1.29, n111, halves +0.65/+1.31, ex5 -44k, worst -138k) z +nan KILL
+                 r3 months k€/d 26-11:+13.8 26-12:+6.7 27-01:+0.1 27-02:+1.4 27-03:+14.8 27-04:-1.6 (5/6 +)
+F_S              hist   +361 (t+3.85) | r1  -1345 (t-3.33) | r2  -2647 (t-2.92) | r3   +162 (t+0.06, n133, halves +0.33/-0.25, ex5 -348k, worst -135k) z +2.76 PASS_B
+                 r3 months k€/d 26-11:+23.5 26-12:-6.2 27-01:+3.0 27-02:+5.9 27-03:-9.2 27-04:+13.5 (4/6 +)
+F_all            hist   +226 (t+1.50) | r1  -1472 (t-3.21) | r2  -2651 (t-2.82) | r3   -132 (t-0.04, n133, halves +0.71/-0.68, ex5 -415k, worst -153k) z +1.03 KILL
+                 r3 months k€/d 26-11:+25.2 26-12:-5.5 27-01:+4.6 27-02:+7.1 27-03:-14.1 27-04:+11.3 (4/6 +)
+SHAPE(ref)       hist   +520 (t+1.58) | r1   -836 (t-1.47) | r2   -251 (t-0.49) | r3  +1683 (t+1.81, n159, halves +2.93/+0.24, ex5 +95k, worst -36k) z +2.40 PASS_B
+                 r3 months k€/d 26-11:+0.4 26-12:+4.3 27-01:+1.4 27-02:+3.8 27-03:+0.6 27-04:-1.2 (5/6 +)
+
+## Sensitivity (not for selection)
+F_stat c1        hist     +9 (t+0.15) | r1   -588 (t-4.05) | r2   -405 (t-1.19) | r3  +1738 (t+1.89, n159, halves +1.62/+1.03, ex5 +111k, worst -30k) z +1.45 PROMISING
+                 r3 months k€/d 26-11:+4.4 26-12:+0.0 27-01:+3.5 27-02:+1.0 27-03:+3.2 27-04:+0.1 (6/6 +)
+F_stat c4        hist     -7 (t-0.03) | r1  -2304 (t-4.30) | r2  -1502 (t-1.57) | r3  +6119 (t+1.67, n159, halves +1.43/+0.91, ex5 +319k, worst -121k) z +1.16 KILL
+                 r3 months k€/d 26-11:+17.2 26-12:-1.3 27-01:+13.0 27-02:+3.7 27-03:+12.0 27-04:-0.0 (4/6 +)
+F_dev c1         hist    -56 (t-2.11) | r1   -317 (t-5.18) | r2   -198 (t-0.79) | r3   +764 (t+2.65, n159, halves +2.63/+1.08, ex5 +61k, worst -10k) z +0.38 KILL
+                 r3 months k€/d 26-11:+1.3 26-12:+0.7 27-01:+0.7 27-02:+1.8 27-03:+0.4 27-04:+0.2 (6/6 +)
+F_dev c4         hist   -253 (t-2.39) | r1  -1254 (t-5.27) | r2   -549 (t-1.35) | r3  +2774 (t+2.41, n159, halves +2.40/+0.96, ex5 +202k, worst -41k) z +0.01 KILL
+                 r3 months k€/d 26-11:+5.0 26-12:+2.3 27-01:+2.4 27-02:+6.8 27-03:+1.4 27-04:+0.7 (6/6 +)
+F_S c1           hist   +182 (t+3.86) | r1   -668 (t-3.31) | r2  -1336 (t-2.71) | r3   +200 (t+0.15, n133, halves +0.39/-0.18, ex5 -160k, worst -67k) z +2.84 PASS_B
+                 r3 months k€/d 26-11:+11.9 26-12:-3.0 27-01:+1.6 27-02:+3.0 27-03:-4.5 27-04:+7.0 (4/6 +)
+F_S c4           hist   +715 (t+3.81) | r1  -2695 (t-3.38) | r2  -5458 (t-3.17) | r3   -588 (t-0.11, n133, halves +0.21/-0.37, ex5 -808k, worst -273k) z +2.62 PROMISING
+                 r3 months k€/d 26-11:+46.0 26-12:-13.5 27-01:+5.4 27-02:+11.0 27-03:-19.4 27-04:+25.0 (4/6 +)
+F_all c1         hist   +116 (t+1.55) | r1   -729 (t-3.18) | r2  -1332 (t-2.63) | r3    +74 (t+0.05, n133, halves +0.78/-0.61, ex5 -190k, worst -76k) z +1.13 KILL
+                 r3 months k€/d 26-11:+12.8 26-12:-2.6 27-01:+2.4 27-02:+3.7 27-03:-6.9 27-04:+6.0 (4/6 +)
+F_all c4         hist   +423 (t+1.41) | r1  -2803 (t-3.30) | r2  -5273 (t-3.04) | r3  -1231 (t-0.21, n133, halves +0.58/-0.78, ex5 -948k, worst -299k) z +0.85 KILL
+                 r3 months k€/d 26-11:+49.1 26-12:-12.0 27-01:+8.4 27-02:+13.3 27-03:-28.9 27-04:+20.3 (4/6 +)
+F_stat N14       hist   +162 (t+1.07) | r1  -1271 (t-3.70) | r2   -966 (t-1.62) | r3  +4519 (t+2.32, n159, halves +1.96/+1.31, ex5 +364k, worst -62k) z +2.40 PASS_B
+                 r3 months k€/d 26-11:+10.9 26-12:+2.7 27-01:+5.5 27-02:+2.7 27-03:+8.0 27-04:+1.7 (6/6 +)
+F_dev N14        hist   -104 (t-1.53) | r1   -775 (t-4.98) | r2   -544 (t-1.76) | r3  +2220 (t+3.50, n159, halves +3.13/+1.81, ex5 +230k, worst -16k) z +1.39 PROMISING
+                 r3 months k€/d 26-11:+3.7 26-12:+2.7 27-01:+0.9 27-02:+3.8 27-03:+2.7 27-04:+0.7 (6/6 +)
+F_stat N56       hist    +43 (t+0.49) | r1  -1134 (t-4.12) | r2   -589 (t-1.18) | r3  +3035 (t+1.77, n159, halves +1.52/+0.91, ex5 +213k, worst -60k) z +1.60 PROMISING
+                 r3 months k€/d 26-11:+7.7 26-12:-0.8 27-01:+7.1 27-02:+4.3 27-03:+3.4 27-04:-0.0 (4/6 +)
+F_dev N56        hist   -109 (t-2.57) | r1   -527 (t-5.45) | r2   -184 (t-0.67) | r3  +1083 (t+2.17, n159, halves +2.63/+0.19, ex5 +78k, worst -14k) z -0.28 KILL
+                 r3 months k€/d 26-11:+2.5 26-12:+0.4 27-01:+1.8 27-02:+3.9 27-03:-0.1 27-04:-0.8 (4/6 +)
+  F_dev on SHAPE regression slope hist: +0.036
+  F_dev on SHAPE regression slope r2: -0.040
+  F_dev on SHAPE regression slope r3: +0.216
