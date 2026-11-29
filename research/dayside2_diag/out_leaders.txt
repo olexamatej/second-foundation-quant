@@ -1,0 +1,23 @@
+60 MW days n=301: Σ L·fb +1898k, Σ L̂·fb +1170k, Σ u +728k, Σ L_us·fb +1011k
+
+== by drv_sum (day-sum |component| argmax)
+driver | days | Σ u k€ | share of Σu | mean u €/d (t) | Σ pred k€ | Σ tot k€ | Σ us k€ | gap tot−us k€ | one-sided days | Σu one-sided k€
+load     |  40 |    +12 | +0.02 |   +304 (+0.10) |   +118 |   +130 |    +36 |    +94 |  12 |    -56
+residual |  23 |    +29 | +0.04 |  +1277 (+0.75) |   -280 |   -251 |   -296 |    +45 |   6 |    +26
+solar    |  79 |   +227 | +0.31 |  +2874 (+1.32) |   +220 |   +447 |   +488 |    -41 |  23 |   +128
+thermal  |  12 |     +4 | +0.00 |   +300 (+0.10) |   +113 |   +117 |   +146 |    -29 |   1 |    +13
+wind     | 147 |   +456 | +0.63 |  +3099 (+1.70) |   +998 |  +1454 |   +636 |   +817 |  82 |   +275
+
+== by drv_hours (majority hourly dominant_driver)
+driver | days | Σ u k€ | share of Σu | mean u €/d (t) | Σ pred k€ | Σ tot k€ | Σ us k€ | gap tot−us k€ | one-sided days | Σu one-sided k€
+load     |  36 |    -65 | -0.09 |  -1795 (-0.62) |    +66 |     +1 |    -20 |    +21 |  13 |    -87
+residual |  29 |    -52 | -0.07 |  -1796 (-0.53) |   -255 |   -307 |   -121 |   -185 |  12 |     -5
+solar    |  49 |   +270 | +0.37 |  +5508 (+1.77) |   +304 |   +574 |   +336 |   +238 |  18 |   +194
+thermal  |   2 |    +19 | +0.03 |  +9637 (+nan) |    +34 |    +54 |    +50 |     +4 |   0 |     +0
+wind     | 185 |   +555 | +0.76 |  +3001 (+2.04) |  +1020 |  +1575 |   +767 |   +809 |  81 |   +284
+
+day share by drv_sum: {'wind': 0.49, 'solar': 0.26, 'load': 0.13, 'residual': 0.08, 'thermal': 0.04}
+corr(L−L̂, c_wind) +0.081; corr(u, |c_wind|) +0.104
+corr(L−L̂, c_solar) +0.148; corr(u, |c_solar|) +0.197
+corr(L−L̂, c_load) -0.033; corr(u, |c_load|) +0.041
+corr(L−L̂, c_residual) -0.103; corr(u, |c_residual|) -0.042

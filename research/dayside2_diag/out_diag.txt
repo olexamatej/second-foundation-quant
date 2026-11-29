@@ -1,0 +1,297 @@
+frozen structural c (end of archive): c0 -1.40 solar -19.47 wind -19.13 load +21.23 thermal -10.76
+sanity hist: corr(v2+ov+drift, v2rb rec s_hat) 1.0000, mean abs diff 0.000
+sanity live: corr(v2+ov, logged_v2r) 0.9978, mean abs diff 0.226 (n 7584); corr(v2+ov, sf s_v2r) 1.0000
+
+=== HISTORY 2023-07..2024-12: n=549 days, 2023-07-01..2024-12-30
+slope y|shm +0.850 (t +8.13); sd shm 15.61, sd y 40.41, corr +0.328
+realised component contributions to slope y|shm (cov(R_k, shm)/var shm):
+  R_solar +0.087  R_wind +0.511  R_load +0.148  R_thermal +0.025  R_res +0.079  | sum +0.850
+Ŝ piece: mean, sd, var share cov(P_j, shm)/var shm, contribution cov(y, P_j)/var shm, slope y|P_j (t)
+  P_wind    mean -11.02 sd  8.88 share +0.314 contrib +0.214 slope +0.660 (+3.43)
+  P_solar   mean  +2.84 sd  6.33 share +0.117 contrib +0.101 slope +0.612 (+2.25)
+  P_load    mean  +0.58 sd  4.85 share +0.120 contrib +0.084 slope +0.866 (+2.44)
+  P_thermal mean  +8.17 sd  3.56 share +0.025 contrib +0.065 slope +1.246 (+2.58)
+  P_const   mean  +0.50 sd  0.99 share -0.008 contrib +0.015 slope +3.617 (+2.08)
+  rest      mean  -1.82 sd  5.14 share +0.168 contrib +0.115 slope +1.057 (+3.17)
+  ov        mean  -0.02 sd  4.80 share +0.148 contrib +0.177 slope +1.868 (+5.33)
+  drift     mean  +1.16 sd  3.83 share +0.116 contrib +0.081 slope +1.343 (+3.00)
+matrix cov(R_k, P_j)/var shm (rows realised, cols Ŝ pieces):
+              P_wind   P_solar    P_load P_thermal      rest        ov     drift
+  R_solar     -0.036    +0.092    -0.021    +0.008    -0.008    +0.036    +0.004
+  R_wind      +0.211    +0.013    +0.056    +0.021    +0.092    +0.074    +0.045
+  R_load      +0.012    -0.000    +0.046    -0.009    +0.026    +0.046    +0.025
+  R_thermal    -0.000    -0.003    -0.009    +0.037    -0.004    +0.005    -0.004
+  R_res       +0.027    -0.002    +0.011    +0.007    +0.008    +0.016    +0.011
+daily calibration of each structural forecast: slope R_k|Pt_k (t), corr; slope e_k|ê_k; sd(Pt_k), sd(R_k)
+  solar    R|Pt +0.609 (+4.47) corr +0.188 | e|ê +0.598 (+4.46) | sd Pt  5.83 sd R 18.87
+  wind     R|Pt +0.706 (+4.58) corr +0.192 | e|ê +0.709 (+4.58) | sd Pt  8.11 sd R 29.78
+  load     R|Pt +0.524 (+3.13) corr +0.133 | e|ê +0.522 (+3.13) | sd Pt  4.43 sd R 17.51
+  thermal  R|Pt +0.780 (+9.51) corr +0.377 | e|ê +0.802 (+9.61) | sd Pt  3.27 sd R  6.77
+daily price map y ~ e_k (€/MWh per GW): c0 -2.20 solar -19.37 wind -19.18 load +21.52 thermal -12.16  R2 0.97
+R_res split: map-shift part (c_era−c_frozen)·e contrib +0.006; residual after era map contrib +0.073; sd residual after era map 6.56; corr(res_era, shm) +0.174
+  cov(R_res_era, P_j)/var shm: P_wind +0.026 P_solar -0.001 P_load +0.012 rest +0.008 ov +0.015 drift +0.011 th +0.000
+
+=== LIVE 20 MW 2025-01-10..2025-07-30: n=202 days, 2025-01-10..2025-07-30
+slope y|shm +0.563 (t +3.54); sd shm 19.02, sd y 44.04, corr +0.243
+realised component contributions to slope y|shm (cov(R_k, shm)/var shm):
+  R_solar +0.218  R_wind +0.301  R_load +0.188  R_thermal +0.013  R_res -0.156  | sum +0.563
+Ŝ piece: mean, sd, var share cov(P_j, shm)/var shm, contribution cov(y, P_j)/var shm, slope y|P_j (t)
+  P_wind    mean -10.90 sd  8.60 share +0.265 contrib +0.230 slope +1.122 (+3.17)
+  P_solar   mean  +2.22 sd  6.09 share +0.111 contrib +0.028 slope +0.271 (+0.53)
+  P_load    mean  +1.27 sd  3.71 share +0.106 contrib +0.045 slope +1.184 (+1.42)
+  P_thermal mean  +8.27 sd  3.44 share +0.040 contrib -0.013 slope -0.384 (-0.42)
+  rest      mean  -2.02 sd  5.70 share +0.167 contrib +0.126 slope +1.390 (+2.59)
+  ov        mean  -0.75 sd  5.98 share +0.165 contrib +0.080 slope +0.808 (+1.56)
+  drift     mean  -1.03 sd  3.42 share +0.101 contrib +0.059 slope +1.812 (+2.01)
+  th        mean  +0.88 sd  2.14 share +0.045 contrib +0.008 slope +0.593 (+0.41)
+matrix cov(R_k, P_j)/var shm (rows realised, cols Ŝ pieces):
+              P_wind   P_solar    P_load P_thermal      rest        ov     drift
+  R_solar     -0.011    +0.092    +0.015    -0.018    +0.062    +0.035    +0.034
+  R_wind      +0.288    -0.055    +0.005    -0.013    +0.036    +0.048    +0.010
+  R_load      +0.023    -0.015    +0.037    -0.013    +0.073    +0.044    +0.037
+  R_thermal    -0.015    +0.008    -0.001    +0.028    -0.012    -0.002    -0.003
+  R_res       -0.054    -0.002    -0.011    +0.003    -0.034    -0.045    -0.019
+daily calibration of each structural forecast: slope R_k|Pt_k (t), corr; slope e_k|ê_k; sd(Pt_k), sd(R_k)
+  solar    R|Pt +0.942 (+2.98) corr +0.206 | e|ê +0.942 (+2.98) | sd Pt  5.77 sd R 26.41
+  wind     R|Pt +1.481 (+5.09) corr +0.338 | e|ê +1.481 (+5.09) | sd Pt  8.15 sd R 35.68
+  load     R|Pt +1.014 (+3.18) corr +0.220 | e|ê +1.014 (+3.18) | sd Pt  3.52 sd R 16.25
+  thermal  R|Pt +0.909 (+7.06) corr +0.447 | e|ê +0.909 (+7.06) | sd Pt  3.26 sd R  6.64
+daily price map y ~ e_k (€/MWh per GW): c0 +0.52 solar -18.58 wind -18.38 load +20.98 thermal -12.00  R2 0.98
+R_res split: map-shift part (c_era−c_frozen)·e contrib -0.022; residual after era map contrib -0.134; sd residual after era map 6.91; corr(res_era, shm) -0.368
+  cov(R_res_era, P_j)/var shm: P_wind -0.041 P_solar -0.001 P_load -0.009 rest -0.027 ov -0.040 drift -0.017 th +0.002
+krejzac components (06–23 daily mean): contribution cov(kc_k, shm)/var shm, slope kc_k|P_k-match (t)
+  kc_wind     contrib +0.300 sd 35.53 | kc_wind|Pt_wind +1.479 (+5.09) corr +0.338
+  kc_solar    contrib +0.218 sd 26.39 | kc_solar|Pt_solar +0.944 (+2.98) corr +0.206
+  kc_load     contrib +0.187 sd 16.11 | kc_load|Pt_load +1.008 (+3.18) corr +0.220
+  kc_thermal  contrib +0.012 sd  6.15 | kc_thermal|Pt_thermal +0.844 (+7.06) corr +0.447
+  kc_residual contrib -0.154 sd  7.23
+  sum +0.563; corr(kc sum, y) +1.000
+  corr(kc_wind, R_wind) +1.000
+  corr(kc_solar, R_solar) +1.000
+  corr(kc_load, R_load) +1.000
+
+=== LIVE 60 MW 2025-07-31..2026-07: n=366 days, 2025-07-31..2026-07-31
+slope y|shm +0.381 (t +2.82); sd shm 17.27, sd y 44.94, corr +0.146
+realised component contributions to slope y|shm (cov(R_k, shm)/var shm):
+  R_solar +0.393  R_wind +0.421  R_load +0.160  R_thermal +0.062  R_res -0.655  | sum +0.381
+Ŝ piece: mean, sd, var share cov(P_j, shm)/var shm, contribution cov(y, P_j)/var shm, slope y|P_j (t)
+  P_wind    mean -11.76 sd  9.70 share +0.343 contrib +0.220 slope +0.694 (+2.89)
+  P_solar   mean  +2.36 sd  6.38 share +0.156 contrib +0.137 slope +1.000 (+2.73)
+  P_load    mean  +1.64 sd  4.13 share +0.123 contrib +0.058 slope +1.018 (+1.79)
+  P_thermal mean  +8.67 sd  3.42 share +0.048 contrib +0.001 slope +0.034 (+0.05)
+  rest      mean  -1.16 sd  4.91 share +0.098 contrib -0.088 slope -1.087 (-2.28)
+  ov        mean  -0.03 sd  6.35 share +0.182 contrib +0.049 slope +0.365 (+0.99)
+  drift     mean  +0.20 sd  1.60 share +0.019 contrib -0.014 slope -1.649 (-1.12)
+  th        mean  +0.38 sd  1.46 share +0.032 contrib +0.018 slope +2.493 (+1.55)
+matrix cov(R_k, P_j)/var shm (rows realised, cols Ŝ pieces):
+              P_wind   P_solar    P_load P_thermal      rest        ov     drift
+  R_solar     +0.108    +0.173    +0.034    -0.027    +0.008    +0.080    +0.012
+  R_wind      +0.348    -0.019    +0.033    +0.007    -0.043    +0.075    +0.002
+  R_load      +0.037    +0.021    +0.073    -0.014    +0.002    +0.048    -0.009
+  R_thermal    +0.000    +0.018    +0.001    +0.036    -0.008    +0.009    +0.002
+  R_res       -0.273    -0.055    -0.082    -0.001    -0.047    -0.162    -0.021
+daily calibration of each structural forecast: slope R_k|Pt_k (t), corr; slope e_k|ê_k; sd(Pt_k), sd(R_k)
+  solar    R|Pt +1.334 (+6.25) corr +0.311 | e|ê +1.334 (+6.25) | sd Pt  6.04 sd R 25.91
+  wind     R|Pt +1.163 (+5.90) corr +0.295 | e|ê +1.163 (+5.90) | sd Pt  9.19 sd R 36.16
+  load     R|Pt +1.338 (+5.84) corr +0.293 | e|ê +1.338 (+5.84) | sd Pt  3.91 sd R 17.87
+  thermal  R|Pt +0.961 (+9.36) corr +0.440 | e|ê +0.961 (+9.36) | sd Pt  3.23 sd R  7.06
+daily price map y ~ e_k (€/MWh per GW): c0 -0.08 solar -16.32 wind -16.57 load +17.54 thermal -10.81  R2 0.90
+R_res split: map-shift part (c_era−c_frozen)·e contrib -0.147; residual after era map contrib -0.508; sd residual after era map 13.94; corr(res_era, shm) -0.628
+  cov(R_res_era, P_j)/var shm: P_wind -0.203 P_solar -0.026 P_load -0.060 rest -0.051 ov -0.131 drift -0.020 th -0.009
+krejzac components (06–23 daily mean): contribution cov(kc_k, shm)/var shm, slope kc_k|P_k-match (t)
+  kc_wind     contrib +0.420 sd 36.04 | kc_wind|Pt_wind +1.161 (+5.90) corr +0.295
+  kc_solar    contrib +0.394 sd 25.92 | kc_solar|Pt_solar +1.336 (+6.25) corr +0.311
+  kc_load     contrib +0.159 sd 17.74 | kc_load|Pt_load +1.330 (+5.84) corr +0.293
+  kc_thermal  contrib +0.058 sd  6.55 | kc_thermal|Pt_thermal +0.893 (+9.36) corr +0.440
+  kc_residual contrib -0.650 sd 15.69
+  sum +0.381; corr(kc sum, y) +1.000
+  corr(kc_wind, R_wind) +1.000
+  corr(kc_solar, R_solar) +1.000
+  corr(kc_load, R_load) +1.000
+
+=== LIVE all: n=568 days, 2025-01-10..2026-07-31
+slope y|shm +0.464 (t +4.50); sd shm 17.93, sd y 44.74, corr +0.186
+realised component contributions to slope y|shm (cov(R_k, shm)/var shm):
+  R_solar +0.327  R_wind +0.368  R_load +0.179  R_thermal +0.045  R_res -0.455  | sum +0.464
+Ŝ piece: mean, sd, var share cov(P_j, shm)/var shm, contribution cov(y, P_j)/var shm, slope y|P_j (t)
+  P_wind    mean -11.46 sd  9.33 share +0.309 contrib +0.219 slope +0.807 (+4.06)
+  P_solar   mean  +2.31 sd  6.28 share +0.138 contrib +0.093 slope +0.761 (+2.56)
+  P_load    mean  +1.51 sd  3.99 share +0.116 contrib +0.055 slope +1.103 (+2.35)
+  P_thermal mean  +8.53 sd  3.43 share +0.046 contrib -0.002 slope -0.064 (-0.12)
+  rest      mean  -1.46 sd  5.22 share +0.126 contrib +0.002 slope +0.020 (+0.06)
+  ov        mean  -0.29 sd  6.23 share +0.176 contrib +0.065 slope +0.537 (+1.79)
+  drift     mean  -0.24 sd  2.48 share +0.053 contrib +0.021 slope +1.086 (+1.43)
+  th        mean  +0.56 sd  1.75 share +0.036 contrib +0.011 slope +1.190 (+1.11)
+matrix cov(R_k, P_j)/var shm (rows realised, cols Ŝ pieces):
+              P_wind   P_solar    P_load P_thermal      rest        ov     drift
+  R_solar     +0.058    +0.140    +0.027    -0.022    +0.032    +0.063    +0.023
+  R_wind      +0.324    -0.034    +0.021    -0.002    -0.012    +0.063    +0.003
+  R_load      +0.028    +0.007    +0.059    -0.012    +0.033    +0.049    +0.014
+  R_thermal    -0.007    +0.014    +0.001    +0.033    -0.009    +0.005    +0.001
+  R_res       -0.184    -0.034    -0.054    +0.001    -0.042    -0.115    -0.021
+daily calibration of each structural forecast: slope R_k|Pt_k (t), corr; slope e_k|ê_k; sd(Pt_k), sd(R_k)
+  solar    R|Pt +1.205 (+6.79) corr +0.274 | e|ê +1.205 (+6.79) | sd Pt  5.94 sd R 26.10
+  wind     R|Pt +1.261 (+7.75) corr +0.310 | e|ê +1.261 (+7.75) | sd Pt  8.84 sd R 35.97
+  load     R|Pt +1.263 (+6.76) corr +0.273 | e|ê +1.263 (+6.76) | sd Pt  3.78 sd R 17.46
+  thermal  R|Pt +0.953 (+11.83) corr +0.445 | e|ê +0.953 (+11.83) | sd Pt  3.25 sd R  6.95
+daily price map y ~ e_k (€/MWh per GW): c0 +0.04 solar -17.00 wind -17.15 load +18.64 thermal -11.00  R2 0.93
+R_res split: map-shift part (c_era−c_frozen)·e contrib -0.100; residual after era map contrib -0.355; sd residual after era map 12.18; corr(res_era, shm) -0.521
+  cov(R_res_era, P_j)/var shm: P_wind -0.140 P_solar -0.019 P_load -0.041 rest -0.035 ov -0.095 drift -0.016 th -0.005
+krejzac components (06–23 daily mean): contribution cov(kc_k, shm)/var shm, slope kc_k|P_k-match (t)
+  kc_wind     contrib +0.367 sd 35.87 | kc_wind|Pt_wind +1.259 (+7.75) corr +0.310
+  kc_solar    contrib +0.327 sd 26.12 | kc_solar|Pt_solar +1.208 (+6.79) corr +0.274
+  kc_load     contrib +0.178 sd 17.34 | kc_load|Pt_load +1.256 (+6.76) corr +0.273
+  kc_thermal  contrib +0.042 sd  6.45 | kc_thermal|Pt_thermal +0.885 (+11.83) corr +0.445
+  kc_residual contrib -0.451 sd 13.31
+  sum +0.464; corr(kc sum, y) +1.000
+  corr(kc_wind, R_wind) +1.000
+  corr(kc_solar, R_solar) +1.000
+  corr(kc_load, R_load) +1.000
+
+=== summary table (slope contributions)
+               hist  live20  live60   live  Δ60−hist  Δ20−hist
+slope         0.850   0.563   0.381  0.464    -0.469    -0.287
+R_solar       0.087   0.218   0.393  0.327     0.306     0.130
+R_wind        0.511   0.301   0.421  0.368    -0.090    -0.211
+R_load        0.148   0.188   0.160  0.179     0.012     0.040
+R_thermal     0.025   0.013   0.062  0.045     0.038    -0.012
+R_res         0.079  -0.156  -0.655 -0.455    -0.734    -0.236
+c_P_wind      0.214   0.230   0.220  0.219     0.006     0.017
+sh_P_wind     0.314   0.265   0.343  0.309     0.029    -0.049
+c_P_solar     0.101   0.028   0.137  0.093     0.036    -0.073
+sh_P_solar    0.117   0.111   0.156  0.138     0.039    -0.006
+c_P_load      0.084   0.045   0.058  0.055    -0.025    -0.038
+sh_P_load     0.120   0.106   0.123  0.116     0.003    -0.013
+c_P_thermal   0.065  -0.013   0.001 -0.002    -0.063    -0.077
+sh_P_thermal  0.025   0.040   0.048  0.046     0.023     0.015
+c_P_const     0.015     NaN     NaN    NaN       NaN       NaN
+sh_P_const   -0.008     NaN     NaN    NaN       NaN       NaN
+c_rest        0.115   0.126  -0.088  0.002    -0.203     0.011
+sh_rest       0.168   0.167   0.098  0.126    -0.071    -0.002
+c_ov          0.177   0.080   0.049  0.065    -0.128    -0.097
+sh_ov         0.148   0.165   0.182  0.176     0.034     0.018
+c_drift       0.081   0.059  -0.014  0.021    -0.095    -0.022
+sh_drift      0.116   0.101   0.019  0.053    -0.098    -0.016
+cal_solar     0.609   0.942   1.334  1.205     0.726     0.334
+cal_wind      0.706   1.481   1.163  1.261     0.456     0.775
+cal_load      0.524   1.014   1.338  1.263     0.813     0.490
+cal_thermal   0.780   0.909   0.961  0.953     0.181     0.129
+R_res_map     0.006  -0.022  -0.147 -0.100    -0.154    -0.028
+R_res_era     0.073  -0.134  -0.508 -0.355    -0.581    -0.207
+c_th            NaN   0.008   0.018  0.011       NaN       NaN
+sh_th           NaN   0.045   0.032  0.036       NaN       NaN
+kc_wind         NaN   0.300   0.420  0.367       NaN       NaN
+kc_solar        NaN   0.218   0.394  0.327       NaN       NaN
+kc_load         NaN   0.187   0.159  0.178       NaN       NaN
+kc_thermal      NaN   0.012   0.058  0.042       NaN       NaN
+kc_residual     NaN  -0.154  -0.650 -0.451       NaN       NaN
+hist 2023: slope y|shm +0.724; wind contribution +0.670; R_wind|Pt_wind +0.982
+hist 2024: slope y|shm +0.886; wind contribution +0.469; R_wind|Pt_wind +0.592
+
+=== rolling slopes (end-date, every ~30 d)
+-- window 60 d
+                           y|shm  Rw|Ptw  y|Pwind  y|rest+ov+drift  Rs|Pts  Rl|Ptl  Rres|shm  y|struct
+2023-08-29 00:00:00+00:00   0.86    1.05     0.42            -0.57    0.59   -0.38      0.10      1.25
+2023-09-28 00:00:00+00:00   0.74    0.70     0.43             0.55    0.43   -0.22      0.23      0.82
+2023-10-28 00:00:00+00:00   0.51    0.46     0.33             1.73    0.15    0.84      0.09      0.42
+2023-11-27 00:00:00+00:00   0.77    0.71     0.64             1.93    0.53    1.02     -0.07      0.68
+2023-12-27 00:00:00+00:00   1.04    1.37     1.05             1.42    0.64   -0.19     -0.04      1.05
+2024-01-26 00:00:00+00:00   0.36    0.79     0.37             0.26    0.17   -0.80      0.05      0.34
+2024-02-25 00:00:00+00:00   0.62    0.61     0.60             0.12    1.94    0.53      0.10      0.86
+2024-03-26 00:00:00+00:00   0.39    0.72     0.48            -0.46    1.01    2.15      0.06      0.73
+2024-04-25 00:00:00+00:00  -0.24    0.01    -0.29            -1.06    0.57    0.07     -0.05      0.13
+2024-05-25 00:00:00+00:00   0.67    0.44     0.44             1.03    0.63   -0.87      0.16      0.71
+2024-06-24 00:00:00+00:00   0.97    0.12     0.51             1.69    0.70    0.39      0.12      0.63
+2024-07-24 00:00:00+00:00   0.41    0.54     0.25             0.16    0.73    0.15     -0.05      0.39
+2024-08-23 00:00:00+00:00   0.93    1.36     1.33             0.92    0.27    0.37      0.08      0.96
+2024-09-22 00:00:00+00:00   1.06    1.83     2.16             0.98    0.42    0.55      0.04      1.48
+2024-10-22 00:00:00+00:00   1.08    0.96     1.08             0.94    1.01   -0.50      0.11      1.11
+2024-11-21 00:00:00+00:00   1.34    1.22     1.92             0.77    1.15    0.70      0.14      1.81
+2024-12-21 00:00:00+00:00   1.22    0.56     0.96             0.90    1.03    1.49      0.11      1.60
+2025-01-30 00:00:00+00:00   0.63    0.53     0.54             0.82   -0.03    0.39     -0.02      0.62
+2025-03-01 00:00:00+00:00   0.68    1.78     1.51             0.73    0.45    1.18     -0.05      0.99
+2025-03-31 00:00:00+00:00   0.67    1.17     1.26             0.74    0.91    0.95     -0.10      0.50
+2025-04-30 00:00:00+00:00   0.46    0.51     0.38             0.78    0.75    2.17     -0.11      0.25
+2025-05-30 00:00:00+00:00   0.51    1.32     0.61             1.06    1.25    1.59     -0.14      0.60
+2025-06-29 00:00:00+00:00   0.52    1.38     1.18             0.68    1.28    0.94     -0.22      0.68
+2025-07-29 00:00:00+00:00   0.22    1.84     0.73            -0.23    1.00    0.30     -0.24      0.45
+2025-08-28 00:00:00+00:00   0.36    2.02     0.74            -0.07    0.92    0.73     -0.33      0.65
+2025-09-27 00:00:00+00:00   0.29    1.40     0.43             0.06    1.27    1.07     -0.55      0.47
+2025-10-27 00:00:00+00:00   0.22    1.66     0.66            -0.30    0.86    1.22     -0.63      0.49
+2025-11-26 00:00:00+00:00   0.20    1.92     1.12            -0.88    0.44    0.65     -0.54      0.53
+2025-12-26 00:00:00+00:00   0.28    1.63     0.74            -0.13   -0.01    0.25     -0.54      0.44
+2026-01-25 00:00:00+00:00   0.47    1.85     1.30            -0.68    0.83    1.23     -0.54      1.08
+2026-02-24 00:00:00+00:00  -0.27    1.05     0.55            -1.29    1.12    1.01     -0.68      0.29
+2026-03-26 00:00:00+00:00   0.03    0.47     0.27            -0.54    0.57    1.34     -0.66      0.39
+2026-04-25 00:00:00+00:00   0.58    0.72     0.33            -0.34    1.38    1.17     -0.63      0.99
+2026-05-25 00:00:00+00:00   0.61    0.43    -0.15             0.58    1.82    0.95     -0.78      0.61
+2026-06-24 00:00:00+00:00   0.48    0.61     0.49             0.37    1.93    1.10     -0.68      0.66
+2026-07-24 00:00:00+00:00   0.33    1.47     1.18            -0.98    1.57    0.13     -0.49      0.77
+   hist: y|shm mean +0.75 sd 0.40 min -0.41 max +1.47; Rw|Ptw mean +0.77 sd 0.47; y|NS mean +0.72 sd 0.77; Rres|shm mean +0.08 sd 0.08; y|struct mean +0.86
+   live20: y|shm mean +0.54 sd 0.17 min +0.15 max +0.92; Rw|Ptw mean +1.11 sd 0.47; y|NS mean +0.68 sd 0.21; Rres|shm mean -0.12 sd 0.08; y|struct mean +0.59
+   live60: y|shm mean +0.30 sd 0.24 min -0.31 max +0.74; Rw|Ptw mean +1.32 sd 0.58; y|NS mean -0.35 sd 0.56; Rres|shm mean -0.58 sd 0.12; y|struct mean +0.63
+-- window 120 d
+                           y|shm  Rw|Ptw  y|Pwind  y|rest+ov+drift  Rs|Pts  Rl|Ptl  Rres|shm  y|struct
+2023-10-28 00:00:00+00:00   0.61    0.69     0.37             0.77    0.42    0.21      0.09      0.65
+2023-11-27 00:00:00+00:00   0.76    0.71     0.56             1.60    0.46    0.57      0.06      0.75
+2023-12-27 00:00:00+00:00   0.73    0.93     0.71             1.55    0.31    0.65      0.03      0.66
+2024-01-26 00:00:00+00:00   0.63    0.75     0.49             1.01    0.51    0.49     -0.03      0.55
+2024-02-25 00:00:00+00:00   0.83    0.91     0.79             0.62    1.25   -0.05      0.03      0.95
+2024-03-26 00:00:00+00:00   0.44    0.70     0.46             0.01    0.89    0.82      0.05      0.59
+2024-04-25 00:00:00+00:00   0.33    0.39     0.21             0.02    0.79    0.99      0.04      0.42
+2024-05-25 00:00:00+00:00   0.64    0.61     0.43             0.54    0.80    0.63      0.12      0.73
+2024-06-24 00:00:00+00:00   0.52    0.19     0.03             0.61    0.61   -0.19      0.07      0.43
+2024-07-24 00:00:00+00:00   0.68    0.49     0.36             0.99    0.56   -0.40      0.09      0.44
+2024-08-23 00:00:00+00:00   0.88    0.88     1.02             1.06    0.49    0.50      0.11      0.79
+2024-09-22 00:00:00+00:00   0.74    1.12     1.09             0.59    0.56    0.36     -0.00      0.79
+2024-10-22 00:00:00+00:00   1.07    1.08     1.07             1.06    0.59   -0.19      0.09      1.05
+2024-11-21 00:00:00+00:00   1.28    1.36     1.83             1.08    0.67    0.74      0.11      1.73
+2024-12-21 00:00:00+00:00   1.10    0.68     0.95             0.90    1.10    0.76      0.10      1.28
+2025-01-30 00:00:00+00:00   0.96    0.81     0.98             0.85    0.92    0.40      0.05      1.20
+2025-03-01 00:00:00+00:00   0.94    1.17     1.24             0.83    0.68    1.15      0.03      1.30
+2025-03-31 00:00:00+00:00   0.71    0.82     0.89             0.89    0.60    1.04     -0.07      0.64
+2025-04-30 00:00:00+00:00   0.66    1.24     1.13             0.95    0.94    1.50     -0.12      0.74
+2025-05-30 00:00:00+00:00   0.58    1.20     0.98             0.85    1.09    1.36     -0.14      0.55
+2025-06-29 00:00:00+00:00   0.49    0.86     0.71             0.77    1.20    1.55     -0.15      0.45
+2025-07-29 00:00:00+00:00   0.41    1.46     0.72             0.56    1.11    1.01     -0.19      0.55
+2025-08-28 00:00:00+00:00   0.52    1.73     1.06             0.48    1.07    0.97     -0.30      0.72
+2025-09-27 00:00:00+00:00   0.36    1.64     0.59             0.30    1.13    0.73     -0.44      0.49
+2025-10-27 00:00:00+00:00   0.29    1.81     0.74            -0.19    0.90    1.19     -0.48      0.58
+2025-11-26 00:00:00+00:00   0.27    1.82     0.96            -0.26    0.96    1.13     -0.55      0.52
+2025-12-26 00:00:00+00:00   0.30    1.60     0.76            -0.13    0.53    0.79     -0.54      0.50
+2026-01-25 00:00:00+00:00   0.36    1.80     1.22            -0.75    0.29    0.83     -0.54      0.82
+2026-02-24 00:00:00+00:00   0.09    1.30     0.66            -0.75    0.56    0.94     -0.59      0.44
+2026-03-26 00:00:00+00:00   0.28    1.09     0.78            -0.56    0.75    1.78     -0.62      0.75
+2026-04-25 00:00:00+00:00   0.07    0.92     0.46            -0.85    1.28    1.47     -0.69      0.58
+2026-05-25 00:00:00+00:00   0.33    0.48     0.12             0.03    1.36    1.24     -0.73      0.53
+2026-06-24 00:00:00+00:00   0.52    0.71     0.41             0.01    1.73    0.98     -0.66      0.81
+2026-07-24 00:00:00+00:00   0.44    0.85     0.36            -0.11    1.69    0.45     -0.62      0.68
+   hist: y|shm mean +0.76 sd 0.25 min +0.27 max +1.40; Rw|Ptw mean +0.76 sd 0.31; y|NS mean +0.85 sd 0.45; Rres|shm mean +0.07 sd 0.04; y|struct mean +0.79
+   live20: y|shm mean +0.69 sd 0.20 min +0.38 max +1.05; Rw|Ptw mean +1.01 sd 0.18; y|NS mean +0.80 sd 0.12; Rres|shm mean -0.07 sd 0.09; y|struct mean +0.79
+   live60: y|shm mean +0.33 sd 0.14 min +0.04 max +0.62; Rw|Ptw mean +1.35 sd 0.45; y|NS mean -0.21 sd 0.43; Rres|shm mean -0.55 sd 0.13; y|struct mean +0.64
+
+=== break scans (slope y|shm, single break with intercept shift, 15 % trim)
+hist+live joined: best single break 2025-01-25 (sup-F 4.9); slope pre +0.859 (t +8.65, n 564) post +0.417 (t +3.86, n 553); linear-in-time interaction F 2.5; SSR step 0.9912 vs smooth 0.9955 of base
+history only: best single break 2024-08-07 (sup-F 2.8); slope pre +0.672 (t +5.29, n 403) post +1.179 (t +6.20, n 146); linear-in-time interaction F 1.0; SSR step 0.9898 vs smooth 0.9965 of base
+live only: best single break 2025-07-13 (sup-F 2.6); slope pre +0.650 (t +4.21, n 184) post +0.333 (t +2.46, n 384); linear-in-time interaction F 0.7; SSR step 0.9908 vs smooth 0.9975 of base
+live 60 MW only: best single break 2025-09-26 (sup-F 1.3); slope pre +0.307 (t +0.89, n 57) post +0.355 (t +2.39, n 309); linear-in-time interaction F 0.6; SSR step 0.9929 vs smooth 0.9968 of base
+R_wind|Pt_wind hist+live: best single break 2025-01-12 (sup-F 3.2); slope pre +0.697 (t +4.53, n 551) post +1.271 (t +7.79, n 566); linear-in-time interaction F 1.3; SSR step 0.9942 vs smooth 0.9976 of base
+y|NS(rest+ov+drift) hist+live: best single break 2025-07-02 (sup-F 10.1); slope pre +0.946 (t +6.73, n 722) post -0.338 (t -1.25, n 395); linear-in-time interaction F 4.5; SSR step 0.9822 vs smooth 0.9920 of base
+R_res|shm hist+live: best single break 2025-07-26 (sup-F 214.2); slope pre -0.007 (t -0.45, n 746) post -0.652 (t -19.83, n 371); linear-in-time interaction F 207.3; SSR step 0.7221 vs smooth 0.7286 of base
+R_wind|Pt_wind live: best single break 2026-01-23 (sup-F 4.0); slope pre +1.607 (t +8.18, n 378) post +0.669 (t +2.32, n 190); linear-in-time interaction F 2.3; SSR step 0.9859 vs smooth 0.9919 of base
+y|NS(rest+ov+drift) live: best single break 2025-07-02 (sup-F 7.1); slope pre +0.948 (t +3.59, n 173) post -0.338 (t -1.25, n 395); linear-in-time interaction F 3.7; SSR step 0.9755 vs smooth 0.9869 of base
+R_res|shm live: best single break 2025-08-01 (sup-F 58.6); slope pre -0.156 (t -6.43, n 203) post -0.655 (t -19.71, n 365); linear-in-time interaction F 54.2; SSR step 0.8280 vs smooth 0.8387 of base
+
+=== by quarter: slope y|shm, R_wind|Pt_wind, contribution of wind to slope, corr(shm,y)
+  2023Q3: n  92 y|shm +0.76  Rw|Ptw +0.91  windC +0.55  resC +0.18  NSc +0.08  STc +0.65  solarC -0.13  loadC +0.08  sd shm 13.2
+  2023Q4: n  92 y|shm +0.69  Rw|Ptw +1.05  windC +0.77  resC -0.08  NSc +0.30  STc +0.38  solarC -0.06  loadC +0.02  sd shm 13.8
+  2024Q1: n  91 y|shm +0.35  Rw|Ptw +0.45  windC -0.05  resC +0.07  NSc -0.06  STc +0.39  solarC +0.14  loadC +0.19  sd shm 13.2
+  2024Q2: n  91 y|shm +0.72  Rw|Ptw +0.22  windC +0.35  resC +0.10  NSc +0.41  STc +0.28  solarC +0.24  loadC +0.02  sd shm 16.1
+  2024Q3: n  92 y|shm +1.01  Rw|Ptw +1.46  windC +0.73  resC +0.03  NSc +0.32  STc +0.68  solarC +0.23  loadC +0.05  sd shm 13.4
+  2024Q4: n  91 y|shm +1.14  Rw|Ptw +0.41  windC +0.71  resC +0.11  NSc +0.46  STc +0.66  solarC +0.17  loadC +0.04  sd shm 16.6
+  2025Q1: n  81 y|shm +0.75  Rw|Ptw +1.41  windC +0.34  resC -0.10  NSc +0.38  STc +0.37  solarC +0.26  loadC +0.26  sd shm 19.9
+  2025Q2: n  91 y|shm +0.55  Rw|Ptw +1.28  windC +0.23  resC -0.16  NSc +0.26  STc +0.26  solarC +0.22  loadC +0.13  sd shm 17.6
+  2025Q3: n  92 y|shm +0.20  Rw|Ptw +1.80  windC +0.46  resC -0.46  NSc -0.10  STc +0.29  solarC +0.29  loadC -0.03  sd shm 16.0
+  2025Q4: n  92 y|shm +0.38  Rw|Ptw +1.55  windC +0.80  resC -0.51  NSc +0.01  STc +0.31  solarC +0.14  loadC -0.17  sd shm 16.0
+  2026Q1: n  90 y|shm +0.06  Rw|Ptw +1.07  windC +0.15  resC -0.66  NSc -0.38  STc +0.46  solarC +0.36  loadC +0.19  sd shm 16.0
+  2026Q2: n  91 y|shm +0.27  Rw|Ptw +0.59  windC +0.21  resC -0.67  NSc -0.05  STc +0.33  solarC +0.49  loadC +0.11  sd shm 16.4
