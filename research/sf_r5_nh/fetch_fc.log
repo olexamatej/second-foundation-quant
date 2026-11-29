@@ -1,0 +1,78 @@
+ok 2026-02-19 3456 2
+ok 2026-02-20 3456 2
+ok 2026-02-21 3456 6
+ok 2026-02-22 3456 4
+ok 2026-02-23 3456 3
+ok 2026-02-24 3456 4
+ok 2026-02-25 3456 1
+ok 2026-02-26 3456 2
+ok 2026-02-27 3456 4
+ok 2026-02-28 3456 4
+ok 2026-03-01 3456 4
+ok 2026-03-02 3456 6
+ok 2026-03-03 3456 8
+ok 2026-03-04 3456 7
+ok 2026-03-05 3456 5
+ok 2026-03-06 3456 6
+ok 2026-03-07 3456 5
+ok 2026-03-08 3456 7
+ok 2026-03-09 3456 3
+ok 2026-03-10 3456 4
+ok 2026-03-11 3456 2
+ok 2026-03-12 3456 4
+ok 2026-03-13 3456 5
+ok 2026-03-14 3456 7
+ok 2026-03-15 3456 3
+ok 2026-03-16 3456 4
+ok 2026-03-17 3456 4
+ok 2026-03-18 3456 9
+ok 2026-03-19 3456 3
+ok 2026-03-20 3456 9
+ok 2026-03-21 3456 7
+ok 2026-03-22 3456 10
+ok 2026-03-23 3456 6
+ok 2026-03-24 3456 10
+ok 2026-03-25 3456 6
+ok 2026-03-26 3456 9
+ok 2026-03-27 3456 7
+ok 2026-03-28 3456 8
+ok 2026-03-29 3456 2
+ok 2026-03-30 3456 2
+ok 2026-03-31 3456 5
+ok 2026-04-01 3456 6
+ok 2026-04-02 3456 3
+ok 2026-04-03 3456 8
+ok 2026-04-04 3456 2
+ok 2026-04-05 3456 2
+ok 2026-04-06 3456 3
+ok 2026-04-07 3456 4
+ok 2026-04-08 3456 4
+ok 2026-04-09 3456 4
+ok 2026-04-10 3456 6
+ok 2026-04-11 3456 7
+ok 2026-04-12 3456 1
+ok 2026-04-13 3456 3
+ok 2026-04-14 3456 4
+ok 2026-04-15 3456 2
+ok 2026-04-16 3456 4
+ok 2026-04-17 3456 4
+ok 2026-04-18 3456 6
+ok 2026-04-19 3456 3
+ok 2026-04-20 3456 4
+ok 2026-04-21 3456 9
+ok 2026-04-22 3456 6
+ok 2026-04-23 3456 9
+Traceback (most recent call last):
+  File "/home/dev/projects/personal/second-foundation-quant/research/sf_r2_fc/fetch_fc.py", line 24, in <module>
+    nt = c.get_outage_notices(delivery_from=d - timedelta(days=1), delivery_to=d + timedelta(days=1))
+  File "/home/dev/projects/personal/second-foundation-quant/kit/sf_hackathon_client/client.py", line 278, in get_outage_notices
+    return self._get_feed("outage-notices", delivery_from=delivery_from, delivery_to=delivery_to)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/projects/personal/second-foundation-quant/kit/sf_hackathon_client/client.py", line 329, in _get_feed
+    return self._request("GET", f"api/game/{feed}", params=params, retry_not_ready=True)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/projects/personal/second-foundation-quant/kit/sf_hackathon_client/client.py", line 402, in _request
+    raise APIError(
+    ...<5 lines>...
+    )
+sf_hackathon_client.client.APIError: Game API returned 429: Too many requests. Slow down and retry.
