@@ -1,0 +1,38 @@
+eras: {'hist': '2023-07-01..2024-12-30 (549 d)', 'r1': '2025-01-01..2025-07-30 (211 d)', 'r2': '2025-07-31..2026-11-22 (474 d)', 'r3': '2026-11-23..2027-04-04 (133 d)'}
+
+baseline live book 80/40, proxy k 0.0195: EUR/day
+  hist   +3454 t+2.57 ex5  +2133 worst -182403 m+12/-6 n549
+  r1     +2445 t+3.11 ex5  +1634 worst  -31005 m+7/-0 n211
+  r2     +6318 t+4.87 ex5  +5155 worst  -99236 m+13/-4 n474
+  r3    +17665 t+3.85 ex5 +11642 worst -118052 m+5/-1 n133
+
+baseline live book 80/40, proxy k 0.03: EUR/day
+  hist   +2968 t+2.21 ex5  +1664 worst -185416 m+12/-6 n549
+  r1     +2378 t+3.02 ex5  +1565 worst  -31150 m+7/-0 n211
+  r2     +5988 t+4.62 ex5  +4829 worst -100021 m+12/-5 n474
+  r3    +16824 t+3.69 ex5 +10850 worst -119589 m+5/-1 n133
+
+LOO shape, jump 40/20, proxy k 0.02, cap 180 everywhere (as live180_incr):
+  hist    +809 t+2.15 ex5   +429 worst  -32159 m+10/-8 n549
+  r1     +1020 t+1.25 ex5   +166 worst  -62251 m+4/-3 n211
+  r2      +333 t+0.62 ex5   -190 worst  -49166 m+7/-10 n474
+  r3     +2268 t+2.24 ex5  +1008 worst  -35549 m+5/-1 n133
+  era caps: r1 -56 (t-0.14)  r2 +122 (t+0.26)  r3 +2268 (t+2.24)
+
+LOO shape, jump 80/40, proxy k 0.02, cap 180 everywhere (as live180_incr):
+  hist    +768 t+2.04 ex5   +386 worst  -32187 m+10/-8 n549
+  r1      +929 t+1.16 ex5   +136 worst  -62748 m+4/-3 n211
+  r2      +309 t+0.59 ex5   -166 worst  -48939 m+9/-8 n474
+  r3     +2047 t+2.07 ex5   +833 worst  -35271 m+5/-1 n133
+  era caps: r1 +143 (t+0.37)  r2 +241 (t+0.56)  r3 +2047 (t+2.07)
+
+re-clear: full curve days 607 (r3 133), |DA(curve)-DA| median 0.000
+  LOO shape re-clear 80/40 r2:    +251 t+0.48 ex5   -223 worst  -49003 m+8/-9 n474
+  LOO shape re-clear 80/40 r3:   +2003 t+2.03 ex5   +795 worst  -35317 m+5/-1 n133
+
+r3 overlap with pnl.jsonl: 133 days (2026-11-23..2027-04-04)
+  corr(live, sum n*y) 1.000  mean live -125  mean n*y -125
+  corr(live, proxy 80/40 book) 0.079  mean proxy +17665
+  2026-11-23..2027-03-07 n105 corr(live, proxy) 0.080
+  2027-03-08..2027-04-04 n28 corr(live, proxy) 0.136
+  corr(live, proxy of the book live at the time [β from name, S_log, night off]) 0.988

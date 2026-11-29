@@ -1,0 +1,63 @@
+agent E skeptic: independent re-implementation (recursive EWMA, loop OLS), proxy k .0195, increment vs base book
+estimates built
+
+=== 1. PRIMARY res/HxT/HL28/c2/add — independent ===
+primary (mine)                     | hist   +326 t+1.41 ex5    -15 | r1    +35 t+0.31 ex5    -89 | r2    +34 t+0.26 ex5   -121 | r3   -437 t-1.01 ex5   -845 | zB +0.28 | | k.03 r3   -440 zB +0.20
+  vs model.py daily primary: corr 1.000000  max|diff| 0.000 EUR/day
+  tilt sd per era (MW): hist 8.1  r1 4.6  r2 5.4  r3 4.8
+  share of days with JS tau2=0 for the H level (tilt all-zero rows of H-res-28): 70%
+  lookahead probe: +1000 on settled day 2025-05-15 first changes estimate of 2025-05-19 (gap 4 d; must be >= 2; HxT only moves same-dtype days)
+  lookahead probe H bucket: first changed day gap 2 d
+  slope probe: perturbing S_pre on 2025-05-15 first changes b on gap 2 d, last on gap 61 d (expect 2 and 61)
+  slope b: hist mean 0.77  r3 mean -0.14
+
+=== 1b. SIGN / ORACLE sanity ===
+sign-flip primary (-2*m*)          | hist   -347 t-1.31 ex5   -673 | r1   -225 t-1.43 ex5   -411 | r2   -102 t-0.70 ex5   -264 | r3   +373 t+0.90 ex5   -225 | zB -0.29
+ORACLE same-day res, c2            | hist +94262 t+30.64 ex5 +90823 | r1 +16328 t+20.89 ex5 +15442 | r2 +46756 t+35.18 ex5 +45548 | r3 +134500 t+17.99 ex5 +123788 | zB +34.38 TIERB
+ORACLE same-day raw dm, c2         | hist +58183 t+36.71 ex5 +56906 | r1 +10797 t+15.59 ex5 +10018 | r2 +31259 t+32.10 ex5 +30468 | r3 +76248 t+21.30 ex5 +71589 | zB +41.02 TIERB
+ORACLE same-day res, c0.5          | hist +28747 t+24.81 ex5 +27259 | r1  +9760 t+15.56 ex5  +9013 | r2 +23618 t+27.46 ex5 +22838 | r3 +47186 t+13.39 ex5 +41104 | zB +27.01 TIERB
+  (oracle must be hugely positive; sign-flip should be ~ -primary minus a convexity cost)
+
+=== 2. GRID max zB vs PLACEBO ===
+real grid: max zB +1.40 at ('raw', 'BxT', 7, 0.5, 'add'); share zB>0 42%
+  model.py grid max zB +1.40; corr of 192 zB mine vs theirs 1.0000 (same config order)
+(a) within-day hour-label permutation, 200 reps: max zB p50 +1.21 p95 +1.53 max +1.99; P(placebo max >= real +1.40) = 0.14
+(b) stale estimates (data <= D-L), L=180..360 step 20: max zB per L 180:+0.14 200:+0.95 220:+1.28 240:+0.05 260:+1.63 280:-0.80 300:-0.10 320:+0.85 340:+1.99 360:+0.95  | p50 +0.90 max +1.99
+
+=== 2c. moving-block bootstrap of primary daily increment (block 10 d, 5000 reps) ===
+  hist  mean   +326  90% CI [   -74,   +725]  P(mean>0) 0.88
+  r1    mean    +35  90% CI [  -318,   +272]  P(mean>0) 0.46
+  r2    mean    +34  90% CI [  -101,   +174]  P(mean>0) 0.67
+  r3    mean   -437  90% CI [ -1219,   +152]  P(mean>0) 0.13
+  joint: P(hist>0 & r3>0) 0.10
+
+=== 3. POST-HOC CANDIDATES (EXPLORATORY, not pre-registered; fixed before PnL) — target dm = y - day mean ===
+C1 dm/HxT(hier JS)/HL14/c1/add | C2 = C1 era reset | C3 dm/HxT fixed x0.15/HL14/c1/add | C4 dm/HxT fixed x0.85/HL14/c1/add | C5 dm/BxT JS/HL14/c1/add, blocks 01-05 & 14-19 only | C6 dm/HxT unshrunk/HL14/c2/REPLACE (shape14 generalised to hour x daytype)
+ref: shape14 itself (base - no-shape) | hist   +772 t+2.06 ex5   +391 | r1   +144 t+0.37 ex5   -254 | r2   +244 t+0.57 ex5   -194 | r3  +2052 t+2.08 ex5   +838 | zB +2.92 TIERB | | k.03 r3  +1937 zB +2.67
+C1 (sd tilt 4.5 MW r3)             | hist   +170 t+1.86 ex5    +48 | r1    +36 t+0.69 ex5    -27 | r2     -6 t-0.08 ex5    -92 | r3    -16 t-0.09 ex5   -249 | zB +1.26 | | k.03 r3    -49 zB +0.87
+     r3 halves -41 / +8
+C2 (sd tilt 8.1 MW r3)             | hist   +170 t+1.86 ex5    +48 | r1    +82 t+0.84 ex5    -66 | r2    -41 t-0.56 ex5   -120 | r3   -103 t-0.34 ex5   -437 | zB +1.08 | | k.03 r3   -147 zB +0.72
+     r3 halves -226 / +18
+C3 (sd tilt 1.9 MW r3)             | hist    +40 t+1.37 ex5     +7 | r1    +17 t+0.65 ex5    -11 | r2    -21 t-0.67 ex5    -55 | r3    +34 t+0.43 ex5    -55 | zB +1.27 | | k.03 r3    +23 zB +0.94
+     r3 halves +28 / +40
+C4 (sd tilt 10.8 MW r3)            | hist   +199 t+1.21 ex5    +16 | r1    +57 t+0.41 ex5    -84 | r2   -163 t-0.98 ex5   -335 | r3   +128 t+0.29 ex5   -375 | zB +1.06 | | k.03 r3    +47 zB +0.61
+     r3 halves +112 / +144
+C5 (sd tilt 3.5 MW r3)             | hist    -34 t-0.46 ex5   -105 | r1    +30 t+0.44 ex5    -33 | r2    -53 t-0.77 ex5   -106 | r3    -74 t-0.45 ex5   -273 | zB -0.64 | | k.03 r3    -82 zB -0.77
+     r3 halves -95 / -53
+C6 (sd tilt 25.4 MW r3)            | hist   -242 t-0.66 ex5   -544 | r1   -277 t-0.75 ex5   -631 | r2   -407 t-1.14 ex5   -687 | r3  -1478 t-1.60 ex5  -2452 | zB -1.60 | | k.03 r3  -1500 zB -1.70
+     r3 halves -2116 / -849
+candidate placebo (perm, max over 6, 200 reps): p50 +0.18 p95 +1.54; best real C3 +1.27; P(placebo >= real) 0.10
+
+=== VERDICT (agent E) ===
+Audit: no bug or lookahead found. Checked: lag-2 W matrix (H probe gap exactly 2 d; HxT moves only same-dtype days),
+OLS slope window [D-61, D-2] (probe), res uses each day's own gate slope, meta trailing window g in [2,57],
+shape14 = bot hour_shape (D-15..D-2, >=20 h/day, >=7 days), sign (dpnl/dq = y + k n - 2kq, so +m -> +dq is right),
+cap clip after tilt, night gets tilt. Independent recursive-EWMA re-implementation reproduces model.py primary to 0.000
+EUR/day and all 192 zB (corr 1.0000). Oracle hugely positive (t 18-37 every era); sign-flip is not a hidden winner
+(zB -0.29; r3 +373 t 0.90 but hist/r1/r2 negative).
+Placebo: real grid max zB 1.40 sits at placebo-perm p~0.14 (p50 1.21, p95 1.53); stale 180..360 d max zB p50 0.90,
+max 1.99. Grid best is indistinguishable from noise.
+Post-hoc C1..C6: none Tier B; best C3 zB 1.27 (placebo-max p 0.10), r3 +34/day t 0.43 — negligible.
+Generalising shape14 to hour x daytype (C6, replace) is worse than shape14 (r3 -1478/day vs shape14 +2052).
+shape14 itself: hist +772 (t 2.06), r3 +2052 (t 2.08), zB 2.92, ex5 > 0 — keep as is.
+KILL: the adaptive local-effects model adds nothing beyond shape14.

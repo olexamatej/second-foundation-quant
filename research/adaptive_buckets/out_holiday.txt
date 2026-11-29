@@ -1,0 +1,179 @@
+walk-forward b (y on S_pre, 60 d, lag 2): median by era hist 0.82 r1 0.65 r2 0.32 r3 -0.06
+
+# Q1. Holidays vs the Ŝ forecast (residual r = y − b·S_pre)
+Holiday set: CZ national ∪ DE nationwide (build.holidays). wkhol = holiday on Mon–Fri (weekend ones are already Sat/Sun). Controls exclude holidays, bridges, day-after and Xmas window.
+Rows 'y day06-23' and 'S_pre day06-23': if Ŝ already captures the holiday, the y difference ≈ b·(S difference) and the residual difference ≈ 0.
+
+## weekday holidays: day-level (affected day minus mean of matched controls ±21 d, same era), EUR/MWh: mean (t, n)
+  vs same-weekday workdays
+                                hist                    r1                    r2                    r3
+    resid r 00-05          +0.02 (+0.00, 20)     -2.66 (-0.18,  7)    -15.77 (-1.96, 17)     -6.87 (-0.25,  5)
+    resid r 06-08          -4.44 (-0.34, 20)     -5.07 (-0.23,  7)     -2.46 (-0.20, 17)    -38.30 (-1.36,  5)
+    resid r 09-13         -12.27 (-0.70, 20)     -5.84 (-0.22,  7)    -19.30 (-0.81, 17)    -33.84 (-0.83,  5)
+    resid r 14-19         -12.62 (-1.19, 20)     +2.49 (+0.17,  7)    -12.32 (-0.84, 17)    -37.43 (-1.30,  5)
+    resid r 20-23          -6.57 (-0.75, 20)    +13.44 (+0.96,  7)    -20.46 (-1.99, 17)    -21.57 (-0.83,  5)
+    resid r day06-23       -9.82 (-0.88, 20)     +1.35 (+0.08,  7)    -14.42 (-1.07, 17)    -33.06 (-1.13,  5)
+    y day06-23            -15.60 (-1.49, 20)     +3.90 (+0.21,  7)    -14.43 (-1.05, 17)    -30.62 (-1.04,  5)
+    S_pre day06-23         -7.30 (-2.38, 20)     +2.66 (+0.51,  7)     +2.29 (+0.44, 17)     +4.73 (+0.63,  5)
+  vs Sundays
+                                hist                    r1                    r2                    r3
+    resid r 00-05          -5.61 (-1.03, 20)     -4.98 (-0.36,  7)    -13.64 (-1.47, 17)     +5.64 (+0.23,  5)
+    resid r 06-08          +2.03 (+0.20, 20)     -6.05 (-0.27,  7)     +0.89 (+0.07, 17)     -6.96 (-0.29,  5)
+    resid r 09-13         -24.61 (-1.74, 20)    -11.06 (-0.67,  7)     -1.38 (-0.06, 17)    -14.47 (-0.53,  5)
+    resid r 14-19         -26.16 (-3.29, 20)     -6.45 (-0.51,  7)     -6.95 (-0.51, 17)    -24.95 (-1.04,  5)
+    resid r 20-23         -10.10 (-1.08, 20)     -3.87 (-0.22,  7)     -6.45 (-0.65, 17)    +11.38 (+0.45,  5)
+    resid r day06-23      -17.46 (-2.07, 20)     -7.09 (-0.52,  7)     -3.99 (-0.33, 17)    -10.97 (-0.49,  5)
+    y day06-23            -19.60 (-2.21, 20)     -7.38 (-0.51,  7)     -3.83 (-0.32, 17)     -8.82 (-0.39,  5)
+    S_pre day06-23         -3.88 (-1.22, 20)     -1.96 (-0.55,  7)     +3.29 (+0.78, 17)     -0.33 (-0.05,  5)
+
+## Lufy's 5 rules (GF, EM, 5-1, Ascension+1 Fri, 11-17): day-level (affected day minus mean of matched controls ±21 d, same era), EUR/MWh: mean (t, n)
+  vs same-weekday workdays
+                                hist                    r1                    r2                    r3
+    resid r 00-05          -2.92 (-0.22,  6)    -10.33 (-0.67,  4)    -14.42 (-0.81,  6)    -39.26 ( +nan,  2)
+    resid r 06-08          +7.14 (+0.55,  6)     -2.50 (-0.21,  4)     +1.48 (+0.06,  6)    -55.21 ( +nan,  2)
+    resid r 09-13          +3.87 (+0.22,  6)    -11.26 (-0.40,  4)    -20.19 (-0.59,  6)     +5.25 ( +nan,  2)
+    resid r 14-19         -20.58 (-1.46,  6)     +7.87 (+0.35,  4)    -18.55 (-0.93,  6)     +0.29 ( +nan,  2)
+    resid r 20-23          +7.36 (+0.53,  6)    -12.56 (-0.71,  4)    -37.42 (-2.11,  6)    +19.49 ( +nan,  2)
+    resid r day06-23       -2.96 (-0.26,  6)     -3.71 (-0.20,  4)    -19.86 (-0.94,  6)     -3.32 ( +nan,  2)
+    y day06-23             -0.19 (-0.02,  6)     -4.46 (-0.19,  4)    -23.02 (-1.11,  6)     -0.18 ( +nan,  2)
+    S_pre day06-23         +1.54 (+0.39,  6)     -1.61 (-0.17,  4)     -4.77 (-0.52,  6)     +5.11 ( +nan,  2)
+
+# Q1b. HOLIDAY_LOAD_ADJUSTMENT as Ŝ shift: ΔŜ = −0.3345 GW × sens (hist 23.5, else 22.4 EUR/MWh/GW) ≈ −7.5..−7.9 EUR/MWh, Δq = 0.641·ΔŜ ≈ −4.8..−5.0 MW on hours 06–23 (proxy book; night trades jump only)
+NB the 5 dates were chosen on load outcomes (2026 dates), and the rule includes Fri after Ascension (a bridge day), not Ascension itself.
+  candidate                             | hist: EUR/aff-day t n /all-days ex-top5 sum | r1: EUR/aff-day t n /all-days ex-top5 sum | r2: EUR/aff-day t n /all-days ex-top5 sum | r3: EUR/aff-day t n /all-days ex-top5 sum
+  bot 5 rules                  k0.0195 |    +930 t+0.62 n 6 /all  +10 ex5Σ  -3269 |   +1041 t+1.57 n 4 /all  +20 ex5Σ    n/a |   +1216 t+1.12 n 6 /all  +15 ex5Σ  -1919 |   -2068 t +nan n 2 /all  -31 ex5Σ    n/a | zB  +nan A:n B:n
+  bot 5 rules                  k0.03   |    +960 t+0.64 n 6 /all  +10 ex5Σ  -3257 |   +1043 t+1.57 n 4 /all  +20 ex5Σ    n/a |   +1209 t+1.10 n 6 /all  +15 ex5Σ  -1984 |   -2151 t +nan n 2 /all  -32 ex5Σ    n/a | zB  +nan A:n B:n
+  all weekday holidays         k0.0195 |   +1474 t+1.93 n20 /all  +54 ex5Σ    -73 |    +167 t+0.33 n 7 /all   +6 ex5Σ  -2434 |    +512 t+0.59 n17 /all  +18 ex5Σ -13343 |    +579 t+0.29 n 5 /all  +22 ex5Σ    n/a | zB +1.57 A:n B:n
+  all weekday holidays         k0.03   |   +1459 t+1.91 n20 /all  +53 ex5Σ   -368 |    +172 t+0.33 n 7 /all   +6 ex5Σ  -2414 |    +501 t+0.58 n17 /all  +18 ex5Σ -13570 |    +547 t+0.27 n 5 /all  +21 ex5Σ    n/a | zB +1.54 A:n B:n
+  all holidays (incl. weekend) k0.0195 |   +1542 t+2.32 n25 /all  +70 ex5Σ  +7651 |    +314 t+0.78 n 9 /all  +13 ex5Σ  -2710 |    +914 t+1.06 n19 /all  +37 ex5Σ -11355 |    -183 t-0.10 n 6 /all   -8 ex5Σ  -3994 | zB +1.57 A:n B:n
+  all holidays (incl. weekend) k0.03   |   +1525 t+2.30 n25 /all  +69 ex5Σ  +7268 |    +318 t+0.79 n 9 /all  +14 ex5Σ  -2683 |    +904 t+1.05 n19 /all  +36 ex5Σ -11524 |    -201 t-0.11 n 6 /all   -9 ex5Σ  -3941 | zB +1.55 A:n B:n
+  wkhol ∪ bot (bridge Fri)     k0.0195 |   +1453 t+1.97 n22 /all  +58 ex5Σ  +1839 |    +512 t+0.91 n 8 /all  +19 ex5Σ  -2575 |    +463 t+0.57 n18 /all  +18 ex5Σ -13712 |    +579 t+0.29 n 5 /all  +22 ex5Σ    n/a | zB +1.59 A:n B:n
+  wkhol ∪ bot (bridge Fri)     k0.03   |   +1444 t+1.96 n22 /all  +58 ex5Σ  +1576 |    +517 t+0.92 n 8 /all  +20 ex5Σ  -2551 |    +453 t+0.55 n18 /all  +17 ex5Σ -13939 |    +547 t+0.27 n 5 /all  +21 ex5Σ    n/a | zB +1.57 A:n B:n
+  Same sets with 2× and −1× the shift (sign / magnitude check):
+  bot 5 rules x+2              k0.0195 |   +1841 t+0.61 n 6 /all  +20 ex5Σ  -6556 |   +2073 t+1.55 n 4 /all  +39 ex5Σ    n/a |   +2333 t+1.08 n 6 /all  +30 ex5Σ  -3846 |   -4152 t +nan n 2 /all  -62 ex5Σ    n/a | zB  +nan A:n B:n
+  bot 5 rules x+2              k0.03   |   +1893 t+0.63 n 6 /all  +21 ex5Σ  -6542 |   +2078 t+1.54 n 4 /all  +39 ex5Σ    n/a |   +2314 t+1.06 n 6 /all  +29 ex5Σ  -3986 |   -4325 t +nan n 2 /all  -65 ex5Σ    n/a | zB  +nan A:n B:n
+  all weekday holidays x+2     k0.0195 |   +2931 t+1.92 n20 /all +107 ex5Σ   -413 |    +298 t+0.28 n 7 /all  +10 ex5Σ  -4944 |   +1008 t+0.59 n17 /all  +36 ex5Σ -26533 |   +1100 t+0.27 n 5 /all  +41 ex5Σ    n/a | zB +1.55 A:n B:n
+  all weekday holidays x+2     k0.03   |   +2891 t+1.90 n20 /all +105 ex5Σ  -1147 |    +306 t+0.29 n 7 /all  +10 ex5Σ  -4903 |    +983 t+0.57 n17 /all  +35 ex5Σ -27034 |   +1031 t+0.25 n 5 /all  +39 ex5Σ    n/a | zB +1.52 A:n B:n
+  bot 5 rules x-1              k0.0195 |    -947 t-0.63 n 6 /all  -10 ex5Σ  -5241 |    -986 t-1.72 n 4 /all  -19 ex5Σ    n/a |   -1315 t-1.23 n 6 /all  -17 ex5Σ  -5698 |   +2068 t +nan n 2 /all  +31 ex5Σ    n/a | zB  +nan A:n B:n
+  bot 5 rules x-1              k0.03   |    -988 t-0.65 n 6 /all  -11 ex5Σ  -5312 |    -989 t-1.72 n 4 /all  -19 ex5Σ    n/a |   -1314 t-1.22 n 6 /all  -17 ex5Σ  -5759 |   +2144 t +nan n 2 /all  +32 ex5Σ    n/a | zB  +nan A:n B:n
+  all weekday holidays x-1     k0.0195 |   -1492 t-1.96 n20 /all  -54 ex5Σ -43193 |     -19 t-0.04 n 7 /all   -1 ex5Σ  -3025 |    -529 t-0.61 n17 /all  -19 ex5Σ -23575 |    -590 t-0.29 n 5 /all  -22 ex5Σ    n/a | zB -1.59 A:n B:n
+  all weekday holidays x-1     k0.03   |   -1487 t-1.95 n20 /all  -54 ex5Σ -43120 |     -23 t-0.05 n 7 /all   -1 ex5Σ  -3024 |    -524 t-0.60 n17 /all  -19 ex5Σ -23537 |    -566 t-0.28 n 5 /all  -21 ex5Σ    n/a | zB -1.58 A:n B:n
+  bot-rule days in panel (k 0.0195 increment EUR, residual day06-23 mean):
+    2023-11-17 hist dow4 incr   -3269  r̄  +24.73
+    2024-03-29 hist dow4 incr   +5223  r̄  -55.38
+    2024-04-01 hist dow0 incr    +334  r̄   +0.11
+    2024-05-01 hist dow2 incr    +814  r̄   -9.17
+    2024-05-10 hist dow4 incr   +5191  r̄  -48.01
+    2024-11-17 hist dow6 incr   -2716  r̄  +13.18
+    2025-04-18 r1   dow4 incr    -140  r̄   +9.89
+    2025-04-21 r1   dow0 incr    +465  r̄   +3.80
+    2025-05-01 r1   dow3 incr    +915  r̄  -18.22
+    2025-05-30 r1   dow4 incr   +2922  r̄  -70.46
+    2025-11-17 r2   dow0 incr   -1919  r̄  +20.14
+    2026-04-03 r2   dow4 incr   +5682  r̄  -58.48
+    2026-04-06 r2   dow0 incr   +2646  r̄  -17.63
+    2026-05-01 r2   dow4 incr    +998  r̄  -18.02
+    2026-05-15 r2   dow4 incr    -369  r̄  +74.27
+    2026-11-17 r2   dow1 incr    +260  r̄   +6.08
+    2027-03-26 r3   dow4 incr   -1749  r̄  +15.42
+    2027-03-29 r3   dow0 incr   -2387  r̄  +26.13
+  Pooled over all eras (k 0.0195), EUR/affected day (t, n):
+    bot 5 rules, all                                    +717 (t +1.12, n 18), ex-top-5 sum   -8764
+    bot 5 rules, outside the 5 selection dates          +283 (t +0.37, n 13), ex-top-5 sum  -11381
+    bot 5 rules, the 5 selection dates (in-sample)     +1843 (t +1.70, n 5), ex-top-5 sum      +0
+    all weekday holidays                                +862 (t +1.81, n 49), ex-top-5 sum   +3693
+    all holidays                                        +977 (t +2.24, n 59), ex-top-5 sum  +17554
+
+# Q2a. Walk-forward holiday tilt: m_h = mean residual of past holidays (delivery ≤ D−2, all prior eras pooled), JS-shrunk to 0 (τ² across buckets − mean σ²/n, floor 0), Δq = c·m*, all 24 h, applied on holiday days
+  candidate                             | hist: EUR/aff-day t n /all-days ex-top5 sum | r1: EUR/aff-day t n /all-days ex-top5 sum | r2: EUR/aff-day t n /all-days ex-top5 sum | r3: EUR/aff-day t n /all-days ex-top5 sum
+  all hol H c1 (shr 0.65)      k0.0195 |   +1222 t+0.70 n25 /all  +56 ex5Σ -38057 |    +650 t+0.96 n 9 /all  +28 ex5Σ  -2998 |    +454 t+0.33 n19 /all  +18 ex5Σ -29004 |    -709 t-0.31 n 6 /all  -32 ex5Σ  -5879 | zB +0.28 A:n B:n
+  all hol H c1 (shr 0.65)      k0.03   |   +1148 t+0.65 n25 /all  +52 ex5Σ -39867 |    +656 t+0.97 n 9 /all  +28 ex5Σ  -2967 |    +440 t+0.32 n19 /all  +18 ex5Σ -29379 |    -720 t-0.31 n 6 /all  -32 ex5Σ  -5818 | zB +0.24 A:n B:n
+  all hol H c2 (shr 0.65)      k0.0195 |   +2283 t+0.65 n25 /all +104 ex5Σ -79505 |   +1483 t+0.97 n 9 /all  +63 ex5Σ  -6112 |    +752 t+0.28 n19 /all  +30 ex5Σ -57852 |   -1476 t-0.32 n 6 /all  -67 ex5Σ -11814 | zB +0.23 A:n B:n
+  all hol H c2 (shr 0.65)      k0.03   |   +2049 t+0.58 n25 /all  +93 ex5Σ -84952 |   +1493 t+0.97 n 9 /all  +64 ex5Σ  -6097 |    +712 t+0.27 n19 /all  +29 ex5Σ -58771 |   -1506 t-0.33 n 6 /all  -68 ex5Σ -11677 | zB +0.18 A:n B:n
+  all hol B c1 (shr 0.67)      k0.0195 |   +1558 t+0.83 n25 /all  +71 ex5Σ -35468 |    +632 t+0.88 n 9 /all  +27 ex5Σ  -3603 |    +687 t+0.49 n19 /all  +28 ex5Σ -26871 |    -820 t-0.32 n 6 /all  -37 ex5Σ  -6518 | zB +0.36 A:n B:n
+  all hol B c1 (shr 0.67)      k0.03   |   +1482 t+0.79 n25 /all  +67 ex5Σ -37363 |    +640 t+0.89 n 9 /all  +27 ex5Σ  -3563 |    +672 t+0.48 n19 /all  +27 ex5Σ -27267 |    -832 t-0.33 n 6 /all  -38 ex5Σ  -6454 | zB +0.32 A:n B:n
+  all hol B c2 (shr 0.67)      k0.0195 |   +2940 t+0.78 n25 /all +134 ex5Σ -74684 |   +1178 t+0.74 n 9 /all  +50 ex5Σ  -7983 |   +1306 t+0.47 n19 /all  +52 ex5Σ -53342 |   -1685 t-0.33 n 6 /all  -76 ex5Σ -13066 | zB +0.32 A:n B:n
+  all hol B c2 (shr 0.67)      k0.03   |   +2698 t+0.71 n25 /all +123 ex5Σ -80392 |   +1191 t+0.75 n 9 /all  +51 ex5Σ  -7953 |   +1265 t+0.46 n19 /all  +51 ex5Σ -54295 |   -1720 t-0.34 n 6 /all  -78 ex5Σ -12952 | zB +0.26 A:n B:n
+  wk hol H c1 (shr 0.56)       k0.0195 |    +401 t+0.18 n20 /all  +15 ex5Σ -57373 |    +398 t+0.54 n 7 /all  +13 ex5Σ  -3716 |    -317 t-0.26 n17 /all  -11 ex5Σ -27068 |    -679 t-0.61 n 5 /all  -26 ex5Σ    n/a | zB -0.30 A:n B:n
+  wk hol H c1 (shr 0.56)       k0.03   |    +322 t+0.15 n20 /all  +12 ex5Σ -58699 |    +404 t+0.55 n 7 /all  +13 ex5Σ  -3691 |    -331 t-0.27 n17 /all  -12 ex5Σ -27289 |    -681 t-0.62 n 5 /all  -26 ex5Σ    n/a | zB -0.34 A:n B:n
+  wk hol H c2 (shr 0.56)       k0.0195 |    +621 t+0.14 n20 /all  +23 ex5Σ-117593 |   +1066 t+0.67 n 7 /all  +35 ex5Σ  -6321 |    -766 t-0.32 n17 /all  -27 ex5Σ -53803 |   -1384 t-0.62 n 5 /all  -52 ex5Σ    n/a | zB -0.34 A:n B:n
+  wk hol H c2 (shr 0.56)       k0.03   |    +366 t+0.08 n20 /all  +13 ex5Σ-121757 |   +1077 t+0.68 n 7 /all  +36 ex5Σ  -6286 |    -801 t-0.34 n17 /all  -29 ex5Σ -54367 |   -1389 t-0.63 n 5 /all  -52 ex5Σ    n/a | zB -0.39 A:n B:n
+  wk hol B c1 (shr 0.52)       k0.0195 |    +466 t+0.21 n20 /all  +17 ex5Σ -57710 |    +136 t+0.21 n 7 /all   +5 ex5Σ  -3235 |    -318 t-0.31 n17 /all  -11 ex5Σ -21796 |   -1011 t-1.25 n 5 /all  -38 ex5Σ    n/a | zB -0.74 A:n B:n
+  wk hol B c1 (shr 0.52)       k0.03   |    +395 t+0.17 n20 /all  +14 ex5Σ -58946 |    +143 t+0.22 n 7 /all   +5 ex5Σ  -3205 |    -329 t-0.33 n17 /all  -12 ex5Σ -21955 |   -1007 t-1.27 n 5 /all  -38 ex5Σ    n/a | zB -0.78 A:n B:n
+  wk hol B c2 (shr 0.52)       k0.0195 |    +749 t+0.17 n20 /all  +27 ex5Σ-118335 |    +138 t+0.10 n 7 /all   +5 ex5Σ  -7189 |    -644 t-0.32 n17 /all  -23 ex5Σ -43427 |   -2027 t-1.25 n 5 /all  -76 ex5Σ    n/a | zB -0.77 A:n B:n
+  wk hol B c2 (shr 0.52)       k0.03   |    +514 t+0.11 n20 /all  +19 ex5Σ-122266 |    +152 t+0.11 n 7 /all   +5 ex5Σ  -7137 |    -669 t-0.33 n17 /all  -24 ex5Σ -43824 |   -2020 t-1.27 n 5 /all  -76 ex5Σ    n/a | zB -0.82 A:n B:n
+
+# Q2b. 'Holiday = Sunday' in a trailing day-type residual EWMA (HL 14/28 d, per dtype × hour, lag ≥ 2).
+  Increment on weekday holidays only: Δq = c·(m̂[Sun-class,h] − m̂[workday,h]) i.e. switching the label from workday to Sunday; 'level' uses the residual EWMA, 'shape' demeans each class's 24-h profile.
+  candidate                             | hist: EUR/aff-day t n /all-days ex-top5 sum | r1: EUR/aff-day t n /all-days ex-top5 sum | r2: EUR/aff-day t n /all-days ex-top5 sum | r3: EUR/aff-day t n /all-days ex-top5 sum
+  hol=Sun HL14 level c1        k0.0195 |   -1010 t-0.42 n20 /all  -37 ex5Σ -74992 |     +50 t+0.03 n 7 /all   +2 ex5Σ -10761 |   -4584 t-1.47 n17 /all -164 ex5Σ-102164 |   +2096 t+0.46 n 5 /all  +79 ex5Σ    n/a | zB +0.03 A:n B:n
+  hol=Sun HL14 level c1        k0.03   |   -1067 t-0.44 n20 /all  -39 ex5Σ -75873 |     +45 t+0.03 n 7 /all   +1 ex5Σ -10771 |   -4618 t-1.49 n17 /all -166 ex5Σ-102752 |   +1853 t+0.40 n 5 /all  +70 ex5Σ    n/a | zB -0.03 A:n B:n
+  hol=Sun HL14 level c2        k0.0195 |   -2341 t-0.49 n20 /all  -85 ex5Σ-152862 |    -715 t-0.32 n 7 /all  -24 ex5Σ -17626 |   -8330 t-1.65 n17 /all -299 ex5Σ-183842 |   +3753 t+0.41 n 5 /all +141 ex5Σ    n/a | zB -0.06 A:n B:n
+  hol=Sun HL14 level c2        k0.03   |   -2578 t-0.53 n20 /all  -94 ex5Σ-156495 |    -726 t-0.32 n 7 /all  -24 ex5Σ -17666 |   -8443 t-1.67 n17 /all -303 ex5Σ-185536 |   +3129 t+0.34 n 5 /all +118 ex5Σ    n/a | zB -0.14 A:n B:n
+  hol=Sun HL14 shape c1        k0.0195 |   -1471 t-1.13 n20 /all  -54 ex5Σ -55654 |    +524 t+0.42 n 7 /all  +17 ex5Σ  -6976 |   -3003 t-1.79 n17 /all -108 ex5Σ -62903 |    +406 t+0.43 n 5 /all  +15 ex5Σ    n/a | zB -0.49 A:n B:n
+  hol=Sun HL14 shape c1        k0.03   |   -1504 t-1.15 n20 /all  -55 ex5Σ -56106 |    +522 t+0.42 n 7 /all  +17 ex5Σ  -6968 |   -2995 t-1.79 n17 /all -107 ex5Σ -62696 |    +333 t+0.34 n 5 /all  +13 ex5Σ    n/a | zB -0.57 A:n B:n
+  hol=Sun HL14 shape c2        k0.0195 |   -3135 t-1.20 n20 /all -114 ex5Σ-114385 |    +746 t+0.33 n 7 /all  +25 ex5Σ -13469 |   -5389 t-1.63 n17 /all -193 ex5Σ-121385 |    +610 t+0.33 n 5 /all  +23 ex5Σ    n/a | zB -0.62 A:n B:n
+  hol=Sun HL14 shape c2        k0.03   |   -3298 t-1.26 n20 /all -120 ex5Σ-116807 |    +737 t+0.33 n 7 /all  +24 ex5Σ -13484 |   -5438 t-1.64 n17 /all -195 ex5Σ-121732 |    +364 t+0.19 n 5 /all  +14 ex5Σ    n/a | zB -0.75 A:n B:n
+  hol=Sun HL28 level c1        k0.0195 |    -399 t-0.26 n20 /all  -15 ex5Σ -40959 |    +248 t+0.34 n 7 /all   +8 ex5Σ  -4529 |   -2360 t-0.97 n17 /all  -85 ex5Σ -67776 |    +415 t+0.17 n 5 /all  +16 ex5Σ    n/a | zB -0.07 A:n B:n
+  hol=Sun HL28 level c1        k0.03   |    -412 t-0.27 n20 /all  -15 ex5Σ -41214 |    +247 t+0.34 n 7 /all   +8 ex5Σ  -4527 |   -2375 t-0.98 n17 /all  -85 ex5Σ -67946 |    +322 t+0.13 n 5 /all  +12 ex5Σ    n/a | zB -0.10 A:n B:n
+  hol=Sun HL28 level c2        k0.0195 |    -948 t-0.32 n20 /all  -35 ex5Σ -83496 |    -354 t-0.25 n 7 /all  -12 ex5Σ -10622 |   -5319 t-1.15 n17 /all -191 ex5Σ-140242 |    +640 t+0.13 n 5 /all  +24 ex5Σ    n/a | zB -0.13 A:n B:n
+  hol=Sun HL28 level c2        k0.03   |   -1029 t-0.34 n20 /all  -37 ex5Σ -84855 |    -357 t-0.25 n 7 /all  -12 ex5Σ -10625 |   -5413 t-1.18 n17 /all -194 ex5Σ-141365 |    +379 t+0.08 n 5 /all  +14 ex5Σ    n/a | zB -0.19 A:n B:n
+  hol=Sun HL28 shape c1        k0.0195 |    -892 t-1.01 n20 /all  -32 ex5Σ -35395 |    +331 t+0.44 n 7 /all  +11 ex5Σ  -4022 |   -1442 t-1.19 n17 /all  -52 ex5Σ -37909 |    +277 t+0.29 n 5 /all  +10 ex5Σ    n/a | zB -0.51 A:n B:n
+  hol=Sun HL28 shape c1        k0.03   |    -908 t-1.03 n20 /all  -33 ex5Σ -35629 |    +330 t+0.44 n 7 /all  +11 ex5Σ  -4014 |   -1425 t-1.18 n17 /all  -51 ex5Σ -37848 |    +239 t+0.25 n 5 /all   +9 ex5Σ    n/a | zB -0.55 A:n B:n
+  hol=Sun HL28 shape c2        k0.0195 |   -1885 t-1.06 n20 /all  -69 ex5Σ -72458 |    +313 t+0.20 n 7 /all  +10 ex5Σ  -9594 |   -2817 t-1.11 n17 /all -101 ex5Σ -79308 |    +430 t+0.23 n 5 /all  +16 ex5Σ    n/a | zB -0.59 A:n B:n
+  hol=Sun HL28 shape c2        k0.03   |   -1961 t-1.11 n20 /all  -71 ex5Σ -73623 |    +309 t+0.20 n 7 /all  +10 ex5Σ  -9594 |   -2829 t-1.11 n17 /all -101 ex5Σ -79153 |    +298 t+0.16 n 5 /all  +11 ex5Σ    n/a | zB -0.67 A:n B:n
+
+# Q3. Descriptive only (tiny n): bridge days, workday after a holiday, Xmas–NY window (12-27..01-02 workdays)
+  counts per era: hist: bridge 7 after 8 xmas 6 r1: bridge 3 after 4 xmas 1 r2: bridge 4 after 9 xmas 4 r3: bridge 0 after 1 xmas 4
+
+## bridge days: day-level (affected day minus mean of matched controls ±21 d, same era), EUR/MWh: mean (t, n)
+  vs same-weekday workdays
+                                hist                    r1                    r2                    r3
+    resid r 00-05         -10.45 (-0.71,  7)    -46.29 (-15.66,  3)    +13.83 (+0.67,  4)                     -
+    resid r 06-08          +4.43 (+0.71,  7)    -14.75 (-0.28,  3)    +24.20 (+0.74,  4)                     -
+    resid r 09-13          -0.52 (-0.03,  7)    -80.85 (-1.58,  3)    +74.21 (+2.92,  4)                     -
+    resid r 14-19         -17.12 (-0.85,  7)    -53.42 (-3.81,  3)    +46.87 (+2.80,  4)                     -
+    resid r 20-23          -5.53 (-0.37,  7)    -34.66 (-2.26,  3)    +13.41 (+0.66,  4)                     -
+    resid r day06-23       -6.34 (-0.48,  7)    -50.43 (-3.25,  3)    +43.25 (+3.43,  4)                     -
+    y day06-23             -9.39 (-0.60,  7)    -51.60 (-2.40,  3)    +40.84 (+3.42,  4)                     -
+    S_pre day06-23         -6.18 (-0.97,  7)     -3.08 (-0.23,  3)     +0.18 (+0.02,  4)                     -
+
+## day after holiday: day-level (affected day minus mean of matched controls ±21 d, same era), EUR/MWh: mean (t, n)
+  vs same-weekday workdays
+                                hist                    r1                    r2                    r3
+    resid r 00-05         -19.86 (-1.32,  8)    +10.35 (+1.01,  4)     +5.36 (+0.68,  9)    +10.64 ( +nan,  1)
+    resid r 06-08         -17.05 (-0.98,  8)    +24.64 (+1.01,  4)    -10.86 (-0.76,  9)    -56.16 ( +nan,  1)
+    resid r 09-13          -8.47 (-0.30,  8)    +87.92 (+2.02,  4)    -11.45 (-0.61,  9)   -277.71 ( +nan,  1)
+    resid r 14-19          -4.39 (-0.27,  8)    +30.93 (+4.21,  4)    -10.29 (-0.82,  9)   -145.60 ( +nan,  1)
+    resid r 20-23         -24.38 (-3.99,  8)     +6.04 (+0.14,  4)     -8.16 (-0.66,  9)   -138.02 ( +nan,  1)
+    resid r day06-23      -12.07 (-0.78,  8)    +40.18 (+3.40,  4)    -10.24 (-0.84,  9)   -165.71 ( +nan,  1)
+    y day06-23             -8.41 (-0.47,  8)    +39.10 (+2.70,  4)    -11.31 (-0.90,  9)   -166.22 ( +nan,  1)
+    S_pre day06-23         +2.86 (+0.59,  8)     +0.01 (+0.00,  4)     -1.18 (-0.22,  9)    -35.13 ( +nan,  1)
+
+## Xmas–NY window: day-level (affected day minus mean of matched controls ±21 d, same era), EUR/MWh: mean (t, n)
+  vs same-weekday workdays
+                                hist                    r1                    r2                    r3
+    resid r 00-05         -18.44 (-0.81,  6)     +5.96 ( +nan,  1)    +31.55 (+2.75,  4)    -32.14 (-3.98,  4)
+    resid r 06-08          -6.85 (-0.29,  6)    +10.04 ( +nan,  1)    +42.75 (+1.90,  4)    -47.83 (-2.59,  4)
+    resid r 09-13          +7.25 (+0.23,  6)    +88.96 ( +nan,  1)    +41.84 (+2.82,  4)    -58.47 (-1.67,  4)
+    resid r 14-19         -14.24 (-0.74,  6)    +23.68 ( +nan,  1)    +37.64 (+1.99,  4)    -67.94 (-13.27,  4)
+    resid r 20-23         -12.23 (-0.59,  6)    -11.04 ( +nan,  1)    +18.64 (+1.34,  4)    -61.87 (-3.25,  4)
+    resid r day06-23       -6.59 (-0.32,  6)    +31.83 ( +nan,  1)    +35.44 (+6.79,  4)    -60.61 (-8.60,  4)
+    y day06-23             -4.18 (-0.27,  6)    +11.99 ( +nan,  1)    +34.93 (+6.34,  4)    -58.95 (-7.33,  4)
+    S_pre day06-23         +2.49 (+0.49,  6)    -29.55 ( +nan,  1)     -1.97 (-0.41,  4)     -4.88 (-0.80,  4)
+  bridge days list: 2023-07-07(hist), 2023-09-29(hist), 2023-10-02(hist), 2024-05-10(hist), 2024-10-04(hist), 2024-12-23(hist), 2024-12-27(hist), 2025-05-02(r1), 2025-05-09(r1), 2025-05-30(r1), 2025-10-27(r2), 2026-01-02(r2), 2026-05-15(r2), 2026-11-16(r2)
+
+# Summary (written after the run; numbers above are the evidence)
+- Sign: weekday holidays have y below b·Ŝ vs same-weekday workdays in hist (−9.8), r2 (−14.4), r3 (−33.1 EUR/MWh,
+  n 5); r1 +1.4 (n 7). No era is significant (|t| ≤ 1.1). Ŝ_pre barely moves on holidays (−7.3 hist, +2.3 r2, +4.7 r3)
+  while y falls, so Ŝ does not fully price the holiday drop. Vs Sundays, holidays sit even lower (hist −17.5, t −2.1).
+- The bot shift is ΔŜ ≈ −7.5 EUR/MWh (−334.5 MW × 22.4 EUR/MWh/GW), only about −4.8 MW of book on 06–23.
+- Lufy's 5 rules: +717/aff-day pooled (t 1.12, n 18), but only +283 (t 0.37, n 13) outside the 5 selection dates;
+  r3 (Easter 2027): 2 days, both negative (−1749, −2387). Neither tier can pass at n 2 in r3.
+- The same shift on ALL holidays does better: hist +1542/aff-day t 2.32 (ex-top-5 sum +7.7k), pooled t 2.24, n 59.
+  But r3 is −183 (t −0.10, n 6), so Tier A fails ('r3 not worse'), and Tier B fails (z 1.57). On weekday holidays
+  only: hist t 1.93, every era positive, z 1.57, no pass.
+- Walk-forward holiday tilt (Q2a) and 'holiday = Sunday' (Q2b): no pass; most variants negative in r2, ex-top-5 < 0.
+- Q3 descriptive: bridge days and the Xmas–NY window flip sign between eras (r2 bridge +43, r1 −50; Xmas r2 +35,
+  r3 −61) at n 3–6. Not a rule.
+
