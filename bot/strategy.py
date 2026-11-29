@@ -58,7 +58,9 @@ SIZE_BETA: float | None = 0.025
 # No buy orders for delivery hours 10-13 UTC (midday crowd overbuys at 180 MW). R3 proxy +1.4k/day (t 1.8), 2nd half
 # +2.1k (t 2.3), 1st half +0.4k; neighbouring windows 09-14/09-12/12-14 similar; window picked on the same data, so
 # a bet, not a verified edge. /tmp/sf_lufy/side_of.py. Rollback: frozenset().
-BUY_OFF_UTC = frozenset(range(10, 14))
+# 2026-11-29: removed on the user's explicit OK. Inside the current book it adds ~0 on r3 and costs pre-r3
+# (removal +1.8k/day t 3.35; Tier B zB 2.89 proxy / 2.38 re-clear). research/live180_incr. Rollback: frozenset(range(10, 14)).
+BUY_OFF_UTC: frozenset[int] = frozenset()
 # Intraday shape tilt: add SHAPE_MW_PER_EUR MW per EUR of hour h's mean (spread - day mean) over the SHAPE_DAYS days
 # ending D-2 (known at gate). At 180 MW midday flipped below the day mean (-11..-19 EUR) and 06-07 above it (+14..+20).
 # Walk-forward vs b0.025+nobuy10-13: R2a/b/c +0.3/+0.4/+0.8k/day, R3a +1.7, R3b +2.2, with nobuy kept R3 +2.7k (t 2.5),
