@@ -514,3 +514,9 @@ do not deploy any of it.** Round-2 replay still pending VM; re-run only if a var
 ### HYPOTHESIS full-path-structural-shape-fresh (2026-11-29, dev)
 
 - Freeze the all-hours 8b774cb reference on previously unused 2025-10-28 through 2026-03-22 dates. Retaining the demeaned final structural term should improve centered spread alignment and economic performance by at least one paired MDE across spread regimes on full-path days. Audit actual opening-time history, native branch and caps first. Zero exposed days ends the comparison as HOLD. Freeze fallback and every other component. Protocol in research/structural_shape_fresh/README.md.
+
+### HYPOTHESIS wind-revision-value · reconstructed full-extras native MW attribution
+- Isolate the pinned native wind head's existing blended 03:00→11:00 UTC revision by setting that standardized input to zero in one arm. Matched native/off/muted, no refit, corrected notice window in all arms. Three fixed 29-day blocks beginning 2025-08-29. Paired level/shape/total MW loss and predeclared replication criteria in research/wind_revision_value/README.md. This is a component attribution, without order or spread scoring.
+
+### HOLD wind-revision-value · hourly shape and daily level offset each other
+- Native 20261129T010146Z_dev_full_feed_native_wind_44b702, flag off 20261129T010208Z_dev_mute_blended_wind_revision_6fb8ea [IDENTICAL], muted 20261129T010213Z_dev_mute_blended_wind_revision_60a8ec. Matched 66 days/1,584 hours. Muting failed the shape gate (t=-1.76 vs req=1.67, WORSE); native/muted shape RMSE 1274.40/1285.45 MW, daily level RMS 1359.81/1349.17 MW, total RMSE 1863.65/1863.51 MW. Native shape gain ex its five best days was −576 MW²/day. Coverage 29/29, 29/29, 8/29; all 21 missing November days had settlements but lacked opening briefs in the public index. Replication rule unmet. Keep the policy unchanged. No economic comparison.
