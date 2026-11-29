@@ -5,6 +5,7 @@
 ## 1. Deployed Live Bot
 - **Selector:** `bot/strategy.py` → `v2rs-kguard-nosolar-thermal-nuc-h13-nonight-q60` (+ `HB14` per-UTC-hour `DA−D̂` bias enabled in `1b2ef60`)
   - Core model: frozen 2023–2024 linear Ridge (`bot/_v2_core.py`, `cutoff = min(gate, 2024-12-31)`) + lag-1 (`v2r`) + per-hour `D̂` bias (`v2rd`, 14d) + 10d EWMA drift (`v2rb`, `K=0.5`, solar off) + nuclear return (`thermal_merit`) + H13 split ladder (`v2rs`, `WEAK_S=13`).
+  - **HB14 evidence at 60 MW.** Re-clearing the actual orders with only their limit prices shifted by the reconstructed HB14 correction added an estimated **€62,086 over 30 live days** (Aug 10–Sep 8, 2026), or **€2,070/day** at realised-impact K = 0.02. The dev gate returned **FAIL / NOISE**. Removing the five best days gave **−€822/day** across the remaining 25. [Experiment](research/_archive/hb14_single_writer/README.md#conditional-estimate--positive-dev-gate-fail--noise) · [Verified run](runs/summary/20261129T025536Z_dev_hb14_conditional_f8d38e.json)
   - **Active guards:** `NIGHT_OFF_UTC = 00–05 UTC`, `QMAX_MW = 60.0` (intentional defensive cap managed by ramsay for the 180 MW transition).
   - **Single writer:** runs on ramsay's machine. Never start `bot/run.py` or call write endpoints elsewhere.
 
