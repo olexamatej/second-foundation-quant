@@ -42,7 +42,9 @@ QMAX_MW: float | None = None
 # Out-of-sample re-clear on 97 days nobody tuned on (04-26..08-27, research/deep_audit/r3_ext/oos_out.md), cap 180 vs
 # Q60: +4.8k EUR/day (t 3.16, ex-top-5 +160k, both blocks +), crowd x2 +3.1k (t 2.14); β 0.07-0.10 / cap 120-180 all
 # t 2.2-3.5. Mean |net| 38 vs 46 MW. Worst day ~ −190k vs −122k (R2). Rollback: SIZE_BETA = None, QMAX_MW = 60.0.
-SIZE_BETA: float | None = 0.10
+# 2026-11-29: 0.10 -> 0.05 after the first 10 settled 180 MW days (logged -23.7k EUR/day, corr(S_hat, spread) -0.47;
+# proxy beta 0.05 vs 0.10 +5.3k/day t 1.46). research/sf_r6_180/out_180_n10_1123_1202.txt. Rollback: 0.10.
+SIZE_BETA: float | None = 0.05
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # A selector hot-reload can precede loading its dependencies from the new checkout.
