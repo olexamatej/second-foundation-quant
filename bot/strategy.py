@@ -12,12 +12,19 @@ from typing import Any
 
 import pandas as pd
 
-from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rs, thermal_merit, wind_level
+from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v2rs, thermal_merit, wind_level
 
 # The running process imported strategy_v2rs before H13 existed; reload it once so the hot-reloaded selector gets it.
 # Safe between rounds: v2rs only holds constants and captures v2.ladder, which decide() always restores.
 if not hasattr(strategy_v2rs, "WEAK_S"):
     strategy_v2rs = importlib.reload(strategy_v2rs)
+# HB14 (research/sf_r8_hf): price each product off its own UTC hour's 14-day mean DA − D̂ instead of one global bias.
+# Live re-clear 60 MW 222 d +2.35k EUR/day (t 3.9), history +40 (t 0.28); 35 later days proxy +1.47k (t 1.05).
+# Same in-place reload as above (v2rd reloads its D̂ cache from runs/live/v2rd_dhat.jsonl). Rollback: 0.
+HOUR_BIAS_DAYS = 14
+if not hasattr(strategy_v2rd, "HOUR_DAYS"):
+    strategy_v2rd = importlib.reload(strategy_v2rd)
+strategy_v2rd.HOUR_DAYS = HOUR_BIAS_DAYS
 
 FUEL_LIMITS = False
 WIND_LEVEL = False
@@ -42,7 +49,8 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("-thermal-nuc" if _thermal_active else "")
         + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else "")
         + ("-nonight" if NIGHT_OFF_UTC else "")
-        + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else ""))
+        + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
+        + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else ""))
 _active = False
 
 
