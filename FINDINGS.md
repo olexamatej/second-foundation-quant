@@ -305,3 +305,22 @@ Night gate caveats. Against our **actual** night PnL on traded nights 07-31..12-
 ### HYPOTHESIS direct-ridge-shape-v2-fallback (2026-11-29, conditional dev comparison)
 - If either preregistered spread regime has fewer than 20 complete native V2RS days in the parity trace and V2 fallback books are observed, repeat the same single removal only at the V2 fallback spread boundary. Use the same pinned selector, recorded prices, matched baseline run and unchanged DA model/ladder. This comparison identifies what the recorded fallback traded.
 - Expect native over flat by at least one paired MDE and positive measured shape alignment in both regimes if the direct shape is transferable. Report exposure, changed sides and fills, day-block uncertainty and ex-top-five; insufficient precision is unresolved. Do not attribute this follow-up to the V2RS overlays.
+
+## 2026-11-29 00:40 UTC — CORRECTION to the 00:21 entry: the night block (00–05 UTC) on complete data to 02-10
+
+The 00:21 entry said the winter refuted the night filter and put its cost at about 70k EUR. On complete data that is
+too strong. `crowd_table.refresh` only fetched round data for the last six game days, so a refresh after a longer
+pause left holes (01-06..01-10, 01-17..02-02). Fixed (`gap_windows`), table rebuilt to sim 2026-02-10.
+
+Night-block proxy PnL at 60 MW by month (k EUR): Aug −105, Sep −65, Oct −112, Nov −48, Dec +61, Jan +5, Feb 1–10 −121.
+Total −406k over 187 days, t −2.36, 62 % losing nights. Full book − 00–05 off: −2.0..−2.1k/day (t −2.2..−2.4).
+
+- The static filter was live 12-15..01-08. In that window the night proxy made +28k (it was +67k by 12-27, the
+  figure the 00:21 entry extrapolated from). The |Ŝ| ≥ 20 hours that still traded lost 19k.
+- After the revert (01-09..02-10, n 34) the night block's **actual** PnL is −71k: January +29k, February 1–10 −100k
+  (sign hit of Ŝ 0.26; mean Ŝ −7.6, mean S +11.1).
+- Unchanged counter-evidence: 550-day history t −4.1 against a night cut (`research/sf60_h6`, no crowd), 20 MW phase
+  profitable in the block. Fails Tier A and Tier B.
+
+Status: full 24 h book stays live. The lead's instruction (00:35 UTC) is not to switch the night off at 03:00;
+`research/sf180_search/REPORT.md` now carries that and these numbers at the top. Nothing deployed from this entry.

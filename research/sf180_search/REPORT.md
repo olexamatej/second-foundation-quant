@@ -1,5 +1,30 @@
 # sf180_search — results (2026-11-29, ~01:00 UTC)
 
+> **UPDATE 2026-11-29 00:40 UTC (thread sf60 lead) — read this before acting on the hour verdict below.**
+>
+> 1. **What is live.** Since 00:21 UTC the live book trades all 24 hours again (`6603dbe`; label
+>    `v2rs-kguard-nosolar-thermal-nuc-h13`). There is no night rule in `bot/strategy.py`, `NIGHT_MIN_ABS_SHAT` does
+>    not exist any more, and `qmax60.diff` does not apply to the current file. "live" in this report (00–05 off, or
+>    the |Ŝ| ≥ 20 rule) is no longer what runs.
+> 2. **Lead's instruction, 00:35 UTC: do not switch 00–05 off at 03:00.** The "keep the drop" lines below are not
+>    a deploy instruction. Any night rule needs the lead's explicit yes. The instruction was given before the
+>    numbers in point 3 existed, so it is flagged for reconfirmation, not overridden.
+> 3. **Re-check on complete data** (`night_recheck.py` → `out_night_recheck.txt`; 187 full 60 MW days, 07-31..02-10;
+>    the table had holes for 01-06..01-10 and 01-17..02-02, fixed in `crowd_table.refresh`). Δ = full book − 00–05 off,
+>    EUR/day: 60 MW −2.0..−2.1k (t −2.2..−2.4); before 12-15 −2.5..−2.6k (t −2.8), from 12-15 −0.7..−0.9k
+>    (t −0.4, n 56). 180 MW ×1: −6.3..−8.5k (t −2.5..−3.3); ×1.68: −11.8..−14.1k; ×2.36: −17.4..−19.7k.
+>    Night-block proxy PnL by month (60 MW, k EUR): Aug −105, Sep −65, Oct −112, Nov −48, **Dec +61**, Jan +5,
+>    Feb 1–10 −121. So the winter did not refute the hour verdict: December was the one good month. The static
+>    filter was live 12-15..01-08 and gave up +28k of proxy night PnL in that window (+67k by 12-27, then most of
+>    it went back). After the revert the night block's actual PnL is −71k (01-09..02-10, n 34).
+> 4. **Evidence against a night cut is unchanged:** the 550-day history has it at t −4.1 (`research/sf60_h6`, no
+>    crowd in history), and at 20 MW the block earned money (sign hit 0.56). It fails Tier A and Tier B (opposite
+>    signs on history and live).
+> 5. **Size cap with the full 24 h book** (bottom of `out_night_recheck.txt`): a full-size 180 MW book has a proxy
+>    mean of +0.7k / −4.1k / −8.0k per day at K .0087 / .0195 / .028 even if the crowd does not scale (×1), and
+>    −20..−29k at ×1.68. Qmax 60 vs Qmax 180: +0.7k / +5.4k / +9.1k at ×1 (t 0.1 / 1.0 / 1.7), +14.7..+23.0k at
+>    ×1.68 (t 2.8–4.3). Section 3 below was computed with 00–05 off; these are the same comparisons without it.
+
 Pre-registration and method: `README.md`. Scripts: `search.py` (hour windows, greedy, adaptive, crowd cap),
 `qmax.py` (size-cap grid, walk-forward), `calib.py` (does the crowd projection hold on 20 → 60 MW?), `regret.py`
 (cap × crowd world, regret), `night20.py` (against the night rule that is live now, |Ŝ| ≥ 20 in 00–05).

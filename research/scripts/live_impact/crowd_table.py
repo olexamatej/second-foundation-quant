@@ -103,6 +103,25 @@ def table(shat_paths: list[Path], cache: Path = CACHE) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("t", ignore_index=True)
 
 
+def gap_windows(starts: list[date], until: date) -> list[date]:
+    """Start days of the 3-day round-data windows needed to cover every uncached day up to `until`.
+
+    Each cached window covers its start day and the two after it. Days before the first cached window are not ours
+    to fill. Without this, a refresh after a pause of more than six game days left a hole in the table.
+    """
+    if not starts:
+        return []
+    covered = {s + timedelta(days=i) for s in starts for i in range(3)}
+    out, d = [], min(starts)
+    while d <= until:
+        if d in covered:
+            d += timedelta(days=1)
+        else:
+            out.append(d)
+            d += timedelta(days=3)
+    return out
+
+
 def refresh(client, cache: Path = CACHE) -> str | None:
     """GET the newest released curves and the round data around them. Returns the newest curve day in the cache."""
     have = sorted(f.stem[7:] for f in cache.glob("curves_*.json"))
@@ -115,8 +134,9 @@ def refresh(client, cache: Path = CACHE) -> str | None:
         (cache / f"curves_{d}.json").write_text(json.dumps(cv, default=str))
         d += timedelta(days=1)
     last = d - timedelta(days=1)
-    for back in (3, 0):  # two windows: settled spreads for D−3..D−1 and the newest day itself
-        frm = last - timedelta(days=back + 2)
+    starts = [date.fromisoformat(f.stem[5:]) for f in cache.glob("data_*.json")]
+    # the two newest windows are always refetched: settled spreads for D−3..D−1 and the newest day itself
+    for frm in gap_windows(starts, last - timedelta(days=6)) + [last - timedelta(days=5), last - timedelta(days=2)]:
         rd = client.get_round_data(delivery_from=frm, delivery_to=frm + timedelta(days=3))
         (cache / f"data_{frm}.json").write_text(json.dumps(rd, default=str))
     return str(last)

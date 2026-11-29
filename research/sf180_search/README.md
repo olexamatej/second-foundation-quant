@@ -1,5 +1,8 @@
 # sf180_search — the book for the 180 MW phase (2026-11-29, ~00:40 UTC)
 
+> **UPDATE 00:40 UTC:** `live` below means 00–05 off. That is no longer live: the bot trades all 24 hours, and the
+> lead's instruction is not to switch the night off at 03:00. See the update at the top of `REPORT.md`.
+
 Question: what should the 180 MW book look like, given that the 60 MW crowd (other teams on the same signal)
 flips the realised spread? Should the 00–05 UTC drop (1051662) stay at 180 MW or widen to other hours, should
 hours be halved instead of dropped, and does a crowd-aware cap beat full size?
