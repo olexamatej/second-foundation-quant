@@ -1,0 +1,35 @@
+name,K,rule,hist_t,r1_t,r2_t,r3_eur_d,r3_t,oos_eur_d,oos_t,ex_top5,z,months_pos,verdict
+N_rel14x1,0.0195,night 00-05: +1 MW/EUR of 14d spread hour shape,0.17,-0.06,1.44,-138,-1.03,25,0.11,-281,-0.61,4/8,KILL
+N_rel14x1,0.03,night 00-05: +1 MW/EUR of 14d spread hour shape,0.07,-0.08,1.38,-144,-1.08,20,0.09,-286,-0.71,4/8,KILL
+N_res14x1,0.0195,night 00-05: +1 MW/EUR of 14d residual hour shape,2.81,0.75,0.46,-34,-0.43,10,0.08,-99,1.68,4/8,KILL
+N_res14x1,0.03,night 00-05: +1 MW/EUR of 14d residual hour shape,2.76,0.73,0.45,-37,-0.46,7,0.06,-101,1.63,4/8,KILL
+N_rel14x2,0.0195,night 00-05: +2 MW/EUR of 14d spread hour shape,-0.01,-0.13,1.29,-298,-1.12,26,0.06,-583,-0.79,3/8,KILL
+N_rel14x2,0.03,night 00-05: +2 MW/EUR of 14d spread hour shape,-0.19,-0.2,1.14,-322,-1.2,3,0.01,-605,-0.99,3/8,KILL
+N_res14x2,0.0195,night 00-05: +2 MW/EUR of 14d residual hour shape,2.72,0.71,0.39,-77,-0.49,12,0.05,-207,1.58,4/8,KILL
+N_res14x2,0.03,night 00-05: +2 MW/EUR of 14d residual hour shape,2.63,0.66,0.33,-88,-0.56,3,0.01,-217,1.46,4/8,KILL
+N_rel28x1,0.0195,night 00-05: +1 MW/EUR of 28d spread hour shape,2.49,-0.28,1.54,-51,-0.55,208,1.31,-151,1.37,4/8,KILL
+N_rel28x1,0.03,night 00-05: +1 MW/EUR of 28d spread hour shape,2.42,-0.29,1.49,-54,-0.58,205,1.3,-154,1.3,4/8,KILL
+N_res28x1,0.0195,night 00-05: +1 MW/EUR of 28d residual hour shape,4.77,1.64,1.44,-27,-0.42,-18,-0.19,-80,3.07,2/8,KILL
+N_res28x1,0.03,night 00-05: +1 MW/EUR of 28d residual hour shape,4.73,1.62,1.44,-29,-0.45,-19,-0.2,-82,3.03,2/8,KILL
+N_rel28x2,0.0195,night 00-05: +2 MW/EUR of 28d spread hour shape,2.36,-0.33,1.41,-113,-0.61,403,1.27,-313,1.24,4/8,KILL
+N_rel28x2,0.03,night 00-05: +2 MW/EUR of 28d spread hour shape,2.21,-0.37,1.3,-125,-0.67,391,1.24,-324,1.09,3/8,KILL
+N_res28x2,0.0195,night 00-05: +2 MW/EUR of 28d residual hour shape,4.7,1.61,1.39,-61,-0.47,-41,-0.21,-166,2.99,2/8,KILL
+N_res28x2,0.03,night 00-05: +2 MW/EUR of 28d residual hour shape,4.63,1.56,1.36,-68,-0.52,-46,-0.24,-173,2.9,1/8,KILL
+N_lvl14x1,0.0195,night 00-05: +1 MW/EUR of 14d mean spread level per hour,3.93,2.34,0.11,111,0.87,135,0.92,-32,3.39,5/8,PASS_B
+N_lvl14x1,0.03,night 00-05: +1 MW/EUR of 14d mean spread level per hour,3.8,2.26,0.03,104,0.82,132,0.9,-38,3.26,5/8,PASS_B
+N_reslvl14x1,0.0195,night 00-05: +1 MW/EUR of 14d mean residual level per hour,4.12,-2.2,-0.39,-73,-0.56,-46,-0.3,-211,2.52,5/8,KILL
+N_reslvl14x1,0.03,night 00-05: +1 MW/EUR of 14d mean residual level per hour,4.07,-2.2,-0.43,-78,-0.6,-50,-0.33,-216,2.46,5/8,KILL
+N_res14x2_gate,0.0195,N_res14x2 traded only if own trailing-28d proxy PnL > 0,2.38,1.18,0.58,-207,-0.91,-586,-1.61,-432,1.04,3/8,KILL
+N_res14x2_gate,0.03,N_res14x2 traded only if own trailing-28d proxy PnL > 0,2.3,1.14,0.54,-217,-0.96,-591,-1.63,-442,0.95,3/8,KILL
+N_rel14x2_gate,0.0195,N_rel14x2 traded only if own trailing-28d proxy PnL > 0,0.35,0.94,0.91,-64,-0.23,-182,-0.38,-441,0.08,2/5,KILL
+N_rel14x2_gate,0.03,N_rel14x2 traded only if own trailing-28d proxy PnL > 0,0.2,0.88,0.78,-78,-0.28,-200,-0.42,-453,-0.06,2/5,KILL
+D_res14x2,0.0195,"day 06-23: +2 MW/EUR residual shape (= mid180 E1, fresh data)",-1.46,-2.03,-1.16,2421,4.54,2963,3.0,1817,2.18,8/8,PROMISING
+D_res14x2,0.03,"day 06-23: +2 MW/EUR residual shape (= mid180 E1, fresh data)",-1.61,-2.1,-1.22,2371,4.45,2922,2.97,1768,2.01,8/8,PROMISING
+D_res14x2_gate,0.0195,D_res14x2 with own-PnL gate,-1.33,-1.03,-1.54,2398,4.46,3006,2.95,1779,2.21,8/8,PROMISING
+D_res14x2_gate,0.03,D_res14x2 with own-PnL gate,-1.44,-1.07,-1.58,2348,4.37,2965,2.92,1730,2.07,8/8,PROMISING
+A_res14x2,0.0195,all 24 h: +2 MW/EUR residual shape,-0.25,-1.74,-1.02,2343,4.69,2975,3.14,1800,3.14,8/8,PROMISING
+A_res14x2,0.03,all 24 h: +2 MW/EUR residual shape,-0.44,-1.83,-1.1,2283,4.58,2925,3.1,1741,2.93,8/8,PROMISING
+A_res14x2_gate,0.0195,A_res14x2 with own-PnL gate,1.12,-0.62,-0.93,2343,4.69,2975,3.14,1800,4.11,8/8,PASS_B
+A_res14x2_gate,0.03,A_res14x2 with own-PnL gate,0.97,-0.68,-0.98,2283,4.58,2925,3.1,1741,3.92,8/8,PASS_B
+REF_static_apr,0.0195,"REFERENCE: static -20 MW 01-05, +20 MW 14-15/17-19 (April-picked, not eligible)",1.58,0.76,0.72,203,0.57,1004,1.34,-89,1.52,3/8,REFERENCE
+REF_static_apr,0.03,"REFERENCE: static -20 MW 01-05, +20 MW 14-15/17-19 (April-picked, not eligible)",1.33,0.63,0.49,157,0.44,953,1.28,-135,1.25,3/8,REFERENCE
