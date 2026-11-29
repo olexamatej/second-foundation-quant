@@ -3,6 +3,16 @@
 Last refresh: **2026-11-29 04:19 UTC** (wall clock). At that point the R3 CSV held rows through simulated **2027-07-18**, settled through **2027-07-17 11:00**. The live strategy was `…-holiday-load-rhatu0.55` (1dc4ceb).
 The game runs one simulated day per 20 s round, so this data goes stale within minutes. Re-run the refresh before quoting any numbers.
 
+> **2026-11-29 05:05 UTC, user's instruction: do not use the VM or the game API for data.**
+> The VM crashed at about 04:51, and live now runs LOCALLY (sf-bot). The game API shares its rate limit with the live bot, which got 429 at 05:04.
+> - Data comes only from the read-only mirror https://sf.krejzac.cz/api/agent/v1. Read its index first.
+>   - R3: `rounds/r3/analysis?format=csv`
+>   - Teams: `teams`
+>   - Market: `https://sf.krejzac.cz/api/market/days` and `/api/market/range`, without `/agent/v1`.
+> - `refresh.sh` below (ssh sf-vm) and the `10.77.42.1` dashboard are off limits.
+> - The mirror has no bid curves. The existing ones are in `data/sf_shadow/curves/`, up to 2027-07-30.
+>   - Do not run `fetch_curves.py` in bulk. At most, make a one-off GET of a single day, ≥2 s apart, and stop on 429.
+
 ## Refresh
 
 ```bash
@@ -74,6 +84,6 @@ The game API `day-ahead-curves` (GET, `GameClient.get_day_ahead_curves`) serves 
 - The files are local and not committed: `data/sf_shadow/curves/curves_2027-04-05.json` .. `curves_2027-07-30.json`.
   They use the same format as the earlier files, so `research/rhat_mm_verify/reclear.py` `curves()` picks them up.
 - Fetcher: `research/fresh_data/fetch_curves.py`. It makes one GET per day, at least 2.1 s apart, and skips days already on disk.
-  Re-run it to extend the range.
+  Do not re-run it in bulk: see the warning at the top. Only one day at a time, stop on 429.
 
 This supersedes the section above for the re-clear range.
