@@ -197,3 +197,84 @@ HYPOTHESIS grid-model-absolute-settlement-forward: Freeze exactly one primary ca
 - Daily forecast RMSE rose from 12,774 to 13,343 MWh. Perfect daily energy `20261129T031551Z_dev_solar_daily_energy_oracle_dfc3db` gained +€11,338.14/day at primary K, +€5,452.71/day ex-top-five. Leave the order correction off. [Actual 180 MW report](research/_archive/solar_generation_forensics/delivery_energy_actual_180.md).
 KILL grid-model-absolute-settlement-forward as a trading replacement. All 107 original settled days passed both parity audits. At K_RT=.02, −4110 vs +615 actual and +541 pinned EUR/day; paired candidate-minus-actual −4725 EUR/day, t=−0.64 NOISE, ex-top-five −11732, months 2+/3−, run 20261129T032003Z_dev_grid_extension_absolute_settlement_0_02_bd0839. Loss concentrated in observed 180 MW phase. New DA MAE 5.60 vs pinned 13.94 EUR/MWh, run 20261129T031953Z_dev_grid_extension_da_be3886. No promotion.
 HOLD grid-model-production-gaps. The aggregate thermal forecast lagged pinned production by 135.87 MW MAE on 107 fresh days (paired t=6.06, 20261129T032421Z_dev_grid_total_thermal_143b6b). At 180 MW the combined book took 178.3 MWh per active hour against pinned 51.1. The same combined forecasts earned −285 EUR/day with the production ladder versus −30138 with the new order policy. Full-window forecast/execution interaction −4381 EUR/day, t=−1.43. Diagnostic run 20261129T032559Z_dev_grid_extension_hybrid_minus_pinned_attribution_3ec212. No promotion.
+
+### HYPOTHESIS round3-hold-retest · fresh 180 MW dev evidence
+
+Replay remaining economic HOLDs on settled UTC delivery days beginning 2026-11-23 with frozen parameters and matched flag-off controls. Test the crowd seasonal prior and aggressive-offset arms, the gate-known daily fundamental correction, and any other held policy whose original inputs and mechanism are recoverable. Expected effects are at least one paired MDE in the original regimes, including weak-signal and crowd-sensitive execution for the crowd arms, and persistent daily forecast bias for the fundamental correction. First screen on recorded prices if a complete validated curve tape is unavailable. Verify parity and active exposure. A fixed-price PASS or missing critical inputs leaves the original decision on HOLD. Curve-based advancement additionally requires the repository's three-K, history-sign, top-five, month-count and t ≥ 2.5 checks. Keep superseded decisions scoped to their original evidence.
+
+### HYPOTHESIS round3-held-hb14-saturday / round3-held-wind-level
+
+Transfer the exact HB14 weak-buy Saturday flag with the frozen book cap lifted in both arms to the brief's 180 MW game cap. Expect benefit within weak buy hours only. Score only Saturdays with accepted-book add-back and preserve the three settlement-impact coefficients. This small transfer remains HOLD on any apparent gain until a sample can survive dropping its top five days. Compare the frozen daily wind-level overlay to its matched fuel/no-solar parent on the organizer's Round 3 feed and settled price reconstruction. Expect effects on net daily alignment, and attribute common-shortfall hours separately. Fixed-price wind comparisons can inform the HOLD. Any production decision requires live curve execution and the archive sign check.
+
+### HYPOTHESIS round3-held-wind-physical
+
+Repeat the frozen blended revision shape and level ablations and the provider-envelope diagnostic on Round 3. Expect the archived coefficient to contribute shape and daily level unequally and provider upper-envelope misses to account for much of the attainable error. Require original −9 h and −1 h vintages, latter-vintage opening parity, and settled wind. Report paired physical effects on the original metrics. These tests make no trading decision.
+
+### HYPOTHESIS round3-held-market-curves
+
+The captured-price screen has sparse gate-visible prior-morning data. Repeat the held crowd and daily-fundamental comparisons on the 20 settled Round 3 dates with published forecast vintages, outage notices, and organizer curves. Use only whole days where released curves reproduce actual add-back prices and fills. Compare HB14 against the exact same selector with its global bias, holding sizing and the ladder otherwise fixed, as a reconstructed 180 MW transfer rather than exact historical-writer attribution. Primary K is 0.02 with 0.0087 and 0.028 sensitivity. The target is one paired MDE on the original operating regimes. Keep the deployed selector unchanged.
+
+### HYPOTHESIS round3-held-wind-high-capacity-conditioning
+
+Repeat the native wind error cross-tab on the organizer Round 3 panel at the frozen 0.30485 fraction of installed capacity recorded in the original scorecard. Compare high wind identified at opening with high wind identified after delivery, and retain four-day block intervals by selection. Expect larger underprediction in the latter subset. This is a physical diagnostic with no new trading flag.
+
+### KILL grid-model-transfer-spread / round3-180 · frozen absolute settlement substitution
+
+- The canonical extension verified the frozen historical forecast and order prefix and admitted 107 receipt- and pinned-book-parity days, including all 20 Round 3 dates (2026-11-23..2026-12-12). Against receipts, the selected hybrid lost €22,412.59 / €28,608.46 / €32,994.91 per Round 3 day at incremental RT K=0.0087 / 0.02 / 0.028. Primary run `20261129T032003Z_dev_grid_extension_absolute_settlement_0_02_bd0839` vs `20261129T031953Z_dev_grid_trading_incumbent_receipts_4b73f1`. The recorded gate covers the full 107-day extension and fails (t −0.64 vs 1.66, NOISE). On Round 3 at K=0.02, ex-top-five −€84,215.68/day, one positive and one negative month. The hybrid also lost versus the matched all-clean book at all three Ks.
+
+### HOLD grid-model-execution / round3-180 · all-clean book is top-five driven
+
+- On that same 20-day slice, the all-clean book gained €8,780.87 / €7,939.57 / €7,343.96 per day versus receipts at K=0.0087 / 0.02 / 0.028. Primary run `20261129T032002Z_dev_grid_extension_all_clean_0_02_e1e56d`, full 107-day gate fails (t 0.22 vs 1.66, NOISE). At K=0.02, Round 3 ex-top-five −€17,913.32/day with one positive and one negative month. No advancement. These comparisons verify another session's already-running confirmation from its saved harness summaries.
+
+### HOLD round3-held-wind-physical · forecast attribution
+
+- Organizer 2026-11-23..2026-12-12, 20 days, archived wind head and reconstructed issue-time vintages. Muting the whole blended revision yields −13,703.76 MW²/day of shape-MSE gain (FAIL/NOISE, t −0.19 vs 1.73, `20261129T032240Z_dev_mute_blended_wind_revision_3b2dd9`); muting just its daily mean yields +121,710.81 MW²/day of level-MSE gain (FAIL/NOISE, t +0.61 vs 1.73, `20261129T032240Z_dev_mute_wind_revision_daily_mean_c4eb95`), turning negative ex-top-five. Each had one positive and one negative month.
+- The provider-envelope diagnostic `20261129T032035Z_dev_full_feed_native_wind_2c8982` leaves 43.6% of DA-blend squared error even under hindsight hourly convex weighting. Above-envelope misses account for 76.7% of that floor. These issue-time data cannot certify receipt of the earlier forecast vintage by the original writer.
+
+### HYPOTHESIS round3-held-ridge-shape
+
+Reconstruct both original within-day shape ablations from the documented model formula on the frozen 8b774cb selector. Independently remove either the demeaned standardized structural term or the demeaned standardized noncalendar direct terms only at the native book boundary, after native state updates. Both preserve daily spread means and use the original ladder, actual 180 MW caps and common matched full-feed gates. Read each relative to the native reference. This uses the organizer product-end release convention. The archived wrapper is unavailable, so require local parity before reporting the reconstructed test as supporting evidence. Require active treatment and fresh 180 MW add-back parity. A binding failure or concentration leaves the original cross-regime attribution unresolved.
+
+### HOLD round3-held-hb14-saturday · gain on one Saturday
+
+- Flag-off parity `20261129T032153Z_dev_round2_saturday_weak_buy_7e6f2b` was IDENTICAL to `20261129T031936Z_dev_round2_transfer_incumbent_c0502a`. Candidate `20261129T032153Z_dev_round2_saturday_weak_buy_47893b` gained €1,332.40 / €1,393.79 / €1,437.26 per scored Saturday at K=0.0087 / 0.02 / 0.028 across three dates and 36 add-back-validated hours. Only one date contributed to the difference. FAIL/NOISE at primary K (t 0.00 vs 2.92). The sample cannot support an ex-top-five comparison. This is a 180 MW transfer of the frozen HB14 parent with its internal 60 MW cap lifted in both arms.
+
+### HOLD round3-held-wind-high-capacity-conditioning · bias depends on when high wind is identified
+
+- `20261129T032414Z_dev_full_feed_native_wind_7fa186` (20 days) finds roughly −497 MW signed native error (actual minus forecast) when opening forecasts put wind above the frozen capacity-factor threshold and +1,626 MW when conditioning on realised high wind. This repeats the selection difference on the reconstructed organizer panel without identifying a tradable uplift.
+
+### RESULT round3-hold-retest · coverage and historical HOLD scope
+
+- The VM index provided 47 matched 180 MW opening briefs and complete settled days from 2026-11-23 through 2027-01-08. Only two openings had all 12 previous-morning prices captured by the brief and none included embedded forecast or notice rows. The fixed-price controls passed causality. The five candidate/parity jobs on that panel exceeded the 240 s limit during parallel execution. The matched official-feed re-clear uses 20 dates through December 12.
+- The 20-day organizer forecast exports preserve both original wind issue times for each of four providers, and each later vintage reproduces the opening outlook. The original writer receipt timestamp for the earlier feed still needs provenance. No endpoint is qualified by substituting later-issued values.
+- The old wrong-side online refit, load/solar anomaly, load-calendar calibration and wind-ramp entries have superseding KILLs. The dashboard, cache and replay pairing entries concern tooling. The fallback audit was resolved by a same-code matrix. The early thermal writer and receipt checks require those October accepted revisions and the exact old writer state. The October lag-restoration HOLD requires the lag-off book and drift state from those rounds. The tail-margin study requires the original frozen April–June 2025 full-feed training fixture. The HB14 receipt attribution requires matched before-gate writer state, and the 180 MW selector contrast only tests the reconstructed policy.
+
+### HOLD round3-held-ridge-shape · rebuilt ablations fail at 180 MW
+
+- On all 20 verified Round 3 curve days, the frozen 8b774cb reference is `20261129T032543Z_dev_bot_active_863333`. Flag-off `20261129T032726Z_dev_round3_frozen_ridge_shape_927e7e` is IDENTICAL. Direct flattening `20261129T032726Z_dev_round3_frozen_ridge_shape_d11041` loses €2,198.89/day at K=0.02 (FAIL/NOISE, t −1.01 vs 1.73). Weekday losses dominate the weekend gain.
+- Structural flattening `20261129T032726Z_dev_round3_frozen_ridge_shape_6a4362` gains €8,726.09/day at K=0.02 (FAIL/NOISE, t 0.88 vs 1.73). Drop-top-five is −€6,764.37/day. The five best periods account for 158% of the gain. The protocol reconstructs the documented contribution at the book boundary, and uses issue-time feeds and organizer product-end releases rather than the original captured writer state.
+
+### KILL round3-held-market-curves · crowd changes, daily fundamental correction and HB14 transfer
+
+All rows use the same 20 complete 180 MW auction days, receipt add-back parity and causality checks. Deltas are EUR/day. K is incremental settlement self-impact with auction clearing handled explicitly. The daily correction starts with 120 earlier official opening briefs. The HB14 comparison uses the frozen selector's reconstituted DA forecast state.
+
+| Candidate | Run ID | Δ at K=0.0087 / 0.02 / 0.028 | t vs 1.73 | Ex-top-five at 0.02 | Months +/− |
+|---|---|---:|---:|---:|---:|
+| Crowd seasonal prior | `20261129T032718Z_dev_crowd_adapt_v2rs_a34ba5` | +9,368.73 / +8,834.61 / +8,456.46 | 1.08 NOISE | −5,171.47 | 1/1 |
+| Crowd aggressive offset €8 | `20261129T032718Z_dev_crowd_adapt_v2rs_aa5c63` | +332.80 / +444.42 / +523.45 | 0.27 NOISE | −3,275.77 | 2/0 |
+| Crowd both | `20261129T032718Z_dev_crowd_adapt_v2rs_f631b9` | +9,036.44 / +8,598.27 / +8,288.06 | 1.04 NOISE | −5,801.31 | 1/1 |
+| Daily fundamental level | `20261129T032716Z_dev_round2_daily_fundamental_level_497cac` | −1,045.21 / −1,049.43 / −1,052.41 | −1.10 NOISE | −2,669.02 | 0/2 |
+| HB14 versus global DA bias | `20261129T032712Z_dev_round3_hb14_075e43` | −631.91 / −628.53 / −626.14 | −1.88 WORSE | −1,192.58 | 0/2 |
+
+- All five dev gates failed. The crowd arms use their own all-off reference `20261129T032350Z_dev_crowd_adapt_v2rs_479cae`, which averaged −€18,813/day at K=0.02. The daily off arm `20261129T032716Z_dev_round2_daily_fundamental_level_61c355` is IDENTICAL to active `20261129T032349Z_dev_bot_active_30c0a4`. HB14 uses global-bias `20261129T032350Z_dev_round3_hb14_44fc02` as its control. These decisions apply to the matched Round 3 reconstructions. Exact historical HB14 writer attribution remains open.
+
+### RESULT round3-held-ridge-shape · K sensitivity
+
+- Direct flattening gains −€2,361.51 / −€2,198.89 / −€2,083.77 per day at K=0.0087 / 0.02 / 0.028, with one positive and one negative month at primary K. Structural flattening gains +€8,394.39 / +€8,726.09 / +€8,960.92 per day, with one positive and one negative month. Both changes affect PnL on 19 of 20 days.
+
+### HYPOTHESIS grid-physical-upgrade
+Freeze one gate-causal correction for each of total thermal availability and demand before reading Dec 13 2026 through Feb 23 2027 outcomes. Use 262 Round 2 days to warm up and the next 238 previously studied days to compare each correction against both the clean and pinned component on daily MAE. Require clean dev PASS against both for an economic substitution. Rebuild fixed production orders on original opening briefs, compare the clean DA center using native spread and test the qualifying physical slots. Fresh outcomes are confirmation only. See research/grid_model/PHYSICAL_UPGRADE.md.
+
+### KILL round3-held-wind-level · frozen fuel/no-solar parent
+
+- The frozen deployed-level comparator `20261129T033007Z_dev_wind_tail_deployed_wind_level_364f69` vs matched off `20261129T032349Z_dev_wind_tail_fuel_nosolar_4775a5` uses all 20 Round 3 receipt-verified auction days and passes causality. Δ is −€2,339.73 / −€2,483.26 / −€2,584.87 per day for K=0.0087 / 0.02 / 0.028. At K=0.02 the gate fails with NOISE, t −0.52 vs 1.73, ex-top-five −€12,828.09/day and one positive and one negative month. Both shortfall and non-shortfall day groups lost. Fixed-price `20261129T032432Z_dev_wind_tail_deployed_wind_level_76616e` was also negative at −€2,698.12/day. This rejects the old wind-level correction in the tested frozen parent and window.
