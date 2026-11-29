@@ -1,0 +1,13 @@
+                      us  rank
+as_of                         
+2026-11-26  1.992237e+06     9
+2027-04-01  2.098059e+06     9
+2027-07-02  2.453974e+06     7
+2027-09-17  2.803988e+06     6
+2027-12-08  4.635034e+06     3
+2028-01-05  5.991603e+06     2
+2026-11-26..2027-04-01 (126 d) EUR/day: {'us': 840, 'Els Quantre Fantàstics': 3836, 'fritezovane opice': 503, 'Gaians': -1241}
+2027-04-01..2027-07-02 (92 d) EUR/day: {'us': 3869, 'Meow': 11353, 'Els Quantre Fantàstics': 13284, 'fritezovane opice': 1499, 'Gaians': 1094, 'Shift Happens': 1747}
+2027-07-02..2027-09-17 (77 d) EUR/day: {'us': 4546, 'Meow': 12192, 'Els Quantre Fantàstics': 11339, 'fritezovane opice': 718, 'Gaians': 41, 'Shift Happens': 4149}
+2027-09-17..2027-12-08 (82 d) EUR/day: {'us': 22330, 'Meow': 3231, 'Els Quantre Fantàstics': 5985, 'Gaians': 4496, 'Shift Happens': 2580}
+2027-12-08..2028-01-05 (28 d) EUR/day: {'us': 48449, 'Meow': 4155, 'bahnaci.cz': 48449, 'Els Quantre Fantàstics': 13638, 'Gaians': 6664, 'Shift Happens': 2298}

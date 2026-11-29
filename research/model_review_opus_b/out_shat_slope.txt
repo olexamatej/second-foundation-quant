@@ -1,0 +1,30 @@
+  xm, ym = x - x.mean(), y - y.mean()
+  ret = ret.dtype.type(ret / rcount)
+  b = (xm @ ym) / (xm @ xm); e = ym - b * xm
+  return b, b / (np.sqrt((sc ** 2).sum()) / (xm @ xm))
+  xm, ym = x - x.mean(), y - y.mean()
+  ret = ret.dtype.type(ret / rcount)
+  b = (xm @ ym) / (xm @ xm); e = ym - b * xm
+  return b, b / (np.sqrt((sc ** 2).sum()) / (xm @ xm))
+  xm, ym = x - x.mean(), y - y.mean()
+  ret = ret.dtype.type(ret / rcount)
+  b = (xm @ ym) / (xm @ xm); e = ym - b * xm
+  return b, b / (np.sqrt((sc ** 2).sum()) / (xm @ xm))
+  xm, ym = x - x.mean(), y - y.mean()
+  ret = ret.dtype.type(ret / rcount)
+  b = (xm @ ym) / (xm @ xm); e = ym - b * xm
+  return b, b / (np.sqrt((sc ** 2).sum()) / (xm @ xm))
+  xm, ym = x - x.mean(), y - y.mean()
+  ret = ret.dtype.type(ret / rcount)
+  b = (xm @ ym) / (xm @ xm); e = ym - b * xm
+  return b, b / (np.sqrt((sc ** 2).sum()) / (xm @ xm))
+  xm, ym = x - x.mean(), y - y.mean()
+  ret = ret.dtype.type(ret / rcount)
+  b = (xm @ ym) / (xm @ xm); e = ym - b * xm
+  return b, b / (np.sqrt((sc ** 2).sum()) / (xm @ xm))
+arch23     days    0  spread~S b +nan (t +nan)   rel~S b +nan (t +nan)   live centre 0.385 (+0.5 via r_hat)
+arch24     days    0  spread~S b +nan (t +nan)   rel~S b +nan (t +nan)   live centre 0.385 (+0.5 via r_hat)
+r1         days  211  spread~S b +0.62 (t +5.2)   rel~S b +0.18 (t +3.5)   live centre 0.385 (+0.5 via r_hat)
+r2         days  433  spread~S b +0.35 (t +4.0)   rel~S b +0.17 (t +4.9)   live centre 0.385 (+0.5 via r_hat)
+r3<=03-31  days    0  spread~S b +nan (t +nan)   rel~S b +nan (t +nan)   live centre 0.385 (+0.5 via r_hat)
+r3 04-06   days   81  spread~S b +0.11 (t +1.2)   rel~S b +0.03 (t +0.5)   live centre 0.385 (+0.5 via r_hat)
