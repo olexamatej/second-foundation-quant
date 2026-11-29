@@ -1,0 +1,12 @@
+  return _nanquantile_unchecked(
+forecast skill: MAE GW of da_view vs da_view+e_hat, gain %, IC(e_hat,e), IC(e_hat,spread), h6-19
+M1 M28: MAE 2.607->2.539 gain  +2.6% t+0.41 | mid9-14  +3.5% | IC_e +0.074 IC_s -0.032 n15
+M1 S26: MAE 2.263->2.216 gain  +2.1% t+0.92 | mid9-14  +2.4% | IC_e +0.210 IC_s -0.092 n183
+M1 S27: MAE 2.580->2.696 gain  -4.5% t-2.05 | mid9-14  -3.2% | IC_e +0.064 IC_s +0.032 n183
+M2 M28: MAE 2.607->2.532 gain  +2.9% t+2.49 | mid9-14  +2.7% | IC_e +0.094 IC_s -0.074 n15
+M2 S26: MAE 2.263->2.231 gain  +1.4% t+2.31 | mid9-14  +1.0% | IC_e +0.145 IC_s -0.118 n183
+M2 S27: MAE 2.580->2.594 gain  -0.5% t-1.09 | mid9-14  -0.9% | IC_e -0.000 IC_s +0.007 n183
+M3 M28: MAE 2.607->2.626 gain  -0.7% t-1.42 | mid9-14  -1.7% | IC_e -0.274 IC_s +0.187 n15
+M3 S26: MAE 2.263->2.283 gain  -0.9% t-3.76 | mid9-14  -0.7% | IC_e -0.046 IC_s +0.041 n183
+M3 S27: MAE 2.580->2.593 gain  -0.5% t-1.73 | mid9-14  -0.1% | IC_e +0.034 IC_s -0.023 n183
+M3 median tau/w by era: {'tau': {'M28': -0.25, 'S26': 0.0, 'S27': 0.0}, 'wid': {'M28': 0.95, 'S26': 1.0, 'S27': 1.0}}

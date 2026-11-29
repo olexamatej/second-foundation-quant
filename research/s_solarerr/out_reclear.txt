@@ -1,0 +1,16 @@
+===== exact re-clear on curves, delta vs live book, h 7-17
+M1_STACK_RG            ALL     -545 t-1.84 n 821 ex5    -808 worst  -52863
+                       R2       112 t 0.97 n 470 ex5       3 worst  -11918
+                       R3     -1425 t-2.12 n 351 ex5   -2058 worst  -52863
+                       N60    -3444 t-2.92 n  60 ex5   -4758 worst  -33820
+                       months+ 11/29  z_comb -0.81
+M2_B3_COND             ALL       91 t 0.94 n 821 ex5     -66 worst  -18889
+                       R2        71 t 2.16 n 470 ex5      22 worst   -3290
+                       R3       118 t 0.53 n 351 ex5    -252 worst  -18889
+                       N60     -333 t-1.45 n  60 ex5    -568 worst   -8239
+                       months+ 13/29  z_comb 1.90
+M3_SHIFT               ALL       21 t 0.23 n 821 ex5    -105 worst  -15816
+                       R2       -97 t-2.66 n 470 ex5    -124 worst   -6656
+                       R3       179 t 0.88 n 351 ex5    -116 worst  -15816
+                       N60      -83 t-0.59 n  60 ex5    -305 worst   -4471
+                       months+ 10/29  z_comb -1.26
