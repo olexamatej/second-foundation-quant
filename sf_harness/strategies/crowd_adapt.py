@@ -65,6 +65,8 @@ def _make_ladder(
     crowd_k_mult: float,
     agg_off: float,
     agg_frac: float,
+    weak_s: float = 0.0,
+    weak_off: float = 10.0,
 ):
     """Build a drop-in replacement for `strategy_v2.ladder(s_hat, d_hat, cap_mw, n, lo, hi)`."""
 
@@ -84,7 +86,8 @@ def _make_ladder(
         if passive_ladder or n < 2 or agg_off == 0.0 or agg_frac <= 0.0 or strategy_v2.BETA != 1.0:
             return _tranches_k(s_eff, d_hat, q, n, lo, hi, 0.0, k_eff)
         na = min(n, max(1, round(n * agg_frac)))
-        out = _tranches_k(s_eff, d_hat, q * agg_frac, na, lo, hi, agg_off, k_eff)
+        off = weak_off if (weak_s > 0.0 and abs(s_eff) < weak_s) else agg_off
+        out = _tranches_k(s_eff, d_hat, q * agg_frac, na, lo, hi, off, k_eff)
         if na < n and agg_frac < 1.0:
             out += _tranches_k(s_eff, d_hat, q * (1.0 - agg_frac), n - na, lo, hi, 0.0, k_eff)
         return out
@@ -102,22 +105,11 @@ def decide_with_params(
     no_lag1 = bool(params.get("no_lag1", False))
     agg_off = float(params.get("agg_off", strategy_v2rs.OFF))
     agg_frac = float(params.get("agg_frac", strategy_v2rs.FRAC))
+    weak_s = float(params.get("weak_s", 0.0))
+    weak_off = float(params.get("weak_off", 10.0))
     seasonal_k = int(params.get("seasonal_k", 0))
     thermal = bool(params.get("thermal", True))
     wind = bool(params.get("wind", False))
-
-    is_base = (
-        not passive_ladder
-        and crowd_cost == 0.0
-        and crowd_k_mult == 1.0
-        and night_damp == 1.0
-        and not no_lag1
-        and agg_off == strategy_v2rs.OFF
-        and agg_frac == strategy_v2rs.FRAC
-        and seasonal_k == 0
-    )
-    if is_base:
-        return strategy_v2rs.decide(brief, spreads, wind=wind, thermal=thermal)
 
     custom_ladder = _make_ladder(
         passive_ladder=passive_ladder,
@@ -125,6 +117,8 @@ def decide_with_params(
         crowd_k_mult=crowd_k_mult,
         agg_off=agg_off,
         agg_frac=agg_frac,
+        weak_s=weak_s,
+        weak_off=weak_off,
     )
 
     patches = [patch.object(strategy_v2, "ladder", custom_ladder)]
@@ -164,46 +158,29 @@ def decide_with_params(
         patches.append(patch.object(_v2rb_core, "record", s_record))
         patches.append(patch.object(_v2rb_core, "store", s_store))
 
-    if night_damp != 1.0:
-        # Apply night damping at the final book stage (inside v2.decide) so drift/bias telemetry stays untouched.
-        orig_v2_predict = strategy_v2.predict
-
-        def damped_predict(*a, **kw):
-            p = orig_v2_predict(*a, **kw)
-            if p is None:
-                return None
-            hrs = pd.DatetimeIndex(pd.to_datetime(p["delivery_utc"], utc=True)).hour
-            scale = np.where((hrs >= 0) & (hrs <= 5), night_damp, 1.0)
-            return p.assign(s_hat=p["s_hat"].to_numpy(float) * scale)
-
-        # Note: strategy_v2rb calls strategy_v2rd.decide -> patches strategy_v2.predict to return shifted pred,
-        # then calls strategy_v2.decide which reads strategy_v2.predict. So to damp AFTER v2rb's drift shift,
-        # we wrap strategy_v2.decide instead!
-        orig_v2_decide = strategy_v2.decide
-
-        def damped_v2_decide(b, sp):
-            orders = orig_v2_decide(b, sp)
-            if night_damp == 0.0:
-                return [
-                    o for o in orders
-                    if not (0 <= pd.Timestamp(o["delivery_utc"]).tz_convert("UTC").hour <= 5)
-                ]
-            # For 0 < night_damp < 1, scale s_hat before calling ladder by re-predicting via patched predict
-            pred = strategy_v2.predict(b, sp)
-            if pred is None:
-                return orders
-            hrs = pd.DatetimeIndex(pd.to_datetime(pred["delivery_utc"], utc=True)).hour
-            scale = np.where((hrs >= 0) & (hrs <= 5), night_damp, 1.0)
-            pred2 = pred.assign(s_hat=pred["s_hat"].to_numpy(float) * scale)
-            with patch.object(strategy_v2, "predict", return_value=pred2):
-                return orig_v2_decide(b, sp)
-
-        patches.append(patch.object(strategy_v2, "decide", damped_v2_decide))
-
     with ExitStack() as stack:
         for p in patches:
             stack.enter_context(p)
-        return strategy_v2rb.decide(brief, spreads, wind=wind, thermal=thermal)
+        orders = strategy_v2rb.decide(brief, spreads, wind=wind, thermal=thermal)
+    if night_damp == 0.0:
+        orders = [
+            o for o in orders
+            if not (0 <= pd.Timestamp(o["delivery_utc"]).tz_convert("UTC").hour <= 5)
+        ]
+    elif night_damp != 1.0:
+        # Scale volume on night orders as a clean post-book proxy when 0 < night_damp < 1
+        out = []
+        for o in orders:
+            hr = pd.Timestamp(o["delivery_utc"]).tz_convert("UTC").hour
+            if 0 <= hr <= 5:
+                vol = round(float(o["volume_mw"]) * night_damp, 3)
+                if vol >= strategy_v2.MIN_TRANCHE_MW:
+                    o = {**o, "volume_mw": vol}
+                    out.append(o)
+            else:
+                out.append(o)
+        orders = out
+    return orders
 
 
 class CrowdAdaptStrategy:
@@ -216,6 +193,8 @@ class CrowdAdaptStrategy:
         "no_lag1": False,
         "agg_off": 20.0,
         "agg_frac": 0.5,
+        "weak_s": 0.0,
+        "weak_off": 10.0,
         "seasonal_k": 0,
         "thermal": True,
         "wind": False,
