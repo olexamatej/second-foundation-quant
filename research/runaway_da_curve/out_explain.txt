@@ -1,0 +1,56 @@
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:25: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  'chg_d': (da1.mean(1)-da2.mean(1)).to_frame().values*np.ones((1,24)),
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:26: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  'dev_d': (da1.mean(1)-da1.mean(1).shift(1).rolling(30).mean()).to_frame().values*np.ones((1,24)),
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:22: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  dm=lambda x: x.sub(x.mean(1),axis=0)
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:22: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  dm=lambda x: x.sub(x.mean(1),axis=0)
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:32: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  P=pd.DataFrame({k:(v*s).sum(1,min_count=24) for k,v in feat.items()})
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+/home/dev/projects/personal/second-foundation-quant/research/runaway_da_curve/explain.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  X=P[cs].copy(); y=pn[tn]; ok=X.notna().all(1)&y.notna(); X=X[ok]; yy=y[ok]
+team     win  flat1  chg_d  dev_d  shape_da1  shape_chg_h  da_resid_rl  wind_comp
+ EQF  before  -0.22  -0.11  -0.13      -0.28         0.19         0.03      -0.13
+ EQF runaway   0.10  -0.14   0.12       0.37        -0.26        -0.12      -0.24
+ EQF     all  -0.10  -0.12  -0.05      -0.01         0.03        -0.02      -0.18
+Meow  before  -0.09  -0.09  -0.01      -0.14         0.07         0.01      -0.09
+Meow runaway   0.31  -0.01   0.26       0.31        -0.05        -0.28      -0.09
+Meow     all   0.10  -0.06   0.09       0.08         0.01        -0.10      -0.10
+  us  before   0.17  -0.18  -0.05      -0.18         0.01        -0.03       0.12
+  us runaway   0.21   0.07   0.39       0.34        -0.14        -0.10      -0.02
+  us     all   0.17  -0.05   0.16       0.13        -0.07        -0.07       0.02
+EQF   all DA feats             before   n= 82 OOS R2=-0.141
+EQF   all DA feats             runaway  n=127 OOS R2=-0.232
+EQF   flat only                before   n=113 OOS R2=-0.004
+EQF   flat only                runaway  n=127 OOS R2=-0.086
+EQF   wind comp (ex-post ref)  before   n=113 OOS R2=-0.006
+EQF   wind comp (ex-post ref)  runaway  n=127 OOS R2=+0.031
+Meow  all DA feats             before   n= 82 OOS R2=-0.430
+Meow  all DA feats             runaway  n=127 OOS R2=+0.012
+Meow  flat only                before   n=113 OOS R2=-0.040
+Meow  flat only                runaway  n=127 OOS R2=-0.006
+Meow  wind comp (ex-post ref)  before   n=113 OOS R2=-0.015
+Meow  wind comp (ex-post ref)  runaway  n=127 OOS R2=-0.005
+us    all DA feats             before   n= 82 OOS R2=-0.529
+us    all DA feats             runaway  n=127 OOS R2=+0.043
+us    flat only                before   n=113 OOS R2=-0.423
+us    flat only                runaway  n=127 OOS R2=+0.013
+us    wind comp (ex-post ref)  before   n=113 OOS R2=-0.059
+us    wind comp (ex-post ref)  runaway  n=127 OOS R2=-0.021

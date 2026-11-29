@@ -1,0 +1,20 @@
+corr(shape_da1 strat, shape14 strat) all/before/runaway: 0.15 -0.26 0.5
+before shape_da1 strat mean/day per unit -2072.8 t -2.04 n 172
+runaway shape_da1 strat mean/day per unit 2059.8 t 1.85 n 127
+Els  before partial corr shape_da1 | us,shape14 = -0.21 n 158
+Els  runaway partial corr shape_da1 | us,shape14 = 0.25 n 127
+Meow before partial corr shape_da1 | us,shape14 = -0.05 n 158
+Meow runaway partial corr shape_da1 | us,shape14 = 0.13 n 127
+           cE    cM   xmean
+day                        
+2026-11 -0.51  0.05 -1659.0
+2026-12 -0.19 -0.32   507.0
+2027-01 -0.12 -0.09 -2901.0
+2027-02 -0.26 -0.20 -2892.0
+2027-03 -0.48 -0.10 -3362.0
+2027-04 -0.47 -0.09 -1763.0
+2027-05  0.30 -0.36  3556.0
+2027-06  0.20  0.62  1619.0
+2027-07  0.61  0.62  2222.0
+2027-08  0.46  0.12  2815.0
+2027-09  0.37  0.62 -4776.0

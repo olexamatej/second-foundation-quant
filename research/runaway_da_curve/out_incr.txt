@@ -1,0 +1,20 @@
+K=0.0195 A_adapt_M15: mean +678 t +1.47 n 123 | h1 +823 h2 +536 | before05-15 -1615 (t -0.64) runaway +838 (t +1.82) | newest60 +496 (t +0.73) | ex-top5 sum +14960 | worst -12359
+   months {'2027-04': 556, '2027-05': -1186, '2027-06': 812, '2027-07': 916, '2027-08': 1786, '2027-09': -1095}
+K=0.0195 B_adapt_M30: mean +1280 t +1.39 n 123 | h1 +1559 h2 +1005 | before05-15 -3310 (t -0.66) runaway +1599 (t +1.74) | newest60 +925 (t +0.68) | ex-top5 sum +20917 | worst -24804
+   months {'2027-04': 1036, '2027-05': -2447, '2027-06': 1524, '2027-07': 1762, '2027-08': 3505, '2027-09': -2257}
+K=0.0195 C_static_M15: mean +883 t +1.93 n 123 | h1 +1236 h2 +536 | before05-15 +1535 (t +0.61) runaway +838 (t +1.82) | newest60 +496 (t +0.73) | ex-top5 sum +39190 | worst -12359
+   months {'2027-04': -633, '2027-05': 3433, '2027-06': 812, '2027-07': 916, '2027-08': 1786, '2027-09': -1095}
+K=0.03 A_adapt_M15: mean +663 t +1.44 n 123 | h1 +781 h2 +547 | before05-15 -1671 (t -0.66) runaway +825 (t +1.79) | newest60 +507 (t +0.74) | ex-top5 sum +13236 | worst -12495
+   months {'2027-04': 499, '2027-05': -1222, '2027-06': 759, '2027-07': 909, '2027-08': 1776, '2027-09': -1050}
+K=0.03 B_adapt_M30: mean +1211 t +1.31 n 123 | h1 +1435 h2 +990 | before05-15 -3464 (t -0.69) runaway +1536 (t +1.67) | newest60 +911 (t +0.67) | ex-top5 sum +12943 | worst -25120
+   months {'2027-04': 880, '2027-05': -2558, '2027-06': 1375, '2027-07': 1711, '2027-08': 3450, '2027-09': -2205}
+K=0.03 C_static_M15: mean +872 t +1.90 n 123 | h1 +1203 h2 +547 | before05-15 +1548 (t +0.62) runaway +825 (t +1.79) | newest60 +507 (t +0.74) | ex-top5 sum +37981 | worst -12495
+   months {'2027-04': -618, '2027-05': 3414, '2027-06': 759, '2027-07': 909, '2027-08': 1776, '2027-09': -1050}
+our_net days non-null: 123 first 2027-04-21
+our_net days non-null: 123 first 2027-04-21
+static unit    all      n 299 mean/unit      +4 t +0.22
+static unit    before   n 172 mean/unit     -52 t -2.38
+static unit    runaway  n 127 mean/unit     +81 t +2.46
+adaptive unit  all      n 278 mean/unit     +38 t +1.89
+adaptive unit  before   n 151 mean/unit     +11 t +0.46
+adaptive unit  runaway  n 127 mean/unit     +69 t +2.10
