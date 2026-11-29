@@ -100,3 +100,88 @@ Nově mrtvé (nepřetestovávat): M1, M2 a obecně **jakékoli zmenšování den
 ### Jediný nejlepší další krok
 
 **Read-only test, zda je pokles kauzálně vázaný na cap pole, s out-of-sample predikcí napříč érami. Až potom případně impact term.** Pre-registrace: koeficient κ pro R_res ≈ −κ·cap·shm odhadnout jen na 20 MW éře, extrapolovat na 60 MW a porovnat s pozorovanými −0.65/−0.73. Stejný test spustit na hodinovém R_res a podle |shm| kvantilů: pokud jde o impact pole, musí být nejsilnější tam, kde Ŝ tlačí celé pole stejným směrem. Teprve když predikce sedí, má smysl postavit cap-aware impact term a vyhodnotit ho re-clearem na aktuálním botu (β=0.10, cap 180), ne na round-1 booku. Upozornění: na historii nemá takový term variaci (jeden cap), takže Tier A (t_hist≥2) ani Tier B nejsou splnitelné tak, jak jsou napsané. Než se cokoli dostane k live, musí se předem dohodnout s uživatelem, jaká brána pro termy specifické pro režim platí. Bez jeho výslovného OK se nic live nemění.
+
+## Round 3 (field / wind / cap)
+
+Commity: field `cb68ad1`, wind `0f8a437` (verify `6f7d5c9`, `cf3bc36`), cap `4670f28` (verify `87e3916`). Žádná API volání, nic v bot/ se neměnilo, žádná live změna. Všechny PnL testy běží re-clearem na aktuálním botu (β=0.10, conviction sizing, cap 180, pro kontrolu i cap 60) na 60 MW live křivkách. Fresh holdout jsou dny po 2026-08-25 (asi 46 re-clear dní).
+
+**Éry:** 20 MW je pokryté jen na úrovni signálu (Q1/Q2 a P1), protože pro něj nejsou zalogované v2rs booky k re-clearu. 60 MW je hlavní PnL éra. **180 MW nejde vyhodnotit:** na disku nejsou 180 MW křivky (sim a krejzac mají cap ≤ 60 do 2026-10-22). Verifikátor P1 po čerstvém krejzac fetchi našel jen 2 settled 180 MW dny.
+
+**Gate legalita:** křivky dne D-1 jsou veřejné v gate D-1 12:00. Krejzac PnL týmů potřebuje settled D, proto se používá s lagem 2. Wind vintages mají create ≤ D-1 12:00 a walk-forward fity berou dny ≤ D-2 (assert).
+
+**Pozor na význam sloupců:** v testu field je „t_hist“ 60 MW re-clear před holdoutem (2025-07..2026-08-25), ne archiv 2023–24. Ve wind je t_hist proxy na archivu 2023-07..2024-12 a t_live je live60 re-clear. Cap nemá žádnou historii s týmy, takže t_hist tam není definované.
+
+### Field (research/dayside3_field): crowd mechanismus potvrzen přímo, obchodovat nejde
+
+- **Rekonstrukce čisté pozice pole** z released DA křivek (bez našich fillů, 510 dní, 2025-05-16..2026-10-11) sedí s pozicí implikovanou z krejzac PnL týmů: corr +0.80 (20 MW) a +0.82 (60 MW).
+- **Q1:** denní R_res vs crowd má corr −0.75 (20 MW), −0.87 (60 MW) a −0.95 (fresh). Impact na MW je v obou érách stejný, zhruba −3.6 €/MWh na 100 MW. Pozice pole na Ŝ se ale zdvojnásobila (8.7 → 16.6 MW na €/MWh), a proto skok škáluje s capem. S crowd jako kontrolou spadne koeficient Ŝ v R_res z −0.64 na −0.05 (t −1.6). Crowd tedy beze zbytku vysvětluje chybějící denní člen z round 2.
+- **Pole je ale informované.** Fundamentální část spreadu roste s crowd o +3.6 na 100 MW (t 3.6), což impact téměř přesně vyrovná. V regresi spread ~ Ŝ + crowd je crowd ≈ 0 (t 0.0 při 60 MW, 0.4 při 20 MW). Proto byly přímé crowd testy na úrovni spreadu null. Platí to i hodinově: R_res_w ~ crowd_w vychází t −21.8, ale y_w ~ crowd_w +0.48 (t +2.1).
+- **Q2:** pozici pole jde v gate částečně predikovat (Ŝ + crowd_{D-1} dává R² 0.64), jenže nic gate-legálního nepřidá ke spreadu nad Ŝ. crowd_{D-1} predikuje R_res (t −3.5), ale ne y (t +0.4). Lag-2 krejzac pole dává t 1.0, lag-2 strany top-6 týmů |t| ≤ 1.
+- **Q3:** všech 11 kandidátů (5 pre-registrovaných a 6 fix variant) je KILL, viz tabulka. Shrink-like varianty mají stejný sign flip hist/holdout jako zabité S1/C3. Walk-forward κ se naučí ≈ 0. Edge podle predikovaného crowdingu je na hist plochá a na holdoutu je to šum.
+- **Interpretace:** predikovatelná část pozice pole je násobek Ŝ, takže úprava na ni je shrink, a ten je zabitý. Zbytek nenese žádnou gate-time informaci o spreadu. Impact je reálný, ale ve spreadu ho platí informace, kterou nemáme.
+
+### Wind (research/dayside3_wind): leaders mají větrnou informaci, kterou nemáme, a gate-legálně ji nezreprodukujeme
+
+- **Oracle:** implikovaný směr leaderů L se na 60 MW váže na realizovanou chybu větru nad shm (t −3.5), náš ne (t −0.8). Gate wind featury (revize, disperze, skill providerů) predikují chybu větru, ale jsou už z velké části uvnitř imbalance ridge v Ŝ.
+- **REN** (polední (W+S)/L) nejlépe vysvětluje L leaderů nad Ŝ (t −6.4 při 60 MW). Obchodovaný ale padá: walk-forward γ vyrostl ze −7 na −19 přesně ve chvíli, kdy se efekt otočil. Fresh re-clear −7649 €/d (t −2.91), varianta wf_live −12058.
+- **WREV** (hodinová revize konsenzu větru v11−v19) dává na live malý, konzistentní plus (+190 €/d, t 1.66, 12/16 měsíců), ale na hist t −0.99. Neprojde žádný tier.
+- **WSKILL** je všude null. Screen zamítl perzistenci chyby větru (ew_*), wsd_h, rl_min a wdisp, protože se jim mezi érami otáčí znaménko.
+- **Verifikace WREV_wf_all: REFUTED.** Neprojde tier (Tier B z = +0.47) a fresh ex-top-5 je −102. Navíc vysvětlení „flip na historii“ neplatí: celá ztráta je v 2023H2 (t −2.06), protože první walk-forward fit (asi 120 dní) dal γ = +3.29 se špatným znaménkem. In-era γ je záporné ve všech érách (−0.56 / −3.07 / −3.20). Fix s fixním γ = −1 (znaménko z ekonomického prioru) vychází hist proxy t 3.07 a live60 rc t 1.70, ex5 +47, tedy nominálně Tier A. Je ale post-hoc, historie je jen proxy, zisk je malý (2–4 % base) a fresh ex5 je −37.
+- **Verifikace WREV_wf_live: REFUTED.** Zisk je hlavně zvětšení booku, ne informace o větru: corr(wrev, Ŝ) = −0.33, a samotné Ŝ×1.048 dává live60 rc +180 (t 1.93), tedy vyšší t než WREV (1.51). Část wrev ortogonální k Ŝ má live rc t 1.29 a hist t 0.21. Feature navíc vybral screen, který už viděl fresh holdout. Bez top-10 dní je výsledek −20 €/d.
+- Hist proxy t 6.2 pro Ŝ×1.048 **není** důvod znovu otevírat β. β je vyřešené na live re-clearu a podle pravidla no-recent-window-flips se nepřeklápí na proxy.
+
+### Cap (research/dayside3_cap): cap-vázaný impact pole drží out-of-era, impact-aware opravy jsou KILL
+
+- **P1:** κ odhadnuté jen na 20 MW je 0.0105/MW [0.0065, 0.0145] a predikuje 60 MW slope R_res|shm −0.55 [−0.76, −0.34]. Pozorováno: 60a −0.628, 60f −0.638 a nové, dosud neviděné 60g (31 dní, 2026-10-23..11-22, z verifikátorova fetche) −0.465. Všechny hodnoty leží v pásmu. Placebo na hist je ploché. Efekt sídlí na dnech s vysokým |shm| a vysokým konsenzem. Uvnitř 60 MW je slope na dnech se silnou odezvou pole −0.96, na slabých −0.30.
+- **Denní slope y|shm:** hist 0.850 → 20 MW 0.647 → 60a 0.328 → 60f 0.136. Celý pokles je v R_res, fundamentální část (y−R)|shm drží kolem 0.78.
+- **Predikce pro 180 MW:** b_R −1.81 (rozsah −1.50 až −2.69 podle 20 MW splitu), pokud pole škáluje s capem. **Pak by denní y|shm vyšlo kolem −1.0 a denní book ve směru Ŝ by na denní úrovni prodělával.** Pokud pole saturuje, vychází −0.63. Frozen checker `research/dayside3_cap/check180.py` dá verdikt při ≥ 10 settled 180 MW dnech.
+- **Price-shift opravy F1/F2/F3/F4/F1d** (posun limitů o očekávaný impact) jsou při cap 180 i 60 null nebo záporné, takže KILL.
+- **Verifikace P1: NOT REFUTED** v jádru. HAC SE ≈ 0.03, ex-top-5 nic nemění a všechny 20 MW sub-splity drží 60a/60f/60g v pásmu. Výhrady: (1) test nebyl slepý, poměr 20→60 byl znám z round 2. (2) Dávka je cap × zralost pole, ne jen cap: 20 MW slope šel z ≈ −0.10 (leden–duben) na −0.23 (květen–červenec). (3) Tvrzení „zprostředkováno objemem pole“ je přehnané, protože pre-registrovaná P4 na denní úrovni selhala ve všech érách. (4) 180 MW číslo závisí na modelu.
+
+### Tabulka kandidátů
+
+Hodnoty jsou při cap 180, β 0.10. ex-top-5 je u field a cap součet v €, u wind v €/d.
+
+| test | kandidát | t_hist | t_live | fresh OOS €/d | ex-top-5 | verdikt | verifikace |
+|---|---|---|---|---|---|---|---|
+| field | A full: Ŝ − 0.036·Ĉ | −2.00 | +0.02 | +61 | −1327k | KILL | – |
+| field | B perp: Ŝ − 0.036·Ĉ⊥ | −0.33 | −0.06 | −51 | −141k | KILL | – |
+| field | C level-only | −1.42 | +0.90 | +2067 | −1035k | KILL (shrink flip) | – |
+| field | D walk-forward κ na Ĉ⊥ | −0.39 | n/a (κ≈0) | 0 | −20k | KILL | – |
+| field | E uncrowded q×1.4 / crowded ×0.7 | +0.09 | −0.06 | −72 | −156k | KILL | – |
+| field | fixE shape-only (nejlepší z hledání) | +1.21 | −0.31 | −204 | +2k | KILL (opačná znaménka) | – |
+| field | fixC/2 level κ/2 | −1.12 | +0.95 | +1114 | −476k | KILL (shrink flip) | – |
+| field | fixA/2, fixB/2, fixB lag-only, fixE mild | ≤ +0.39 | ≤ +0.12 | −108..+152 | záporné | KILL | – |
+| wind | REN_wf_all | −1.39 | −0.38 | −7649 | −1119 | KILL | – |
+| wind | REN_wf_live | n/a | −0.77 | −12058 | −2295 | KILL | – |
+| wind | WREV_wf_all | −0.99 | +1.66 | +282 | +74 (fresh −102) | PROMISING → neprošel | **REFUTED** (z +0.47, wf start bug) |
+| wind | WREV_wf_live | n/a | +1.51 | +400 | +124 (fresh −178) | PROMISING → neprošel | **REFUTED** (velikostní efekt Ŝ×1.048) |
+| wind | WSKILL_wf_all / wf_live | −0.49 / n/a | −0.21 / −1.09 | −130 / −255 | −67 / −177 | KILL | – |
+| wind | screen (ew_*, wsd_h, rl_min, wdisp) | – | – | – | – | KILL (flip znaménka) | – |
+| cap | P1 cap-impact diagnóza | n/a | n/a | 60g v pásmu | – | PROMISING (diagnóza, ne obchod) | **NOT REFUTED** (mediace přehnaná) |
+| cap | F1 hodinový impact shift | n/a | −0.76 (−256 €/d) | −63 | záporné | KILL | – |
+| cap | F2 day-mean shift | n/a | −0.10 (−30 €/d) | +317 | záporné | KILL | – |
+| cap | F3 poloviční shift | n/a | −0.52 (−77 €/d) | – | záporné | KILL | – |
+| cap | F4 direction-only | n/a | −0.84 (−167 €/d) | −354 | záporné | KILL | – |
+| cap | F1d day-level K | n/a | −0.60 (−303 €/d) | +918 | záporné | KILL | – |
+
+Base re-clear (β 0.10, cap 180): field hist +4060 / holdout +3325 €/d, wind live60 +4910 / fresh +3378 €/d, cap 60a +5169 (t 2.59) / 60f +5238 (t 1.52).
+
+### Nově mrtvé (nepřetestovávat)
+
+- Jakákoli úprava Ŝ nebo sizu podle predikované pozice pole: plná, ⊥, level-only i walk-forward κ, každá i v poloviční síle. Totéž platí pro sizing podle toho, jestli se pole opírá proti nám nebo s námi (i varianta jen podle hodinového tvaru).
+- Crowd/top-team featury jako prediktor spreadu: crowd_{D-1}, lagovaný hodinový tvar, krejzac pole lag 2, strany top-6 týmů, market vs limit split.
+- Impact-aware posun limitních cen (F1–F4, F1d) v jakékoli síle.
+- REN (polední podíl OZE) v obou fitech, WSKILL, perzistence chyby větru, wsd_h, rl_min, wdisp.
+- WREV s walk-forward γ (wf_all i wf_live) tak, jak byl specifikovaný.
+- **Odvozené pravidlo:** cap-škálovaný skok v R_res je skutečný impact pole, ale ve spreadu ho vyrovnává informace pole. Na úrovni signálu ani ceny se nedá předejít gate-legálními daty. Další crowd-korekce Ŝ nezkoušet, dokud nebude nový gate-legální zdroj informace pole.
+
+### Doporučení
+
+**Žádná live změna.** Žádný kandidát z round 3 neprošel Tierem A ani B a zároveň neobstál ve verifikaci. Nominální Tier A pro WREV s fixním γ = −1 je post-hoc arm z verifikace, ne pre-registrovaný kandidát. Je navíc podezřelý ze stejného velikostního efektu jako wf_live (corr(wrev, Ŝ) = −0.33). I kdyby v budoucnu něco prošlo, live změna potřebuje výslovné OK uživatele. lag1 zůstává ON.
+
+### Jediný nejlepší další krok
+
+**Spustit frozen `research/dayside3_cap/check180.py`, jakmile bude ≥ 10 settled 180 MW dní s logovaným Ŝ (k 2026-11-24 byly 2, tedy zhruba v prvním prosincovém týdnu), a zároveň re-clear base booku na prvních 180 MW křivkách po érách.** Důvod: P1 je jediný výsledek round 3, který obstál ve verifikaci, a jeho predikce pro 180 MW (y|shm ≈ −1.0, pokud pole škáluje) znamená riziko, že živý cap-180 denní book začne na denní úrovni ztrácet. To má větší váhu než jakýkoli +200 €/d tilt. Pokud check180 vrátí SCALES, eskalovat to uživateli jako rozhodnutí o riziku. Bez jeho výslovného OK se nic live nemění, a i pak se cokoli testuje nejdřív na 60a + 60f + 180 MW podle brány navržené v dayside3_cap/README.
+
+Sekundárně a levně: pre-registrovat WREV s fixním γ = −1 se dvěma povinnými kontrolami, (a) velikostně spárovaným Ŝ×(1+c) a (b) wrev ortogonalizovaným k Ŝ. Hodnotit ho na dnech, které žádný screen neviděl (60g 2026-10-23..11-22 a dál 180 MW). Pokud zisk zmizí při ortogonalizaci, KILL.
