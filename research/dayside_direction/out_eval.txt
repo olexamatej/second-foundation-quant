@@ -1,0 +1,70 @@
+days: hist 549 (2023-07-01..2024-12-30), live 548 (2025-01-15..2026-07-16)
+
+## univariate corr with y (06–23 mean spread)
+  shm    hist +0.328  live +0.183   | corr with |y|: hist -0.051 live -0.060
+  nla    hist +0.141  live +0.159   | corr with |y|: hist -0.027 live -0.067
+  nlr    hist +0.153  live +0.164   | corr with |y|: hist -0.051 live -0.023
+  ramp   hist -0.100  live -0.144   | corr with |y|: hist -0.032 live +0.021
+  tha    hist +0.042  live -0.007   | corr with |y|: hist -0.003 live +0.061
+  daf    hist +0.168  live +0.092   | corr with |y|: hist -0.030 live -0.125
+  wkend  hist +0.036  live -0.060   | corr with |y|: hist +0.006 live +0.034
+  disp   hist -0.121  live -0.051   | corr with |y|: hist +0.034 live -0.037
+
+## coefficients (z-score ridge, fit on all hist / all live)
+  hist: shm +10.83  nla +2.08  nlr +0.67  ramp -1.69  tha +0.08  daf +4.46  wkend +4.31  const +0.88
+  live: shm +4.17  nla +2.99  nlr +3.57  ramp -2.66  tha -1.23  daf +2.47  wkend +0.61  const -1.46
+
+## signal (OOS)
+  hist_wf      full   {'n': 429, 'corr': np.float64(0.311), 't': np.float64(6.77), 'auc': np.float64(0.626), 'hit': np.float64(0.587), 'hit_big': np.float64(0.713), 'slope': np.float64(1.02)}
+  hist_wf      new    {'n': 429, 'corr': np.float64(0.197), 't': np.float64(4.15), 'auc': np.float64(0.581), 'hit': np.float64(0.566), 'hit_big': np.float64(0.636), 'slope': np.float64(0.82)}
+  hist_wf      naive  {'n': 429, 'corr': np.float64(0.327), 't': np.float64(7.15), 'auc': np.float64(0.621), 'hit': np.float64(0.59), 'hit_big': np.float64(0.685), 'slope': np.float64(1.21)}
+  hist_wf      rawshm {'n': 429, 'corr': np.float64(0.342), 't': np.float64(7.51), 'auc': np.float64(0.632), 'hit': np.float64(0.606), 'hit_big': np.float64(0.699), 'slope': np.float64(0.89)}
+  live_frozen  full   {'n': 548, 'corr': np.float64(0.199), 't': np.float64(4.74), 'auc': np.float64(0.629), 'hit': np.float64(0.571), 'hit_big': np.float64(0.574), 'slope': np.float64(0.58)}
+  live_frozen  new    {'n': 548, 'corr': np.float64(0.193), 't': np.float64(4.61), 'auc': np.float64(0.619), 'hit': np.float64(0.586), 'hit_big': np.float64(0.59), 'slope': np.float64(0.74)}
+  live_frozen  naive  {'n': 548, 'corr': np.float64(0.183), 't': np.float64(4.35), 'auc': np.float64(0.619), 'hit': np.float64(0.564), 'hit_big': np.float64(0.557), 'slope': np.float64(0.58)}
+  live_frozen  rawshm {'n': 548, 'corr': np.float64(0.183), 't': np.float64(4.35), 'auc': np.float64(0.619), 'hit': np.float64(0.564), 'hit_big': np.float64(0.563), 'slope': np.float64(0.48)}
+  live_wf      full   {'n': 428, 'corr': np.float64(0.163), 't': np.float64(3.4), 'auc': np.float64(0.62), 'hit': np.float64(0.575), 'hit_big': np.float64(0.545), 'slope': np.float64(0.68)}
+  live_wf      new    {'n': 428, 'corr': np.float64(0.162), 't': np.float64(3.4), 'auc': np.float64(0.618), 'hit': np.float64(0.605), 'hit_big': np.float64(0.601), 'slope': np.float64(0.78)}
+  live_wf      naive  {'n': 428, 'corr': np.float64(0.156), 't': np.float64(3.27), 'auc': np.float64(0.598), 'hit': np.float64(0.57), 'hit_big': np.float64(0.545), 'slope': np.float64(0.77)}
+  live_wf      rawshm {'n': 428, 'corr': np.float64(0.163), 't': np.float64(3.4), 'auc': np.float64(0.592), 'hit': np.float64(0.54), 'hit_big': np.float64(0.545), 'slope': np.float64(0.43)}
+  hist_rev     full   {'n': 549, 'corr': np.float64(0.297), 't': np.float64(7.26), 'auc': np.float64(0.616), 'hit': np.float64(0.581), 'hit_big': np.float64(0.656), 'slope': np.float64(1.27)}
+  hist_rev     new    {'n': 549, 'corr': np.float64(0.234), 't': np.float64(5.63), 'auc': np.float64(0.588), 'hit': np.float64(0.55), 'hit_big': np.float64(0.623), 'slope': np.float64(1.07)}
+  hist_rev     naive  {'n': 549, 'corr': np.float64(0.328), 't': np.float64(8.13), 'auc': np.float64(0.631), 'hit': np.float64(0.581), 'hit_big': np.float64(0.689), 'slope': np.float64(1.8)}
+  hist_rev     rawshm {'n': 549, 'corr': np.float64(0.328), 't': np.float64(8.13), 'auc': np.float64(0.631), 'hit': np.float64(0.596), 'hit_big': np.float64(0.694), 'slope': np.float64(0.85)}
+
+## books (proxy, cap 60). C = commit standalone, D = overlay Δ vs our book; hist = walk-forward OOS, live = frozen
+  full  w0.5 K0.0087 C: hist {'n': 429, 'mean': 9059, 't': np.float64(5.19), 'ex5_mean': 7582, 'ex5_sum_k': 3215, 'm_pos': 12, 'm_neg': 3, 't_h1': np.float64(3.36), 't_h2': np.float64(3.96)}
+                        live {'n': 548, 'mean': 6299, 't': np.float64(3.79), 'ex5_mean': 5291, 'ex5_sum_k': 2873, 'm_pos': 15, 'm_neg': 4, 't_h1': np.float64(3.19), 't_h2': np.float64(2.19)}  z +6.35
+  full  w0.5 K0.0087 D: hist {'n': 429, 'mean': -106, 't': np.float64(-0.32), 'ex5_mean': -364, 'ex5_sum_k': -154, 'm_pos': 9, 'm_neg': 6, 't_h1': np.float64(-0.4), 't_h2': np.float64(-0.07)}
+                        live {'n': 548, 'mean': 1689, 't': np.float64(2.88), 'ex5_mean': 1289, 'ex5_sum_k': 700, 'm_pos': 12, 'm_neg': 7, 't_h1': np.float64(2.79), 't_h2': np.float64(0.89)}  z +1.81
+  full  w0.5 K0.0195 C: hist {'n': 429, 'mean': 8642, 't': np.float64(4.96), 'ex5_mean': 7170, 'ex5_sum_k': 3040, 'm_pos': 12, 'm_neg': 3, 't_h1': np.float64(3.2), 't_h2': np.float64(3.79)}
+                        live {'n': 548, 'mean': 6050, 't': np.float64(3.65), 'ex5_mean': 5042, 'ex5_sum_k': 2738, 'm_pos': 15, 'm_neg': 4, 't_h1': np.float64(3.06), 't_h2': np.float64(2.11)}  z +6.09
+  full  w0.5 K0.0195 D: hist {'n': 429, 'mean': -110, 't': np.float64(-0.33), 'ex5_mean': -367, 'ex5_sum_k': -156, 'm_pos': 9, 'm_neg': 6, 't_h1': np.float64(-0.38), 't_h2': np.float64(-0.09)}
+                        live {'n': 548, 'mean': 1607, 't': np.float64(2.74), 'ex5_mean': 1209, 'ex5_sum_k': 656, 'm_pos': 12, 'm_neg': 7, 't_h1': np.float64(2.67), 't_h2': np.float64(0.82)}  z +1.70
+  full  w0.5 K0.028 C: hist {'n': 429, 'mean': 8315, 't': np.float64(4.77), 'ex5_mean': 6845, 'ex5_sum_k': 2902, 'm_pos': 12, 'm_neg': 3, 't_h1': np.float64(3.07), 't_h2': np.float64(3.66)}
+                        live {'n': 548, 'mean': 5854, 't': np.float64(3.53), 'ex5_mean': 4845, 'ex5_sum_k': 2631, 'm_pos': 15, 'm_neg': 4, 't_h1': np.float64(2.96), 't_h2': np.float64(2.05)}  z +5.87
+  full  w0.5 K0.028 D: hist {'n': 429, 'mean': -113, 't': np.float64(-0.34), 'ex5_mean': -369, 'ex5_sum_k': -157, 'm_pos': 8, 'm_neg': 7, 't_h1': np.float64(-0.37), 't_h2': np.float64(-0.12)}
+                        live {'n': 548, 'mean': 1543, 't': np.float64(2.63), 'ex5_mean': 1146, 'ex5_sum_k': 622, 'm_pos': 12, 'm_neg': 7, 't_h1': np.float64(2.57), 't_h2': np.float64(0.77)}  z +1.62
+  full  w1.0 K0.0087 D: hist {'n': 429, 'mean': -314, 't': np.float64(-0.53), 'ex5_mean': -769, 'ex5_sum_k': -326, 'm_pos': 8, 'm_neg': 7, 't_h1': np.float64(-0.46), 't_h2': np.float64(-0.29)}
+                        live {'n': 548, 'mean': 2268, 't': np.float64(2.36), 'ex5_mean': 1660, 'ex5_sum_k': 901, 'm_pos': 13, 'm_neg': 6, 't_h1': np.float64(2.43), 't_h2': np.float64(0.51)}  z +1.29
+  full  w1.0 K0.0195 D: hist {'n': 429, 'mean': -336, 't': np.float64(-0.56), 'ex5_mean': -790, 'ex5_sum_k': -335, 'm_pos': 8, 'm_neg': 7, 't_h1': np.float64(-0.46), 't_h2': np.float64(-0.34)}
+                        live {'n': 548, 'mean': 2068, 't': np.float64(2.15), 'ex5_mean': 1462, 'ex5_sum_k': 794, 'm_pos': 12, 'm_neg': 7, 't_h1': np.float64(2.25), 't_h2': np.float64(0.4)}  z +1.12
+  full  w1.0 K0.028 D: hist {'n': 429, 'mean': -354, 't': np.float64(-0.59), 'ex5_mean': -807, 'ex5_sum_k': -342, 'm_pos': 8, 'm_neg': 7, 't_h1': np.float64(-0.46), 't_h2': np.float64(-0.38)}
+                        live {'n': 548, 'mean': 1910, 't': np.float64(1.99), 'ex5_mean': 1307, 'ex5_sum_k': 710, 'm_pos': 12, 'm_neg': 7, 't_h1': np.float64(2.12), 't_h2': np.float64(0.31)}  z +0.99
+  new   w0.5 K0.0195 C: hist {'n': 429, 'mean': 4927, 't': np.float64(3.11), 'ex5_mean': 3570, 'ex5_sum_k': 1514, 'm_pos': 11, 'm_neg': 4, 't_h1': np.float64(1.57), 't_h2': np.float64(2.86)}
+                        live {'n': 548, 'mean': 6133, 't': np.float64(4.11), 'ex5_mean': 5157, 'ex5_sum_k': 2801, 'm_pos': 17, 'm_neg': 2, 't_h1': np.float64(2.88), 't_h2': np.float64(2.94)}  z +5.11
+  new   w0.5 K0.0195 D: hist {'n': 429, 'mean': -527, 't': np.float64(-1.32), 'ex5_mean': -849, 'ex5_sum_k': -360, 'm_pos': 4, 'm_neg': 11, 't_h1': np.float64(-1.44), 't_h2': np.float64(-0.41)}
+                        live {'n': 548, 'mean': 1859, 't': np.float64(3.4), 'ex5_mean': 1481, 'ex5_sum_k': 804, 'm_pos': 15, 'm_neg': 4, 't_h1': np.float64(2.63), 't_h2': np.float64(2.22)}  z +1.47
+  new   w1.0 K0.0195 D: hist {'n': 429, 'mean': -1254, 't': np.float64(-1.65), 'ex5_mean': -1838, 'ex5_sum_k': -780, 'm_pos': 4, 'm_neg': 11, 't_h1': np.float64(-1.7), 't_h2': np.float64(-0.63)}
+                        live {'n': 548, 'mean': 2848, 't': np.float64(2.98), 'ex5_mean': 2189, 'ex5_sum_k': 1189, 'm_pos': 14, 'm_neg': 5, 't_h1': np.float64(2.28), 't_h2': np.float64(1.95)}  z +0.94
+  naive w0.5 K0.0195 C: hist {'n': 429, 'mean': 8669, 't': np.float64(5.3), 'ex5_mean': 7221, 'ex5_sum_k': 3062, 'm_pos': 13, 'm_neg': 2, 't_h1': np.float64(3.61), 't_h2': np.float64(3.87)}
+                        live {'n': 548, 'mean': 6251, 't': np.float64(3.85), 'ex5_mean': 5261, 'ex5_sum_k': 2857, 'm_pos': 15, 'm_neg': 4, 't_h1': np.float64(3.6), 't_h2': np.float64(1.91)}  z +6.47
+  naive w0.5 K0.0195 D: hist {'n': 429, 'mean': -143, 't': np.float64(-0.56), 'ex5_mean': -351, 'ex5_sum_k': -149, 'm_pos': 8, 'm_neg': 7, 't_h1': np.float64(0.07), 't_h2': np.float64(-0.82)}
+                        live {'n': 548, 'mean': 1705, 't': np.float64(3.01), 'ex5_mean': 1301, 'ex5_sum_k': 707, 'm_pos': 13, 'm_neg': 6, 't_h1': np.float64(3.09), 't_h2': np.float64(0.62)}  z +1.73
+  naive w1.0 K0.0195 D: hist {'n': 429, 'mean': -343, 't': np.float64(-0.77), 'ex5_mean': -725, 'ex5_sum_k': -307, 'm_pos': 7, 'm_neg': 8, 't_h1': np.float64(0.07), 't_h2': np.float64(-1.12)}
+                        live {'n': 548, 'mean': 2076, 't': np.float64(2.3), 'ex5_mean': 1464, 'ex5_sum_k': 795, 'm_pos': 12, 'm_neg': 7, 't_h1': np.float64(2.58), 't_h2': np.float64(0.12)}  z +1.08
+
+  base book proxy mean €/day: hist 12591, live 3343
+  live 60 MW era only (n 351): D {'n': 351, 'mean': 116, 't': np.float64(0.24), 'ex5_mean': -225, 'ex5_sum_k': -78, 'm_pos': 7, 'm_neg': 6, 't_h1': np.float64(-0.34), 't_h2': np.float64(0.61)}  C {'n': 351, 'mean': 4688, 't': np.float64(2.26), 'ex5_mean': 3098, 'ex5_sum_k': 1072, 'm_pos': 9, 'm_neg': 4, 't_h1': np.float64(1.57), 't_h2': np.float64(1.63)}
+  live walk-forward full w0.5: D {'n': 428, 'mean': 1126, 't': np.float64(2.07), 'ex5_mean': 643, 'ex5_sum_k': 272, 'm_pos': 9, 'm_neg': 6, 't_h1': np.float64(1.43), 't_h2': np.float64(1.68)}  C {'n': 428, 'mean': 5130, 't': np.float64(2.97), 'ex5_mean': 3868, 'ex5_sum_k': 1636, 'm_pos': 12, 'm_neg': 3, 't_h1': np.float64(2.08), 't_h2': np.float64(2.11)}
+  hist reverse (fit live) full w0.5: D {'n': 549, 'mean': -171, 't': np.float64(-0.64), 'ex5_mean': -390, 'ex5_sum_k': -212, 'm_pos': 6, 'm_neg': 12, 't_h1': np.float64(-0.66), 't_h2': np.float64(-0.22)}  C {'n': 549, 'mean': 7234, 't': np.float64(5.6), 'ex5_mean': 6073, 'ex5_sum_k': 3304, 'm_pos': 16, 'm_neg': 2, 't_h1': np.float64(3.04), 't_h2': np.float64(4.76)}
