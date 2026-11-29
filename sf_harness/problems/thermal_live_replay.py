@@ -52,8 +52,8 @@ def attach_feeds(feeds, contexts):
 
 
 @cache
-def live_split(db: Path, start: date, stop: date):
-    feeds = _feeds()
+def live_split(db: Path, start: date, stop: date, with_feeds: bool = True):
+    feeds = _feeds() if with_feeds else {}
     train, test, snapshot = load_replay(db, v2._archive(), start, stop)
     train, test = train.copy(), test.copy()
     observed = tuple(train["gate"]) + tuple(test["gate"].iloc[::24])
@@ -86,13 +86,13 @@ def live_split(db: Path, start: date, stop: date):
 class ThermalLiveReplay(wtr.WindTailReplay):
     """Live panel with feeds. `start` is the first scored day; every earlier captured day only warms state."""
 
-    def __init__(self, name: str, start: date):
+    def __init__(self, name: str, start: date, with_feeds: bool = True):
         super().__init__("live")
-        self.name, self.start = name, start
+        self.name, self.start, self.with_feeds = name, start, with_feeds
 
     def load_split(self, zone):
         if zone != "dev":
             raise ValueError("The thermal live replay is dev only")
         db = Path(os.environ.get("SF_MARKET_DB", harness_home() / "data/market_index/live.sqlite3")).resolve()
-        split, self.snapshot = live_split(db, self.start, STOP)
+        split, self.snapshot = live_split(db, self.start, STOP, self.with_feeds)
         return split

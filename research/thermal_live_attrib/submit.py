@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import remote_eval
 
-PANELS = {"full": ("thermal_live_full", "2025-01-01"), "sept": ("thermal_live_sept", "2025-09-01")}
+PANELS = {"full": ("thermal_live_full", "2025-01-01"), "sept": ("thermal_live_sept", "2025-09-01"),
+          "nofeeds": ("thermal_live_nofeeds", "2025-01-01")}
 EXTRA = ["sf_harness/problems/thermal_live_replay.py", "sf_harness/problems/_thermal_live_feeds.py",
          "sf_harness/strategies/thermal_nuc_attrib.py"]
 
@@ -25,7 +26,8 @@ def bundle():
     marker = b'        "live_market": LiveMarketProblem(),'
     assert src[reg].count(marker) == 1
     add = b'\n        "thermal_live_full": ThermalLiveReplay("thermal_live_full", date(2025, 1, 1)),' \
-          b'\n        "thermal_live_sept": ThermalLiveReplay("thermal_live_sept", date(2025, 9, 1)),'
+          b'\n        "thermal_live_sept": ThermalLiveReplay("thermal_live_sept", date(2025, 9, 1)),' \
+          b'\n        "thermal_live_nofeeds": ThermalLiveReplay("thermal_live_nofeeds", date(2025, 1, 1), False),'
     src[reg] = src[reg].replace(marker, marker + add) + \
         b"\nfrom datetime import date\nfrom sf_harness.problems.thermal_live_replay import ThermalLiveReplay\n"
     data = io.BytesIO()
