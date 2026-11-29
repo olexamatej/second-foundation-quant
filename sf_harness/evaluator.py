@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import os
+import pickle
 import signal
+import sys
 import time
+import traceback
 from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -149,6 +153,44 @@ def perturb_future(split: DatasetSplit, cutoff: int, seed: int) -> DatasetSplit:
     return replace(split, test_df=test)
 
 
+def _probe_cutoffs(split: DatasetSplit) -> list[int]:
+    """Test rows where the probe starts perturbing: one third and two thirds into the test set."""
+    block = int(split.rows_per_period)
+    n_periods = len(split.test_df) // block
+    if n_periods < 2:
+        return []
+    return [p * block for p in sorted({max(1, n_periods // 3), max(1, 2 * n_periods // 3)})]
+
+
+def _check_no_overlap(split: DatasetSplit) -> None:
+    tr_max = pd.to_datetime(split.train_df[split.time_col]).max()
+    te_min = pd.to_datetime(split.test_df[split.time_col]).min()
+    if tr_max >= te_min:
+        raise CausalityViolationError(
+            f"Train/test timestamp overlap: train max ({tr_max}) >= test min ({te_min})."
+        )
+
+
+def _perturbed_predict(
+    strategy: Strategy, split: DatasetSplit, params: dict[str, Any], cutoff: int, seed: int
+) -> np.ndarray:
+    return np.asarray(strategy.fit_predict(perturb_future(split, cutoff, seed), params), dtype=float)
+
+
+def _compare_probe(
+    strategy: Strategy, split: DatasetSplit, nominal: np.ndarray, perturbed: np.ndarray, cutoff: int
+) -> None:
+    """Fail if the perturbed run moved any prediction before the cutoff or in its own period."""
+    check_end = min(cutoff + int(split.rows_per_period), len(split.test_df))
+    max_diff = float(np.nanmax(np.abs(nominal[:check_end] - perturbed[:check_end]), initial=0.0))
+    nan_moved = bool((np.isnan(nominal[:check_end]) != np.isnan(perturbed[:check_end])).any())
+    if max_diff > 1e-6 or nan_moved:
+        raise CausalityViolationError(
+            f"Strategy '{strategy.name}' failed causality probe: perturbing the future from test "
+            f"row {cutoff} changed earlier/same-period predictions by max {max_diff:.4g}."
+        )
+
+
 def verify_causality(
     strategy: Strategy,
     split: DatasetSplit,
@@ -157,32 +199,114 @@ def verify_causality(
 ) -> None:
     """Assert (1) train/test have zero time overlap, (2) perturbing the future (`perturb_future`)
     at a cutoff one third and two thirds into the test set does not alter the predictions before
-    the cutoff or in its own period. Non-numeric columns are not perturbed.
+    the cutoff or in its own period. Non-numeric columns are not perturbed. Serial reference
+    path; `fit_predict_checked` runs the same probe in forked processes.
     """
-    tr_max = pd.to_datetime(split.train_df[split.time_col]).max()
-    te_min = pd.to_datetime(split.test_df[split.time_col]).min()
-    if tr_max >= te_min:
-        raise CausalityViolationError(
-            f"Train/test timestamp overlap: train max ({tr_max}) >= test min ({te_min})."
+    _check_no_overlap(split)
+    for seed, cutoff in enumerate(_probe_cutoffs(split)):
+        _compare_probe(
+            strategy, split, nominal_pred, _perturbed_predict(strategy, split, params, cutoff, seed), cutoff
         )
 
-    block = int(split.rows_per_period)
-    n_rows = len(split.test_df)
-    n_periods = n_rows // block
-    if n_periods < 2:
-        return
-    for k, period in enumerate(sorted({max(1, n_periods // 3), max(1, 2 * n_periods // 3)})):
-        cutoff = period * block
-        perturbed = perturb_future(split, cutoff, seed=k)
-        perturbed_pred = np.asarray(strategy.fit_predict(perturbed, params), dtype=float)
-        check_end = min(cutoff + block, n_rows)
-        max_diff = float(np.nanmax(np.abs(nominal_pred[:check_end] - perturbed_pred[:check_end]), initial=0.0))
-        nan_moved = bool((np.isnan(nominal_pred[:check_end]) != np.isnan(perturbed_pred[:check_end])).any())
-        if max_diff > 1e-6 or nan_moved:
-            raise CausalityViolationError(
-                f"Strategy '{strategy.name}' failed causality probe: perturbing the future from test "
-                f"row {cutoff} changed earlier/same-period predictions by max {max_diff:.4g}."
-            )
+
+class _ForkedPredict:
+    """One perturbed `fit_predict` in a forked child; only the prediction array (or the error's
+    type name, message and traceback) comes back through a pipe, so nothing has to pickle in."""
+
+    def __init__(
+        self, strategy: Strategy, split: DatasetSplit, params: dict[str, Any], cutoff: int, seed: int
+    ) -> None:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        r, w = os.pipe()
+        try:
+            pid = os.fork()
+        except OSError:
+            os.close(r)
+            os.close(w)
+            raise
+        if pid == 0:  # child: no pending SIGALRM survives fork, the parent owns the timeout
+            code = 1
+            try:
+                os.close(r)
+                try:
+                    payload: tuple[Any, ...] = ("ok", _perturbed_predict(strategy, split, params, cutoff, seed))
+                except Exception as exc:
+                    payload = ("err", type(exc).__name__, type(exc).__module__, str(exc),
+                               isinstance(exc, CausalityViolationError), traceback.format_exc())
+                with os.fdopen(w, "wb") as f:
+                    pickle.dump(payload, f, protocol=pickle.HIGHEST_PROTOCOL)
+                code = 0
+            finally:
+                os._exit(code)
+        os.close(w)
+        self.pid: int | None = pid
+        self._file = os.fdopen(r, "rb")
+
+    def result(self) -> np.ndarray:
+        """Block until the child finishes; re-raise its exception with the same type name and message."""
+        try:
+            payload = pickle.load(self._file)
+        except (EOFError, pickle.UnpicklingError) as exc:
+            raise RuntimeError("Causality probe worker died without a result.") from exc
+        finally:
+            self.close()
+        if payload[0] == "ok":
+            return payload[1]
+        _, name, module, message, is_causality, child_tb = payload
+        cls = CausalityViolationError if is_causality else type(name, (Exception,), {"__module__": module})
+        err = cls(message)
+        err.add_note(f"Raised in the causality probe worker:\n{child_tb}")
+        raise err
+
+    def close(self) -> None:
+        """Kill (if still running) and reap the child. Idempotent."""
+        self._file.close()
+        if self.pid is not None:
+            try:
+                os.kill(self.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            os.waitpid(self.pid, 0)
+            self.pid = None
+
+
+def fit_predict_checked(
+    strategy: Strategy, split: DatasetSplit, params: dict[str, Any], do_causality: bool
+) -> np.ndarray:
+    """Main `fit_predict`, plus the causality probe when `do_causality`.
+
+    The probe's perturbed fits run in forked children alongside the main fit in this process, so
+    a first eval costs ~1 fit of wall time instead of 3. Checks then run in the serial order
+    (main fit, overlap, cutoff 1, cutoff 2), so the first failure and its message match the serial
+    `verify_causality`. Children inherit the parent's BLAS/OpenMP thread settings unchanged:
+    a different thread count can change float reductions (MKL, LightGBM histograms).
+    Serial when `os.fork` is missing or fails, or `SF_CAUSALITY_SERIAL=1`. Raised `EvalTimeoutError`
+    (SIGALRM in this process) kills the children through `close`.
+    """
+    if not do_causality:
+        return np.asarray(strategy.fit_predict(split, params), dtype=float)
+    probes: list[tuple[int, _ForkedPredict]] = []
+    try:
+        if hasattr(os, "fork") and os.environ.get("SF_CAUSALITY_SERIAL") != "1":
+            try:
+                for seed, cutoff in enumerate(_probe_cutoffs(split)):
+                    probes.append((cutoff, _ForkedPredict(strategy, split, params, cutoff, seed)))
+            except OSError:
+                for _, probe in probes:
+                    probe.close()
+                probes = []
+        y_pred = np.asarray(strategy.fit_predict(split, params), dtype=float)
+        if not probes:
+            verify_causality(strategy, split, params, y_pred)
+            return y_pred
+        _check_no_overlap(split)
+        for cutoff, probe in probes:
+            _compare_probe(strategy, split, y_pred, probe.result(), cutoff)
+        return y_pred
+    finally:
+        for _, probe in probes:
+            probe.close()
 
 
 def run_evaluation(
@@ -265,9 +389,7 @@ def run_evaluation(
         split = problem.load_split(zone)
         check_period_alignment(split)
         with _wall_timeout(timeout_s):
-            y_pred = np.asarray(strategy.fit_predict(split, effective_params), dtype=float)
-            if do_causality:
-                verify_causality(strategy, split, effective_params, y_pred)
+            y_pred = fit_predict_checked(strategy, split, effective_params, do_causality)
         eval_out = problem.score(split, y_pred)
     except (Exception, EvalTimeoutError) as exc:
         if isinstance(exc, EvalTimeoutError):
