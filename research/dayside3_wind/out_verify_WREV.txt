@@ -1,0 +1,57 @@
+max |my add - cand add| = 7.105427357601002e-15
+first fits: {Timestamp('2023-10-30 00:00:00+0000', tz='UTC'): 3.29, Timestamp('2023-11-29 00:00:00+0000', tz='UTC'): -0.53, Timestamp('2023-12-29 00:00:00+0000', tz='UTC'): -2.4, Timestamp('2024-01-28 00:00:00+0000', tz='UTC'): -0.77, Timestamp('2024-02-27 00:00:00+0000', tz='UTC'): -2.54, Timestamp('2024-03-28 00:00:00+0000', tz='UTC'): -1.8}
+tilt opposes Ŝ in 0.355 of hours, aligns in 0.544; median |add|/|Ŝ| 0.037; corr(add, Ŝ) +0.238
+  hist: corr(wrev, Ŝ) -0.328, corr(wrev, spread | raw) -0.099, sd(add) 1.20 vs sd(Ŝ) 19.28
+  live20: corr(wrev, Ŝ) -0.396, corr(wrev, spread | raw) -0.127, sd(add) 1.22 vs sd(Ŝ) 22.74
+  live60: corr(wrev, Ŝ) -0.327, corr(wrev, spread | raw) -0.077, sd(add) 1.44 vs sd(Ŝ) 21.11
+  hist: in-era γ (spread ~ 1 + Ŝ + wrev) = -0.56, Ŝ slope +0.78
+  live20: in-era γ (spread ~ 1 + Ŝ + wrev) = -3.07, Ŝ slope +0.56
+  live60: in-era γ (spread ~ 1 + Ŝ + wrev) = -3.20, Ŝ slope +0.26
+re-clear hours 6996 days 394 2025-07-31..2026-10-11
+base rc β=0.10 cap 180: live60 +5112 €/d, fresh +3378
+
+== WREV_wf_all
+  px hist      n 549 |     -83 €/d | t -0.99 | ex5    -162 | halves -1.59/+1.10 | pos 0.41 | months +10/-5
+  px live20    n 211 |    +207 €/d | t +1.27 | ex5     +31 | halves +1.36/+0.28 | pos 0.58 | months +5/-2
+  px live60    n 438 |    +244 €/d | t +2.22 | ex5    +145 | halves +1.23/+1.80 | pos 0.52 | months +12/-4
+  px pre-fresh n 386 |    +239 €/d | t +1.96 | ex5    +127 | halves +0.94/+1.70 | pos 0.52 | months +11/-3
+  px fresh     n  52 |    +282 €/d | t +1.39 | ex5     -84 | halves +1.83/+0.13 | pos 0.52 | months +2/-1
+  rc live60    n 394 |    +190 €/d | t +1.66 | ex5     +74 | halves +1.08/+1.24 | pos 0.53 | months +12/-4
+  rc pre-fresh n 348 |    +178 €/d | t +1.40 | ex5     +47 | halves +0.93/+1.02 | pos 0.53 | months +10/-4
+  rc fresh     n  46 |    +282 €/d | t +1.45 | ex5    -102 | halves +0.76/+1.37 | pos 0.57 | months +3/-0
+  px hist 2023H2: n 184 |    -339 €/d | t -2.06 | ex5    -457 | halves  +nan/-2.26 | pos 0.16 | months +1/-2
+  px hist 2024: n 365 |     +46 €/d | t +0.55 | ex5     -62 | halves -0.25/+1.49 | pos 0.53 | months +9/-3
+  rc top-5 days: {Timestamp('2026-01-09 00:00:00+0000', tz='UTC'): 12327.0, Timestamp('2026-03-01 00:00:00+0000', tz='UTC'): 9693.0, Timestamp('2026-03-23 00:00:00+0000', tz='UTC'): 8589.0, Timestamp('2026-07-05 00:00:00+0000', tz='UTC'): 7834.0, Timestamp('2026-01-10 00:00:00+0000', tz='UTC'): 7597.0}
+  rc bottom-5 days: {Timestamp('2026-05-19 00:00:00+0000', tz='UTC'): -15308.0, Timestamp('2026-01-26 00:00:00+0000', tz='UTC'): -8060.0, Timestamp('2026-04-13 00:00:00+0000', tz='UTC'): -7463.0, Timestamp('2026-01-22 00:00:00+0000', tz='UTC'): -7137.0, Timestamp('2026-06-08 00:00:00+0000', tz='UTC'): -5766.0}
+
+== wf_all_min180
+  px hist      n 549 |     +30 €/d | t +0.53 | ex5     -42 | halves -0.14/+1.10 | pos 0.35 | months +9/-4
+  px live20    n 211 |    +207 €/d | t +1.27 | ex5     +31 | halves +1.36/+0.28 | pos 0.58 | months +5/-2
+  px live60    n 438 |    +244 €/d | t +2.22 | ex5    +145 | halves +1.23/+1.80 | pos 0.52 | months +12/-4
+  px pre-fresh n 386 |    +239 €/d | t +1.96 | ex5    +127 | halves +0.94/+1.70 | pos 0.52 | months +11/-3
+  px fresh     n  52 |    +282 €/d | t +1.39 | ex5     -84 | halves +1.83/+0.13 | pos 0.52 | months +2/-1
+  rc live60    n 394 |    +190 €/d | t +1.66 | ex5     +74 | halves +1.08/+1.24 | pos 0.53 | months +12/-4
+  rc pre-fresh n 348 |    +178 €/d | t +1.40 | ex5     +47 | halves +0.93/+1.02 | pos 0.53 | months +10/-4
+  rc fresh     n  46 |    +282 €/d | t +1.45 | ex5    -102 | halves +0.76/+1.37 | pos 0.57 | months +3/-0
+
+== const_-1
+  px hist      n 549 |    +180 €/d | t +3.07 | ex5    +131 | halves +2.15/+2.20 | pos 0.53 | months +14/-4
+  px live20    n 211 |    +261 €/d | t +2.11 | ex5    +107 | halves +2.26/+0.44 | pos 0.58 | months +5/-2
+  px live60    n 438 |    +163 €/d | t +2.32 | ex5     +99 | halves +1.35/+1.83 | pos 0.52 | months +12/-4
+  px pre-fresh n 386 |    +165 €/d | t +2.10 | ex5     +91 | halves +1.08/+1.77 | pos 0.52 | months +11/-3
+  px fresh     n  52 |    +151 €/d | t +1.44 | ex5     -41 | halves +1.83/+0.18 | pos 0.52 | months +2/-1
+  rc live60    n 394 |    +125 €/d | t +1.70 | ex5     +47 | halves +1.16/+1.20 | pos 0.52 | months +11/-5
+  rc pre-fresh n 348 |    +122 €/d | t +1.49 | ex5     +33 | halves +1.03/+1.04 | pos 0.51 | months +11/-3
+  rc fresh     n  46 |    +147 €/d | t +1.40 | ex5     -37 | halves +0.75/+1.43 | pos 0.57 | months +1/-2
+
+== placebo_lag7d
+  px hist      n 549 |     +45 €/d | t +0.53 | ex5     -98 | halves +0.75/-0.37 | pos 0.40 | months +6/-9
+  px live20    n 211 |    +201 €/d | t +1.64 | ex5     +85 | halves +1.51/+0.71 | pos 0.57 | months +4/-3
+  px live60    n 438 |     -18 €/d | t -0.16 | ex5    -132 | halves +0.91/-0.84 | pos 0.47 | months +9/-7
+  px pre-fresh n 386 |     -35 €/d | t -0.29 | ex5    -164 | halves +0.44/-0.63 | pos 0.47 | months +8/-6
+  px fresh     n  52 |    +110 €/d | t +0.35 | ex5    -372 | halves -1.69/+1.72 | pos 0.46 | months +2/-1
+  rc live60    n 394 |     +44 €/d | t +0.38 | ex5     -69 | halves +1.46/-0.61 | pos 0.50 | months +9/-7
+  rc pre-fresh n 348 |     +44 €/d | t +0.36 | ex5     -83 | halves +0.77/-0.08 | pos 0.50 | months +8/-6
+  rc fresh     n  46 |     +40 €/d | t +0.13 | ex5    -466 | halves -1.63/+1.93 | pos 0.48 | months +2/-1
+
+Tier B z = (t_hist + t_live)/sqrt2 = (-0.99 + +1.66)/1.414 = +0.47; same sign: False
