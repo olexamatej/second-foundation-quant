@@ -1,0 +1,81 @@
+## Q2 crowd: teams whose published day PnL equals full_buy / full_sell (±1 %), excluding us
+era 20 MW: days 239, mean full teams/day 3.12, days with ≥3 on one side 44% (≥5: 26%), mean N on heavy days 5.6, mean|Fc| 56 MW/h, p90|Fc| 140, max|Fc| 280, us full 7%
+   N_same distribution: {0: 47, 1: 52, 2: 35, 3: 26, 4: 17, 5: 20, 6: 15, 7: 6, 8: 6, 9: 4, 10: 6, 11: 1, 12: 1, 14: 3}
+era 60 MW: days 190, mean full teams/day 2.02, days with ≥3 on one side 29% (≥5: 13%), mean N on heavy days 4.9, mean|Fc| 111 MW/h, p90|Fc| 300, max|Fc| 660, us full 4%
+   N_same distribution: {0: 62, 1: 48, 2: 25, 3: 18, 4: 12, 5: 7, 6: 9, 7: 4, 8: 1, 10: 2, 11: 2}
+   all 60 MW: mean|Fc| 111, at 180 MW ×3 → 332 MW/h (p90 900); heavy-day share 29%
+   last 60 days: mean|Fc| 123, at 180 MW ×3 → 369 MW/h (p90 918); heavy-day share 33%
+   last 30 days: mean|Fc| 102, at 180 MW ×3 → 306 MW/h (p90 936); heavy-day share 27%
+
+## Q2 daily fundamentals residual rF (= spread − fundamentals components) on crowd net flow Fc [EUR/MWh per MW]
+   physics if crowd impact is DA+realised: ≈ −0.028 (K_DA 0.0087 + K_real 0.0195), DA only −0.0087
+   era 20 bare                   n=239: Fc -0.0470±0.0061
+   era 20 +lag rF, lag spread    n=238: Fc -0.0285±0.0080  rF_l1 +0.2995±0.0859  sp_l1 -0.0365±0.0218
+   era 20 +our net               n=234: Fc -0.0261±0.0073  our -0.1532±0.0375
+   era 20 +month FE              n=239: Fc -0.0396±0.0068
+   era 20 heavy sell days (≥3, n=87): rF +5.21 vs other -0.44; spread -11.57 vs +2.38
+   era 20 heavy buy days (≥3, n=18): rF -2.96 vs other +1.99; spread -4.69 vs -2.53
+   era 60 bare                   n=190: Fc -0.0568±0.0051
+   era 60 +lag rF, lag spread    n=190: Fc -0.0490±0.0062  rF_l1 +0.1220±0.0670  sp_l1 -0.0424±0.0236
+   era 60 +our net               n=190: Fc -0.0358±0.0053  our -0.1684±0.0251
+   era 60 +month FE              n=190: Fc -0.0562±0.0050
+   era 60 heavy sell days (≥3, n=24): rF +17.26 vs other -5.18; spread -10.79 vs +2.99
+   era 60 heavy buy days (≥3, n=31): rF -18.23 vs other +0.75; spread -4.28 vs +2.33
+   per full team (EUR/MWh per team, + = spread up):
+   era 20: n_sell +0.9443±0.2034  n_buy -0.9259±0.3671   → per MW: sell +0.0472, buy +0.0463 (as −slope on Fc)
+   era 60: n_sell +3.7521±0.4997  n_buy -3.0801±0.4869   → per MW: sell +0.0625, buy +0.0513 (as −slope on Fc)
+
+## Q3 hourly residual vs our net MW (EUR/MWh per MW)
+--- era 20 MW, hours 5529, days 234, share |net|=cap 74%, zero 24%
+   c_residual pooled              : our_net -0.1529±0.0228   × cap = -3.06 EUR/MWh per full position
+   spread     pooled              : our_net +0.3390±0.0896   × cap = +6.78 EUR/MWh per full position
+   c_residual + hour FE        : our_net -0.1490±0.0229
+   c_residual + day FE         : our_net -0.0795±0.0237
+   c_residual + day+hour FE    : our_net -0.0673±0.0228
+   c_residual + crowd Fc       : our_net -0.1149±0.0244  Fc_h -0.0308±0.0052
+   c_residual ~ sign + MW      : sgn +1.8696±1.2276  our_net -0.2151±0.0551
+   c_residual ~ sign + MW +dayFE: sgn +4.2355±1.1503  our_net -0.2209±0.0511
+--- era 60 MW, hours 4433, days 191, share |net|=cap 65%, zero 7%
+   c_residual pooled              : our_net -0.2209±0.0112   × cap = -13.25 EUR/MWh per full position
+   spread     pooled              : our_net +0.0133±0.0401   × cap = +0.80 EUR/MWh per full position
+   c_residual + hour FE        : our_net -0.2155±0.0120
+   c_residual + day FE         : our_net -0.1631±0.0101
+   c_residual + day+hour FE    : our_net -0.1457±0.0105
+   c_residual + crowd Fc       : our_net -0.1656±0.0099  Fc_h -0.0355±0.0037
+   c_residual ~ sign + MW      : sgn -7.0079±1.0445  our_net -0.0942±0.0223
+   c_residual ~ sign + MW +dayFE: sgn -5.9633±1.0445  our_net -0.0561±0.0224
+
+## Q3 placebo: same hour, other day's position (cannot cause today's residual)
+   era 20 our_net                      n=5505: our_net -0.1510±0.0228
+   era 20 net_lead                     n=5505: net_lead -0.0138±0.0253
+   era 20 net_lag                      n=5505: net_lag -0.0827±0.0227
+   era 20 our_net+net_lead+net_lag     n=5505: our_net -0.1474±0.0198  net_lead +0.0374±0.0201  net_lag -0.0547±0.0178
+   era 60 our_net                      n=4386: our_net -0.2190±0.0113
+   era 60 net_lead                     n=4386: net_lead -0.0773±0.0140
+   era 60 net_lag                      n=4386: net_lag -0.0906±0.0133
+   era 60 our_net+net_lead+net_lag     n=4386: our_net -0.2099±0.0120  net_lead -0.0062±0.0111  net_lag -0.0222±0.0110
+
+## Q3 daily: mean rF on our mean net
+   era 20: our -0.2113±0.0316 n=234
+   era 60: our -0.2789±0.0209 n=190
+   era 20: share of traded hours with sign(net)==sign(residual) 0.380, sign(net)==sign(spread) 0.585, mean sgn·resid -3.36, mean sgn·spread +11.44, mean sgn·fundamentals +14.80
+   era 60: share of traded hours with sign(net)==sign(residual) 0.246, sign(net)==sign(spread) 0.490, mean sgn·resid -11.91, mean sgn·spread +0.34, mean sgn·fundamentals +12.25
+
+## Mis-scaling check: residual ~ components (EUR/MWh per EUR/MWh of component; 0 = coefficients right)
+   zero-team history 2023-01..2025-01 n=17532, sd resid 13.31: c_wind +0.0018±0.0055  c_load +0.0060±0.0087  c_solar -0.0017±0.0099  c_thermal +0.0764±0.0431
+   live era 20 n=5736, sd resid 15.67: c_wind -0.0529±0.0111  c_load +0.0013±0.0194  c_solar -0.0394±0.0140  c_thermal +0.0883±0.0532
+   live era 60 n=4584, sd resid 21.56: c_wind -0.1085±0.0191  c_load -0.0641±0.0306  c_solar -0.0949±0.0278  c_thermal -0.2144±0.0807
+
+## Q2/Q3 with fundamentals components as controls
+   daily era 20 n=239: Fc -0.0485±0.0057 | +our: Fc -0.0275±0.0082  our -0.1639±0.0495 | per team: n_sell +1.0390±0.1797  n_buy -0.7519±0.3840
+   daily era 60 n=190: Fc -0.0545±0.0053 | +our: Fc -0.0348±0.0059  our -0.1631±0.0266 | per team: n_sell +3.5892±0.5296  n_buy -2.9981±0.5216
+   hourly era 20 our_net            +comps: our_net -0.1499±0.0223
+   hourly era 20 our_net +dayFE     +comps: our_net -0.0700±0.0234
+   hourly era 20 our_net + Fc       +comps: our_net -0.1146±0.0239  Fc_h -0.0302±0.0052
+   hourly era 20 sign + MW          +comps: sgn +2.2102±1.2198  our_net -0.2229±0.0537
+   hourly era 20 sign + MW +dayFE   +comps: sgn +4.4023±1.1371  our_net -0.2170±0.0501
+   hourly era 60 our_net            +comps: our_net -0.2072±0.0106
+   hourly era 60 our_net +dayFE     +comps: our_net -0.1535±0.0093
+   hourly era 60 our_net + Fc       +comps: our_net -0.1574±0.0097  Fc_h -0.0336±0.0037
+   hourly era 60 sign + MW          +comps: sgn -6.8042±1.0245  our_net -0.0842±0.0218
+   hourly era 60 sign + MW +dayFE   +comps: sgn -6.0098±1.0032  our_net -0.0456±0.0212

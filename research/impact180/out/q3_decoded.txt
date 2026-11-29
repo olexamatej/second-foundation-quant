@@ -1,0 +1,9 @@
+## Q3 decoded: c_residual ~ our_net + others_decoded (+ components) [EUR/MWh per MW]
+--- era 20: 552 h, 23 d (2025-11-03..2025-11-30), sd others 440 MW, corr(our, others) +0.65
+   pooled: our_net -0.0176±0.0191  others -0.0327±0.0024
+   day FE: our_net +0.0006±0.0276  others -0.0276±0.0024
+   daily n=23: our -0.0500±0.0331  oth -0.0336±0.0043
+--- era 60: 4157 h, 179 d (2025-07-31..2026-02-22), sd others 457 MW, corr(our, others) +0.71
+   pooled: our_net -0.0371±0.0101  others -0.0274±0.0012
+   day FE: our_net -0.0349±0.0108  others -0.0242±0.0015
+   daily n=179: our -0.0422±0.0287  oth -0.0296±0.0031
