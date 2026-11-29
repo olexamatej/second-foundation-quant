@@ -742,3 +742,14 @@ Fill agreement by month (06–23 UTC): 2025-01 0.40, 02 0.59, 03 0.81, 04–07 0
 - **What could not be measured:** the live feed-failure rate. The failover Strategy Lab has no bot logs (`submission` null on every round) and the VM / `runs/live/bot.jsonl` are unreachable; the bot runs on ramsay's machine. The only recorded count is `research/thermal_feeds/README.md` (a): 143 rounds from 2025-01-29, forecasts and notices present in all, no `feeds` error.
 - **What was measured:** the bot's exact two calls (`bot/run.py:136-140`, forecasts `[D, D+1)` then notices `[D-1, D+1]`, serial) for 30 delivery days 2026-01-26..2026-04-24, from the analysis machine, idle API. Pair latency p50 0.28 s, p90 1.09 s, max 2.42 s; forecasts p50 0.18 / max 1.33 s; notices p50 0.06 / max 1.45 s. 0 errors, 0 pairs over 3 s, 0 over `FEEDS_MAX_S` = 6.0 s.
 - **Reading:** under idle conditions the cap has about 2.5x headroom at the worst sample, so the "book without feeds" fallback should be rare. Not measured: contention at the gate minute when all teams call the API, the bot host's network, `left()`-limited budgets (`min(6.0, left() - 3.0 - 5.0)`; a round with under ~8.5 s left skips feeds). The extras are worth about +7.5k EUR/day on the recent window, so one fallback round is costly; the number to get is the count of rounds with `error` containing "feeds" in the live `bot.jsonl`. No hardening proposed until that count shows more than a rare miss.
+
+## [02:45 CET] KILL edge-deadzone (skip hours with |Ŝ| < T) — weak hours make money too
+
+Local fixed-price replay at 60/60 MW and 10 orders, 2025-01-01..2026-01-25, using the /tmp/sflsa replay copy.
+Arm = `bot.strategy.decide` with `strategy_v2rs.ladder` returning [] when |Ŝ| < T. Paired Δ vs active:
+
+| T | volume | 20 MW era | 60a | 60b | all |
+|---|---|---|---|---|---|
+| 5 | 0.86 | −616 €/d (t −1.45) | −158 (−0.28) | −1181 (−2.52) | −631 (−2.20) |
+| 10 | 0.67 | −1348 (−1.67) | +480 (+0.54) | −2112 (−2.43) | −1080 (−2.07) |
+| 15 | 0.49 | −2964 (−2.64) | +766 (+0.55) | −3072 (−2.24) | −2099 (−2.76) |
