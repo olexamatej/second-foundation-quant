@@ -665,3 +665,9 @@ Local fixed-price replay, `research/sf_oos_adaptive/replay.py` copy with the ove
 
 - Monthly Δ: Aug +229k, Sep +75k. Every other month is between −68k and +96k.
 - Tier B: z = (0.71 hist + 1.44 live)/√2 = 1.52 < 2, and the most recent subperiod is negative. Not deploying.
+
+### HYPOTHESIS wind-early-max · previous provider upper bound and native MW residual
+- Add one training-fitted scalar times the positive MW gap between the highest 03:00 provider and the highest 11:00 provider. Train on already-released April–June days, freeze for 59 July–August dev days disjoint from the discovery cohort. Test hourly total MW MSE, above-all coverage and conditional residual association against the identical full-feature pinned native head. Decision registered in research/wind_early_max/README.md.
+
+### KILL wind-early-max · higher early provider failed to correct upside misses
+- Native 20261129T012020Z_dev_full_feed_native_wind_9796ca, off 20261129T012110Z_dev_wind_previous_maximum_580805 [IDENTICAL], on 20261129T012104Z_dev_wind_previous_maximum_b3ae02. Slope −0.169 on 89 training days. On 59 separate July–August dev days total RMSE rose 1923.41→1925.96 MW, GATE[dev] FAIL, t=-0.60 vs req=1.67 NOISE. Active in 739/1416 hours; actual exceeded all latest providers in 30.0% active versus 34.3% inactive. Both level and shape worsened, including the targeted active-above slice. Price mapping and execution frozen. No economic follow-up.
