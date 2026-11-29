@@ -13,7 +13,7 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | Caddy gateway | [VPN health page](http://10.77.42.1/) | `caddy.service` reads `/etc/caddy/Caddyfile` and `/etc/caddy/apps/*.caddy`. The VPN site strips the dashboard prefix and proxies to `127.0.0.1:8767`. The public HTTPS route is inactive. | [Caddy configuration](#caddy-configuration) |
 | Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data and execution logs under `runs/live` and attaches to `eval-hub_default` (`SF_EVAL_HUB_URL=http://eval-hub:8768`) for optional manual MetaCentrum replay offload. It evaluates each eligible settled day on the VM. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
 | Eval Hub + Cloudflare Tunnel | [Eval Hub API](http://10.77.42.1/eval-hub/healthz) over WireGuard (team submissions) and ephemeral `https://<id>.trycloudflare.com` (Bearer-authenticated worker API only) | Docker Compose project `eval-hub` runs `eval-hub` as `metju:hackathon` (`127.0.0.1:8768` team API, `127.0.0.1:8769` worker API) alongside `cloudflared` (`--protocol http2 --url http://eval-hub:8769`). Stack config and SQLite queue live at `/srv/hackathon/apps/eval-hub`. Writes completed dev runs into `/srv/hackathon/apps/second-foundation-quant/runs/`. | [Remote MetaCentrum Eval Hub](#remote-metacentrum-eval-hub) |
-| Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. The host harness's `data/market_index` is a symlink to the watcher's data directory; Strategy Lab and Eval Hub mount that same directory read-only. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
+| Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot scoped to a competition round | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. The host harness's `data/market_index` is a symlink to the watcher's data directory; Strategy Lab and Eval Hub mount that same directory read-only. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Keep this service stopped while the team bot runs elsewhere. The default strategy includes daily wind-level and nuclear thermal-merit corrections. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl`, `runs/live/fuel_anchor.json`, and read-only day-ahead forecasts in `runs/live/nuclear_day_ahead.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Enabled. Writes `runs/live/pnl.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 | Failover: Strategy Lab | [sf.krejzac.cz](https://sf.krejzac.cz/) and its [agent API](https://sf.krejzac.cz/api/agent/v1), public, no login | On padi's Hetzner host: user unit `sf-dashboard.service` runs `dashboard/server.py --port 8766` from `~/second-foundation-quant`. It has no `SF_EVAL_HUB_URL`, because the page is public and a hub link would let anyone queue MetaCentrum jobs. The named tunnel `sf-dashboard` (Compose project in `~/sf-dashboard-deploy`, service `tunnel`) routes to it. That project's old `dashboard` container is stopped. | `curl -fsS https://sf.krejzac.cz/api/market/days`; `journalctl --user -u sf-dashboard` |
@@ -116,7 +116,7 @@ and consume no game API quota.
 ```sh
 stack=/srv/hackathon/apps/market-index
 sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
-    -p market-index exec -T watcher python - 2025-01-01 2025-01-08 <<'PY'
+    -p market-index exec -T watcher python - 2025-07-31 2025-08-08 <<'PY'
 import json
 import sys
 from datetime import date
@@ -128,13 +128,14 @@ start, end = map(date.fromisoformat, sys.argv[1:])
 path = Path("/srv/hackathon/apps/market-index/data/live.sqlite3")
 with connect(path) as db:
     game_id = db.execute("SELECT game_id FROM games ORDER BY rowid DESC LIMIT 1").fetchone()[0]
-    print(json.dumps(latest_market(db, game_id, start, end)))
+    print(json.dumps(latest_market(db, game_id, start, end, competition_round="r2")))
 PY
 ```
 
 Replace the two arguments with the simulated UTC delivery dates you want.
 The end date is exclusive. Check `realised_available` before using settlement
 values. For refresh timing, inspect `first_seen_utc` in the returned rows.
+Use `r1` for delivery days before July 31, 2025 UTC or `r2` from that day onward.
 
 ### Work with a pinned snapshot
 
@@ -148,10 +149,13 @@ sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
     -p market-index logs --tail 50 watcher
 sudo docker compose --project-directory "$stack" -f "$stack/compose.yaml" \
     -p market-index exec -T watcher python bot/index_market.py \
-    --db "$market_data/live.sqlite3" snapshot --game GAME_ID --output "$market_data/snapshots"
+    --db "$market_data/live.sqlite3" snapshot --game GAME_ID --competition-round r2 \
+    --output "$market_data/snapshots"
 ```
 
-The export prints the snapshot directory. To pull it into your local checkout,
+The export prints the snapshot directory. Check `competition_round.id` and
+the UTC delivery bounds in its `manifest.json`. The flag scopes all three
+live tables. Omit it to export both rounds. To pull it into your local checkout,
 run the following from your workstation with `member` and `access_dir` set
 as in the [connection instructions](#connect-to-the-vm). Snapshot payloads
 include team results, so share them within the team.

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from sf_hackathon_client import APIError, GameClient, download_history
 from sf_harness.market_index import (
+    COMPETITION_ROUNDS,
     LATEST_RELEASE_SQL,
     connect,
     export_snapshot,
@@ -208,6 +209,8 @@ def main() -> int:
     live.add_argument("--once", action="store_true", help="Poll once and wait for archive registration")
     snapshot = commands.add_parser("snapshot", help="Export an immutable Parquet snapshot")
     snapshot.add_argument("--game", required=True)
+    snapshot.add_argument("--competition-round", choices=COMPETITION_ROUNDS,
+                          help="Export only this competition round's live data")
     snapshot.add_argument("--output", type=Path, default=DEFAULT_INDEX.parent / "snapshots")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -219,7 +222,7 @@ def main() -> int:
             watch(args)
         else:
             with connect(args.db) as db:
-                print(export_snapshot(db, args.output, args.game))
+                print(export_snapshot(db, args.output, args.game, competition_round=args.competition_round))
     except APIError as error:
         LOG.error("API request failed (status=%s code=%s type=%s)",
                   error.status_code, error.code, type(error).__name__)

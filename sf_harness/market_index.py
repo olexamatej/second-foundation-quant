@@ -17,6 +17,12 @@ import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 
 SCHEMA_VERSION = 1
+# Round 2 starts with the first 60 MW delivery day (leaderboard round 212).
+ROUND2_START = date(2025, 7, 31)
+COMPETITION_ROUNDS = {
+    "r1": (date.min, ROUND2_START),
+    "r2": (ROUND2_START, date.max),
+}
 PRICE_COLUMNS = (
     "day_ahead_price_eur_mwh",
     "realised_price_eur_mwh",
@@ -39,7 +45,8 @@ EXPORTS = {
     "releases": (
         "SELECT id AS release_id, delivery_day, source_round_id, history_revision, data_version,"
         " available, complete, voided_by, first_seen_utc, payload_json"
-        " FROM releases WHERE game_id = ? ORDER BY delivery_day, id",
+        " FROM releases WHERE game_id = ? AND delivery_day >= ? AND delivery_day < ?"
+        " ORDER BY delivery_day, id",
         pa.schema([*RELEASE_FIELDS, ("payload_json", pa.large_string())]),
     ),
     "hourly": (
@@ -48,7 +55,8 @@ EXPORTS = {
         + ", h.delivery_utc, h.delivery_end, h.realised_available, "
         + ", ".join(f"h.{column}" for column in PRICE_COLUMNS)
         + " FROM hourly h JOIN releases r ON r.id = h.release_id"
-        " WHERE r.game_id = ? ORDER BY r.delivery_day, r.id, h.delivery_utc",
+        " WHERE r.game_id = ? AND r.delivery_day >= ? AND r.delivery_day < ?"
+        " ORDER BY r.delivery_day, r.id, h.delivery_utc",
         pa.schema([
             *RELEASE_FIELDS,
             ("delivery_utc", TIMESTAMP),
@@ -59,7 +67,8 @@ EXPORTS = {
     ),
     "briefs": (
         "SELECT round_id, delivery_day, gate_utc, history_revision, first_seen_utc, payload_json"
-        " FROM briefs WHERE game_id = ? ORDER BY delivery_day, id",
+        " FROM briefs WHERE game_id = ? AND delivery_day >= ? AND delivery_day < ?"
+        " ORDER BY delivery_day, id",
         pa.schema([
             ("round_id", pa.string()),
             ("delivery_day", pa.date32()),
@@ -128,6 +137,22 @@ def _utc(value: datetime | str) -> str:
 
 def _day(value: date | str) -> str:
     return date.fromisoformat(str(value)).isoformat()
+
+
+def competition_round_bounds(competition_round: str | None = None) -> tuple[date, date]:
+    """Return the half-open UTC delivery window for a competition round."""
+    if competition_round is None:
+        return date.min, date.max
+    try:
+        return COMPETITION_ROUNDS[competition_round]
+    except KeyError:
+        choices = ", ".join(COMPETITION_ROUNDS)
+        raise ValueError(f"Unknown competition round {competition_round!r}. Choose {choices}.") from None
+
+
+def _delivery_bounds(start: date, end: date, competition_round: str | None) -> tuple[str, str]:
+    round_start, round_end = competition_round_bounds(competition_round)
+    return max(_day(start), round_start.isoformat()), min(_day(end), round_end.isoformat())
 
 
 def read_archive(root: Path) -> dict:
@@ -271,24 +296,25 @@ CURRENT_RELEASE_SQL = f"""
 
 
 def latest_market(db: sqlite3.Connection, game_id: str, start: date, end: date, *,
-                  include_boundary: bool = False) -> list[dict]:
+                  include_boundary: bool = False, competition_round: str | None = None) -> list[dict]:
     """Read the current hourly view over a half-open UTC delivery range."""
     rows = db.execute(
         f"SELECT h.*, r.source_round_id, r.history_revision, r.data_version, r.first_seen_utc"
         f" {CURRENT_RELEASE_SQL} JOIN hourly h ON h.release_id = r.id"
         " WHERE r.available AND r.voided_by IS NULL AND (? OR r.source_round_id IS NOT NULL)"
         " ORDER BY h.delivery_utc",
-        (game_id, _day(start), _day(end), include_boundary),
+        (game_id, *_delivery_bounds(start, end, competition_round), include_boundary),
     )
     return [dict(row) for row in rows]
 
 
-def latest_own_results(db: sqlite3.Connection, game_id: str, start: date, end: date) -> dict[str, dict]:
+def latest_own_results(db: sqlite3.Connection, game_id: str, start: date, end: date, *,
+                       competition_round: str | None = None) -> dict[str, dict]:
     """Read published team PnL from the latest valid release of each live day."""
     releases = db.execute(
         f"SELECT r.payload_json {CURRENT_RELEASE_SQL}"
         " WHERE r.available AND r.voided_by IS NULL AND r.source_round_id IS NOT NULL",
-        (game_id, _day(start), _day(end)),
+        (game_id, *_delivery_bounds(start, end, competition_round)),
     )
     return {
         _utc(row["delivery_start"]): {"pnl_eur": row["pnl_eur"], "net_energy_mwh": row.get("net_energy_mwh")}
@@ -298,12 +324,14 @@ def latest_own_results(db: sqlite3.Connection, game_id: str, start: date, end: d
     }
 
 
-def latest_oracle_context(db: sqlite3.Connection, game_id: str, start: date, end: date) -> dict:
+def latest_oracle_context(db: sqlite3.Connection, game_id: str, start: date, end: date, *,
+                          competition_round: str | None = None) -> dict:
     """Read per-hour outlook, realised fundamentals, and per-day MW limits from live SQLite."""
+    bounds = _delivery_bounds(start, end, competition_round)
     releases = db.execute(
         f"SELECT r.delivery_day, r.payload_json {CURRENT_RELEASE_SQL}"
         " WHERE r.available AND r.voided_by IS NULL AND r.source_round_id IS NOT NULL",
-        (game_id, _day(start), _day(end)),
+        (game_id, *bounds),
     )
     outlook_by_hour: dict[str, dict] = {}
     realised_by_hour: dict[str, dict] = {}
@@ -323,7 +351,7 @@ def latest_oracle_context(db: sqlite3.Connection, game_id: str, start: date, end
         " JOIN (SELECT delivery_day, MAX(id) AS id FROM briefs"
         "       WHERE game_id = ? AND delivery_day >= ? AND delivery_day < ?"
         "       GROUP BY delivery_day) latest ON latest.id = b.id",
-        (game_id, _day(start), _day(end)),
+        (game_id, *bounds),
     )
     caps_by_day: dict[str, tuple[float, float]] = {}
     for delivery_day, payload_str in briefs:
@@ -355,8 +383,10 @@ def _arrow_rows(rows: list[sqlite3.Row], schema: pa.Schema) -> pa.Table:
     return pa.Table.from_pydict(values, schema=schema)
 
 
-def export_snapshot(db: sqlite3.Connection, target: Path, game_id: str) -> Path:
+def export_snapshot(db: sqlite3.Connection, target: Path, game_id: str, *,
+                    competition_round: str | None = None) -> Path:
     """Publish an immutable snapshot of committed data using one SQLite read transaction."""
+    start, end = competition_round_bounds(competition_round)
     target.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".export-", dir=target) as staging:
         stage = Path(staging)
@@ -367,7 +397,7 @@ def export_snapshot(db: sqlite3.Connection, target: Path, game_id: str) -> Path:
                 raise ValueError("Unknown game")
             archive = json.loads(game["archive_json"]) if game["archive_json"] else None
             for name, (query, schema) in EXPORTS.items():
-                rows = db.execute(query, (game_id,))
+                rows = db.execute(query, (game_id, start.isoformat(), end.isoformat()))
                 with pq.ParquetWriter(stage / f"{name}.parquet", schema, compression="zstd") as writer:
                     while batch := rows.fetchmany(16_384):
                         writer.write_table(_arrow_rows(batch, schema))
@@ -380,6 +410,12 @@ def export_snapshot(db: sqlite3.Connection, target: Path, game_id: str) -> Path:
             "archive": archive,
             "live_files": {name: f"{name}.parquet" for name in EXPORTS},
         }
+        if competition_round is not None:
+            manifest["competition_round"] = {
+                "id": competition_round,
+                "delivery_from": start.isoformat(),
+                "delivery_to_exclusive": end.isoformat(),
+            }
         (stage / "manifest.json").write_text(_json(manifest) + "\n", encoding="utf-8")
         published = target / uuid4().hex
         stage.rename(published)
@@ -410,14 +446,22 @@ class MarketSnapshot:
             raise ValueError(f"Unknown archive category {category!r}")
         return ds.dataset(paths, format="parquet").to_batches(columns=columns, filter=where)
 
-    def live(self, table: str, *, columns: list[str] | None = None, where: ds.Expression | None = None):
+    def live(self, table: str, *, columns: list[str] | None = None, where: ds.Expression | None = None,
+             competition_round: str | None = None):
         """Scan captured versions, including pending and voided releases."""
         path = self.root / self.manifest["live_files"][table]
+        if competition_round is not None:
+            start, end = competition_round_bounds(competition_round)
+            window = (ds.field("delivery_day") >= start) & (ds.field("delivery_day") < end)
+            where = window if where is None else where & window
         return ds.dataset(path, format="parquet").to_batches(columns=columns, filter=where)
 
     def live_market(self, start: date, end: date, *, seen_by: datetime | None = None,
-                    include_boundary: bool = False, columns: list[str] | None = None):
+                    include_boundary: bool = False, columns: list[str] | None = None,
+                    competition_round: str | None = None):
         """Scan the latest eligible release per day, then project its hourly rows."""
+        round_start, round_end = competition_round_bounds(competition_round)
+        start, end = max(start, round_start), min(end, round_end)
         days = (ds.field("delivery_day") >= start) & (ds.field("delivery_day") < end)
         eligible = days
         if seen_by is not None:

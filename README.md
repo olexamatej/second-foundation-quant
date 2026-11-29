@@ -99,7 +99,7 @@ through the team watcher. For local development, run these commands.
 
 ```bash
 uv run --env-file .env python bot/index_market.py watch
-uv run python bot/index_market.py snapshot --game GAME_ID
+uv run python bot/index_market.py snapshot --game GAME_ID --competition-round r2
 ```
 
 The watcher prints the game ID and stores published round briefs and hourly
@@ -117,10 +117,11 @@ from sf_harness.market_index import MarketSnapshot
 
 snapshot = MarketSnapshot(Path("data/market_index/snapshots/SNAPSHOT_ID"))
 history = snapshot.history("prices_hourly", columns=["delivery_utc", "spread_eur_mwh"])
-live = snapshot.live_market(date(2025, 1, 1), date(2025, 1, 8))
+live = snapshot.live_market(date(2025, 7, 31), date(2025, 8, 8), competition_round="r2")
+briefs = snapshot.live("briefs", competition_round="r2")
 ```
 
-Both readers yield Arrow batches. `history` accepts an Arrow filter and reads
+The readers yield Arrow batches. `history` accepts an Arrow filter and reads
 the pinned organizer shards in place. Keep the verified archive available and
 unchanged. Pass `archive_root` if you move it. Live timestamps are UTC, date
 ranges are half-open, and `seen_by` replays the latest day version captured by
@@ -128,6 +129,14 @@ that wall-clock timestamp. Live settlement includes team price impact. The
 archive contains zero-team outcomes. Use `include_boundary=True` to also read
 the historical cutoff day's API rows, identified by a null source round, and
 reconcile them by product if you combine them with the archive.
+
+Round 1 (`r1`) covers live delivery days before July 31, 2025 UTC. Round 2
+(`r2`) starts on that date, the first 60 MW delivery day. The snapshot flag
+scopes the exported releases, hourly rows and briefs and records the window
+in the manifest. The archive reference is shared across both rounds. Omit
+the flag for a full snapshot. Pass `competition_round=` to either live
+reader to select a round from an existing snapshot, or to the SQLite readers
+`latest_market`, `latest_own_results` and `latest_oracle_context`.
 
 The `releases` and `briefs` snapshot tables retain the captured payloads. The
 current live view filters voided days and hides old versions during recovery

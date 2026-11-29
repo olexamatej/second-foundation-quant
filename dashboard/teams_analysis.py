@@ -26,6 +26,7 @@ from urllib.request import Request, urlopen
 
 from sf_harness.market_index import (
     CURRENT_RELEASE_SQL,
+    ROUND2_START,
     connect,
     latest_market,
     latest_oracle_context,
@@ -43,8 +44,6 @@ else:
     from market import DEPLOYED_STRATEGIES, _canonical_hour_iso
 
 DEFAULT_SCREEN_URL = "https://hackathon.ana.secfo.dev/screen/data"
-# Round 2 of the game: first 60 MW delivery day (leaderboard round 212).
-ROUND2_START = date(2025, 7, 31)
 
 
 def round2_start_day(all_days: list[str]) -> str | None:
