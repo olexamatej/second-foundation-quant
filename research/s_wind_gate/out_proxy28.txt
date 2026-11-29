@@ -1,0 +1,23 @@
+/tmp/sfwg/research/s_wind_gate/proxy28.py:8: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  w1 = pd.DataFrame({"t": h.t, "day": h.day, "h": h.h, "pm": h[["wf0","wf1","wf2","wf3"]].mean(1) / 1e3, "wv": h.wd / 1e3})
+/tmp/sfwg/research/s_wind_gate/proxy28.py:21: RuntimeWarning: invalid value encountered in scalar divide
+  print(f"{lab:26s} {n} K{K} n{len(inc)} {inc.mean():+7.0f} t{inc.mean()/inc.std()*np.sqrt(len(inc)):+5.2f} ex5 {inc.sort_values().iloc[:-5].mean():+6.0f} active_days {(inc!=0).sum()}")
+example 2028-04-28: {'z': 2.14, 'dv': -0.05}
+Jan-Mar19 28 (trs q0)      V1 K0.0195 n78      +0 t +nan ex5     +0 active_days 0
+Jan-Mar19 28 (trs q0)      V1 K0.03 n78      +0 t +nan ex5     +0 active_days 0
+Jan-Mar19 28 (trs q0)      V2 K0.0195 n78    -433 t-1.54 ex5   -728 active_days 78
+Jan-Mar19 28 (trs q0)      V2 K0.03 n78    -418 t-1.48 ex5   -715 active_days 78
+Jan-Mar19 28 (trs q0)      V3 K0.0195 n78      +0 t +nan ex5     +0 active_days 0
+Jan-Mar19 28 (trs q0)      V3 K0.03 n78      +0 t +nan ex5     +0 active_days 0
+Jan-Mar19 28 (trs q0)      V4 K0.0195 n78      -2 t-1.90 ex5     -3 active_days 78
+Jan-Mar19 28 (trs q0)      V4 K0.03 n78      -2 t-1.88 ex5     -3 active_days 78
+Apr20-May28 28 (live net)  V1 K0.0195 n38   +1728 t+1.06 ex5   -148 active_days 5
+Apr20-May28 28 (live net)  V1 K0.03 n38   +1728 t+1.06 ex5   -148 active_days 5
+Apr20-May28 28 (live net)  V2 K0.0195 n38    +374 t+0.21 ex5  -2385 active_days 37
+Apr20-May28 28 (live net)  V2 K0.03 n38    +364 t+0.20 ex5  -2397 active_days 37
+Apr20-May28 28 (live net)  V3 K0.0195 n38   -3111 t-0.94 ex5  -3861 active_days 4
+Apr20-May28 28 (live net)  V3 K0.03 n38   -3111 t-0.94 ex5  -3861 active_days 4
+Apr20-May28 28 (live net)  V4 K0.0195 n38    -730 t-0.59 ex5  -2365 active_days 38
+Apr20-May28 28 (live net)  V4 K0.03 n38    -703 t-0.56 ex5  -2346 active_days 38
+diag n 927 corr(z, midday wind err) -0.134 corr(z, midday spread) 0.136 corr(dv, we) 0.254 corr(dv, s) -0.031
+midday spread mean when z<-0.5: -3.81 n 296 | dv>0.5: -0.47 n 179 | all 2.43
