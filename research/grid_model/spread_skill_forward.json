@@ -1,0 +1,93 @@
+{
+  "window": {
+    "start_utc": "2027-03-14T00:00:00+00:00",
+    "stop_utc_exclusive": "2027-05-23T00:00:00+00:00"
+  },
+  "train_prefix": {
+    "start_utc": "2025-07-31T00:00:00+00:00",
+    "stop_utc_exclusive": "2027-03-14T00:00:00+00:00"
+  },
+  "metrics": {
+    "spread_mae": {
+      "raw": {
+        "run_id": "20261129T040600Z_dev_grid_spread_skill_raw_d8121e",
+        "daily_mae": 48.361301,
+        "n_days": 70,
+        "status": "BASELINE",
+        "baseline_run_id": null
+      },
+      "calibrated": {
+        "run_id": "20261129T040600Z_dev_grid_spread_skill_calibrated_f26b2d",
+        "daily_mae": 48.819754,
+        "n_days": 70,
+        "status": "FAIL",
+        "delta": -0.458453,
+        "t": -0.819752,
+        "t_required": 1.667239,
+        "bootstrap_lower": -1.228661,
+        "gate_alpha": 0.05,
+        "verdict": "NOISE",
+        "baseline_run_id": "20261129T040600Z_dev_grid_spread_skill_raw_d8121e"
+      },
+      "calibrated_fossil": {
+        "run_id": "20261129T040600Z_dev_grid_spread_skill_calibrated_fossil_0bfdb7",
+        "daily_mae": 48.840114,
+        "n_days": 70,
+        "status": "FAIL",
+        "delta": -0.02036,
+        "t": -0.376044,
+        "t_required": 1.667239,
+        "bootstrap_lower": -0.11408,
+        "gate_alpha": 0.05,
+        "verdict": "NOISE",
+        "baseline_run_id": "20261129T040600Z_dev_grid_spread_skill_calibrated_f26b2d"
+      }
+    },
+    "spread_sign_hit_rate": {
+      "raw": {
+        "run_id": "20261129T040600Z_dev_grid_spread_skill_raw_eef5e5",
+        "n_days": 70,
+        "status": "BASELINE",
+        "daily_sign_hit_rate": 0.530357,
+        "pooled_sign_hit_rate": 0.530357,
+        "eligible_hours": 1680.0,
+        "baseline_run_id": null
+      },
+      "calibrated": {
+        "run_id": "20261129T040600Z_dev_grid_spread_skill_calibrated_c7052d",
+        "n_days": 70,
+        "status": "FAIL",
+        "delta": -0.05,
+        "t": -1.308051,
+        "t_required": 1.667239,
+        "bootstrap_lower": -0.099405,
+        "gate_alpha": 0.05,
+        "verdict": "NOISE",
+        "daily_sign_hit_rate": 0.480357,
+        "pooled_sign_hit_rate": 0.480357,
+        "eligible_hours": 1680.0,
+        "baseline_run_id": "20261129T040600Z_dev_grid_spread_skill_raw_eef5e5"
+      },
+      "calibrated_fossil": {
+        "run_id": "20261129T040600Z_dev_grid_spread_skill_calibrated_fossil_448ee9",
+        "n_days": 70,
+        "status": "FAIL",
+        "delta": 0.007738,
+        "t": 1.234233,
+        "t_required": 1.667239,
+        "bootstrap_lower": -0.0,
+        "gate_alpha": 0.05,
+        "verdict": "NOISE",
+        "daily_sign_hit_rate": 0.488095,
+        "pooled_sign_hit_rate": 0.488095,
+        "eligible_hours": 1680.0,
+        "baseline_run_id": "20261129T040600Z_dev_grid_spread_skill_calibrated_c7052d"
+      }
+    }
+  },
+  "units": {
+    "spread_mae": "EUR/MWh",
+    "spread_sign_hit_rate": "fraction"
+  },
+  "sign_scoring": "Exclude actual zero, award half credit for a zero forecast, average within UTC delivery days."
+}

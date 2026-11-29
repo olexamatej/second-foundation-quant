@@ -377,3 +377,26 @@ Test the fixed 13 EUR/MWh weak-signal cut on the original 0.05 parent. The exist
 
 ### KILL nova-v3-cut13-r3
 The fixed 13 EUR/MWh skip rule on the 0.05 parent lost €161.31/day on the 29 fresh 180 MW days (t −0.39, FAIL/NOISE) and €66.86/day on the matched 154-day comparison (t −0.37, FAIL/NOISE) at K=0.02. Both windows lost at all three K values. The fresh loss was −€1,039.69/day after removing the five best periods, with both month slices negative. Runs `20261129T040458Z_dev_nova_v3_adbad7` and `20261129T040251Z_dev_nova_v3_4dd8f0`.
+### HYPOTHESIS grid-clean-spread-veto
+Retain a native e2fc631 order only when the sign of the frozen clean settlement-minus-auction spread agrees with its side. Evaluate the previously inspected 91 days and the newly reserved March 14–May 22, 2027 delivery window independently, at all four incremental RT impact assumptions. Freeze the rule before examining these outcomes. See research/grid_model/SPREAD_VETO.md.
+
+### HYPOTHESIS grid-calibrated-spread-veto
+Before reading either result, register an expanding 180 MW spread calibration using the clean basis and within-day clean auction-price deviation. Compare its side-agreement screen with both unfiltered production and the raw sign screen over the same registered windows. No coefficient or threshold search.
+
+### HYPOTHESIS grid-fossil-spread-veto
+Before reading veto outcomes, test whether adding the frozen predicted fossil-offer MW deviation from the day's mean improves the calibrated spread screen. Keep calibration, original order sizing and other predictors identical. Require improvement versus the calibrated screen and versus original production on fresh days to attribute incremental value to the fossil signal. Account for three related screens before interpreting individual successes.
+
+### HYPOTHESIS grid-as-played-spread-veto
+Apply the three registered masks unchanged to the same submitted opening orders as the team, covering both sides and original limits. Verify native books against actual receipts on the forward window. This tracks changing execution configurations without attributing the result to a single deployed version.
+
+### KILL grid-clean-spread-veto
+The raw clean spread screen lost 1,012 EUR/day against the frozen night selector and 56 EUR/day against the as-played receipt-verified orders at K=0.02 on 70 fresh 180 MW days. As-played t −0.05. Evidence: 20261129T040544Z_dev_grid_actual_books_clean_spread_veto_1afdce.
+
+### KILL grid-calibrated-spread-veto
+The two-predictor calibration lost 1,918 EUR/day against as-played on 70 fresh days (t −2.03). Sign accuracy fell from 53.0% to 48.0%. Evidence: 20261129T040544Z_dev_grid_actual_books_clean_spread_veto_d7b07e.
+
+### KILL grid-fossil-spread-veto
+Adding fossil shape gained 189 EUR/day against plain calibration on as-played books (t 0.72), and the full filter lost 1,729/day against unfiltered as-played (t −1.84). Evidence: 20261129T040544Z_dev_grid_actual_books_clean_spread_veto_c01071.
+
+### KILL grid-as-played-spread-veto
+All unchanged as-played baseline books reproduced the recorded PnL. All three filters had lower mean PnL than the unfiltered team books on the fresh period at K=0.02. No live change. See research/grid_model/SPREAD_VETO.md.
