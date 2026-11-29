@@ -1,7 +1,7 @@
 """sf_r6_180 check kit: read-only measurements on settled days of one cap phase (built for the first 180 MW days).
 
 Usage (from the repo root):
-  .venv/bin/python -I research/sf_r6_180/check.py --from <first 180 day> --to <last settled> --cap 180 --book-cap 60 --fetch
+  .venv/bin/python -I research/sf_r6_180/shat_from_log.py && .venv/bin/python -I research/sf_r6_180/check.py --from <first 180 day> --to <last settled> --cap 180 --book-cap 180 --fetch --rd-dir /tmp/sfrefit_nh --shat research/sf_r6_180/out/shat_log.parquet
   # dry run on 60 MW (reproduces research/sf_r5_nh):
   .venv/bin/python -I research/sf_r6_180/check.py --from 2025-07-31 --to 2026-04-25 --cap 60 \
       --shat research/sf_r5_nh/out/shat_full.parquet --h13-from 2026-01-26 --rd-dir /tmp/sfrefit_nh
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "research/orders_decode"))
-sys.path.insert(0, str(ROOT / "research/sf_r5_nh"))
+sys.path.insert(0, str(ROOT / "research/sf_r6_180"))  # prep.py vendored from sf_r5_nh (archived in 1a93120)
 import decode  # noqa: E402
 from bot import strategy_v2rs as rs  # noqa: E402
 from bot import strategy_v2rd as v2rd  # noqa: E402
