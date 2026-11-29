@@ -61,6 +61,51 @@ needs the game API. Tier A/B both require fresh, so the best reachable verdict i
 Caveat on Amendment 1: `out_ic.txt` printed the R1/R2 IC rows alongside the archive rows, so the sign flip was made
 having seen R2 IC too (same sign as the archive). R3 had not been seen.
 
-## Results
+## Results (`build_signal.py` → `reclear_eval.py` → `analyze.py` → `out_eval.txt`)
 
-(filled in below after the run)
+**Verdict: KILL for all 16 cells, including both fixes, at all three k values.** The archive IC is real
+(−8 EUR/z, t ≈ −3, sign = SELL on an upward revision). The live 2a9c2b4 book does not monetise it, though: the paired
+increment is at most +0.3k/day with t < 2, the sign flips between R3 halves, and FRESH cannot be scored.
+
+Validation:
+- The NEW book equals the audit's `NEW` on all 16,584 common hours (max |Δq| 0, max |Δcp| 0).
+- 691 scored days, 2025-07-31..2027-07-01. 221 of them are R3 days at 180 MW.
+- The archive σ is unchanged by Amendment 2.
+- NEW level: R2 +6.5k/day, R3 +25.5k/day.
+
+Paired Δ = variant − NEW, EUR/day, k 0.02 at real caps. R2a and R2b are at 60 MW. For R2 @180 see `out_eval.txt`.
+Rows from k 0.0087 and 0.028 differ by < 10 %.
+
+| cell | R2a | R2b | R3 H1 | R3 H2 | R3 | HIST (691 d) | t_hist | ex-top-5 | worst day |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| n5 (mean, −5) | +217 | +206 | −201 | +958 | +281 | +234 | 1.44 | +59 | −36k |
+| n10 | +328 | +266 | −715 | +1237 | +98 | +234 | 0.77 | −84 | −67k |
+| n20 | +401 | +333 | −1443 | +2701 | +282 | +340 | 0.59 | −304 | −120k |
+| nb5 (best, −5) | +158 | +147 | −72 | +1700 (t 2.01) | +666 | +317 | **1.99** | +128 | −41k |
+| nb10 | +267 | +240 | −257 | +2499 | +890 | +457 | 1.59 | +168 | −71k |
+| nb20 | +250 | +215 | −484 | +4282 | +1500 | +638 | 1.21 | +129 | −129k |
+| nF1da (fix 1) | +313 | +279 | −669 | +1359 | +175 | +257 | 0.88 | −33 | −60k |
+| nF2l17 (fix 2) | +190 | −96 | −616 | +1700 | +348 | +145 | 0.50 | −169 | −65k |
+| m10 (+ sign, orig.) | −590 | −503 | +642 | −2235 | −556 | −550 | −1.77 | −840 | −73k |
+| b10 (+ sign, orig.) | −372 | −451 | +218 | −4360 | −1688 | −819 | −2.74 | −1085 | −58k |
+
+- **R3 by month** (n10 / nb10): XI −4.4k / −2.4k, XII +0.1k / −0.1k, I −0.9k / −0.2k, II −0.9k / −0.6k,
+  III −0.3k / +0.5k, IV +4.2k / +5.4k, V +1.2k / +1.6k, VI −1.9k / +0.6k.
+  - Almost all of the R3 gain comes from April–May.
+  - H1 is negative for every `−` cell.
+  - This is not a stable edge.
+- **FRESH (delivery ≥ 2027-08-08): n/a.** No solar vintage after 2027-07-01 exists on disk. Tier A and Tier B are
+  therefore unreachable.
+- Even on the weaker PROMISING rule (t_hist ≥ 2, ex5 > 0, R3 > 0, no R3 half with t < −1), nothing passes.
+  - The closest cell is nb5 at t 1.99. It is one of 16 cells, so it does not count as evidence. Its R3 H1 is −72.
+- **Size of the effect.** At a z of 1 the solar term moves the centre by 5–20 EUR on midday hours. It barely changes
+  volume (mean |q| 43.2 → 43.4–44.5 MW). The ladder already sits around R_hat, and R_hat's v2 extras already include
+  a DA-weighted `solar_rev`, so most of the archive IC is plausibly priced in already.
+- **Correlation with the existing jumps is ≈ 0** (z_mean vs jz −0.00, vs jlz +0.02, 691 d; z_best −0.04 / +0.05).
+  The solar signal is orthogonal to the wind and load jumps but adds no tradeable increment.
+- The `+` sign (the pre-registered analogy) loses everywhere: b10 hist −0.8k/day, t −2.74. That confirms the
+  Amendment 1 flip, but the flip itself does not earn money.
+
+**Recommendation:** no live change. Do not re-tune the sizes (that would be in-sample picking). If solar revision is
+revisited, the only open angle is a regime split (spring months), and that needs a fresh vintage source, which today
+means a game-API call that research may not make.

@@ -23,7 +23,15 @@ for c in ("create_date_utc", "value_date_utc"):
 arch = arch[live.columns].copy()
 for c in ("create_date_utc", "value_date_utc"):
     arch[c] = pd.to_datetime(arch[c], utc=True).astype("datetime64[ns, UTC]"); live[c] = live[c].astype("datetime64[ns, UTC]")
-fc = pd.concat([arch, live], ignore_index=True)
+# Amendment 2: cleanroom GET cache of the same feed for delivery after the data/live_forecasts end
+cr = pd.read_parquet("/home/dev/projects/personal/sf-cleanroom/data/live/forecasts.parquet")
+cr = cr[cr.technology == "solar"].copy()
+for c in ("create_date_utc", "value_date_utc"):
+    cr[c] = cr[c].astype("datetime64[ns, UTC]")
+cr = cr[cr.value_date_utc.dt.floor("D") > live.value_date_utc.max().floor("D")][live.columns]
+assert (cr.create_date_utc <= cr.value_date_utc.dt.floor("D") - pd.Timedelta(hours=12)).all(), "post-gate run"
+print("cleanroom rows appended", len(cr), cr.value_date_utc.min(), cr.value_date_utc.max())
+fc = pd.concat([arch, live, cr], ignore_index=True)
 W = forecast_runs_hourly(fc)
 W = W[~W.index.duplicated()]
 
