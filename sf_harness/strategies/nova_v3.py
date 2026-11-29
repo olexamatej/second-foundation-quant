@@ -57,6 +57,7 @@ class LoadCalibration:
 class NovaV3(BotOrders):
     DEFAULTS = {
         "cut_weak": False,
+        "flip_weak": False,
         "attenuate_midday_buy": False,
         "f3_load": False,
         "restore_strong_sizing": False,
@@ -76,11 +77,17 @@ class NovaV3(BotOrders):
 
         def decide(brief, spreads):
             limits = brief["order_constraints"]
+            quantity_cap = getattr(live, "QMAX_MW", None)
             slope, load_by_hour = 0.0, {}
             load = pd.Series(dtype=float)
             if flags["f3_load"]:
                 load = load_disagreement(brief)
                 slope, load_by_hour = calibration.fit(v2._gate(brief), spreads)
+
+            def side_cap(signal):
+                side = "buy" if signal > 0 else "sell"
+                cap = float(limits.get(f"max_{side}_mw_per_product") or 0.0)
+                return cap if quantity_cap is None else min(cap, quantity_cap)
 
             def apply(native, s_hat, d_hat, cap_mw, n, lo, hi):
                 delivery = pd.to_datetime(v2.ladder_delivery.get(), utc=True)
@@ -89,13 +96,12 @@ class NovaV3(BotOrders):
                     calibration.observations[delivery] = (s_hat, deviation)
                     center = load_by_hour.get(delivery.hour, deviation)
                     s_hat += float(np.clip(slope * (deviation - center), -10.0, 10.0))
-                    side = "buy" if s_hat > 0 else "sell"
-                    cap_mw = float(limits.get(f"max_{side}_mw_per_product") or 0.0)
-                    cap = getattr(live, "QMAX_MW", None)
-                    if cap is not None:
-                        cap_mw = min(cap_mw, cap)
+                    cap_mw = side_cap(s_hat)
                 if flags["cut_weak"] and abs(s_hat) < 25:
                     return []
+                if flags["flip_weak"] and 0 < abs(s_hat) < 25:
+                    s_hat = -s_hat
+                    cap_mw = side_cap(s_hat)
                 orders = native(s_hat, d_hat, cap_mw, n, lo, hi)
                 if flags["attenuate_midday_buy"] and s_hat > 0 and delivery is not None and 9 <= delivery.hour <= 14:
                     return [(side, price, (round(volume * 1000) // 2) / 1000)

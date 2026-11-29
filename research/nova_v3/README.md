@@ -65,3 +65,14 @@ The benchmark froze the original `<25 EUR/MWh` rule and `0.05` parent. The addit
 The fresh-window loss was largest in 15–18 UTC at −€450.21/day at K = 0.02. The cutoff also lost in 06–08 and 09–14 UTC, on weekdays and on weekends. Fresh-window CVaR10 improved from −€40,030.37 to −€33,038.53 per day. The fresh and full windows agree on every shared day's score, with [fresh control](../../runs/summary/20261129T035532Z_dev_bot_active_110bdf.json) and [full control](../../runs/summary/20261129T035532Z_dev_bot_active_5fc826.json) evaluated independently. The expanded evidence supports leaving the global cutoff disabled on this parent.
 
 To reproduce, use the same frozen setup with the official and feed snapshots through April 25. Set `SF_NOVA_R3_START` to `2027-02-24` for the additional days or `2026-11-23` for all Round 3, and `SF_NOVA_R3_STOP=2027-04-26` for both. Run the active control and the single `cut_weak` flag with separate paired baselines for each window.
+
+## Reversing weak signals
+
+The independent `flip_weak` flag negates final signals with `0 < |Ŝ| < 25 EUR/MWh` before the native ladder. The ladder prices the opposite side around the original DA center and uses that side's cap. Strong signals keep their usual side. The baseline is the same pinned `0.05` parent. Both windows reuse dev data from the expanded cutoff benchmark.
+
+| Round 3 window | Days | Δ €/day at K = 0.0087 / 0.02 / 0.028 | t at K = 0.02 | Ex-top-five €/day at K = 0.02 | Positive / negative months | Dev gate |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Feb 24 through Apr 25](../../runs/summary/20261129T035918Z_dev_nova_v3_fa57d5.json) | 61 | −2,018.81 / −2,047.00 / −2,066.96 | −1.10 | −4,908.34 | 0 / 3 | FAIL, NOISE |
+| [Nov 23 through Apr 25](../../runs/summary/20261129T035918Z_dev_nova_v3_45fb5c.json) | 154 | −393.30 / −449.70 / −489.64 | −0.38 | −1,639.82 | 2 / 4 | FAIL, NOISE |
+
+The two windows agree on every overlapping day's score. The largest loss on the 61-day panel came from 15–18 UTC at −€965.14/day. The flag-off replay was [identical to the active control](../../runs/summary/20261129T035936Z_dev_nova_v3_93f182.json). This rejects reversing the full weak-signal band on this parent and leaves other thresholds unevaluated.

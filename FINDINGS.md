@@ -359,3 +359,9 @@ On 9b3d97f, replacing only the DA center gained 44 EUR/day at incremental settle
 
 ### KILL grid-current-r3-night-price
 On e2fc631 at 180 MW, the matched native ladder earned 11,890.46 EUR/day and the clean-price ladder 11,939.08 at incremental RT K=0.02. The difference was +48.62 EUR/day (t 0.38; required 2.5). It fell to −138.74 EUR/day without the best five days. Two months gained, two lost, and the latest 18 days lost 146.09 EUR/day. Matching native orders and unchanged volume on all 91 days isolate the price center. Leave the deployed policy in place. Evidence: 20261129T035823Z_dev_grid_current_r3_e2fc631_clean_da_f6edc0.
+
+### HYPOTHESIS nova-v3-flip-weak-r3
+For 0 < |Ŝ| < 25 EUR/MWh, reverse BUY and SELL by negating the final signal before the native ladder. Reprice the book around the same DA center and apply the correct side cap. Keep the threshold and 0.05 parent fixed. Expect positive paired daily PnL if the crowd systematically overcorrects weak signals. Replay the same full and additional-data Round 3 panels as the skip experiment. Treat those dates as reused dev evidence and apply the live promotion gate before any later promotion decision.
+
+### KILL nova-v3-flip-weak-r3
+Reversing the full weak band at |Ŝ| < 25 EUR/MWh on the 0.05 parent lost €2,047.00/day on 61 days (t −1.10, FAIL/NOISE) and €449.70/day on all 154 days (t −0.38, FAIL/NOISE) at K=0.02. Both windows lost at every K. The 61-day loss was largest in 15–18 UTC. Flag-off parity held. Runs `20261129T035918Z_dev_nova_v3_fa57d5`, `20261129T035918Z_dev_nova_v3_45fb5c` and `20261129T035936Z_dev_nova_v3_93f182`.
