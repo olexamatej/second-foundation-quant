@@ -52,6 +52,14 @@ SIZE_BETA: float | None = 0.025
 # +2.1k (t 2.3), 1st half +0.4k; neighbouring windows 09-14/09-12/12-14 similar; window picked on the same data, so
 # a bet, not a verified edge. /tmp/sf_lufy/side_of.py. Rollback: frozenset().
 BUY_OFF_UTC = frozenset(range(10, 14))
+# Intraday shape tilt: add SHAPE_MW_PER_EUR MW per EUR of hour h's mean (spread - day mean) over the SHAPE_DAYS days
+# ending D-2 (known at gate). At 180 MW midday flipped below the day mean (-11..-19 EUR) and 06-07 above it (+14..+20).
+# Walk-forward vs b0.025+nobuy10-13: R2a/b/c +0.3/+0.4/+0.8k/day, R3a +1.7, R3b +2.2, with nobuy kept R3 +2.7k (t 2.5),
+# R2 ~0 (/tmp/sf_lufy/shape_wf.py); independent re-check R3 +3.35k/day (t 3.3), R2a +0.3k, R2b -0.4k. Needs full 24 h
+# days: pnl.jsonl has 06-23 only, so after a restart it stays off until ~7 released round days accumulate in memory.
+# Rollback: SHAPE_MW_PER_EUR = 0.0.
+SHAPE_DAYS = 14
+SHAPE_MW_PER_EUR = 2.0
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # A selector hot-reload can precede loading its dependencies from the new checkout.
@@ -70,6 +78,7 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else "")
         + ("-nonight" if NIGHT_OFF_UTC else "")
         + (f"-nobuy{min(BUY_OFF_UTC)}-{max(BUY_OFF_UTC)}" if BUY_OFF_UTC else "")
+        + (f"-shape{SHAPE_DAYS}x{SHAPE_MW_PER_EUR:g}" if SHAPE_MW_PER_EUR and SIZE_BETA else "")
         + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
         + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
@@ -152,6 +161,25 @@ def beta_ladder(s_hat, d_hat, cap_mw, n, lo, hi, fallback):
     return out
 
 
+def hour_shape(spreads: pd.DataFrame, delivery_day: Any, days: int) -> dict[int, float]:
+    """Mean (spread - that day's mean spread) per UTC hour over the `days` days ending D-2; {} when too thin."""
+    try:
+        d0 = pd.Timestamp(str(delivery_day)[:10], tz="UTC")
+        t = pd.to_datetime(spreads["delivery_utc"], utc=True)
+        y = pd.to_numeric(spreads["spread"], errors="coerce")
+        m = (t >= d0 - pd.Timedelta(days=days + 1)) & (t < d0 - pd.Timedelta(days=1)) & y.notna()
+        x = pd.DataFrame({"day": t[m].dt.floor("D"), "h": t[m].dt.hour, "y": y[m]}).drop_duplicates(["day", "h"])
+        n = x.groupby("day").y.transform("size")
+        x = x[n >= 20]
+        if x.day.nunique() < max(5, days // 2):
+            return {}
+        x["rel"] = x.y - x.groupby("day").y.transform("mean")
+        return {int(h): float(v) for h, v in x.groupby("h").rel.mean().items()}
+    except Exception as error:
+        print(f"hour shape: {type(error).__name__}", flush=True)
+        return {}
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     global _active
     if _active:
@@ -165,10 +193,22 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             kw["thermal"] = True
         calls: list[tuple[float, float, float]] = []
         base_ladder = strategy_v2rs.ladder
+        shape = (hour_shape(spreads, brief.get("delivery_day"), SHAPE_DAYS)
+                 if SHAPE_MW_PER_EUR and SIZE_BETA else {})
+        if SHAPE_MW_PER_EUR and SIZE_BETA:
+            print("hour shape: " + (" ".join(f"{h}:{v:+.0f}" for h, v in sorted(shape.items())) or "off"), flush=True)
 
         def recording_ladder(s_hat, d_hat, cap_mw, n, lo, hi):  # logs inputs only; the book is base_ladder's
             if QMAX_MW is not None:
                 cap_mw = min(cap_mw, QMAX_MW)
+            if shape:  # q += SHAPE_MW_PER_EUR * shape_h, expressed as a shift of Ŝ through the beta sizing
+                try:
+                    product = strategy_v2rs.v2.ladder_delivery.get()
+                    h = pd.Timestamp(product).tz_convert("UTC").hour if product is not None else None
+                    if h in shape and np.isfinite(s_hat):
+                        s_hat = s_hat + SHAPE_MW_PER_EUR * shape[h] * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
+                except Exception as error:
+                    print(f"hour shape tilt: {type(error).__name__}", flush=True)
             try:
                 if len(calls) >= len(brief.get("products") or []):  # a fallback re-run starts a fresh pass
                     calls.clear()
