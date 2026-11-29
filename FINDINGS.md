@@ -363,3 +363,18 @@ Status: full 24 h book stays live. The lead's instruction (00:35 UTC) is not to 
 ### KILL wind-revision-agreement-mw · reconstructed full-extras native wind head
 - Native 20261129T005501Z_dev_full_feed_native_wind_286981, off 20261129T005532Z_dev_wind_provider_revision_agreement_32e08f [IDENTICAL], on 20261129T005528Z_dev_wind_provider_revision_agreement_f8fddc. On 29 days / 696 hours, shape RMSE rose 1190.45→1196.33 MW, paired gain -14,049.71 MW², GATE[dev] FAIL, VERDICT t=-1.37 vs req=1.70 NOISE. Worse on unanimous-up and above-all hours, both halves and ex-top-five. Daily means preserved. No economic follow-up.
 - The later-round backfills matched all 696 opening wind outlooks; contemporaneous receipt of the early issue remains unverified. This kills one demeaned revision-direction count on the pinned full-feature physical head, without changing any deployed policy. Protocol and slice coverage in research/wind_revision_agreement/README.md.
+
+## [02:00 CET] KILL wrong-side-fix-online-refit — March 2025 replay fails too (retracts my 01:40 "deployable")
+
+`research/sf_oos_adaptive/replay.py` (copy in /tmp/sfm, outputs /tmp/sfm/orders_*.parquet) over 2025-01-01..04-30
+at 60/60 MW and 10 orders. Paired daily Δ vs active:
+
+| window | arm | Δ | t | ex-top5 | days won |
+|---|---|---|---|---|---|
+| Mar | pure_fast | −25k | −0.09 | −366k | 14/31 |
+| Mar | fast | +107k | +0.48 | −197k | 17/31 |
+| Mar–Apr | pure_fast | +27k | +0.08 | −347k | 31/61 |
+| Mar–Apr | fast | +211k | +0.77 | −148k | 34/61 |
+
+The hourly sign hit rate is lower than active (Mar–Apr: 0.527 / 0.545 vs 0.567). Together with sf_oos_adaptive
+(Oct+ OOS t≈0.6) this makes the Aug–Sep +560k an in-sample artefact. Not deploying.
