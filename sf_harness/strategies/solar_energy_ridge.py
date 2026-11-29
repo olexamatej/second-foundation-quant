@@ -37,6 +37,7 @@ FEATURES = ["native_capacity_factor", *(f"{p}_daily_level" for p in PROVIDERS),
 PENALTIES = (0.05, 0.20, 0.80)
 FRESH_START = date(2026, 4, 25)
 FRESH_STOP = date(2026, 6, 25)
+EXTENDED_STOP = date(2026, 11, 4)
 
 
 def opening_energy(context):
@@ -167,6 +168,7 @@ def build_panel(path, version, start, stop):
         with connect(path) as db:
             db.execute("BEGIN")
             _, settled = training_and_scored_releases(db, snapshot, split)
+        snapshot["captured_days"] = len(snapshot["rounds"])
         eligible = np.array([verify_opening_vintage(c) for c in split.test_df.gate.iloc[::24]])
         if eligible.sum() < 14:
             raise ValueError(f"Only {eligible.sum()} complete later dates match their opening forecast vintages")
@@ -211,10 +213,15 @@ def build_panel(path, version, start, stop):
 
 
 class SolarEnergyReplay(ThermalLiveReplay):
-    def __init__(self, fresh=False):
-        name = "solar_energy_ridge_later" if fresh else "solar_energy_ridge_live"
-        super().__init__(name, FRESH_START if fresh else START)
-        self.stop = FRESH_STOP if fresh else STOP
+    def __init__(self, fresh=False, *, extended=False):
+        if extended:
+            name, start, stop = "solar_energy_ridge_extended", FRESH_STOP, EXTENDED_STOP
+        elif fresh:
+            name, start, stop = "solar_energy_ridge_later", FRESH_START, FRESH_STOP
+        else:
+            name, start, stop = "solar_energy_ridge_live", START, STOP
+        super().__init__(name, start)
+        self.stop = stop
 
     def load_split(self, zone):
         if zone != "dev":
@@ -241,8 +248,30 @@ class SolarEnergyReplay(ThermalLiveReplay):
                             f"{label}_abs_error_p90_mwh": float(error.abs().quantile(.9))})
         pnl = np.asarray(result.period_scores)
         cap = frame[["buy_cap", "sell_cap"]].max(axis=1).iloc[::24]
+        from bot import strategy
+
+        effective = float(strategy.QMAX_MW) if strategy.QMAX_MW is not None else float(cap.max())
+        cap_metrics = {}
+        for limit in cap.unique():
+            selected = cap.eq(limit)
+            physical = daily.loc[daily.index.intersection(cap.index[selected])]
+            if physical.empty:
+                continue
+            tag = f"cap_{limit:g}mw"
+            cap_metrics.update({
+                f"{tag}_days": float(selected.sum()),
+                f"{tag}_mean_pnl": float(pnl[selected.to_numpy()].mean()),
+                f"{tag}_native_rmse_mwh": float(np.sqrt(np.mean((physical[REALIZED] - physical[NATIVE]) ** 2))),
+                f"{tag}_ridge_rmse_mwh": float(np.sqrt(np.mean((physical[REALIZED] - physical[PREDICTED]) ** 2))),
+            })
+        effective_perfect = np.where(spread > 0, spread * frame.buy_cap.clip(upper=effective),
+                                    -spread * frame.sell_cap.clip(upper=effective))
         return replace(result, extra_metrics=dict(
             result.extra_metrics, **metrics, oracle_PnL=float(perfect.sum()),
+            **cap_metrics, native_order_ceiling_mw=effective,
+            oracle_effective_cap_PnL=float(effective_perfect.sum()),
+            requested_days=float((self.stop - self.start).days),
+            captured_days=float(self.snapshot.get("captured_days", len(result.period_ids))),
             daily_solar_label_days=float(len(daily)), training_days=float(self.snapshot["energy_training_days"]),
             ridge_penalty=float(self.snapshot["penalty"]),
             frozen_fit_id=float(int(self.snapshot["model_id"], 16)),
