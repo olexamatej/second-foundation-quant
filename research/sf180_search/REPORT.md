@@ -1,14 +1,16 @@
 # sf180_search — results (2026-11-29, ~01:00 UTC)
 
-> **UPDATE 2026-11-29 00:40 UTC (thread sf60 lead) — read this before acting on the hour verdict below.**
+> **UPDATE 2026-11-29 00:40 UTC, points 1–2 rewritten 00:50 UTC (thread sf60 lead) — read this before acting on
+> the hour verdict below.**
 >
-> 1. **What is live.** Since 00:21 UTC the live book trades all 24 hours again (`6603dbe`; label
->    `v2rs-kguard-nosolar-thermal-nuc-h13`). There is no night rule in `bot/strategy.py`, `NIGHT_MIN_ABS_SHAT` does
->    not exist any more, and `qmax60.diff` does not apply to the current file. "live" in this report (00–05 off, or
->    the |Ŝ| ≥ 20 rule) is no longer what runs.
-> 2. **Lead's instruction, 00:35 UTC: do not switch 00–05 off at 03:00.** The "keep the drop" lines below are not
->    a deploy instruction. Any night rule needs the lead's explicit yes. The instruction was given before the
->    numbers in point 3 existed, so it is flagged for reconfirmation, not overridden.
+> 1. **What is live.** Since 00:48 UTC the live book does not trade delivery hours 00–05 UTC, at any cap
+>    (`NIGHT_OFF_UTC` in `bot/strategy.py`, label `v2rs-kguard-nosolar-thermal-nuc-h13-nonight`, 180 orders per
+>    round instead of 240). It is a plain drop: `NIGHT_MIN_ABS_SHAT` (the |Ŝ| ≥ 20 rule) does not exist any more,
+>    and `qmax60.diff` does not apply to the current file. Between 00:21 and 00:48 UTC the book was full (`6603dbe`).
+>    Rollback: `NIGHT_OFF_UTC = frozenset()`.
+> 2. **Lead's decision, after the numbers in point 3: switch the night off.** It replaces the 00:35 UTC instruction
+>    ("do not switch 00–05 off at 03:00"), which was given before those numbers existed. The drop stays on through
+>    the 180 MW phase. The size cap (point 5) is still open and is not part of this change.
 > 3. **Re-check on complete data** (`night_recheck.py` → `out_night_recheck.txt`; 187 full 60 MW days, 07-31..02-10;
 >    the table had holes for 01-06..01-10 and 01-17..02-02, fixed in `crowd_table.refresh`). Δ = full book − 00–05 off,
 >    EUR/day: 60 MW −2.0..−2.1k (t −2.2..−2.4); before 12-15 −2.5..−2.6k (t −2.8), from 12-15 −0.7..−0.9k

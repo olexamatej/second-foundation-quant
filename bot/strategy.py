@@ -22,6 +22,10 @@ if not hasattr(strategy_v2rs, "WEAK_S"):
 FUEL_LIMITS = False
 WIND_LEVEL = False
 THERMAL_MERIT = True
+# No orders for delivery hours 00-05 UTC, at any cap. On live 60 MW data to sim 02-10 the block lost in 5 of 7
+# months (full book - night off: about -2k EUR/day, t -2.2..-2.4) and the loss scales with the cap; the 550-day
+# history without a crowd says the opposite. Details: research/sf180_search/REPORT.md. Rollback: frozenset().
+NIGHT_OFF_UTC = frozenset(range(6))
 # The old process can reload this selector while its imported modules await restart.
 _wind_active = WIND_LEVEL and hasattr(strategy_v2rb, "wind_level") and strategy_v2rb.K != 0.0
 _thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and strategy_v2rb.K != 0.0
@@ -32,7 +36,8 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("" if strategy_v2rb.SOLAR else "-nosolar")
         + ("-wind-level" if _wind_active else "")
         + ("-thermal-nuc" if _thermal_active else "")
-        + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else ""))
+        + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else "")
+        + ("-nonight" if NIGHT_OFF_UTC else ""))
 _active = False
 
 
@@ -52,6 +57,13 @@ def _record_day_ahead_forecast(brief: dict[str, Any], spreads: pd.DataFrame) -> 
         print(f"nuclear price forecast queue: {type(error).__name__}", flush=True)
 
 
+def drop_hours(orders: list[dict[str, Any]], hours_utc: frozenset[int]) -> list[dict[str, Any]]:
+    """Orders without the products whose delivery starts in one of the given UTC hours."""
+    if not hours_utc:
+        return orders
+    return [o for o in orders if pd.Timestamp(o["delivery_utc"]).tz_convert("UTC").hour not in hours_utc]
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     global _active
     if _active:
@@ -63,7 +75,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             kw["wind"] = True
         if _thermal_active:
             kw["thermal"] = True
-        orders = strategy_v2rs.decide(brief, spreads, **kw)
+        orders = drop_hours(strategy_v2rs.decide(brief, spreads, **kw), NIGHT_OFF_UTC)
         _record_day_ahead_forecast(brief, spreads)
         return orders
     finally:
