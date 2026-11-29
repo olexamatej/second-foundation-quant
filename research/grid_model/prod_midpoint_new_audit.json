@@ -1,0 +1,1698 @@
+{
+  "days": [
+    {
+      "day": "2027-09-26",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "a4d39e83-7c8a-47e5-ab9b-4b5444982b33",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 14.17,
+          "candidate_q_mw": 17.71,
+          "center_shift_eur_mwh": 2.1240000000000006,
+          "native_center_interval": [
+            -0.09500000001455178,
+            -0.08499999998545149
+          ],
+          "feasible_rounded_books": 5
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 14.17,
+          "candidate_q_mw": 17.71,
+          "center_shift_eur_mwh": 2.1240000000000006,
+          "native_center_interval": [
+            -15.645000000014553,
+            -15.634999999985448
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 14.17,
+          "candidate_q_mw": 17.71,
+          "center_shift_eur_mwh": 2.1240000000000006,
+          "native_center_interval": [
+            -7.615000000014551,
+            -7.6049999999854485
+          ],
+          "feasible_rounded_books": 5
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 14.17,
+          "candidate_q_mw": 17.71,
+          "center_shift_eur_mwh": 2.1240000000000006,
+          "native_center_interval": [
+            4.274999999985449,
+            4.285000000014551
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 14.17,
+          "candidate_q_mw": 17.71,
+          "center_shift_eur_mwh": 2.1240000000000006,
+          "native_center_interval": [
+            0.5449999999854488,
+            0.5550000000145491
+          ],
+          "feasible_rounded_books": 5
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 14.17,
+          "candidate_q_mw": 17.71,
+          "center_shift_eur_mwh": 2.1240000000000006,
+          "native_center_interval": [
+            7.774999999985449,
+            7.785000000014551
+          ],
+          "feasible_rounded_books": 4
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:42:25+00:00"
+    },
+    {
+      "day": "2027-09-27",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "57c7d1bb-a946-4273-93a3-192d0e379955",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -11.98,
+          "candidate_q_mw": -14.98,
+          "center_shift_eur_mwh": -1.7999999999999998,
+          "native_center_interval": [
+            -21.44500000001455,
+            -21.43499999998545
+          ],
+          "feasible_rounded_books": 5
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -11.98,
+          "candidate_q_mw": -14.98,
+          "center_shift_eur_mwh": -1.7999999999999998,
+          "native_center_interval": [
+            -11.365000000014552,
+            -11.354999999985447
+          ],
+          "feasible_rounded_books": 6
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -11.98,
+          "candidate_q_mw": -14.98,
+          "center_shift_eur_mwh": -1.7999999999999998,
+          "native_center_interval": [
+            -0.5450000000145511,
+            -0.5349999999854481
+          ],
+          "feasible_rounded_books": 8
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -11.98,
+          "candidate_q_mw": -14.98,
+          "center_shift_eur_mwh": -1.7999999999999998,
+          "native_center_interval": [
+            -19.02500000001455,
+            -19.014999999985452
+          ],
+          "feasible_rounded_books": 6
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -11.98,
+          "candidate_q_mw": -14.98,
+          "center_shift_eur_mwh": -1.7999999999999998,
+          "native_center_interval": [
+            11.164999999985449,
+            11.175000000014553
+          ],
+          "feasible_rounded_books": 5
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -11.98,
+          "candidate_q_mw": -14.98,
+          "center_shift_eur_mwh": -1.7999999999999998,
+          "native_center_interval": [
+            -19.735000000014548,
+            -19.72499999998545
+          ],
+          "feasible_rounded_books": 6
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:42:47+00:00"
+    },
+    {
+      "day": "2027-09-28",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "faf3a329-1e8d-4f2b-abe8-2b6f4df84e97",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 46.57,
+          "candidate_q_mw": 58.209999999999994,
+          "center_shift_eur_mwh": 6.9839999999999955,
+          "native_center_interval": [
+            45.03499999998545,
+            45.045000000014554
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 46.57,
+          "candidate_q_mw": 58.209999999999994,
+          "center_shift_eur_mwh": 6.9839999999999955,
+          "native_center_interval": [
+            37.204999999985446,
+            37.21500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 46.57,
+          "candidate_q_mw": 58.209999999999994,
+          "center_shift_eur_mwh": 6.9839999999999955,
+          "native_center_interval": [
+            61.62499999998545,
+            61.63500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 46.57,
+          "candidate_q_mw": 58.209999999999994,
+          "center_shift_eur_mwh": 6.9839999999999955,
+          "native_center_interval": [
+            51.18499999998544,
+            51.19500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 46.57,
+          "candidate_q_mw": 58.209999999999994,
+          "center_shift_eur_mwh": 6.9839999999999955,
+          "native_center_interval": [
+            58.064999999985446,
+            58.07500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 46.57,
+          "candidate_q_mw": 58.209999999999994,
+          "center_shift_eur_mwh": 6.9839999999999955,
+          "native_center_interval": [
+            58.23499999998545,
+            58.24500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:43:07+00:00"
+    },
+    {
+      "day": "2027-09-29",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "b1a44553-1390-4309-987d-dc34962c97e8",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 5.232,
+          "candidate_q_mw": 6.540000000000001,
+          "center_shift_eur_mwh": 0.7848000000000004,
+          "native_center_interval": [
+            55.61499999998545,
+            55.62500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 5.232,
+          "candidate_q_mw": 6.540000000000001,
+          "center_shift_eur_mwh": 0.7848000000000004,
+          "native_center_interval": [
+            34.494999999985446,
+            34.505000000014554
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 5.232,
+          "candidate_q_mw": 6.540000000000001,
+          "center_shift_eur_mwh": 0.7848000000000004,
+          "native_center_interval": [
+            51.064999999985446,
+            51.07500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 5.232,
+          "candidate_q_mw": 6.540000000000001,
+          "center_shift_eur_mwh": 0.7848000000000004,
+          "native_center_interval": [
+            56.77499999998545,
+            56.785000000014556
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 5.232,
+          "candidate_q_mw": 6.540000000000001,
+          "center_shift_eur_mwh": 0.7848000000000004,
+          "native_center_interval": [
+            54.28499999998545,
+            54.295000000014554
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 5.232,
+          "candidate_q_mw": 6.540000000000001,
+          "center_shift_eur_mwh": 0.7848000000000004,
+          "native_center_interval": [
+            67.83499999998546,
+            67.84500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:43:25+00:00"
+    },
+    {
+      "day": "2027-09-30",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "44106b59-4019-4e12-ad99-d5560489cdf1",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -5.536,
+          "candidate_q_mw": -6.9239999999999995,
+          "center_shift_eur_mwh": -0.8327999999999999,
+          "native_center_interval": [
+            56.26499999998545,
+            56.27500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -5.536,
+          "candidate_q_mw": -6.9239999999999995,
+          "center_shift_eur_mwh": -0.8327999999999999,
+          "native_center_interval": [
+            62.884999999985446,
+            62.895000000014555
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -5.536,
+          "candidate_q_mw": -6.9239999999999995,
+          "center_shift_eur_mwh": -0.8327999999999999,
+          "native_center_interval": [
+            58.244999999985446,
+            58.255000000014554
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -5.536,
+          "candidate_q_mw": -6.9239999999999995,
+          "center_shift_eur_mwh": -0.8327999999999999,
+          "native_center_interval": [
+            55.28499999998545,
+            55.295000000014554
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -5.536,
+          "candidate_q_mw": -6.9239999999999995,
+          "center_shift_eur_mwh": -0.8327999999999999,
+          "native_center_interval": [
+            48.54499999998544,
+            48.55500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -5.536,
+          "candidate_q_mw": -6.9239999999999995,
+          "center_shift_eur_mwh": -0.8327999999999999,
+          "native_center_interval": [
+            65.15499999998545,
+            65.16500000001454
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:43:46+00:00"
+    },
+    {
+      "day": "2027-10-01",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "a22d6fa2-8018-40e8-a187-e7403eb4fca5",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 44.260000000000005,
+          "candidate_q_mw": 55.330000000000005,
+          "center_shift_eur_mwh": 6.642,
+          "native_center_interval": [
+            60.134999999985446,
+            60.145000000014555
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 44.260000000000005,
+          "candidate_q_mw": 55.330000000000005,
+          "center_shift_eur_mwh": 6.642,
+          "native_center_interval": [
+            27.48499999998545,
+            27.495000000014546
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 44.260000000000005,
+          "candidate_q_mw": 55.330000000000005,
+          "center_shift_eur_mwh": 6.642,
+          "native_center_interval": [
+            24.59499999998545,
+            24.605000000014545
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 44.260000000000005,
+          "candidate_q_mw": 55.330000000000005,
+          "center_shift_eur_mwh": 6.642,
+          "native_center_interval": [
+            24.584999999985452,
+            24.59500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 44.260000000000005,
+          "candidate_q_mw": 55.330000000000005,
+          "center_shift_eur_mwh": 6.642,
+          "native_center_interval": [
+            43.564999999985446,
+            43.57500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 44.260000000000005,
+          "candidate_q_mw": 55.330000000000005,
+          "center_shift_eur_mwh": 6.642,
+          "native_center_interval": [
+            45.714999999985444,
+            45.72500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:44:06+00:00"
+    },
+    {
+      "day": "2027-10-02",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "7f763197-3e85-4559-a902-85bee8808514",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -55.309999999999995,
+          "candidate_q_mw": -69.14,
+          "center_shift_eur_mwh": -8.298000000000004,
+          "native_center_interval": [
+            -41.145000000014555,
+            -41.134999999985446
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -55.309999999999995,
+          "candidate_q_mw": -69.14,
+          "center_shift_eur_mwh": -8.298000000000004,
+          "native_center_interval": [
+            -26.235000000014548,
+            -26.224999999985453
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -55.309999999999995,
+          "candidate_q_mw": -69.14,
+          "center_shift_eur_mwh": -8.298000000000004,
+          "native_center_interval": [
+            -25.035000000014552,
+            -25.02499999998545
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -55.309999999999995,
+          "candidate_q_mw": -69.14,
+          "center_shift_eur_mwh": -8.298000000000004,
+          "native_center_interval": [
+            -25.855000000014545,
+            -25.84499999998545
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -55.309999999999995,
+          "candidate_q_mw": -69.14,
+          "center_shift_eur_mwh": -8.298000000000004,
+          "native_center_interval": [
+            -31.275000000014547,
+            -31.264999999985452
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -55.309999999999995,
+          "candidate_q_mw": -69.14,
+          "center_shift_eur_mwh": -8.298000000000004,
+          "native_center_interval": [
+            -43.145000000014555,
+            -43.134999999985446
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:44:27+00:00"
+    },
+    {
+      "day": "2027-10-03",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "5d763dd9-6a5a-4a86-b52c-b4a7976e5996",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 35.019999999999996,
+          "candidate_q_mw": 43.769999999999996,
+          "center_shift_eur_mwh": 5.25,
+          "native_center_interval": [
+            46.98499999998545,
+            46.99500000001455
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 35.019999999999996,
+          "candidate_q_mw": 43.769999999999996,
+          "center_shift_eur_mwh": 5.25,
+          "native_center_interval": [
+            69.07499999998545,
+            69.08500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 35.019999999999996,
+          "candidate_q_mw": 43.769999999999996,
+          "center_shift_eur_mwh": 5.25,
+          "native_center_interval": [
+            72.70499999998546,
+            72.71500000001454
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 35.019999999999996,
+          "candidate_q_mw": 43.769999999999996,
+          "center_shift_eur_mwh": 5.25,
+          "native_center_interval": [
+            74.57499999998545,
+            74.58500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 35.019999999999996,
+          "candidate_q_mw": 43.769999999999996,
+          "center_shift_eur_mwh": 5.25,
+          "native_center_interval": [
+            69.78499999998546,
+            69.79500000001454
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 35.019999999999996,
+          "candidate_q_mw": 43.769999999999996,
+          "center_shift_eur_mwh": 5.25,
+          "native_center_interval": [
+            69.32499999998545,
+            69.33500000001455
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:44:46+00:00"
+    },
+    {
+      "day": "2027-10-04",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "e68db076-604f-40c5-85e0-f700fedb75fe",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -25.259999999999998,
+          "candidate_q_mw": -31.58,
+          "center_shift_eur_mwh": -3.792,
+          "native_center_interval": [
+            54.34499999998545,
+            54.35500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -25.259999999999998,
+          "candidate_q_mw": -31.58,
+          "center_shift_eur_mwh": -3.792,
+          "native_center_interval": [
+            57.67499999998545,
+            57.685000000014554
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -25.259999999999998,
+          "candidate_q_mw": -31.58,
+          "center_shift_eur_mwh": -3.792,
+          "native_center_interval": [
+            50.90499999998544,
+            50.91500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -25.259999999999998,
+          "candidate_q_mw": -31.58,
+          "center_shift_eur_mwh": -3.792,
+          "native_center_interval": [
+            60.41499999998545,
+            60.425000000014556
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -25.259999999999998,
+          "candidate_q_mw": -31.58,
+          "center_shift_eur_mwh": -3.792,
+          "native_center_interval": [
+            56.12499999998545,
+            56.13500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -25.259999999999998,
+          "candidate_q_mw": -31.58,
+          "center_shift_eur_mwh": -3.792,
+          "native_center_interval": [
+            65.43499999998545,
+            65.44500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:45:06+00:00"
+    },
+    {
+      "day": "2027-10-05",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "d59a8087-13e7-4875-9e34-74c7bedc8657",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 43.68000000000001,
+          "candidate_q_mw": 54.6,
+          "center_shift_eur_mwh": 6.551999999999997,
+          "native_center_interval": [
+            56.494999999985446,
+            56.505000000014554
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 43.68000000000001,
+          "candidate_q_mw": 54.6,
+          "center_shift_eur_mwh": 6.551999999999997,
+          "native_center_interval": [
+            56.09499999998545,
+            56.10500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 43.68000000000001,
+          "candidate_q_mw": 54.6,
+          "center_shift_eur_mwh": 6.551999999999997,
+          "native_center_interval": [
+            42.15499999998544,
+            42.16500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 43.68000000000001,
+          "candidate_q_mw": 54.6,
+          "center_shift_eur_mwh": 6.551999999999997,
+          "native_center_interval": [
+            53.48499999998545,
+            53.49500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 43.68000000000001,
+          "candidate_q_mw": 54.6,
+          "center_shift_eur_mwh": 6.551999999999997,
+          "native_center_interval": [
+            55.90499999998544,
+            55.91500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 43.68000000000001,
+          "candidate_q_mw": 54.6,
+          "center_shift_eur_mwh": 6.551999999999997,
+          "native_center_interval": [
+            54.204999999985446,
+            54.21500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:45:25+00:00"
+    },
+    {
+      "day": "2027-10-06",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "6c42b64b-79e4-490f-976a-b7afc7d80cc7",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -6.803999999999999,
+          "candidate_q_mw": -8.504,
+          "center_shift_eur_mwh": -1.02,
+          "native_center_interval": [
+            78.58499999998546,
+            78.59500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -6.803999999999999,
+          "candidate_q_mw": -8.504,
+          "center_shift_eur_mwh": -1.02,
+          "native_center_interval": [
+            77.11499999998546,
+            77.12500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -6.803999999999999,
+          "candidate_q_mw": -8.504,
+          "center_shift_eur_mwh": -1.02,
+          "native_center_interval": [
+            70.65499999998545,
+            70.66500000001454
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -6.803999999999999,
+          "candidate_q_mw": -8.504,
+          "center_shift_eur_mwh": -1.02,
+          "native_center_interval": [
+            74.19499999998546,
+            74.20500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -6.803999999999999,
+          "candidate_q_mw": -8.504,
+          "center_shift_eur_mwh": -1.02,
+          "native_center_interval": [
+            88.88499999998545,
+            88.89500000001453
+          ],
+          "feasible_rounded_books": 5
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -6.803999999999999,
+          "candidate_q_mw": -8.504,
+          "center_shift_eur_mwh": -1.02,
+          "native_center_interval": [
+            110.62499999998545,
+            110.63500000001454
+          ],
+          "feasible_rounded_books": 4
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:45:47+00:00"
+    },
+    {
+      "day": "2027-10-07",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "8b3210a8-38bd-469b-a8d9-2f39e04fb918",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 56.78,
+          "candidate_q_mw": 70.98,
+          "center_shift_eur_mwh": 8.520000000000001,
+          "native_center_interval": [
+            146.33499999998546,
+            146.34500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 56.78,
+          "candidate_q_mw": 70.98,
+          "center_shift_eur_mwh": 8.520000000000001,
+          "native_center_interval": [
+            161.14499999998546,
+            161.15500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 56.78,
+          "candidate_q_mw": 70.98,
+          "center_shift_eur_mwh": 8.520000000000001,
+          "native_center_interval": [
+            152.54499999998546,
+            152.55500000001456
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 56.78,
+          "candidate_q_mw": 70.98,
+          "center_shift_eur_mwh": 8.520000000000001,
+          "native_center_interval": [
+            151.62499999998545,
+            151.63500000001454
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 56.78,
+          "candidate_q_mw": 70.98,
+          "center_shift_eur_mwh": 8.520000000000001,
+          "native_center_interval": [
+            150.92499999998546,
+            150.93500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 56.78,
+          "candidate_q_mw": 70.98,
+          "center_shift_eur_mwh": 8.520000000000001,
+          "native_center_interval": [
+            140.95499999998546,
+            140.96500000001453
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:46:08+00:00"
+    },
+    {
+      "day": "2027-10-08",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "5ee3a560-5ab3-4c92-b8fb-d8946d66320e",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -45.99,
+          "candidate_q_mw": -57.489999999999995,
+          "center_shift_eur_mwh": -6.899999999999996,
+          "native_center_interval": [
+            58.11499999998545,
+            58.12500000001455
+          ],
+          "feasible_rounded_books": 5
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -45.99,
+          "candidate_q_mw": -57.489999999999995,
+          "center_shift_eur_mwh": -6.899999999999996,
+          "native_center_interval": [
+            52.064999999985446,
+            52.07500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -45.99,
+          "candidate_q_mw": -57.489999999999995,
+          "center_shift_eur_mwh": -6.899999999999996,
+          "native_center_interval": [
+            45.104999999985445,
+            45.115000000014554
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -45.99,
+          "candidate_q_mw": -57.489999999999995,
+          "center_shift_eur_mwh": -6.899999999999996,
+          "native_center_interval": [
+            50.75499999998545,
+            50.76500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -45.99,
+          "candidate_q_mw": -57.489999999999995,
+          "center_shift_eur_mwh": -6.899999999999996,
+          "native_center_interval": [
+            67.75499999998546,
+            67.76500000001454
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -45.99,
+          "candidate_q_mw": -57.489999999999995,
+          "center_shift_eur_mwh": -6.899999999999996,
+          "native_center_interval": [
+            84.88499999998545,
+            84.89500000001453
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:46:26+00:00"
+    },
+    {
+      "day": "2027-10-09",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "e11487ae-df17-42b5-899e-968bf9a213e4",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -48.53,
+          "candidate_q_mw": -60.67,
+          "center_shift_eur_mwh": -7.284,
+          "native_center_interval": [
+            54.93499999998544,
+            54.94500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -48.53,
+          "candidate_q_mw": -60.67,
+          "center_shift_eur_mwh": -7.284,
+          "native_center_interval": [
+            47.75499999998545,
+            47.76500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -48.53,
+          "candidate_q_mw": -60.67,
+          "center_shift_eur_mwh": -7.284,
+          "native_center_interval": [
+            38.23499999998545,
+            38.24500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -48.53,
+          "candidate_q_mw": -60.67,
+          "center_shift_eur_mwh": -7.284,
+          "native_center_interval": [
+            44.564999999985446,
+            44.57500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -48.53,
+          "candidate_q_mw": -60.67,
+          "center_shift_eur_mwh": -7.284,
+          "native_center_interval": [
+            39.214999999985444,
+            39.22500000001455
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -48.53,
+          "candidate_q_mw": -60.67,
+          "center_shift_eur_mwh": -7.284,
+          "native_center_interval": [
+            50.324999999985444,
+            50.33500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:46:46+00:00"
+    },
+    {
+      "day": "2027-10-10",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "8322f9c5-ba7c-4678-8f2a-3a40b63d4bb9",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 5.064,
+          "candidate_q_mw": 6.33,
+          "center_shift_eur_mwh": 0.7595999999999999,
+          "native_center_interval": [
+            80.03499999998546,
+            80.04500000001454
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 5.064,
+          "candidate_q_mw": 6.33,
+          "center_shift_eur_mwh": 0.7595999999999999,
+          "native_center_interval": [
+            57.42499999998545,
+            57.435000000014554
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 5.064,
+          "candidate_q_mw": 6.33,
+          "center_shift_eur_mwh": 0.7595999999999999,
+          "native_center_interval": [
+            88.42499999998546,
+            88.43500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 5.064,
+          "candidate_q_mw": 6.33,
+          "center_shift_eur_mwh": 0.7595999999999999,
+          "native_center_interval": [
+            79.45499999998546,
+            79.46500000001454
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 5.064,
+          "candidate_q_mw": 6.33,
+          "center_shift_eur_mwh": 0.7595999999999999,
+          "native_center_interval": [
+            76.52499999998545,
+            76.53500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 5.064,
+          "candidate_q_mw": 6.33,
+          "center_shift_eur_mwh": 0.7595999999999999,
+          "native_center_interval": [
+            61.68499999998544,
+            61.69500000001455
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:47:06+00:00"
+    },
+    {
+      "day": "2027-10-11",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "81fb6a27-ae72-4ccf-b1b6-8eb6e51bdc3f",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -15.46,
+          "candidate_q_mw": -19.32,
+          "center_shift_eur_mwh": -2.3159999999999994,
+          "native_center_interval": [
+            27.95499999998545,
+            27.965000000014545
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -15.46,
+          "candidate_q_mw": -19.32,
+          "center_shift_eur_mwh": -2.3159999999999994,
+          "native_center_interval": [
+            46.36499999998545,
+            46.37500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -15.46,
+          "candidate_q_mw": -19.32,
+          "center_shift_eur_mwh": -2.3159999999999994,
+          "native_center_interval": [
+            40.76499999998545,
+            40.77500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -15.46,
+          "candidate_q_mw": -19.32,
+          "center_shift_eur_mwh": -2.3159999999999994,
+          "native_center_interval": [
+            45.27499999998545,
+            45.285000000014556
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -15.46,
+          "candidate_q_mw": -19.32,
+          "center_shift_eur_mwh": -2.3159999999999994,
+          "native_center_interval": [
+            49.90499999998544,
+            49.91500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -15.46,
+          "candidate_q_mw": -19.32,
+          "center_shift_eur_mwh": -2.3159999999999994,
+          "native_center_interval": [
+            70.27499999998545,
+            70.28500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:47:26+00:00"
+    },
+    {
+      "day": "2027-10-12",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "17a92810-c9e1-477c-a901-c5fd2a296d78",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -28.090000000000003,
+          "candidate_q_mw": -35.11,
+          "center_shift_eur_mwh": -4.211999999999997,
+          "native_center_interval": [
+            25.37499999998545,
+            25.385000000014546
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -28.090000000000003,
+          "candidate_q_mw": -35.11,
+          "center_shift_eur_mwh": -4.211999999999997,
+          "native_center_interval": [
+            21.834999999985452,
+            21.84500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -28.090000000000003,
+          "candidate_q_mw": -35.11,
+          "center_shift_eur_mwh": -4.211999999999997,
+          "native_center_interval": [
+            48.34499999998545,
+            48.35500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -28.090000000000003,
+          "candidate_q_mw": -35.11,
+          "center_shift_eur_mwh": -4.211999999999997,
+          "native_center_interval": [
+            53.08499999998545,
+            53.09500000001456
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -28.090000000000003,
+          "candidate_q_mw": -35.11,
+          "center_shift_eur_mwh": -4.211999999999997,
+          "native_center_interval": [
+            56.97499999998545,
+            56.98500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -28.090000000000003,
+          "candidate_q_mw": -35.11,
+          "center_shift_eur_mwh": -4.211999999999997,
+          "native_center_interval": [
+            72.44499999998546,
+            72.45500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:47:45+00:00"
+    },
+    {
+      "day": "2027-10-13",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "86c879d1-5cbd-4f93-8143-18fc6f965019",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -23.68,
+          "candidate_q_mw": -29.6,
+          "center_shift_eur_mwh": -3.552000000000001,
+          "native_center_interval": [
+            76.18499999998545,
+            76.19500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -23.68,
+          "candidate_q_mw": -29.6,
+          "center_shift_eur_mwh": -3.552000000000001,
+          "native_center_interval": [
+            70.43499999998545,
+            70.44500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -23.68,
+          "candidate_q_mw": -29.6,
+          "center_shift_eur_mwh": -3.552000000000001,
+          "native_center_interval": [
+            65.52499999998545,
+            65.53500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -23.68,
+          "candidate_q_mw": -29.6,
+          "center_shift_eur_mwh": -3.552000000000001,
+          "native_center_interval": [
+            78.83499999998546,
+            78.84500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -23.68,
+          "candidate_q_mw": -29.6,
+          "center_shift_eur_mwh": -3.552000000000001,
+          "native_center_interval": [
+            79.88499999998545,
+            79.89500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -23.68,
+          "candidate_q_mw": -29.6,
+          "center_shift_eur_mwh": -3.552000000000001,
+          "native_center_interval": [
+            99.29499999998546,
+            99.30500000001454
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:48:06+00:00"
+    },
+    {
+      "day": "2027-10-14",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "ba821d8c-4885-42aa-82ae-bf9d39d41c96",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -7.266,
+          "candidate_q_mw": -9.088,
+          "center_shift_eur_mwh": -1.0931999999999995,
+          "native_center_interval": [
+            62.854999999985445,
+            62.865000000014554
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -7.266,
+          "candidate_q_mw": -9.088,
+          "center_shift_eur_mwh": -1.0931999999999995,
+          "native_center_interval": [
+            78.71499999998545,
+            78.72500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -7.266,
+          "candidate_q_mw": -9.088,
+          "center_shift_eur_mwh": -1.0931999999999995,
+          "native_center_interval": [
+            67.42499999998546,
+            67.43500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -7.266,
+          "candidate_q_mw": -9.088,
+          "center_shift_eur_mwh": -1.0931999999999995,
+          "native_center_interval": [
+            75.20499999998546,
+            75.21500000001454
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -7.266,
+          "candidate_q_mw": -9.088,
+          "center_shift_eur_mwh": -1.0931999999999995,
+          "native_center_interval": [
+            66.47499999998546,
+            66.48500000001454
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -7.266,
+          "candidate_q_mw": -9.088,
+          "center_shift_eur_mwh": -1.0931999999999995,
+          "native_center_interval": [
+            75.92499999998546,
+            75.93500000001455
+          ],
+          "feasible_rounded_books": 2
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:48:27+00:00"
+    },
+    {
+      "day": "2027-10-15",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "53dd7f47-5542-4e67-a7a5-9f7ebb0bc2f3",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 56.730000000000004,
+          "candidate_q_mw": 70.91,
+          "center_shift_eur_mwh": 8.507999999999996,
+          "native_center_interval": [
+            85.15499999998545,
+            85.16500000001454
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 56.730000000000004,
+          "candidate_q_mw": 70.91,
+          "center_shift_eur_mwh": 8.507999999999996,
+          "native_center_interval": [
+            104.17499999998546,
+            104.18500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 56.730000000000004,
+          "candidate_q_mw": 70.91,
+          "center_shift_eur_mwh": 8.507999999999996,
+          "native_center_interval": [
+            71.21499999998545,
+            71.22500000001455
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 56.730000000000004,
+          "candidate_q_mw": 70.91,
+          "center_shift_eur_mwh": 8.507999999999996,
+          "native_center_interval": [
+            96.19499999998546,
+            96.20500000001454
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 56.730000000000004,
+          "candidate_q_mw": 70.91,
+          "center_shift_eur_mwh": 8.507999999999996,
+          "native_center_interval": [
+            100.94499999998546,
+            100.95500000001454
+          ],
+          "feasible_rounded_books": 2
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 56.730000000000004,
+          "candidate_q_mw": 70.91,
+          "center_shift_eur_mwh": 8.507999999999996,
+          "native_center_interval": [
+            112.99499999998545,
+            113.00500000001455
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:48:47+00:00"
+    },
+    {
+      "day": "2027-10-16",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "a538daeb-acc2-4a9b-b1ab-b1a8812bfbf5",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": 110.03,
+          "candidate_q_mw": 137.53,
+          "center_shift_eur_mwh": 16.5,
+          "native_center_interval": [
+            116.33499999998546,
+            116.34500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 1,
+          "native_q_mw": 110.03,
+          "candidate_q_mw": 137.53,
+          "center_shift_eur_mwh": 16.5,
+          "native_center_interval": [
+            122.79499999998546,
+            122.80500000001454
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": 110.03,
+          "candidate_q_mw": 137.53,
+          "center_shift_eur_mwh": 16.5,
+          "native_center_interval": [
+            128.71499999998545,
+            128.72500000001455
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 3,
+          "native_q_mw": 110.03,
+          "candidate_q_mw": 137.53,
+          "center_shift_eur_mwh": 16.5,
+          "native_center_interval": [
+            131.72499999998547,
+            131.73500000001454
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": 110.03,
+          "candidate_q_mw": 137.53,
+          "center_shift_eur_mwh": 16.5,
+          "native_center_interval": [
+            125.91499999998545,
+            125.92500000001453
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 5,
+          "native_q_mw": 110.03,
+          "candidate_q_mw": 137.53,
+          "center_shift_eur_mwh": 16.5,
+          "native_center_interval": [
+            142.45499999998546,
+            142.46500000001453
+          ],
+          "feasible_rounded_books": 3
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:49:07+00:00"
+    },
+    {
+      "day": "2027-10-17",
+      "receipt_status": "paired",
+      "reason": null,
+      "round_id": "b95a6db2-f7e4-4fe0-9321-51f7ffb01367",
+      "revision": 1,
+      "hours": [
+        {
+          "hour": 0,
+          "native_q_mw": -56.6,
+          "candidate_q_mw": -70.75,
+          "center_shift_eur_mwh": -8.489999999999998,
+          "native_center_interval": [
+            -37.55500000001455,
+            -37.54499999998544
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 1,
+          "native_q_mw": -56.6,
+          "candidate_q_mw": -70.75,
+          "center_shift_eur_mwh": -8.489999999999998,
+          "native_center_interval": [
+            -63.865000000014554,
+            -63.854999999985445
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 2,
+          "native_q_mw": -56.6,
+          "candidate_q_mw": -70.75,
+          "center_shift_eur_mwh": -8.489999999999998,
+          "native_center_interval": [
+            -55.06500000001456,
+            -55.05499999998545
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 3,
+          "native_q_mw": -56.6,
+          "candidate_q_mw": -70.75,
+          "center_shift_eur_mwh": -8.489999999999998,
+          "native_center_interval": [
+            -56.05500000001455,
+            -56.04499999998544
+          ],
+          "feasible_rounded_books": 3
+        },
+        {
+          "hour": 4,
+          "native_q_mw": -56.6,
+          "candidate_q_mw": -70.75,
+          "center_shift_eur_mwh": -8.489999999999998,
+          "native_center_interval": [
+            -45.10500000001455,
+            -45.09499999998545
+          ],
+          "feasible_rounded_books": 4
+        },
+        {
+          "hour": 5,
+          "native_q_mw": -56.6,
+          "candidate_q_mw": -70.75,
+          "center_shift_eur_mwh": -8.489999999999998,
+          "native_center_interval": [
+            -50.77500000001455,
+            -50.76499999998545
+          ],
+          "feasible_rounded_books": 4
+        }
+      ],
+      "telemetry_linkage": "accepted_revision_and_timed_product_grid",
+      "telemetry_written_at": "2026-11-29T04:49:26+00:00"
+    }
+  ]
+}

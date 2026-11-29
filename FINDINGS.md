@@ -488,3 +488,9 @@ On the production EW5/NEL selector at 2a9c2b4, changing just the existing gated 
 
 ### KILL grid-prod-night-increment
 Keep 40 MW/z on EW5/NEL. Exact accepted-book replay on all 15 September 11–25 dates gave −€67 to −€65/day for 60 versus 40 at K=0.02, t≈−0.05, with −€1,292/day on the later seven dates. Runs 20261129T050139Z_dev_grid_prod_ew5_night_40_to_60_9759e6 and 20261129T050144Z_dev_grid_prod_ew5_night_40_to_60_1d886b bound exchange-cent ambiguity. Pinned source on 300 days gave −€41.88/day, t=−0.13, run 20261129T044657Z_dev_grid_ew5_nel_production_night_tranche_1bd20e. The original 20-day reserved replay's +€803/day changed to −€1,046/day after dropping its five best days. No live configuration change.
+
+### HYPOTHESIS grid-prod-night-midpoint
+At the user's requested 50 MW/z, test whether reducing the size of the 60 MW/z wind change improves the marginal overnight payoff versus production's 40. Re-clear the 15 previously studied September 11–25 EW5 books and freeze the following 22 calendar dates through the last observed same-writer trace on October 17 as a fresh window. Report paired PnL, impact sensitivity and removals of five days from each tail. Decision in research/grid_model/PROD_NIGHT_INCREMENT.md.
+
+### HOLD grid-prod-night-midpoint
+Keep EW5's 40 MW/z live. Against the accepted EW5 books, 50 lost €368/day over the first 15 matched dates and gained €367–€400/day over all 22 subsequently reserved dates at K = 0.02. The fresh paired t was 1.24–1.29 and the mean after dropping the best five days was −€242/day. Dropping the worst five gave +€751 to +€794/day. Canonical bounds 20261129T051143Z_dev_grid_prod_ew5_night_40_to_50_100df8 and 20261129T051149Z_dev_grid_prod_ew5_night_40_to_50_7fab55. Full results and the two source-replay comparisons belong in research/grid_model/PROD_NIGHT_INCREMENT.md.

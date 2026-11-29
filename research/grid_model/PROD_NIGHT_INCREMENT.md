@@ -22,3 +22,44 @@ Keep the existing 40 MW/z overnight wind coefficient. On the actual EW5 submissi
 The original 20-day source replay compared like-for-like strategies and included 12 days before EW5 went live. On the eight deployment days within it, 186 of 192 reconstructed hourly books matched the submitted orders in full. The 15-day test uses the actual accepted book and the writer's aligned pre-submit telemetry. The trace had an empty round identifier. It was joined through the writer's accepted round and revision, strategy, delivery date, unique full product grid and submission timestamp. The production code and opening briefs recover the change in the overnight position. Since the writer logs the final quote to cents, multiple pre-rounding centers can yield the same accepted book. Re-clearing all feasible rounded alternatives gives the stated PnL range. Both endpoints give the same decision.
 
 The full 300-day replay won eight calendar months and lost three at K = 0.02, t = −0.13. The 15 deployment dates all fell in September and their aggregate was negative. [Source replay on 300 days](prod_night_all.json) · [20 reserved days](prod_night_new.json) · [Accepted submission replay](prod_night_live_eval.json) · [Daily matching audit](prod_night_live_audit.json) · [Deployed source hashes](prod_night_deployment.json)
+
+## Registered midpoint
+
+Test exactly 50 MW/z versus the same 40 MW/z EW5 baseline on actual accepted books. September 11–25 is the previously inspected comparison. Freeze September 26–October 17 inclusive as a separate later window: the pinned writer telemetry observed during the prior audit ended October 17. Score all eligible dates with matching writer, pre-submit trace, receipts and curves, and publish any exclusions. Use K = 0.02 as primary, the existing K stresses and the same five-day trims. Compare the midpoint with 60 on the common September 11–25 dates. Daily paired differences are re-cleared independently for each setting. The production shipping gates still apply.
+
+Also re-clear the fixed 50 MW/z candidate in the existing pinned-production 300-day and 20-day source replays for comparability with the previous scorecard. Treat both as previously examined windows.
+
+## Midpoint result on accepted EW5 orders
+
+Keep 40 MW/z. The 50 MW/z candidate passed the receipt and writer matching checks on every one of the 37 requested 180 MW delivery dates. Every native control reproduced the submitted PnL exactly. The range on later dates comes from the exchange rounding the accepted price ladder to cents. Each endpoint below uses its own ranked daily differences.
+
+| 50 minus 40, EUR per retained day | September 11–25 (15) | September 26–October 17 (22 fresh) | Both windows (37) |
+|---|---:|---:|---:|
+| K = 0.0087 | −277 | +407 to +442 | +130 to +151 |
+| K = 0.02 | −368 | +367 to +400 | +69 to +89 |
+| K = 0.028 | −433 | +338 to +371 | +25 to +45 |
+| K = 0.02, paired t | −0.44 | 1.24 to 1.29 | 0.15 to 0.20 |
+| K = 0.02, remove five worst days | +1,262 | +751 to +794 | +716 to +740 |
+| K = 0.02, remove five best days | −1,808 | −242 | −568 to −559 |
+| K = 0.02, remove five from each end | +14 | +49 | +81 to +92 |
+
+The fresh window gained in both partial calendar months. Across the full 37 dates, September lost and October gained at K = 0.02. The fresh test misses the required paired t of 2.5 and loses money after removing its five best days. On the same 15 dates previously tested at 60 MW/z, 50 earned €301–€303/day less than 60. These are comparisons of the actual accepted EW5 books re-cleared at each coefficient. [First 15 days](prod_midpoint_old.json) · [Fresh 22 days](prod_midpoint_new.json) · [Fresh receipt and telemetry audit](prod_midpoint_new_audit.json)
+
+## Midpoint result on the pinned EW5 source replay
+
+The source replay compared the same two EW5 recipes on 300 Round 3 dates through September 18, including the previously reserved final 20 dates. Its 40 MW/z daily baseline reproduced the prior 60-versus-40 study at every tested K.
+
+| 50 minus 40, EUR per retained day | 300 days | Last 20 of those days |
+|---|---:|---:|
+| K = 0.0087 | +81 | +389 |
+| K = 0.02 | −19 | +276 |
+| K = 0.028 | −89 | +196 |
+| K = 0.02, paired t | −0.10 | 0.45 |
+| K = 0.02, remove five worst days | +230 | +1,293 |
+| K = 0.02, remove five best days | −198 | −799 |
+| K = 0.02, remove five from each end | +52 | +189 |
+| K = 0.02, positive / negative calendar months | 8 / 3 | 1 / 1 |
+
+Both windows failed the dev gate at each prescribed impact coefficient. [Full 300-day source replay](prod_midpoint_pinned_all.json) · [20-day source replay](prod_midpoint_pinned_new.json)
+
+As a wider sensitivity check on the same 300 dates at K = 0.02, removing the 50 worst paired days produces +€865/day for 50 versus 40, and removing the 50 best produces −€847/day. Removing 50 from each end gives +€50/day over the middle 200. For 60 versus 40 those figures are +€1,506, −€1,436 and +€150/day respectively. All removals use each candidate's own daily differences, ranked after settlement.

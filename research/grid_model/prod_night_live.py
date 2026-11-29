@@ -185,7 +185,8 @@ def _alternatives(run, mm, product, native: list[dict], delta: float, limits: di
     return list(books.values()), [lo, hi]
 
 
-def _night_books(models, previous: dict, raw: dict, native: tuple, telemetry: dict) -> tuple[list, list]:
+def _night_books(models, previous: dict, raw: dict, native: tuple, telemetry: dict,
+                 candidate_mw_per_z: float) -> tuple[list, list]:
     run, strategy, mm = models
     brief = raw["brief"]
     limits = brief["order_constraints"]
@@ -205,17 +206,17 @@ def _night_books(models, previous: dict, raw: dict, native: tuple, telemetry: di
     # Preserve the production arithmetic order and verify the emitted spread
     # at the four-decimal precision of the trade telemetry.
     s40 = 40. * z * 2 * k_real / strategy.SIZE_BETA
-    s60 = 60. * z * 2 * k_real / strategy.SIZE_BETA
+    candidate_spread = candidate_mw_per_z * z * 2 * k_real / strategy.SIZE_BETA
     actions, audit = [[list(book)] for book in native], []
     for h in _NIGHT_HOURS:
         s_logged, d_hat = float(telemetry["s_hat"][h]), float(telemetry["d_hat"][h])
         if not np.isfinite([s_logged, d_hat]).all() or s_logged != round(s40, 4):
             raise ValueError(f"Night Ŝ at {h:02d}:00 does not match the 40 MW/z opening jump.")
         q40 = _precursor(strategy, products[h], d_hat, s40, limits)
-        q60 = _precursor(strategy, products[h], d_hat, s60, limits)
-        shift = strategy.RHAT_UNIFIED_ALPHA * (q60 - q40)
+        candidate_target = _precursor(strategy, products[h], d_hat, candidate_spread, limits)
+        shift = strategy.RHAT_UNIFIED_ALPHA * (candidate_target - q40)
         actions[h], interval = _alternatives(run, mm, products[h], list(native[h]), shift, limits)
-        audit.append({"hour": h, "native_q_mw": q40, "candidate_q_mw": q60, "center_shift_eur_mwh": shift,
+        audit.append({"hour": h, "native_q_mw": q40, "candidate_q_mw": candidate_target, "center_shift_eur_mwh": shift,
                       "native_center_interval": interval, "feasible_rounded_books": len(actions[h])})
     return actions, audit
 
@@ -233,10 +234,10 @@ def _plans(days: list, index: pd.DatetimeIndex, label: str) -> tuple[pd.DataFram
 
 
 class _Policy:
-    name = "grid_prod_ew5_night_40_to_60"
     DEFAULTS = {"night_jump": False}
 
-    def __init__(self, native: tuple, candidate: tuple):
+    def __init__(self, native: tuple, candidate: tuple, candidate_mw_per_z: float):
+        self.name = f"grid_prod_ew5_night_40_to_{candidate_mw_per_z:g}"
         self._books = {False: native, True: candidate}
 
     def fit_predict(self, split, params):
@@ -307,7 +308,7 @@ def evaluate(args) -> dict:
             raw = trading._read(args.official / f"{day_id}.json.gz")
             previous = trading._read(args.official / f"{(day - pd.Timedelta(days=1)).date()}.json.gz")
             columns = _writer_and_telemetry(raw, writer, telemetry)
-            actions, products = _night_books(models, previous["brief"], raw, replay.old_orders, columns)
+            actions, products = _night_books(models, previous["brief"], raw, replay.old_orders, columns, args.candidate_mw_per_z)
             record.update(round_id=raw["release"]["source_round_id"], revision=raw["book"]["revision"], hours=products,
                           telemetry_linkage=columns["linkage"], telemetry_written_at=columns.get("utc"))
             paired[day] = replay
@@ -331,7 +332,7 @@ def evaluate(args) -> dict:
     receipt, _ = run_evaluation(trading._TradingProblem(train, test, paired, phase, 0., True, {}, True),
                                 trading._ReceiptReference(), note="grid-ew5-night-live:receipts", **options)
     _paired(receipt, periods, args.runs)
-    policy = _Policy((old_fields, old_shape), (new_fields, new_shape))
+    policy = _Policy((old_fields, old_shape), (new_fields, new_shape), args.candidate_mw_per_z)
     scenarios = {}
     for impact in trading._SCENARIOS:
         field_args = (train, test, paired, phase, impact, False, {}, False)
@@ -346,7 +347,7 @@ def evaluate(args) -> dict:
         scenario = {"native": _pnl_evidence(control, receipt)}
         for label, problem in (("lower", lower), ("upper", upper)):
             result, _ = run_evaluation(problem, policy, params={"night_jump": True}, baseline_run_id=control.run_id,
-                                       note=f"grid-ew5-night-live:60-cent-{label}:K={impact:g}", **options)
+                                       note=f"grid-ew5-night-live:{args.candidate_mw_per_z:g}-cent-{label}:K={impact:g}", **options)
             _paired(result, periods, args.runs)
             evidence = _pnl_evidence(result, control)
             gains = pd.Series(evidence["daily_delta_eur"])
@@ -357,7 +358,7 @@ def evaluate(args) -> dict:
             scenario[label] = evidence
         scenarios[str(impact)] = scenario
     report = {
-        "pin": PIN, "coverage": {"paired_dates": periods, "requested_days": (stop - first).days},
+        "pin": PIN, "candidate_mw_per_z": args.candidate_mw_per_z, "coverage": {"paired_dates": periods, "requested_days": (stop - first).days},
         "cent_bounds": "Per-product minimum and maximum after re-clearing every conservatively feasible rounded book. "
                        "These are outcome sensitivity bounds, rather than executable order-selection policies.",
         "sources": {name: _digest(path) for name, path in (
@@ -378,6 +379,7 @@ def main() -> None:
     parser.add_argument("--start", required=True)
     parser.add_argument("--stop", required=True, help="Exclusive UTC delivery date.")
     parser.add_argument("--break-at")
+    parser.add_argument("--candidate-mw-per-z", type=int, choices=(50, 60), default=60)
     args = parser.parse_args()
     report = evaluate(args)
     print(json.dumps({"coverage": report["coverage"], "pin": report["pin"]}))

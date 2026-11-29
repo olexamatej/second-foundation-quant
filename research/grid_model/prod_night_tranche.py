@@ -1,4 +1,4 @@
-"""Replay ew5-nel-8-44 with its native 40 and counterfactual 60 MW/z night target."""
+"""Replay ew5-nel-8-44 with its native 40 and a registered alternative night target."""
 
 from __future__ import annotations
 
@@ -35,7 +35,8 @@ ORIGIN = "2a9c2b44c8ef4264b597bfe5fba0d05df1b33e7a"
 _VERSION = "ew5-nel-8-44"
 _NIGHT = 6
 _NATIVE = 40.0
-_CANDIDATE = 60.0
+_DEFAULT_CANDIDATE = 60.0
+_CANDIDATES = (50.0, _DEFAULT_CANDIDATE)
 
 
 def _stamp(value: str) -> pd.Timestamp:
@@ -63,10 +64,16 @@ def _name(value: float) -> str:
     return f"night_{value:g}"
 
 
+def _arms(candidate: float) -> tuple[float, float]:
+    if candidate not in _CANDIDATES:
+        raise ValueError("Use a registered candidate night target, 50 or 60 MW/z.")
+    return _NATIVE, candidate
+
+
 def _worker(panel: Path, official: Path, feeds: Path, archive: Path, repo: Path, out: Path,
             end: pd.Timestamp, night_mw: float) -> None:
-    if night_mw not in (_NATIVE, _CANDIDATE):
-        raise ValueError("Use a registered night target, 40 or 60 MW/z.")
+    if night_mw not in (_NATIVE, *_CANDIDATES):
+        raise ValueError("Use a registered night target, 40, 50 or 60 MW/z.")
     frame = _frame(panel, end, ["da", "settlement", "gate_utc"])
     source_modules = transfer._source_modules
     gates = {}
@@ -173,8 +180,10 @@ def _worker(panel: Path, official: Path, feeds: Path, archive: Path, repo: Path,
     _write_json(out / f"{_name(night_mw)}_provenance.json", provenance)
 
 
-def capture(panel: Path, official: Path, feeds: Path, archive: Path, repo: Path, out: Path, *, stop: str) -> None:
+def capture(panel: Path, official: Path, feeds: Path, archive: Path, repo: Path, out: Path, *, stop: str,
+            candidate: float = _DEFAULT_CANDIDATE) -> None:
     end = _stamp(stop)
+    arms = _arms(candidate)
     out.mkdir(parents=True, exist_ok=True)
     project = Path(__file__).resolve().parents[2]
     with TemporaryDirectory(prefix="sf-prod-night-source-") as dirname:
@@ -198,7 +207,7 @@ def capture(panel: Path, official: Path, feeds: Path, archive: Path, repo: Path,
             ], env=env, check=True)
         # Independent, closed-world process state for each arm. Share immutable source and archive files only.
         with ThreadPoolExecutor(max_workers=2) as executor:
-            forecasts = [executor.submit(replay, value) for value in (_NATIVE, _CANDIDATE)]
+            forecasts = [executor.submit(replay, value) for value in arms]
             for forecast in forecasts:
                 forecast.result()
 
@@ -210,8 +219,10 @@ def _products(book: list[dict]) -> tuple[list[dict], ...]:
     return hourly
 
 
-def _gate_audit(day: str, native: list[dict], candidate: list[dict], observed: tuple, provenance: dict) -> dict:
-    base, altered = [provenance[value]["gates"][day] for value in (_NATIVE, _CANDIDATE)]
+def _gate_audit(day: str, native: list[dict], candidate: list[dict], observed: tuple, provenance: dict,
+                candidate_mw: float) -> dict:
+    base = provenance[_NATIVE]["gates"][day]
+    altered = provenance[candidate_mw]["gates"][day]
     if any(base.get(key) != altered.get(key) for key in ("wind_z", "load_f2_z", "latest_market_hour", "alpha")):
         raise ValueError(f"The paired source gates differed beyond the night-MW setting on {day}.")
     native_signatures = [recenter._signature(book) for book in _products(native)]
@@ -248,13 +259,15 @@ def _gate_audit(day: str, native: list[dict], candidate: list[dict], observed: t
 
 class _NightTranchePolicy:
     name = "grid_ew5_nel_production_night_tranche"
-    DEFAULTS = {"night_60": False}
 
-    def __init__(self, fields: dict[float, list[str]]) -> None:
+    def __init__(self, fields: dict[float, list[str]], candidate: float) -> None:
         self.fields = fields
+        self.candidate = candidate
+        self.flag = _name(candidate)
+        self.DEFAULTS = {self.flag: False}
 
     def fit_predict(self, split, params) -> np.ndarray:
-        value = _CANDIDATE if params["night_60"] else _NATIVE
+        value = self.candidate if params[self.flag] else _NATIVE
         test = split.test_df
         return test[self.fields[value]].to_numpy(dtype=float).reshape(len(test), -1, 3)
 
@@ -270,7 +283,8 @@ def _evidence_with_windows(result, baseline, windows: dict) -> dict:
 
 
 def score(panel: Path, official: Path, feeds: Path, runs: Path, out: Path, *, start: str, stop: str,
-          break_at: str | None = None) -> dict:
+          break_at: str | None = None, candidate: float = _DEFAULT_CANDIDATE) -> dict:
+    arms = _arms(candidate)
     first, end = _stamp(start), _stamp(stop)
     if first >= end:
         raise ValueError("Expected an ordered UTC window.")
@@ -284,7 +298,7 @@ def score(panel: Path, official: Path, feeds: Path, runs: Path, out: Path, *, st
     frame = _frame(panel, end, columns)
     market_hash, manifest_hash = _market_hash(frame), _digest(official / "manifest.json")
     provenance, books = {}, {}
-    for value in (_NATIVE, _CANDIDATE):
+    for value in arms:
         tape = out / f"{_name(value)}_orders.jsonl.gz"
         info = _read_json(out / f"{_name(value)}_provenance.json")
         expected = {"selector_commit": ORIGIN, "execution_version": _VERSION, "night_jump_mw_per_z": value,
@@ -294,7 +308,7 @@ def score(panel: Path, official: Path, feeds: Path, runs: Path, out: Path, *, st
             raise ValueError(f"The captured {value:g} MW/z book does not match the pinned sources and stop date.")
         provenance[value], books[value] = info, recenter._index_order_tape(tape)
     for key in ("source_sha256", "forecast_feeds_sha256", "archive", "no_forecast_rows_days"):
-        if provenance[_NATIVE][key] != provenance[_CANDIDATE][key]:
+        if provenance[_NATIVE][key] != provenance[candidate][key]:
             raise ValueError(f"Captured arms have different provenance for {key}.")
 
     forecast_rows = frame.loc[frame.index >= first]
@@ -312,7 +326,8 @@ def score(panel: Path, official: Path, feeds: Path, runs: Path, out: Path, *, st
             for value in books:
                 _validate_orders(books[value][day_id], brief, rows.index)
             replay = replayed[day]
-            entry.update(_gate_audit(day_id, books[_NATIVE][day_id], books[_CANDIDATE][day_id], replay.old_orders, provenance))
+            entry.update(_gate_audit(day_id, books[_NATIVE][day_id], books[candidate][day_id],
+                                     replay.old_orders, provenance, candidate))
             paired[day] = replay
         audit.append(entry)
     _write_json(out / "prod_night_tranche_audit.json", {"days": audit})
@@ -336,7 +351,7 @@ def score(panel: Path, official: Path, feeds: Path, runs: Path, out: Path, *, st
     )
     _paired(receipt, periods, runs)
 
-    policy, cache, scenarios = _NightTranchePolicy(fields), {}, {}
+    policy, cache, scenarios = _NightTranchePolicy(fields, candidate), {}, {}
     for impact in trading._SCENARIOS:
         problem = _ActualBookReplay(train, test, paired, phase, impact, False, cache, False)
         native, _ = run_evaluation(
@@ -346,16 +361,16 @@ def score(panel: Path, official: Path, feeds: Path, runs: Path, out: Path, *, st
         compared, scores = {}, None
         for label, baseline in (("native_40", native), ("actual_receipts", receipt)):
             result, _ = run_evaluation(
-                problem, policy, params={"night_60": True}, baseline_run_id=baseline.run_id,
-                note=f"grid-prod-night-tranche:60-vs-{label}:K={impact:g}", **options,
+                problem, policy, params={policy.flag: True}, baseline_run_id=baseline.run_id,
+                note=f"grid-prod-night-tranche:{candidate:g}-vs-{label}:K={impact:g}", **options,
             )
             _paired(result, periods, runs)
             if scores is not None and scores != result.period_scores:
-                raise ValueError("The 60 MW/z candidate PnL changed across paired baselines.")
+                raise ValueError(f"The {candidate:g} MW/z candidate PnL changed across paired baselines.")
             compared[label] = _evidence_with_windows(result, baseline, windows)
             scores = result.period_scores
         scenarios[str(impact)] = {"night_40_vs_actual_receipts": _evidence_with_windows(native, receipt, windows),
-                                  "night_60": compared}
+                                  policy.flag: compared}
 
     window_audits = {}
     for label, (lo, hi) in windows.items():
@@ -371,7 +386,7 @@ def score(panel: Path, official: Path, feeds: Path, runs: Path, out: Path, *, st
             "actual_native_matching_days": sum(entry["actual_native_full_day_match"] for entry in entries),
         }
     report = {
-        "selector_commit": ORIGIN, "execution_version": _VERSION, "night_mw_per_wind_z": {"native": _NATIVE, "candidate": _CANDIDATE},
+        "selector_commit": ORIGIN, "execution_version": _VERSION, "night_mw_per_wind_z": {"native": _NATIVE, "candidate": candidate},
         "mechanic": "Set only the original night MW/z target inside the published production entrypoint. "
                     "Unified execution retains alpha=0.60, the separate NEL night wind EUR term and the source ladder.",
         "comparison_scope": "Source-default chronological cold replay of both books. Actual settled receipts are a separate "
@@ -394,20 +409,23 @@ def main() -> None:
         return
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="stage", required=True)
-    capture_parser = commands.add_parser("capture", help="Reconstruct the source-default and night 60 books offline.")
+    capture_parser = commands.add_parser("capture", help="Reconstruct the source-default and alternative night books offline.")
     score_parser = commands.add_parser("score", help="Re-clear both books on the original, receipt-verified auctions.")
     for stage, extra in ((capture_parser, ("archive", "repo")), (score_parser, ("runs",))):
         for flag in ("panel", "official", "feeds", "out", *extra):
             stage.add_argument(f"--{flag}", type=Path, required=True)
         stage.add_argument("--stop", required=True, help="Exclusive UTC delivery date.")
+        stage.add_argument("--candidate", type=float, choices=_CANDIDATES, default=_DEFAULT_CANDIDATE,
+                           help="Alternative night target in MW per z-score (default: 60).")
     score_parser.add_argument("--start", required=True)
     score_parser.add_argument("--break-at", help="UTC delivery date of a second paired window.")
     args = parser.parse_args()
     if args.stage == "capture":
-        capture(args.panel, args.official, args.feeds, args.archive, args.repo, args.out, stop=args.stop)
+        capture(args.panel, args.official, args.feeds, args.archive, args.repo, args.out,
+                stop=args.stop, candidate=args.candidate)
     else:
         score(args.panel, args.official, args.feeds, args.runs, args.out,
-              start=args.start, stop=args.stop, break_at=args.break_at)
+              start=args.start, stop=args.stop, break_at=args.break_at, candidate=args.candidate)
 
 
 if __name__ == "__main__":
