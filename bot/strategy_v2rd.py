@@ -36,6 +36,12 @@ from bot import strategy_v2r as v2r
 WINDOW = pd.Timedelta(days=7)
 MIN_HOURS = 12
 MAX_ABS_BIAS = 100.0  # EUR/MWh; a larger estimate means bad inputs, so trade v2r instead
+# HB (research/sf_r8_hf): when HOUR_DAYS > 0, each product's limits use the mean DA − D̂ of its own UTC hour over
+# the last HOUR_DAYS days (same causality as bias()); an hour with < HOUR_MIN points keeps the global bias.
+# 0 = off (exactly the global bias). The live selector bot/strategy.py sets it.
+HOUR_DAYS = 0
+HOUR_MIN = 3
+_HOUR_SHIFT: dict[int, float] = {}  # UTC hour -> bias, refreshed by every bias() call
 _DHAT: dict[pd.Timestamp, float] = {}  # delivery_utc -> D̂ used for that hour's book
 _loaded = False
 
@@ -99,15 +105,20 @@ def remember(pred: pd.DataFrame, gate: pd.Timestamp | None = None) -> None:
     _DHAT.update(zip(t, d))
     if gate is not None:
         persist(t, d, gate)
-    old = t.min() - WINDOW - pd.Timedelta(days=2)
+    old = t.min() - max(WINDOW, pd.Timedelta(days=HOUR_DAYS)) - pd.Timedelta(days=2)
     for k in [k for k in _DHAT if k < old]:
         del _DHAT[k]
 
 
 def bias(spreads: pd.DataFrame, gate: pd.Timestamp, dhat: dict) -> tuple[float, int]:
-    """(mean DA − D̂, n hours) over cached hours in [gate − WINDOW, gate) whose product ended by the gate."""
+    """(mean DA − D̂, n hours) over cached hours in [gate − WINDOW, gate) whose product ended by the gate.
+
+    Also refreshes _HOUR_SHIFT (per-UTC-hour means over HOUR_DAYS) when HOUR_DAYS > 0."""
+    _HOUR_SHIFT.clear()
     if "da" not in spreads.columns or not dhat:
         return float("nan"), 0
+    if HOUR_DAYS > 0:
+        _HOUR_SHIFT.update(hour_bias(spreads, gate, dhat, pd.Timedelta(days=HOUR_DAYS), HOUR_MIN))
     s = spreads[["delivery_utc", "da"]].dropna()
     t = pd.to_datetime(s["delivery_utc"], utc=True)
     keep = (t >= gate - WINDOW) & (t + pd.Timedelta(hours=1) <= gate)
@@ -119,16 +130,32 @@ def bias(spreads: pd.DataFrame, gate: pd.Timestamp, dhat: dict) -> tuple[float, 
     return float(np.mean(s["da"].to_numpy(float)[ok] - d.to_numpy(float)[ok])), int(ok.sum())
 
 
+def hour_bias(spreads: pd.DataFrame, gate: pd.Timestamp, dhat: dict, window: pd.Timedelta,
+              min_n: int) -> dict[int, float]:
+    """{UTC hour: mean DA − D̂} over cached hours in [gate − window, gate) ended by the gate, hours with ≥ min_n points."""
+    s = spreads[["delivery_utc", "da"]].dropna()
+    t = pd.to_datetime(s["delivery_utc"], utc=True)
+    keep = (t >= gate - window) & (t + pd.Timedelta(hours=1) <= gate)
+    s = s[keep.to_numpy()].assign(t=t[keep]).drop_duplicates("t", keep="last")
+    s = s.assign(res=s["da"].astype(float) - s["t"].map(dhat)).dropna(subset=["res"])
+    g = s.groupby(s["t"].dt.hour)["res"].agg(["mean", "size"])
+    return {int(h): float(m) for h, m, k in zip(g.index, g["mean"], g["size"]) if k >= min_n and np.isfinite(m)}
+
+
 def book(brief: dict[str, Any], pred: pd.DataFrame, shift: float) -> list[dict[str, Any]]:
-    """strategy_v2r.decide's book with every limit priced off D̂ + shift."""
+    """strategy_v2r.decide's book with every limit priced off D̂ + shift (per-hour shift under HB, see HOUR_DAYS).
+
+    shift == 0 means the caller fell back to plain D̂, so HB stays off then too."""
     lim = brief["order_constraints"]
     lo, hi = lim["price_floor_eur_mwh"], lim["price_cap_eur_mwh"]
     n = int(lim.get("max_orders_per_side_per_product") or 1)
+    hourly = HOUR_DAYS > 0 and shift != 0.0
     orders = []
     for product, r in zip(brief["products"], pred.itertuples(index=False)):
         side = "buy" if r.s_hat > 0 else "sell"
         cap = float(lim.get(f"max_{side}_mw_per_product") or 0.0)
-        for sd, price, vol in v2.ladder(r.s_hat, r.d_hat + shift, cap, n, lo, hi):
+        sh = _HOUR_SHIFT.get(pd.to_datetime(product, utc=True).hour, shift) if hourly else shift
+        for sd, price, vol in v2.ladder(r.s_hat, r.d_hat + sh, cap, n, lo, hi):
             orders.append({"delivery_utc": product, "side": sd, "price_eur_mwh": price, "volume_mw": vol})
     return orders
 
