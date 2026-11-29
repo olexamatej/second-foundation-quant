@@ -1,0 +1,18 @@
+beta .05        r3 to 02-04                                  -97 t-0.08 n74
+beta .05        r3 02-05..02-16                            +1464 t+0.58 n12
+beta .05        r3 02-17..04-04 (after all selections)     -2195 t-1.02 n47
+buy block off   r3 to 02-04                                 -108 t-0.20 n74
+buy block off   r3 02-05..02-16                             +417 t+1.00 n12
+buy block off   r3 02-17..04-04 (after all selections)     -1190 t-0.81 n47
+shape off       r3 to 02-04                                +2971 t+2.94 n74
+shape off       r3 02-05..02-16                            +5270 t+1.10 n12
+shape off       r3 02-17..04-04 (after all selections)     +1727 t+0.94 n47
+jump off        r3 to 02-04                                +5605 t+2.09 n74
+jump off        r3 02-05..02-16                           +13732 t+2.34 n12
+jump off        r3 02-17..04-04 (after all selections)     +7141 t+1.84 n47
+night jump off  r3 to 02-04                                +1298 t+1.88 n74
+night jump off  r3 02-05..02-16                            +1686 t+1.19 n12
+night jump off  r3 02-17..04-04 (after all selections)      +846 t+1.35 n47
+day jump 20     r3 to 02-04                                +2134 t+2.04 n74
+day jump 20     r3 02-05..02-16                            +5951 t+2.42 n12
+day jump 20     r3 02-17..04-04 (after all selections)     +2901 t+1.78 n47

@@ -1,0 +1,65 @@
+days: pre 475 (2025-07-31..2026-11-22), r3 133 (2026-11-23..2027-04-04)
+re-clear days (curve for all 24 h): pre 475, r3 84 (2027-02-14 last)
+re-clear sanity: hours with curve 13416, |DA(curve)-DA(actual)| median 0.00, p90 0.00
+live |q| mean day hours: pre 21.0, r3 32.9; share at cap 0.0002
+
+Delta = LIVE minus arm (positive => the live change/block ADDS money).  Q1 row: arm minus LIVE (positive => remove block).
+Q1 no buy block        proxy   k0.0087 pre   +1853 t+3.47 ex5  +1247 m+13/-4 n475 | r3    +464 t+0.78 ex5   -497 m+3/-2 n133 | zB +3.00
+Q1 no buy block        proxy   k0.02   pre   +1787 t+3.35 ex5  +1185 m+13/-4 n475 | r3    +443 t+0.74 ex5   -514 m+3/-2 n133 | zB +2.89
+Q1 no buy block        proxy   k0.028  pre   +1741 t+3.27 ex5  +1141 m+13/-4 n475 | r3    +428 t+0.72 ex5   -526 m+3/-2 n133 | zB +2.82
+Q1 no buy block        reclear k0.0087 pre   +1825 t+3.42 ex5  +1221 m+13/-4 n475 | r3     +37 t+0.08 ex5   -664 m+1/-3 n84 | zB +2.47
+Q1 no buy block        reclear k0.02   pre   +1759 t+3.30 ex5  +1159 m+13/-4 n475 | r3     +33 t+0.07 ex5   -666 m+1/-3 n84 | zB +2.38
+Q1 no buy block        reclear k0.028  pre   +1713 t+3.22 ex5  +1115 m+13/-4 n475 | r3     +31 t+0.06 ex5   -668 m+1/-3 n84 | zB +2.32
+
+LOO beta 0.05          proxy   k0.0087 pre   -1050 t-3.26 ex5  -1282 m+3/-14 n475 | r3    -790 t-0.76 ex5  -1902 m+2/-4 n133 | zB -2.84
+LOO beta 0.05          proxy   k0.02   pre   -1076 t-3.34 ex5  -1306 m+3/-14 n475 | r3    -697 t-0.67 ex5  -1805 m+3/-3 n133 | zB -2.84
+LOO beta 0.05          proxy   k0.028  pre   -1094 t-3.40 ex5  -1324 m+3/-14 n475 | r3    -632 t-0.61 ex5  -1736 m+3/-3 n133 | zB -2.84
+LOO beta 0.05          reclear k0.0087 pre   -1067 t-3.31 ex5  -1298 m+3/-14 n475 | r3    +387 t+0.35 ex5  -1075 m+2/-2 n84 | zB -2.09
+LOO beta 0.05          reclear k0.02   pre   -1092 t-3.40 ex5  -1323 m+3/-14 n475 | r3    +384 t+0.35 ex5  -1076 m+2/-2 n84 | zB -2.15
+LOO beta 0.05          reclear k0.028  pre   -1111 t-3.46 ex5  -1340 m+3/-14 n475 | r3    +381 t+0.35 ex5  -1076 m+2/-2 n84 | zB -2.20
+
+LOO buy block          proxy   k0.0087 pre   -1853 t-3.47 ex5  -2223 m+4/-13 n475 | r3    -464 t-0.78 ex5  -1200 m+2/-3 n133 | zB -3.00
+LOO buy block          proxy   k0.02   pre   -1787 t-3.35 ex5  -2162 m+4/-13 n475 | r3    -443 t-0.74 ex5  -1186 m+2/-3 n133 | zB -2.89
+LOO buy block          proxy   k0.028  pre   -1741 t-3.27 ex5  -2119 m+4/-13 n475 | r3    -428 t-0.72 ex5  -1176 m+2/-3 n133 | zB -2.82
+LOO buy block          reclear k0.0087 pre   -1825 t-3.42 ex5  -2197 m+4/-13 n475 | r3     -37 t-0.08 ex5   -605 m+3/-1 n84 | zB -2.47
+LOO buy block          reclear k0.02   pre   -1759 t-3.30 ex5  -2136 m+4/-13 n475 | r3     -33 t-0.07 ex5   -603 m+3/-1 n84 | zB -2.38
+LOO buy block          reclear k0.028  pre   -1713 t-3.22 ex5  -2093 m+4/-13 n475 | r3     -31 t-0.06 ex5   -602 m+3/-1 n84 | zB -2.32
+
+LOO shape              proxy   k0.0087 pre    -157 t-0.48 ex5   -392 m+7/-9 n475 | r3   +2937 t+3.08 ex5  +1673 m+4/-2 n133 | zB +1.84
+LOO shape              proxy   k0.02   pre    -233 t-0.72 ex5   -468 m+6/-10 n475 | r3   +2739 t+2.87 ex5  +1481 m+4/-2 n133 | zB +1.52
+LOO shape              proxy   k0.028  pre    -287 t-0.88 ex5   -521 m+6/-10 n475 | r3   +2599 t+2.72 ex5  +1345 m+4/-2 n133 | zB +1.30
+LOO shape              reclear k0.0087 pre    -194 t-0.60 ex5   -428 m+7/-9 n475 | r3   +3808 t+3.62 ex5  +2346 m+3/-1 n84 | zB +2.14
+LOO shape              reclear k0.02   pre    -270 t-0.83 ex5   -504 m+6/-10 n475 | r3   +3648 t+3.49 ex5  +2198 m+3/-1 n84 | zB +1.88
+LOO shape              reclear k0.028  pre    -324 t-1.00 ex5   -557 m+6/-10 n475 | r3   +3534 t+3.39 ex5  +2093 m+3/-1 n84 | zB +1.69
+
+LOO jump (day+night)   proxy   k0.0087 pre   +2900 t+3.84 ex5  +2104 m+14/-2 n475 | r3   +7085 t+3.38 ex5  +4345 m+5/-1 n133 | zB +5.10
+LOO jump (day+night)   proxy   k0.02   pre   +2761 t+3.66 ex5  +1970 m+13/-3 n475 | r3   +6881 t+3.30 ex5  +4159 m+5/-1 n133 | zB +4.92
+LOO jump (day+night)   proxy   k0.028  pre   +2662 t+3.53 ex5  +1875 m+13/-3 n475 | r3   +6737 t+3.24 ex5  +4027 m+5/-1 n133 | zB +4.79
+LOO jump (day+night)   reclear k0.0087 pre   +2820 t+3.74 ex5  +2029 m+13/-3 n475 | r3   +6502 t+2.65 ex5  +2869 m+4/-0 n84 | zB +4.52
+LOO jump (day+night)   reclear k0.02   pre   +2681 t+3.56 ex5  +1895 m+13/-3 n475 | r3   +6321 t+2.59 ex5  +2714 m+4/-0 n84 | zB +4.35
+LOO jump (day+night)   reclear k0.028  pre   +2582 t+3.43 ex5  +1800 m+13/-3 n475 | r3   +6193 t+2.54 ex5  +2604 m+4/-0 n84 | zB +4.22
+
+LOO night jump only    proxy   k0.0087 pre   +1040 t+5.30 ex5   +823 m+12/-4 n475 | r3   +1210 t+2.63 ex5   +554 m+4/-2 n133 | zB +5.60
+LOO night jump only    proxy   k0.02   pre   +1008 t+5.15 ex5   +793 m+12/-4 n475 | r3   +1173 t+2.55 ex5   +521 m+4/-2 n133 | zB +5.45
+LOO night jump only    proxy   k0.028  pre    +985 t+5.04 ex5   +772 m+12/-4 n475 | r3   +1148 t+2.50 ex5   +497 m+4/-2 n133 | zB +5.33
+LOO night jump only    reclear k0.0087 pre   +1020 t+5.20 ex5   +805 m+12/-4 n475 | r3   +1220 t+1.96 ex5   +222 m+3/-1 n84 | zB +5.06
+LOO night jump only    reclear k0.02   pre    +988 t+5.05 ex5   +774 m+12/-4 n475 | r3   +1188 t+1.91 ex5   +194 m+3/-1 n84 | zB +4.92
+LOO night jump only    reclear k0.028  pre    +965 t+4.94 ex5   +753 m+12/-4 n475 | r3   +1165 t+1.87 ex5   +175 m+3/-1 n84 | zB +4.82
+
+LOO day jump 40->20    proxy   k0.0087 pre    +903 t+2.82 ex5   +596 m+12/-4 n475 | r3   +2874 t+3.37 ex5  +1739 m+5/-1 n133 | zB +4.38
+LOO day jump 40->20    proxy   k0.02   pre    +824 t+2.58 ex5   +521 m+12/-4 n475 | r3   +2750 t+3.25 ex5  +1626 m+5/-1 n133 | zB +4.12
+LOO day jump 40->20    proxy   k0.028  pre    +768 t+2.41 ex5   +467 m+12/-4 n475 | r3   +2662 t+3.16 ex5  +1547 m+5/-1 n133 | zB +3.94
+LOO day jump 40->20    reclear k0.0087 pre    +859 t+2.69 ex5   +555 m+12/-4 n475 | r3   +2635 t+2.71 ex5  +1202 m+4/-0 n84 | zB +3.82
+LOO day jump 40->20    reclear k0.02   pre    +780 t+2.45 ex5   +480 m+12/-4 n475 | r3   +2524 t+2.61 ex5  +1106 m+4/-0 n84 | zB +3.57
+LOO day jump 40->20    reclear k0.028  pre    +725 t+2.27 ex5   +426 m+12/-4 n475 | r3   +2446 t+2.54 ex5  +1038 m+4/-0 n84 | zB +3.40
+
+ALL four off           proxy   k0.0087 pre    +864 t+0.81 ex5   -196 m+11/-6 n475 | r3   +9054 t+3.04 ex5  +5705 m+5/-1 n133 | zB +2.72
+ALL four off           proxy   k0.02   pre    +631 t+0.59 ex5   -421 m+10/-7 n475 | r3   +8777 t+2.96 ex5  +5444 m+5/-1 n133 | zB +2.51
+ALL four off           proxy   k0.028  pre    +466 t+0.44 ex5   -581 m+10/-7 n475 | r3   +8580 t+2.91 ex5  +5260 m+5/-1 n133 | zB +2.36
+ALL four off           reclear k0.0087 pre    +739 t+0.69 ex5   -314 m+11/-6 n475 | r3  +11207 t+3.33 ex5  +6478 m+4/-0 n84 | zB +2.84
+ALL four off           reclear k0.02   pre    +506 t+0.47 ex5   -540 m+10/-7 n475 | r3  +10884 t+3.24 ex5  +6182 m+4/-0 n84 | zB +2.63
+ALL four off           reclear k0.028  pre    +341 t+0.32 ex5   -701 m+10/-7 n475 | r3  +10656 t+3.18 ex5  +5972 m+4/-0 n84 | zB +2.48
+
+buy block (LIVE - no block), proxy k0.02, by r3 half and with/without the shape tilt:
+  shape on (live)  pre   -1787 t-3.35 ex5  -2162 m+4/-13 n475 | r3    -443 t-0.74 ex5  -1186 m+2/-3 n133 | r3 h1 -75 (t-0.12) h2 -805 (t-0.78)
+  shape off        pre   -1311 t-4.00 ex5  -1481 m+4/-13 n475 | r3    -985 t-1.63 ex5  -1544 m+1/-4 n133 | r3 h1 -405 (t-0.56) h2 -1556 (t-1.61)
