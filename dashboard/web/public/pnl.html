@@ -24,6 +24,9 @@
   td, th { padding:6px 8px; border-bottom:1px solid var(--line); text-align:right; }
   th { color:var(--muted); font-weight:500; font-size:13px; }
   td:first-child, th:first-child { text-align:left; }
+  .range { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .range button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
+  .range button[aria-pressed="true"] { color:var(--fg); border-color:var(--accent); }
   .up { color:var(--up); } .down { color:var(--down); } .muted { color:var(--muted); }
 </style>
 </head>
@@ -36,7 +39,11 @@
     <div class="stat"><div class="v" id="last">…</div><div class="k" id="lastk">poslední kolo</div></div>
     <div class="stat"><div class="v" id="age">…</div><div class="k">poslední aktualizace</div></div>
   </div>
-  <div class="card"><svg id="chart" role="img" aria-label="Kumulativní PnL podle simulovaného dne"></svg></div>
+  <div class="card">
+    <div class="range" id="range">
+      <button data-n="freeze">Od zamrznutí</button><button data-n="30">30 kol</button><button data-n="120">120 kol</button><button data-n="365">365 kol</button><button data-n="all">Vše</button>
+    </div>
+    <svg id="chart" role="img" aria-label="Kumulativní PnL podle simulovaného dne"></svg></div>
   <div class="card">
     <table>
       <thead><tr><th>Den</th><th>PnL</th><th>Změna</th><th>Čas (UTC)</th></tr></thead>
@@ -56,10 +63,35 @@ function series(data) {
   return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
 }
 
-function draw(points, freezeIdx) {
+// Chart window: "freeze" = 10 rounds before the first live row onward, a number = last N rounds, "all".
+let range = "120";
+try { range = localStorage.getItem("pnlRange") || range; } catch (e) {}
+function windowed(points) {
+  if (range === "all") return points;
+  if (range === "freeze") {
+    const i = points.findIndex((p) => p.live);
+    return i < 0 ? points.slice(-30) : points.slice(Math.max(0, i - 10));
+  }
+  return points.slice(-Number(range));
+}
+let lastData = null;
+document.getElementById("range").addEventListener("click", (e) => {
+  const n = e.target.dataset && e.target.dataset.n;
+  if (!n) return;
+  range = n;
+  try { localStorage.setItem("pnlRange", n); } catch (err) {}
+  markRange();
+  if (lastData) draw(series(lastData));
+});
+function markRange() {
+  for (const b of document.querySelectorAll("#range button")) b.setAttribute("aria-pressed", String(b.dataset.n === range));
+}
+markRange();
+
+function draw(points) {
   const svg = document.getElementById("chart");
   const W = svg.clientWidth || 900, H = 300, P = { l: 56, r: 12, t: 12, b: 24 };
-  const pts = points.slice(-120);
+  const pts = windowed(points);
   if (pts.length < 2) { svg.innerHTML = ""; return; }
   const ys = pts.map((p) => p.pnl), lo = Math.min(...ys), hi = Math.max(...ys);
   const x = (i) => P.l + (i / (pts.length - 1)) * (W - P.l - P.r);
@@ -74,7 +106,9 @@ function draw(points, freezeIdx) {
   }
   const mark = firstLive > 0
     ? `<line x1="${x(firstLive)}" x2="${x(firstLive)}" y1="${P.t}" y2="${H - P.b}" stroke="var(--muted)" stroke-dasharray="4 4"/>` +
-      `<text x="${x(firstLive) + 4}" y="${P.t + 12}" font-size="11" fill="var(--muted)">zamrznutí</text>` : "";
+      (x(firstLive) > W - 90
+        ? `<text x="${x(firstLive) - 4}" y="${P.t + 12}" text-anchor="end" font-size="11" fill="var(--muted)">zamrznutí</text>`
+        : `<text x="${x(firstLive) + 4}" y="${P.t + 12}" font-size="11" fill="var(--muted)">zamrznutí</text>`) : "";
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = ticks + mark +
     `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>` +
@@ -85,6 +119,7 @@ function draw(points, freezeIdx) {
 async function refresh() {
   try {
     const data = await (await fetch("api/own-pnl", { cache: "no-store" })).json();
+    lastData = data;
     const pts = series(data);
     if (!pts.length) return;
     const now = pts.at(-1), prev = pts.at(-2);
