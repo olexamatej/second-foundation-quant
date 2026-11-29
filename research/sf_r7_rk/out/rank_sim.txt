@@ -1,0 +1,161 @@
+source sfm_rk_teams_all.json fetched 2026-11-29T01:50:37+00:00 window 2025-01-01..2026-07-06 days 552
+caps: {60.0: 313, 20.0: 239}
+
+[0] standings as of 2026-07-06
+   1 fritezovane opice             2.856M 
+   2 Els Quantre Fantàstics        2.709M 
+   3 Gaians                        2.452M 
+   4 aLLMighty aLLMonds            2.177M 
+   5 2Good2BeTrue                  1.959M 
+   6 gex                           1.807M 
+   7 bahnaci.cz                    1.761M <- us
+   8 nahé op(i)ce                  1.737M 
+   9 Meow                          1.612M 
+  10 Optimize to Monetize          1.481M 
+
+[1] 60 MW daily stats: mean k€/d, sd k€/d, corr with us, t(mean - ours)
+ window all60: n=313
+  fritezovane opice            mean   6.90 sd  37.17 corr +0.54  t_vs_us +2.32
+  Els Quantre Fantàstics       mean   5.50 sd  42.63 corr +0.67  t_vs_us +1.72
+  Gaians                       mean   5.03 sd  37.14 corr +0.68  t_vs_us +1.65
+  aLLMighty aLLMonds           mean   3.86 sd  47.30 corr +0.51  t_vs_us +0.63
+  2Good2BeTrue                 mean   3.59 sd  22.10 corr +0.47  t_vs_us +0.69
+  gex                          mean   2.91 sd  37.64 corr +0.54  t_vs_us +0.27
+  bahnaci.cz                   mean   2.38 sd  34.35 corr +1.00  t_vs_us +nan
+  nahé op(i)ce                 mean   3.75 sd  41.23 corr +0.63  t_vs_us +0.73
+ window since1030: n=222
+  fritezovane opice            mean   7.79 sd  38.65 corr +0.54  t_vs_us +1.80
+  Els Quantre Fantàstics       mean   6.03 sd  46.60 corr +0.69  t_vs_us +1.11
+  Gaians                       mean   5.98 sd  38.40 corr +0.71  t_vs_us +1.32
+  aLLMighty aLLMonds           mean   2.40 sd  50.48 corr +0.56  t_vs_us -0.39
+  2Good2BeTrue                 mean   3.67 sd  24.42 corr +0.47  t_vs_us +0.07
+  gex                          mean   0.88 sd  38.60 corr +0.57  t_vs_us -1.15
+  bahnaci.cz                   mean   3.52 sd  34.66 corr +1.00  t_vs_us +nan
+  nahé op(i)ce                 mean   4.66 sd  44.38 corr +0.66  t_vs_us +0.51
+ window sinceH13_0126: n=162
+  fritezovane opice            mean   7.90 sd  40.93 corr +0.60  t_vs_us +1.65
+  Els Quantre Fantàstics       mean   6.01 sd  49.69 corr +0.69  t_vs_us +0.93
+  Gaians                       mean   4.54 sd  41.19 corr +0.72  t_vs_us +0.50
+  aLLMighty aLLMonds           mean   3.72 sd  51.83 corr +0.60  t_vs_us +0.10
+  2Good2BeTrue                 mean   3.57 sd  27.49 corr +0.53  t_vs_us +0.07
+  gex                          mean  -1.22 sd  40.45 corr +0.59  t_vs_us -1.69
+  bahnaci.cz                   mean   3.40 sd  35.93 corr +1.00  t_vs_us +nan
+  nahé op(i)ce                 mean   2.51 sd  48.15 corr +0.69  t_vs_us -0.32
+
+[2] hourly policy proxy: 252 days, 6036 hours, base proxy +1555 €/d
+  edge €/MWh = sign(q)*spread by crowd-agreement quartile (realised crowd):
+  aq
+  Q1 against    1.93
+  Q2           -3.95
+  Q3            1.16
+  Q4 with       4.01
+  flip weakest 25% |S| (<6.3)        hours 0.25  Δ   +1021 €/d  t +1.05
+  skip weakest 25% |S| (<6.3)        hours 0.25  Δ    +510 €/d  t +1.05
+  flip weakest 50% |S| (<13.2)       hours 0.50  Δ   +1735 €/d  t +0.99
+  skip weakest 50% |S| (<13.2)       hours 0.50  Δ    +868 €/d  t +0.99
+  ORACLE flip top 25% crowd-agree    hours 0.25  Δ   -2761 €/d  t -1.18
+  ORACLE skip top 25% crowd-agree    hours 0.25  Δ   -1381 €/d  t -1.18
+  ORACLE flip top 50% crowd-agree    hours 0.50  Δ   -3691 €/d  t -1.09
+  ORACLE skip top 50% crowd-agree    hours 0.50  Δ   -1845 €/d  t -1.09
+
+[3] simulation: remaining 120 days @60 + 720 days @180, 20000 paths, stationary block bootstrap (block 5 d) over joint team-day rows
+
+ paired window for policy sims: 2025-07-31..2026-04-24 n=230
+  corr of our daily PnL with top-5 (mean) under each policy (EV-adjusted shape):
+   flip weakest 25%     EV  -959 €/d  corr +0.59 +0.73 +0.68 +0.55 +0.46  (current +0.50 +0.67 +0.67 +0.49 +0.41)
+   skip weakest 25%     EV  -480 €/d  corr +0.56 +0.72 +0.69 +0.53 +0.44  (current +0.50 +0.67 +0.67 +0.49 +0.41)
+   flip weakest 50%     EV -2646 €/d  corr +0.54 +0.60 +0.62 +0.44 +0.41  (current +0.50 +0.67 +0.67 +0.49 +0.41)
+   skip weakest 50%     EV  -392 €/d  corr +0.58 +0.71 +0.72 +0.52 +0.46  (current +0.50 +0.67 +0.67 +0.49 +0.41)
+
+ window paired 07-31..04-25 (n=230)
+ scenario g=1 (linear 3x)
+  (a) current book                                           P1 0.000  P3 0.001  P5 0.017  E[rank] 11.62  E[rest PnL] +3.36M
+  (b) flip weakest 25% |S|, re-clear EV -959                 P1 0.000  P3 0.000  P5 0.000  E[rank] 14.83  E[rest PnL] +1.15M
+  (b0) flip weakest 25% |S|, EV 0 (decorrelation only)       P1 0.000  P3 0.000  P5 0.004  E[rank] 11.67  E[rest PnL] +3.38M
+  (b) skip weakest 25% |S|, re-clear EV -480                 P1 0.000  P3 0.000  P5 0.001  E[rank] 13.33  E[rest PnL] +2.28M
+  (b0) skip weakest 25% |S|, EV 0 (decorrelation only)       P1 0.000  P3 0.000  P5 0.007  E[rank] 11.65  E[rest PnL] +3.37M
+  (b) flip weakest 50% |S|, re-clear EV -2646                P1 0.000  P3 0.000  P5 0.000  E[rank] 18.64  E[rest PnL] -2.68M
+  (b0) flip weakest 50% |S|, EV 0 (decorrelation only)       P1 0.000  P3 0.000  P5 0.007  E[rank] 11.67  E[rest PnL] +3.36M
+  (b) skip weakest 50% |S|, re-clear EV -392                 P1 0.000  P3 0.000  P5 0.000  E[rank] 13.08  E[rest PnL] +2.47M
+  (b0) skip weakest 50% |S|, EV 0 (decorrelation only)       P1 0.000  P3 0.000  P5 0.003  E[rank] 11.65  E[rest PnL] +3.36M
+  (c) var x1.5 same EV                                       P1 0.002  P3 0.016  P5 0.079  E[rank] 11.54  E[rest PnL] +3.41M
+  (c) var x2.0 same EV                                       P1 0.015  P3 0.058  P5 0.149  E[rank] 11.58  E[rest PnL] +3.32M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.000  P3 0.000  P5 0.001  E[rank] 14.93  E[rest PnL] +1.08M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.002  P3 0.030  P5 0.175  E[rank]  8.15  E[rest PnL] +5.64M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.042  P3 0.224  P5 0.571  E[rank]  5.26  E[rest PnL] +7.93M
+ scenario g~U(0.3,1), team e sd 0.3
+  (a) current book                                           P1 0.002  P3 0.020  P5 0.075  E[rank] 11.09  E[rest PnL] +2.25M
+  (b) flip weakest 25% |S|, re-clear EV -959                 P1 0.000  P3 0.001  P5 0.007  E[rank] 13.79  E[rest PnL] +0.79M
+  (b0) flip weakest 25% |S|, EV 0 (decorrelation only)       P1 0.000  P3 0.007  P5 0.042  E[rank] 11.19  E[rest PnL] +2.24M
+  (b) skip weakest 25% |S|, re-clear EV -480                 P1 0.000  P3 0.004  P5 0.021  E[rank] 12.52  E[rest PnL] +1.49M
+  (b0) skip weakest 25% |S|, EV 0 (decorrelation only)       P1 0.001  P3 0.011  P5 0.050  E[rank] 11.13  E[rest PnL] +2.25M
+  (b) flip weakest 50% |S|, re-clear EV -2646                P1 0.000  P3 0.000  P5 0.001  E[rank] 17.42  E[rest PnL] -1.77M
+  (b0) flip weakest 50% |S|, EV 0 (decorrelation only)       P1 0.001  P3 0.013  P5 0.053  E[rank] 11.04  E[rest PnL] +2.28M
+  (b) skip weakest 50% |S|, re-clear EV -392                 P1 0.000  P3 0.002  P5 0.015  E[rank] 12.19  E[rest PnL] +1.67M
+  (b0) skip weakest 50% |S|, EV 0 (decorrelation only)       P1 0.001  P3 0.006  P5 0.037  E[rank] 11.07  E[rest PnL] +2.24M
+  (c) var x1.5 same EV                                       P1 0.015  P3 0.067  P5 0.154  E[rank] 11.11  E[rest PnL] +2.29M
+  (c) var x2.0 same EV                                       P1 0.047  P3 0.129  P5 0.226  E[rank] 11.18  E[rest PnL] +2.28M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.000  P3 0.003  P5 0.016  E[rank] 13.84  E[rest PnL] +0.71M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.017  P3 0.091  P5 0.238  E[rank]  8.48  E[rest PnL] +3.77M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.071  P3 0.263  P5 0.479  E[rank]  6.25  E[rest PnL] +5.28M
+ scenario g~U(-0.3,0.7), e sd 0.5 (crowd tax)
+  (a) current book                                           P1 0.019  P3 0.079  P5 0.170  E[rank] 10.47  E[rest PnL] +0.79M
+  (b) flip weakest 25% |S|, re-clear EV -959                 P1 0.009  P3 0.047  P5 0.109  E[rank] 11.48  E[rest PnL] +0.29M
+  (b0) flip weakest 25% |S|, EV 0 (decorrelation only)       P1 0.009  P3 0.052  P5 0.138  E[rank] 10.49  E[rest PnL] +0.80M
+  (b) skip weakest 25% |S|, re-clear EV -480                 P1 0.010  P3 0.051  P5 0.123  E[rank] 10.98  E[rest PnL] +0.58M
+  (b0) skip weakest 25% |S|, EV 0 (decorrelation only)       P1 0.010  P3 0.057  P5 0.140  E[rank] 10.52  E[rest PnL] +0.74M
+  (b) flip weakest 50% |S|, re-clear EV -2646                P1 0.018  P3 0.064  P5 0.116  E[rank] 13.18  E[rest PnL] -0.65M
+  (b0) flip weakest 50% |S|, EV 0 (decorrelation only)       P1 0.013  P3 0.061  P5 0.145  E[rank] 10.36  E[rest PnL] +0.81M
+  (b) skip weakest 50% |S|, re-clear EV -392                 P1 0.006  P3 0.040  P5 0.106  E[rank] 10.83  E[rest PnL] +0.58M
+  (b0) skip weakest 50% |S|, EV 0 (decorrelation only)       P1 0.007  P3 0.040  P5 0.116  E[rank] 10.38  E[rest PnL] +0.82M
+  (c) var x1.5 same EV                                       P1 0.063  P3 0.156  P5 0.254  E[rank] 10.61  E[rest PnL] +0.79M
+  (c) var x2.0 same EV                                       P1 0.121  P3 0.231  P5 0.318  E[rank] 10.69  E[rest PnL] +0.87M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.019  P3 0.070  P5 0.136  E[rank] 11.62  E[rest PnL] +0.25M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.028  P3 0.124  P5 0.250  E[rank]  9.42  E[rest PnL] +1.37M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.058  P3 0.196  P5 0.345  E[rank]  8.51  E[rest PnL] +1.95M
+
+ window all60 (n=313)
+ scenario g=1 (linear 3x)
+  (a) current book                                           P1 0.000  P3 0.001  P5 0.032  E[rank] 10.73  E[rest PnL] +5.45M
+  (c) var x1.5 same EV                                       P1 0.000  P3 0.010  P5 0.101  E[rank] 10.78  E[rest PnL] +5.45M
+  (c) var x2.0 same EV                                       P1 0.002  P3 0.045  P5 0.175  E[rank] 10.87  E[rest PnL] +5.42M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.000  P3 0.000  P5 0.001  E[rank] 13.75  E[rest PnL] +3.16M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.000  P3 0.018  P5 0.214  E[rank]  7.75  E[rest PnL] +7.69M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.003  P3 0.157  P5 0.616  E[rank]  5.26  E[rest PnL] +9.97M
+ scenario g~U(0.3,1), team e sd 0.3
+  (a) current book                                           P1 0.002  P3 0.023  P5 0.094  E[rank] 10.39  E[rest PnL] +3.61M
+  (c) var x1.5 same EV                                       P1 0.007  P3 0.064  P5 0.169  E[rank] 10.55  E[rest PnL] +3.64M
+  (c) var x2.0 same EV                                       P1 0.025  P3 0.120  P5 0.233  E[rank] 10.74  E[rest PnL] +3.57M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.000  P3 0.003  P5 0.020  E[rank] 12.90  E[rest PnL] +2.08M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.009  P3 0.096  P5 0.267  E[rank]  8.14  E[rest PnL] +5.15M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.039  P3 0.253  P5 0.495  E[rank]  6.19  E[rest PnL] +6.69M
+ scenario g~U(-0.3,0.7), e sd 0.5 (crowd tax)
+  (a) current book                                           P1 0.015  P3 0.079  P5 0.183  E[rank] 10.10  E[rest PnL] +1.32M
+  (c) var x1.5 same EV                                       P1 0.053  P3 0.155  P5 0.263  E[rank] 10.30  E[rest PnL] +1.35M
+  (c) var x2.0 same EV                                       P1 0.105  P3 0.226  P5 0.319  E[rank] 10.58  E[rest PnL] +1.28M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.016  P3 0.065  P5 0.139  E[rank] 11.12  E[rest PnL] +0.75M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.025  P3 0.120  P5 0.259  E[rank]  9.28  E[rest PnL] +1.83M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.045  P3 0.186  P5 0.339  E[rank]  8.54  E[rest PnL] +2.43M
+
+ window sinceH13_0126 (n=162)
+ scenario g=1 (linear 3x)
+  (a) current book                                           P1 0.000  P3 0.015  P5 0.129  E[rank]  8.00  E[rest PnL] +7.75M
+  (c) var x1.5 same EV                                       P1 0.000  P3 0.062  P5 0.229  E[rank]  8.04  E[rest PnL] +7.76M
+  (c) var x2.0 same EV                                       P1 0.003  P3 0.136  P5 0.298  E[rank]  8.22  E[rest PnL] +7.68M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.000  P3 0.001  P5 0.011  E[rank] 10.51  E[rest PnL] +5.48M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.001  P3 0.168  P5 0.536  E[rank]  5.48  E[rest PnL] +10.04M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.007  P3 0.560  P5 0.901  E[rank]  3.61  E[rest PnL] +12.33M
+ scenario g~U(0.3,1), team e sd 0.3
+  (a) current book                                           P1 0.006  P3 0.076  P5 0.241  E[rank]  7.94  E[rest PnL] +5.19M
+  (c) var x1.5 same EV                                       P1 0.016  P3 0.127  P5 0.295  E[rank]  8.21  E[rest PnL] +5.17M
+  (c) var x2.0 same EV                                       P1 0.038  P3 0.192  P5 0.342  E[rank]  8.55  E[rest PnL] +5.14M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.001  P3 0.015  P5 0.078  E[rank]  9.94  E[rest PnL] +3.63M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.024  P3 0.216  P5 0.463  E[rank]  6.19  E[rest PnL] +6.72M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.077  P3 0.396  P5 0.653  E[rank]  4.85  E[rest PnL] +8.24M
+ scenario g~U(-0.3,0.7), e sd 0.5 (crowd tax)
+  (a) current book                                           P1 0.018  P3 0.108  P5 0.245  E[rank]  9.07  E[rest PnL] +1.86M
+  (c) var x1.5 same EV                                       P1 0.051  P3 0.181  P5 0.317  E[rank]  9.32  E[rest PnL] +1.90M
+  (c) var x2.0 same EV                                       P1 0.108  P3 0.250  P5 0.362  E[rank]  9.61  E[rest PnL] +1.87M
+  (ref) -1000 €/d EV @60 (×3 @180)                           P1 0.012  P3 0.067  P5 0.169  E[rank]  9.85  E[rest PnL] +1.32M
+  (ref) +1000 €/d EV @60 (×3 @180)                           P1 0.034  P3 0.172  P5 0.334  E[rank]  8.37  E[rest PnL] +2.43M
+  (ref) +2000 €/d EV @60 (×3 @180)                           P1 0.061  P3 0.239  P5 0.405  E[rank]  7.89  E[rest PnL] +2.96M

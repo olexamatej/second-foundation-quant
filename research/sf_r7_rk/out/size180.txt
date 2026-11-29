@@ -1,0 +1,8 @@
+cap 60: days 263  share hours below cap 0.09
+  ladder  mean    +4685 sd    35984
+  full    mean    +4619 sd    36314  Δ     -66 €/d t -0.43  sd ratio 1.01  corr(lad,full) +1.00
+  edge sign(S)*spread in |S|<7 hours: +3.35 €/MWh (n 1308)
+cap 180: days 263  share hours below cap 0.28
+  ladder  mean   +13006 sd   103021
+  full    mean   +13856 sd   108942  Δ    +850 €/d t +0.85  sd ratio 1.06  corr(lad,full) +0.99
+  edge sign(S)*spread in |S|<7 hours: +3.35 €/MWh (n 1308)
