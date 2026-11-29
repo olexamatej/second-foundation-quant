@@ -10,3 +10,8 @@ Registered before new strategy scores. The earlier direct-ridge study ended on 2
 
 
 For the conditional re-clear, require round-matched official curves and complete own-order settlement. Reject a day if reinserting our recorded book fails to reproduce any observed DA price to €0.011/MWh or any tranche fill to 0.0016 MW. Re-clear the full ladder on the stripped curve. Also report the curve-only result. For the nominal combined-K stress use the repo's 0.0087 DA reference slope and settlement residual slopes 0, 0.0113 and 0.0193, applied to alternative signed fills minus actual signed fills. The model uses the measured nonlinear DA move in place of the reference DA slope. Label those three calibrations nominal combined K rather than claiming each hour's exact clearing slope equals the reference.
+
+
+### Curve input correction before verification replay
+
+The first flat run completed the registered observed-price comparison and rejected 13 curve hours on a strict-increase input check. These are adjacent identical published prices. Keep the original matched dates, books, period scores, fill/DA tolerances and decision rule. At an equal price use the last cumulative supply step (asks at or below the limit) and the first cumulative demand step (bids at or above it). Count whether either counterfactual clears at a collapsed price. Verify unchanged observed-price actions and scores against the original flat run before reporting any re-cleared EUR.
