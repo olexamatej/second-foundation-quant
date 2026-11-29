@@ -1,0 +1,20 @@
+
+=== 180 MW: 88 days 2026-11-23..2027-02-18
+  logged pnl     -923 €/d (t -0.21) | Σn·y     -923
+  day-mean part     -492 €/d (t -0.12) | intraday part     -432 €/d (t -0.61)
+  mean |n| 27.7 MW | P(sign n̄ = sign ȳ) 0.51 | mean ȳ -5.68 €/MWh
+             pnl          dpart         intra      
+            mean count     mean count    mean count
+m                                                  
+2026-11 -42016.0     8 -38255.0     8 -3761.0     8
+2026-12   9851.0    31   9353.0    31   498.0    31
+2027-01   1163.0    31   1037.0    31   126.0    31
+2027-02  -4809.0    18  -3296.0    18 -1513.0    18
+  first half: pnl +594  day +647 (t +0.09)  intra -53 (t -0.04)
+  second half: pnl -2441  day -1630 (t -0.66)  intra -811 (t -1.17)
+  strategies: {'v2rs-kguard-nosolar-thermal-nuc-h13-nonight-b0.05-hb14-sat-weak-buy0': 63, 'v2rs-kguard-nosolar-thermal-nuc-h13-nonight-b0.1-hb14-sat-weak-buy0': 25}
+
+=== 60 MW: 367 days 2025-11-09..2026-11-22
+  logged pnl    +2841 €/d (t +1.69) | Σn·y    +2841
+  day-mean part    +2403 €/d (t +1.65) | intraday part     +439 €/d (t +0.64)
+  mean |n| 43.7 MW | P(sign n̄ = sign ȳ) 0.52 | mean ȳ +1.96 €/MWh
