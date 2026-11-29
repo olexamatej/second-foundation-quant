@@ -48,3 +48,55 @@ Zdroje (commity): leaders `db8e918`, direction `444a2f3`, bias `ab72392`, commit
 1. **Meta-sizing na dny, kdy se pleteme ve směru** (cíl: ztráta -28995 €/d na 119 live dnech se špatným průměrem; to je zdroj našich drawdownů, které leaders nemají). Návrh pre-registrace: snížit book na dnech, kdy sign(shm) nesouhlasí se sign(nlr), tedy s revizí net-loadu D-2 19:00 → D-1 11:00. Případně druhá varianta: |shm| pod terciálem a nesouhlas s Lhat. Faktor škálování je fixní (0.5), nic se nefituje na live. Testovat hist proxy 2023-07..2024-12 a live re-clear 2025-03..2026-07 s K 0.0195, report podle éry 20/60 MW. Riziko: disp nepredikuje |y| (+0.034 / -0.037) a C3 ukázalo, že tlumení škodí. Proto rozhoduje jen pravidlo nesouhlasu, žádné ladění prahu.
 2. **Diagnóza, proč na live klesl denní slope Ŝ (0.94 → 0.33), po komponentách.** Jde o read-only diagnostiku, ne PnL tvrzení. Regresovat realizované denní komponenty spreadu z krejzac (wind/solar/load/thermal/residual) na odpovídající gate vstupy Ŝ, zvlášť pro 20 MW a 60 MW éru. Stejně rozložit leaderův zbytek 728k (L − Lhat) podle dominant_driver. Pokud se zlom soustředí do větru (vítr je 58 % trend dní), opravu dělat u zdroje, tedy v kalibraci denní úrovně větrného členu Ŝ, a pak ji testovat na obou režimech. Je to levné a určí, kam míří jakákoli další oprava.
 3. **(Nízká EV) Walk-forward kalibrace denní úrovně Ŝ.** Ŝ = Ŝ_den·β_t + (Ŝ − Ŝ_den), kde β_t se odhaduje na 365d okně končícím D-2 s clipem [0.3, 1.2]. Spustit jen tehdy, když bod 2 ukáže plynulý, ne skokový posun. Pozor na pravidlo no-recent-window-flips: β se musí odhadovat mechanicky walk-forward a hodnotit na hist i live. Na hist se čeká β≈1, takže Tier B (stejné znaménko) je nepravděpodobný.
+
+## Round 2 (diag `cc42e28`, size `4567d57`)
+
+Žádná API volání a nic live se neměnilo. Rámec je stejný (gate D-1 12:00, Tier A/B, report podle éry 20/60 MW).
+
+### Diagnóza: proč klesl denní slope Ŝ (research/dayside2_diag)
+
+- **Viníkem není vítr, ale nefundamentální reziduál** R_res = spread − c·e (rozklad zmrazenou strukturní mapou, krejzac spread_components jsou přesně tento rozklad). Slope y|shm (denní průměry 06–23) je hist 0.850, live20 0.563, live60 0.381. Příspěvky cov(R_k,shm)/var(shm) pro hist → live20 → live60:
+
+  | složka | hist | live20 | live60 |
+  |---|---|---|---|
+  | wind | 0.51 | 0.30 | 0.42 |
+  | solar | 0.09 | 0.22 | 0.39 |
+  | load | 0.15 | 0.19 | 0.16 |
+  | thermal | 0.03 | 0.01 | 0.06 |
+  | residual | +0.08 | −0.16 | **−0.66** |
+
+  Samotný residual udělá −0.73 z celkového poklesu −0.47, solar část vrací (+0.31). Předpovědi větru, solaru a loadu jsou na live kalibrované stejně dobře nebo lépe (slope R_k|c_k·ê_k: wind 0.71 → 1.48/1.16, solar 0.61 → 0.94/1.33, load 0.52 → 1.01/1.34). **Rekalibrace větrného členu u zdroje proto nepomůže.**
+- **Je to skok, ne plynulý drift.** R_res|shm se láme 2025-07-26 (sup-F 214, slope −0.01 → −0.65), tedy přesně při přepnutí capu 20 → 60 MW. Menší skok je na přechodu archiv → live (2025-01). Uvnitř 60 MW éry žádný zlom není (sup-F 1.3) a rolling-120 drží −0.55 (sd 0.13).
+- **Velikost poklesu škáluje s capem:** −0.24 při 20 MW vs −0.73 při 60 MW, poměr 0.32 ≈ 20/60. Náš vlastní book z toho vysvětlí jen −0.01 / −0.04. Sedí to na impact celého pole, ale důkaz to je jen nepřímý, protože přímé crowd testy zůstávají null.
+- **Strana Ŝ:** strukturní členy drží (P_wind 0.214 → 0.220, P_solar 0.10 → 0.14). Perzistentní členy ztratily denní hodnotu: v1 rest +0.115 → −0.088, lag1 ov +0.177 → +0.049, drift +0.081 → −0.014. y|(rest+ov+drift) se láme 2025-07-02 (slope +0.95 → −0.34).
+- **Leaders:** zbytek 728k (301 dní, 60 MW) leží ze 63 % na větrných dnech, které tvoří 49 % dní (456k, t 1.70). Podle hodinově většinového driveru je to 76 % (555k, t 2.04). Na větrných dnech nás porážejí o +817k z celkové mezery +887k. Vítr je tedy místo, kde vyhrávají, ale náš strukturní větrný člen kalibraci neztratil. Jejich výhoda je v informaci, kterou nemáme, ne v naší špatné kalibraci.
+- Chybějící denní člen je zhruba −0.65·shm, objevil se skokem s capem, a S1 day-level shrink (sf_r8_dd) i C3 už jsou zabité. Diagnóza žádnou opravu neměřila a nemá žádného kandidáta.
+
+### Meta-sizing (research/dayside2_size): KILL
+
+| kandidát | t_hist | t_live | live Δ €/d | ex-top-5 live | verdikt |
+|---|---|---|---|---|---|
+| M1 nesouhlas sign(shm) vs sign(nlr) → 0.5× | −3.91 (−1318 €/d) | −0.58 | −250 | −692 | KILL, z −3.17, škodí v 2023H2 i 2024 |
+| M2 \|shm\| pod terciálem a nesouhlas s leader-free ŷ → 0.5× | −2.62 (−372 €/d) | +0.56 | +98 | −159 | KILL, opačná znaménka, 60 MW +37 (t 0.19) |
+
+Oba triggery skutečně najdou dny se špatným směrem (P(wrong|trig) +6 až +22 pp, M1 zachytí 47 % ze 119 live one-sided špatných dní). Base book ale na triggerovaných dnech dál vydělává (M1: hist +8110, live +2170 €/d), protože minoritní hodiny den hedgují. Polovina sizu proto v průměru ztrácí. Je to stejný mechanismus jako u C3 shrink. M1 na live one-sided dnech: +715k na špatných dnech, −708k na správných, netto ≈ 0. M2 nepoužívá Lhat, protože ten není leader-free a na historii má look-ahead. Místo něj bere leader-free ridge s 2denním embargem.
+
+Výhrady: (1) evaluace běží na 60 MW v2rs ladder booku z round 1, ne na aktuálním botu (β=0.10 conviction sizing, cap 180, `3ae1c1e`). (2) Commit `6d5dfea` během běhu smazal část research archivů včetně sf_mayjun/cf.py, sf_shadow a overlay/hist_shat.parquet. cf.py jde obnovit z `a878ec9`.
+
+### Kalibrace denní úrovně Ŝ (bod 3 z round 1): nespuštěno
+
+Podle pre-registrované podmínky se měla spustit jen při plynulém posunu. Diagnóza ukázala skok (2025-07-26, při změně capu), uvnitř 60 MW éry je slope stabilní, a walk-forward β by tedy jen se zpožděním naučil konstantní shrink, který už je zabitý (S1, C3). Kandidát nevznikl, výsledek: SKIP.
+
+### Adversariální ověření
+
+Žádné neproběhlo (vd = [], vs = []), protože žádný kandidát nebyl promising. Ověřovat nebylo co.
+
+### Doporučení
+
+**Žádná live změna.** Žádný kandidát z round 2 neprošel Tierem A ani B. Celkem je 22 KILL (20 z round 1, M1, M2), kalibrace byla SKIP. lag1 zůstává ON.
+
+Nově mrtvé (nepřetestovávat): M1, M2 a obecně **jakékoli zmenšování denního booku fixním faktorem podle signálu nesouhlasu o směru dne**, protože očekávané base PnL na těch dnech je stále kladné. Dále rekalibrace větrného členu Ŝ u zdroje (diagnóza ukázala, že vítr kalibraci neztratil) a walk-forward β kalibrace denní úrovně (posun je skok, ne drift).
+
+### Jediný nejlepší další krok
+
+**Read-only test, zda je pokles kauzálně vázaný na cap pole, s out-of-sample predikcí napříč érami. Až potom případně impact term.** Pre-registrace: koeficient κ pro R_res ≈ −κ·cap·shm odhadnout jen na 20 MW éře, extrapolovat na 60 MW a porovnat s pozorovanými −0.65/−0.73. Stejný test spustit na hodinovém R_res a podle |shm| kvantilů: pokud jde o impact pole, musí být nejsilnější tam, kde Ŝ tlačí celé pole stejným směrem. Teprve když predikce sedí, má smysl postavit cap-aware impact term a vyhodnotit ho re-clearem na aktuálním botu (β=0.10, cap 180), ne na round-1 booku. Upozornění: na historii nemá takový term variaci (jeden cap), takže Tier A (t_hist≥2) ani Tier B nejsou splnitelné tak, jak jsou napsané. Než se cokoli dostane k live, musí se předem dohodnout s uživatelem, jaká brána pro termy specifické pro režim platí. Bez jeho výslovného OK se nic live nemění.
