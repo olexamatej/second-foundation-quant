@@ -1,2 +1,0 @@
-hist 13188 beta -0.01 cluster t -0.45
-hist2024 8772 beta 0.004 cluster t 0.16

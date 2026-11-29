@@ -1,3 +1,0 @@
-out/*.csv
-out/*.parquet
-__pycache__/

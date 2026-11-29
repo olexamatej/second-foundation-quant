@@ -1,9 +1,0 @@
-c2e3       n=550 delta=   229k t= 1.19 ex-top5=   112k H2-2023=  155k 2024=   74k
-ev3        n=550 delta=    69k t= 0.82 ex-top5=     4k H2-2023=   42k 2024=   27k
-ev6        n=550 delta=    39k t= 0.24 ex-top5=   -74k H2-2023=   68k 2024=  -29k
-rb14_0.5   n=550 delta=   224k t= 0.62 ex-top5=  -154k H2-2023= -263k 2024=  487k
-shp0.75    n=550 delta=    24k t= 0.19 ex-top5=   -92k H2-2023=   26k 2024=   -2k
-tilt2      n=550 delta=   233k t= 1.80 ex-top5=   149k H2-2023=  109k 2024=  124k
-tilt3      n=550 delta=   350k t= 1.87 ex-top5=   228k H2-2023=  186k 2024=  164k
-tilt4      n=550 delta=   403k t= 1.66 ex-top5=   243k H2-2023=  250k 2024=  153k
-base total 7890 k

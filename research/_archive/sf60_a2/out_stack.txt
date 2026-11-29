@@ -1,8 +1,0 @@
-== history: base +8179 k€, sign hit base 0.601 stack 0.582
-  stack        n 550  Δ    -1618 k€  t -2.19  ex-top5    -2112
-  blend 50/50  n 550  Δ     +151 k€  t +0.37  ex-top5     -173
-== live hist-only: base +1411 k€, sign hit base 0.546 stack 0.556
-  stack        n 195  Δ     +416 k€  t +0.98  ex-top5      -81
-               60MW 07-31+ n  55  Δ     +266 k€  t +1.71  ex-top5      +35
-  blend 50/50  n 195  Δ     +165 k€  t +0.71  ex-top5      -86
-               60MW 07-31+ n  55  Δ     +141 k€  t +1.81  ex-top5      +36

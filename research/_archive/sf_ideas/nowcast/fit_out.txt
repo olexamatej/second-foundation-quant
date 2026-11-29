@@ -1,5 +1,0 @@
-solar: a +0.105 rho 0.99 a·rho^15 +0.090 a·rho^38 +0.072 corr(r̂,r) 2023H2(in) +0.093 2024(oos) +0.148 use True
-wind: a +0.216 rho 0.99 a·rho^15 +0.186 a·rho^38 +0.147 corr(r̂,r) 2023H2(in) +0.177 2024(oos) +0.175 use True
-load: a +0.241 rho 0.99 a·rho^15 +0.207 a·rho^38 +0.164 corr(r̂,r) 2023H2(in) +0.104 2024(oos) +0.199 use True
-screen 2023H2: n 4416 corr(adj, spread−Ŝ_A) +0.0423 (t≈2.8) sd(adj) 6.79 €/MWh  hit 0.590→0.601  side flips 0.119
-screen 2024: n 8772 corr(adj, spread−Ŝ_A) +0.0510 (t≈4.8) sd(adj) 7.45 €/MWh  hit 0.596→0.595  side flips 0.104

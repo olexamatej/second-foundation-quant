@@ -1,2 +1,0 @@
-{"variant": "base", "limit": 60.0, "kreal": 0.0195, "days": 92, "all": 919879, "90d": 893886, "30d": 370235, "sharpe": 7.32, "worst_day": -56537, "maxdd": -84513, "mwh": 89019, "secs": 0}
-{"variant": "base", "limit": 20.0, "kreal": 0.0195, "days": 92, "all": 342216, "90d": 334289, "30d": 131838, "sharpe": 7.93, "worst_day": -18502, "maxdd": -29413, "mwh": 31268, "secs": 0}
