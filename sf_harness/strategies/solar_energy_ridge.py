@@ -1,6 +1,7 @@
 """Predict total delivery-day solar errors directly from opening forecast runs."""
 
 from dataclasses import replace
+from datetime import date
 from functools import cache
 import hashlib
 import json
@@ -16,7 +17,7 @@ from bot.features import PROVIDERS
 from sf_harness.core import harness_home
 from sf_harness.market_index import connect
 from sf_harness.problems.live_market import PRICE, SETTLEMENT, Gate
-from sf_harness.problems.thermal_live_replay import ThermalLiveReplay
+from sf_harness.problems.thermal_live_replay import STOP, ThermalLiveReplay, live_split
 from sf_harness.strategies.live_bots import BotOrders
 from sf_harness.strategies.solar_provider_shape import (
     START,
@@ -34,6 +35,8 @@ BIAS = "bias_solar_mwh"
 FEATURES = ["native_capacity_factor", *(f"{p}_daily_level" for p in PROVIDERS),
             *(f"{p}_daily_revision" for p in PROVIDERS)]
 PENALTIES = (0.05, 0.20, 0.80)
+FRESH_START = date(2026, 4, 25)
+FRESH_STOP = date(2026, 6, 25)
 
 
 def opening_energy(context):
@@ -111,7 +114,7 @@ def train_energy_head(examples):
 
 
 @cache
-def build_panel(path, version):
+def frozen_fit(path, version):
     split, snapshot = _base_split(path)
     with connect(path) as db:
         db.execute("BEGIN")
@@ -126,6 +129,51 @@ def build_panel(path, version):
     if len(examples) < 50:
         raise ValueError("Fewer than 50 complete matched solar training days")
     model, penalty = train_energy_head(examples)
+    digest = hashlib.sha256()
+    for value in model:
+        digest.update(np.round(np.asarray(value, dtype=np.float64), 12).tobytes())
+    return split, snapshot, settled, model, penalty, len(examples), digest.hexdigest()[:12]
+
+
+def verify_opening_vintage(context):
+    # Prevent later backfilled provider values from silently replacing the opening snapshot.
+    from bot.features import gate_inputs, TECHS
+    from bot._v1_core import outlook_from_brief
+
+    brief = context.brief
+    forecasts = brief.get("_forecasts")
+    if not forecasts:
+        return False
+    products = pd.DatetimeIndex(pd.to_datetime(brief["products"], utc=True))
+    actual = outlook_from_brief(brief)
+    if actual is None or not products.isin(actual.index).all():
+        return False
+    inputs = gate_inputs(products, forecasts, brief.get("_notices", []))
+    columns = [f"{tech}_{provider}" for tech in TECHS for provider in PROVIDERS]
+    latest = inputs.reindex(index=products, columns=[f"{name}_l1" for name in columns])
+    opening = actual.reindex(index=products, columns=columns)
+    return bool(np.allclose(latest.to_numpy(), opening.to_numpy(), atol=0.1, rtol=0))
+
+
+@cache
+def build_panel(path, version, start, stop):
+    split, snapshot, settled, model, penalty, training_days, model_id = frozen_fit(path, version)
+    snapshot = dict(snapshot)
+    if start != START:
+        # The new window changes only the scored dates and the intervening bot
+        # warm-up. Training labels and their receipt cutoff stay pinned.
+        split, fresh = live_split(path, start, stop, True)
+        snapshot = dict(fresh)
+        with connect(path) as db:
+            db.execute("BEGIN")
+            _, settled = training_and_scored_releases(db, snapshot, split)
+        eligible = np.array([verify_opening_vintage(c) for c in split.test_df.gate.iloc[::24]])
+        if eligible.sum() < 14:
+            raise ValueError(f"Only {eligible.sum()} complete later dates match their opening forecast vintages")
+        split = replace(split, test_df=split.test_df.loc[np.repeat(eligible, 24)].reset_index(drop=True))
+        snapshot["rounds"] = [r for r, ok in zip(snapshot["rounds"], eligible, strict=True) if ok]
+        settled = [r for r, ok in zip(settled, eligible, strict=True) if ok]
+        snapshot["scored_days_with_feed"] = int(eligible.sum())
 
     contexts = []
     rows = []
@@ -156,20 +204,23 @@ def build_panel(path, version):
         digest.update(pd.util.hash_pandas_object(context.spreads, index=False).to_numpy().tobytes())
     digest.update(pd.util.hash_pandas_object(frame[columns], index=False).to_numpy().tobytes())
     snapshot.pop("sqlite_sha256")
-    snapshot.update(replay_gate_sha256=digest.hexdigest(), energy_training_days=len(examples), penalty=penalty)
+    snapshot.update(replay_gate_sha256=digest.hexdigest(), energy_training_days=training_days, penalty=penalty,
+                    model_id=model_id)
     known_columns = [NATIVE, PREDICTED, BIAS, *FEATURES]
     return replace(split, test_df=frame, feature_cols=[*split.feature_cols, *known_columns]), snapshot
 
 
 class SolarEnergyReplay(ThermalLiveReplay):
-    def __init__(self):
-        super().__init__("solar_energy_ridge_live", START)
+    def __init__(self, fresh=False):
+        name = "solar_energy_ridge_later" if fresh else "solar_energy_ridge_live"
+        super().__init__(name, FRESH_START if fresh else START)
+        self.stop = FRESH_STOP if fresh else STOP
 
     def load_split(self, zone):
         if zone != "dev":
             raise ValueError("Daily solar replay is dev-only")
         path = Path(os.environ.get("SF_MARKET_DB", harness_home() / "data/market_index/live.sqlite3")).resolve()
-        split, self.snapshot = build_panel(path, path.stat().st_mtime_ns)
+        split, self.snapshot = build_panel(path, path.stat().st_mtime_ns, self.start, self.stop)
         return split
 
     def score(self, split, orders):
@@ -182,10 +233,23 @@ class SolarEnergyReplay(ThermalLiveReplay):
         perfect = np.where(spread > 0, spread * frame.buy_cap, -spread * frame.sell_cap)
         metrics = {f"{label}_daily_rmse_mwh": float(np.sqrt(np.mean((daily[REALIZED] - daily[col]) ** 2)))
                    for label, col in (("native", NATIVE), ("constant_bias", BIAS), ("ridge", PREDICTED))}
+        for label, col in (("native", NATIVE), ("ridge", PREDICTED)):
+            error = daily[col] - daily[REALIZED]
+            metrics.update({f"{label}_forecast_sd_mwh": float(daily[col].std()),
+                            f"{label}_error_sd_mwh": float(error.std()),
+                            f"{label}_mean_error_mwh": float(error.mean()),
+                            f"{label}_abs_error_p90_mwh": float(error.abs().quantile(.9))})
+        pnl = np.asarray(result.period_scores)
+        cap = frame[["buy_cap", "sell_cap"]].max(axis=1).iloc[::24]
         return replace(result, extra_metrics=dict(
             result.extra_metrics, **metrics, oracle_PnL=float(perfect.sum()),
             daily_solar_label_days=float(len(daily)), training_days=float(self.snapshot["energy_training_days"]),
             ridge_penalty=float(self.snapshot["penalty"]),
+            frozen_fit_id=float(int(self.snapshot["model_id"], 16)),
+            daily_pnl_sd_eur=float(pnl.std(ddof=1)),
+            downside_daily_rms_eur=float(np.sqrt(np.mean(np.minimum(pnl, 0.0) ** 2))),
+            days_at_60_mw=float(cap.eq(60).sum()),
+            days_at_180_mw=float(cap.eq(180).sum()),
             daylight_PnL=float(np.asarray(result.hourly_results["pnl_eur"]).reshape(-1, 24)[:, 6:20].sum()),
         ))
 
