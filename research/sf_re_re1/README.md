@@ -39,7 +39,19 @@ Caveat: blocks are 4–9 days long, and top-5 membership changes, so some teams 
 
 ## Daily from poller (noon windows 12-29..; n grows by about 2 per minute)
 
-See the final table in the commit message and the latest `analyze.py` output. With n < 20 nothing is significant yet. The exception is us: beta to hourly_bias is +0.64 (t 2.0), so we track the midday-minus-evening shape more than anyone else.
+Snapshot at 00:25 UTC: n = 17 noon windows, 2025-12-29 .. 2026-01-14. Rerun `analyze.py` for more.
+
+| team | mean/day | t | beta full_buy (t) | beta hourly_bias (t) |
+|---|---|---|---|---|
+| aLLMonds | −11.07k | −1.36 | −0.16 (−1.1) | +0.48 (+1.1) |
+| gex | −1.32k | −0.25 | −0.02 (−0.2) | +0.64 (+2.6) |
+| Els | −8.27k | −1.26 | −0.17 (−1.4) | −0.06 (−0.2) |
+| opice | −3.51k | −0.74 | +0.03 (+0.4) | +0.18 (+0.7) |
+| Gaians | +4.84k | +0.72 | −0.06 (−0.4) | −0.24 (−0.7) |
+| 2Good | +3.23k | +0.95 | −0.06 (−0.9) | −0.05 (−0.3) |
+| **us** | **+3.93k** | +0.49 | **−0.46 (−4.4)** | −0.40 (−0.9) |
+
+Over these 17 windows we are ahead of every leader except Gaians, and our beta to full_buy has flipped strongly negative (−0.46, t −4.4). In the coarse blocks it was +0.34. This is a short window that may coincide with a strategy change (`night20`) and a few large days. Treat it as unstable until n ≥ 60.
 
 ## Candidates (ranked; none deployable yet; no history test done in this slot)
 
