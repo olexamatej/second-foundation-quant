@@ -1,0 +1,2 @@
+load_dis bottom 25%: n=46 sum=-121881 mean=-2650 t=-0.50 | rest mean=726; worst10 inside=5
+load_dis bottom 50%: n=92 sum=-51169 mean=-556 t=-0.16 | rest mean=324; worst10 inside=7
