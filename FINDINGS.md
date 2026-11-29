@@ -797,3 +797,19 @@ Arm = `bot.strategy.decide` with `strategy_v2rs.ladder` returning [] when |Ŝ| <
 ### HOLD full-path-structural-shape-fresh / curve input verification (decision label correction)
 
 - This supersedes the measurement-only KEEP label above. The curve replay verified parity and add-back. Its IDENTICAL gate is ineligible for strategy KEEP under rule 4. The experiment decision and both next-baseline statuses are HOLD. No new strategy baseline was selected.
+
+## [03:20 CET] CANDIDATE size-k 0.035 @180 MW only — robust if own realised impact ≥ 0.028 (history re-clear)
+
+`research/size_k/reclear.py hist` copy (/tmp/sfk/rk.py), KRS = 0.028/0.044/0.08. The higher values come from
+research/crowd_mech: kk_realised is 0.044 [0.033; 0.055] and own intraday fill gives −0.080 ± 0.025. 549 history
+days. Paired Δ vs the live sizing (K 0.0195):
+
+| cap | kr | K' 0.035 | K' 0.05 | K' 0.1 |
+|---|---|---|---|---|
+| 180 | 0.028 | +135 €/d (t +0.4) | −577 (−0.8) | −5984 (−3.5) |
+| 180 | 0.044 | **+1335 (t +3.5)** | +1749 (+2.4) | −801 (−0.5) |
+| 180 | 0.08 | +4035 (+10.2) | +6983 (+9.3) | +10859 (+6.3) |
+| 60 | 0.028 / 0.044 / 0.08 | −114 / −69 / +33 | −226 / −137 / +65 | −772 / −530 / +16 |
+
+K' 0.035 at cap 180 is ≥ 0 in every kr world tested. Live re-clear is not possible locally (data/market_index
+missing). History has no crowd. At 60 MW, keep K 0.0195.
