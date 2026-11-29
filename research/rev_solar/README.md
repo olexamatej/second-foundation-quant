@@ -49,6 +49,18 @@ grid is therefore run with the sign flipped: `n5/n10/n20` (mean) and `nb5/nb10/n
 and `nF2l17` at −10. The `+` cells are still reported. The verdict uses the `−` grid, because its sign was fixed on
 data outside the scored window. Size is not picked: all three sizes are reported.
 
+**Amendment 2 (data coverage only, before any re-clear result was looked at; `out_eval.txt` did not exist yet).**
+A second GET cache of the same game forecast feed exists on disk: `../sf-cleanroom/data/live/forecasts.parquet`
+(delivery 2025-01-01..2027-07-01, the same three runs per day, every row `create_date <= D-1 12:00`; used the same way
+by `research/rev_timing`, the sealed clean-room holdout is not touched). `build_signal.py` now appends its rows for
+delivery days after 2026-10-17, so the grid is also scored on **R3 2026-11-23..2027-07-01 at 180 MW** (by month, H1 to
+03-31, H2 from 04-01). Nothing else changes: same grid, same sign (`−` primary, `+` reported), same fixes, same
+σ (archive 2023-24). FRESH (delivery >= 2027-08-08) stays **n/a**: no vintage exists on disk for it, and getting one
+needs the game API. Tier A/B both require fresh, so the best reachable verdict is PROMISING
+(t_hist >= 2, ex-top-5 > 0, R3 sign positive, no R3 half with t < −1), as in `rev_timing`.
+Caveat on Amendment 1: `out_ic.txt` printed the R1/R2 IC rows alongside the archive rows, so the sign flip was made
+having seen R2 IC too (same sign as the archive). R3 had not been seen.
+
 ## Results
 
 (filled in below after the run)
