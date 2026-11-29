@@ -1,0 +1,10 @@
+{
+  "pinned": "e8c7c4e61f0017a078771e08acc1069e11e25410",
+  "slots": {
+    "thermal_available_mw": false,
+    "demand_mw": false
+  },
+  "auction": "clean DA",
+  "execution": "pinned native spread, sizing, and limits",
+  "decision_data_stop_exclusive": "2026-12-13"
+}

@@ -1,0 +1,113 @@
+{
+  "phase": "dev",
+  "train_window": {
+    "start_utc": "2025-07-31T00:00:00+00:00",
+    "stop_utc_exclusive": "2026-04-19T00:00:00+00:00"
+  },
+  "test_window": {
+    "start_utc": "2026-04-19T00:00:00+00:00",
+    "stop_utc_exclusive": "2026-12-13T00:00:00+00:00"
+  },
+  "targets": {
+    "thermal_available_mw": {
+      "qualified": false,
+      "baselines": {
+        "clean": {
+          "run_id": "20261129T034212Z_dev_grid_component_thermal_available_mw_upgrade_dev_clean_3a9952",
+          "daily_mae": 867.660106,
+          "n_days": 238,
+          "status": "BASELINE"
+        },
+        "production": {
+          "run_id": "20261129T034212Z_dev_grid_component_thermal_available_mw_upgrade_dev_production_e83c39",
+          "daily_mae": 601.850907,
+          "n_days": 238,
+          "status": "BASELINE"
+        }
+      },
+      "comparisons": {
+        "clean": {
+          "run_id": "20261129T034212Z_dev_grid_component_thermal_available_mw_upgrade_dev_upgrade_vs_clean_01940a",
+          "daily_mae": 613.795914,
+          "n_days": 238,
+          "status": "PASS",
+          "delta": 253.864193,
+          "t": 5.486366,
+          "t_required": 1.651308,
+          "bootstrap_lower": 184.774411,
+          "gate_alpha": 0.05,
+          "verdict": ""
+        },
+        "production": {
+          "run_id": "20261129T034212Z_dev_grid_component_thermal_available_mw_upgrade_dev_upgrade_vs_production_0eccf0",
+          "daily_mae": 613.795914,
+          "n_days": 238,
+          "status": "FAIL",
+          "delta": -11.945007,
+          "t": -1.626491,
+          "t_required": 1.651308,
+          "bootstrap_lower": -23.762028,
+          "gate_alpha": 0.05,
+          "verdict": "NOISE"
+        }
+      },
+      "parity": {
+        "canonical_summaries": true,
+        "clean_baseline_predictions": true,
+        "production_baseline_predictions": true,
+        "candidate_predictions": true,
+        "candidate_scores": true
+      }
+    },
+    "demand_mw": {
+      "qualified": false,
+      "baselines": {
+        "clean": {
+          "run_id": "20261129T034213Z_dev_grid_component_demand_mw_upgrade_dev_clean_bf0b31",
+          "daily_mae": 803.672632,
+          "n_days": 238,
+          "status": "BASELINE"
+        },
+        "production": {
+          "run_id": "20261129T034213Z_dev_grid_component_demand_mw_upgrade_dev_production_27ea84",
+          "daily_mae": 775.322398,
+          "n_days": 238,
+          "status": "BASELINE"
+        }
+      },
+      "comparisons": {
+        "clean": {
+          "run_id": "20261129T034213Z_dev_grid_component_demand_mw_upgrade_dev_upgrade_vs_clean_42d8ee",
+          "daily_mae": 786.146999,
+          "n_days": 238,
+          "status": "FAIL",
+          "delta": 17.525633,
+          "t": 1.768526,
+          "t_required": 1.651308,
+          "bootstrap_lower": -0.917003,
+          "gate_alpha": 0.05,
+          "verdict": ""
+        },
+        "production": {
+          "run_id": "20261129T034213Z_dev_grid_component_demand_mw_upgrade_dev_upgrade_vs_production_3bb46b",
+          "daily_mae": 786.146999,
+          "n_days": 238,
+          "status": "FAIL",
+          "delta": -10.824601,
+          "t": -1.03871,
+          "t_required": 1.651308,
+          "bootstrap_lower": -26.428305,
+          "gate_alpha": 0.05,
+          "verdict": "NOISE"
+        }
+      },
+      "parity": {
+        "canonical_summaries": true,
+        "clean_baseline_predictions": true,
+        "production_baseline_predictions": true,
+        "candidate_predictions": true,
+        "candidate_scores": true
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Capture and join the unseen original Round 2 releases through 2026-12-12."""
+"""Capture original game releases and join the first Round 2 extension."""
 
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ def _validate_day(raw: dict, day: date) -> None:
     panel._opening_and_settlement(_book_without_missing_empty_score(raw), delivery, products)
 
 
-def capture(root: Path, delay: float = 0.5) -> dict:
+def capture(root: Path, delay: float = 0.5, *, first=START, last=STOP) -> dict:
     """Capture stable organizer releases with serial, paced, read-only requests."""
     if delay < 0.4:
         raise ValueError("Capture delay must be at least 0.4 seconds")
@@ -111,7 +111,7 @@ def capture(root: Path, delay: float = 0.5) -> dict:
             _check_identity(payload, path.name)
             return payload
 
-        for start, end in _chunks(START, STOP):
+        for start, end in _chunks(first, last):
             released = feed(start, end, "truth", client.get_round_data)
             feed(start, end, "notices", client.get_outage_notices)
             feed(start, end, "quotes", client.get_commodity_quotes)
@@ -166,13 +166,13 @@ def capture(root: Path, delay: float = 0.5) -> dict:
                               submitted_books=int(not raw["unsubmitted"]), unsubmitted_books=int(raw["unsubmitted"]))
             print(f"Captured through {end - DAY}. {counts['days']} verified days.", flush=True)
 
-    if counts["days"] != (STOP - START).days or any(counts[key] != 24 * counts["days"] for key in (
+    if counts["days"] != (last - first).days or any(counts[key] != 24 * counts["days"] for key in (
         "market_hours", "fundamental_hours", "curve_hours",
     )):
         raise ValueError("Extension capture does not cover the requested full hourly window")
     manifest = {
         "game": panel.GAME, "history_revision": REVISION, "team": team_id,
-        "start": str(START), "stop": str(STOP), "counts": dict(counts),
+        "start": str(first), "stop": str(last), "counts": dict(counts),
     }
     _write(official / "manifest.json", manifest)
     return manifest
@@ -186,13 +186,13 @@ def _manifest(path: Path, start: date, stop: date) -> dict:
     return value
 
 
-def verify_capture(root: Path) -> dict:
+def verify_capture(root: Path, *, first=START, last=STOP) -> dict:
     """Check the stored extension against its manifest and independent feed records."""
     official, feeds = root / "official", root / "feeds"
-    manifest = _manifest(official / "manifest.json", START, STOP)
+    manifest = _manifest(official / "manifest.json", first, last)
     counts = Counter()
     rounds: set[str] = set()
-    for beginning, ending in _chunks(START, STOP):
+    for beginning, ending in _chunks(first, last):
         released = panel._read(feeds / f"{beginning}-truth.json.gz")
         _check_identity(released, f"hourly release {beginning}")
         for label in ("notices", "quotes"):
@@ -240,7 +240,7 @@ def verify_capture(root: Path) -> dict:
             counts.update(days=1, market_hours=len(market), fundamental_hours=len(fundamentals),
                           curve_hours=len(curves["products"]), forecast_rows=len(forecasts["rows"]),
                           submitted_books=int(not raw["unsubmitted"]), unsubmitted_books=int(raw["unsubmitted"]))
-    if dict(counts) != manifest["counts"] or len(rounds) != (STOP - START).days:
+    if dict(counts) != manifest["counts"] or len(rounds) != (last - first).days:
         raise ValueError("Stored extension coverage differs from the capture manifest")
     return manifest
 
@@ -302,12 +302,12 @@ def merge_inputs(prefix_official: Path, prefix_feeds: Path, extension_root: Path
     return official, feeds
 
 
-def load_panel(official: Path, feeds: Path) -> pd.DataFrame:
+def load_panel(official: Path, feeds: Path, *, stop=STOP) -> pd.DataFrame:
     """Join the continuous original and newer market tapes before calculating gate-known lags."""
     prefix_start = date.fromisoformat(panel.START)
-    _manifest(official / "manifest.json", prefix_start, STOP)
+    _manifest(official / "manifest.json", prefix_start, stop)
     daily, all_curves = [], []
-    for beginning, ending in _chunks(prefix_start, STOP):
+    for beginning, ending in _chunks(prefix_start, stop):
         chunk = [pd.Timestamp(day, tz="UTC") for day in _dates(beginning, ending)]
         truth = panel._feed(feeds, chunk[0], "truth")
         quote_rows = panel._dated_rows(
@@ -343,7 +343,7 @@ def load_panel(official: Path, feeds: Path) -> pd.DataFrame:
             all_curves.extend(curves)
 
     base = pd.concat(daily, verify_integrity=True)
-    expected = pd.date_range(prefix_start, STOP, inclusive="left", freq="h", tz="UTC")
+    expected = pd.date_range(prefix_start, stop, inclusive="left", freq="h", tz="UTC")
     if not base.index.equals(expected):
         raise ValueError("Combined panel does not cover the complete original UTC delivery grid")
     frame = attach_curve_forecasts(base, all_curves)
@@ -363,9 +363,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=DESTINATION)
     parser.add_argument("--delay", type=float, default=0.5)
+    parser.add_argument("--start", type=date.fromisoformat, default=START)
+    parser.add_argument("--stop", type=date.fromisoformat, default=STOP)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
-    manifest = verify_capture(args.root) if args.verify_only else capture(args.root, args.delay)
+    manifest = verify_capture(args.root, first=args.start, last=args.stop) if args.verify_only else capture(args.root, args.delay, first=args.start, last=args.stop)
     print(json.dumps(manifest, sort_keys=True))
 
 

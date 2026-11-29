@@ -330,3 +330,32 @@ Replay the fixed |Ŝ| < 25 EUR/MWh cut on the same 0.05 parent and all complete 
 
 ### KILL nova-v3-weak-signal-r3-expanded
 The unchanged global 25 EUR/MWh cut on the 0.05 parent lost €909.60/day on 61 new Round 3 days (2027-02-24 through 2027-04-25, t −0.97, FAIL/NOISE) and €168.58/day on all 154 complete Round 3 days (t −0.28, FAIL/NOISE) at K=0.02. It lost at all three impact settings in both windows. On the new days the drop-top-five result was −€2,270.02/day and all three month slices were negative. Original overlapping daily scores matched exactly. Runs `20261129T035559Z_dev_nova_v3_90e331` and `20261129T035603Z_dev_nova_v3_e734d5`. Keep the global cutoff disabled on this parent.
+### HYPOTHESIS grid-physical-upgrade
+Freeze one gate-causal correction for each of total thermal availability and demand before reading Dec 13 2026 through Feb 23 2027 outcomes. Use 262 Round 2 days to warm up and the next 238 previously studied days to compare each correction against both the clean and pinned component on daily MAE. Require clean dev PASS against both for an economic substitution. Rebuild fixed production orders on original opening briefs, compare the clean DA center using native spread and test the qualifying physical slots. Fresh outcomes are confirmation only. See research/grid_model/PHYSICAL_UPGRADE.md.
+
+### HYPOTHESIS grid-physical-upgrade-r3
+The organizer's November 23, 2026 transition to 180 MW identifies Round 3 inside the same game. Before scoring, require the original 238-day dual-control screen and an additional dual-control screen on only the preceding 218 days at 60 MW. Freeze the choices before reviewing any of the 91 unseen 180 MW days through March 13, 2027. Preserve the original 73-day window and report the final 18 separately.
+
+### KILL grid-physical-upgrade
+Neither candidate passed both physical controls on the 218-day 60 MW screen or the registered 238-day screen. Over 91 fresh 180 MW days, thermal MAE was 578.97 MW against production 573.66 (t −0.60), demand 840.08 against 835.05 (t −0.28). Retain production forecasts. Evidence: 20261129T034218Z_dev_grid_component_thermal_available_mw_upgrade_r3_all_upgrade_vs_production_f4be39 and 20261129T034218Z_dev_grid_component_demand_mw_upgrade_r3_all_upgrade_vs_production_13819c.
+
+### KILL grid-physical-upgrade-r3
+Fresh 180 MW clean DA MAE was 7.08 vs production 16.71 EUR/MWh (t 13.85). Changing just the price center on the pinned ladder added 624.74 EUR/day at incremental RT K=0.02 (t 1.23, ex-top-five −100.65 EUR/day); actual receipts comparison +190 EUR/day (t 0.07). Retain the clean DA forecast for price estimates and keep the trading switch off. 91/91 common days. Evidence: 20261129T034219Z_dev_grid_component_da_auction_r3_all_clean_1d1ef2 and 20261129T034233Z_dev_grid_thermal_demand_pinned_ladder_clean_auction_control_ce3345.
+
+### HYPOTHESIS grid-current-r3-reference
+Compare the already frozen 180 MW book with the selector on team master at 9b3d97f at matched impact and on the same receipt-verified days. Treat the additional source-default replay as retrospective because its authors consulted overlapping days. Keep the physical screening and fixed-price decision closed.
+
+### HOLD grid-current-r3-reference
+At incremental RT K=0.02, the current 9b3d97f selector reconstructed at +6,984 EUR/day vs −404 EUR/day for the frozen price-center challenger, delta +7,388 (t 2.00), and +7,578 vs actual receipts (t 4.68). 9b3d97f was developed on overlapping dates. Its advantage versus the challenger reversed on the last 18 days (−3,050/day, t −0.39). Keep this as a retrospective comparator, not an independent deployment test. Evidence: 20261129T034734Z_dev_grid_current_r3_9b3d97f_retrospective_7e7e1b.
+
+### HYPOTHESIS grid-current-r3-price-center
+After inspecting the two full selectors, isolate the price-center change on the newer 9b3d97f execution. Replace only the day-ahead price argument reaching its native ladder, keep all quantities, side exclusions, shape and wind changes, and validate matching hourly submitted exposure. Compare with the unmodified current selector at all K values and on both fixed portions. This follow-up contrasts components retrospectively and cannot qualify a trade switch on its own.
+
+### HYPOTHESIS grid-current-r3-night-price
+Freeze the reference at e2fc631, which adds the wind-jump night book and changes daytime sizing. Apply the same price-only test to these exact source orders and the preregistered 91-day common window. Evaluate for deployment only under the team's existing shipping gate including paired live t ≥ 2.5, impact sensitivities, ex-top-five robustness, and nonnegative history. No parameter search.
+
+### KILL grid-current-r3-price-center
+On 9b3d97f, replacing only the DA center gained 44 EUR/day at incremental settlement K=0.02 (t 0.43), with −100 EUR/day after dropping the five best relative days and two positive / two negative months. All 4,368 product-side totals matched and all 91 gate shadow books matched the original emitted books. The change falls short of the live shipping gate. Evidence: 20261129T035303Z_dev_grid_current_r3_9b3d97f_clean_da_0c34a1.
+
+### KILL grid-current-r3-night-price
+On e2fc631 at 180 MW, the matched native ladder earned 11,890.46 EUR/day and the clean-price ladder 11,939.08 at incremental RT K=0.02. The difference was +48.62 EUR/day (t 0.38; required 2.5). It fell to −138.74 EUR/day without the best five days. Two months gained, two lost, and the latest 18 days lost 146.09 EUR/day. Matching native orders and unchanged volume on all 91 days isolate the price center. Leave the deployed policy in place. Evidence: 20261129T035823Z_dev_grid_current_r3_e2fc631_clean_da_f6edc0.

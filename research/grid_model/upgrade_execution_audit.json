@@ -1,0 +1,1920 @@
+{
+  "receipts": [
+    {
+      "day": "2026-12-13",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 180,
+      "max_da_error_eur_mwh": 4.953066119384175e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 30161.13408263477,
+      "replay_pnl_eur": 30161.136756232845
+    },
+    {
+      "day": "2026-12-14",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 176,
+      "max_da_error_eur_mwh": 4.7514385968838724e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -1900.0232559515653,
+      "replay_pnl_eur": -1900.0228001131436
+    },
+    {
+      "day": "2026-12-15",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 164,
+      "max_da_error_eur_mwh": 4.98638398340745e-05,
+      "max_order_fill_error_mw": 0.0003517337177481039,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -11985.857309805815,
+      "replay_pnl_eur": -11985.835774709572
+    },
+    {
+      "day": "2026-12-16",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 146,
+      "max_da_error_eur_mwh": 4.6746507138095694e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -1174.2167424112276,
+      "replay_pnl_eur": -1174.2187352243773
+    },
+    {
+      "day": "2026-12-17",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 170,
+      "max_da_error_eur_mwh": 4.8527116319974084e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -5523.90565702787,
+      "replay_pnl_eur": -5523.906284410394
+    },
+    {
+      "day": "2026-12-18",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 112,
+      "max_da_error_eur_mwh": 4.959707804630398e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 4020.806875673374,
+      "replay_pnl_eur": 4020.808838121614
+    },
+    {
+      "day": "2026-12-19",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 180,
+      "max_da_error_eur_mwh": 4.676333146136358e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -12316.765053126639,
+      "replay_pnl_eur": -12316.756774014768
+    },
+    {
+      "day": "2026-12-20",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 174,
+      "max_da_error_eur_mwh": 4.943013143332564e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -9435.494608518506,
+      "replay_pnl_eur": -9435.490882980095
+    },
+    {
+      "day": "2026-12-21",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 154,
+      "max_da_error_eur_mwh": 4.063634665385507e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 24187.543055159204,
+      "replay_pnl_eur": 24187.54185325187
+    },
+    {
+      "day": "2026-12-22",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 176,
+      "max_da_error_eur_mwh": 4.756370370273544e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 28441.083809265423,
+      "replay_pnl_eur": 28441.080904266477
+    },
+    {
+      "day": "2026-12-23",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 98,
+      "max_da_error_eur_mwh": 4.9029046621740235e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 1531.7285916171907,
+      "replay_pnl_eur": 1531.729422423447
+    },
+    {
+      "day": "2026-12-24",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 158,
+      "max_da_error_eur_mwh": 4.9103597220323536e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -55.782829843092635,
+      "replay_pnl_eur": -55.780633781629604
+    },
+    {
+      "day": "2026-12-25",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 162,
+      "max_da_error_eur_mwh": 4.984205043001566e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -46601.870901455615,
+      "replay_pnl_eur": -46601.86792680943
+    },
+    {
+      "day": "2026-12-26",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 172,
+      "max_da_error_eur_mwh": 4.749127047887214e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -14230.417820284028,
+      "replay_pnl_eur": -14230.417214977639
+    },
+    {
+      "day": "2026-12-27",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 134,
+      "max_da_error_eur_mwh": 4.794711500011317e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -451.74973059910695,
+      "replay_pnl_eur": -451.7464933671074
+    },
+    {
+      "day": "2026-12-28",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 158,
+      "max_da_error_eur_mwh": 4.604267714114485e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -14196.335270319494,
+      "replay_pnl_eur": -14196.334677598657
+    },
+    {
+      "day": "2026-12-29",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 124,
+      "max_da_error_eur_mwh": 4.8652679865313075e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 5268.092310820188,
+      "replay_pnl_eur": 5268.0926809554385
+    },
+    {
+      "day": "2026-12-30",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 132,
+      "max_da_error_eur_mwh": 4.572146563930346e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 14121.432108160505,
+      "replay_pnl_eur": 14121.432813830763
+    },
+    {
+      "day": "2026-12-31",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 178,
+      "max_da_error_eur_mwh": 4.98677686806559e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 9989.665549623498,
+      "replay_pnl_eur": 9989.670347981162
+    },
+    {
+      "day": "2027-01-01",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 118,
+      "max_da_error_eur_mwh": 4.972667257163721e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -14981.780558579461,
+      "replay_pnl_eur": -14981.78812509916
+    },
+    {
+      "day": "2027-01-02",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 150,
+      "max_da_error_eur_mwh": 4.550730614027998e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 20723.357909375285,
+      "replay_pnl_eur": 20723.357000195523
+    },
+    {
+      "day": "2027-01-03",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 114,
+      "max_da_error_eur_mwh": 4.850113789700572e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -2019.483886200252,
+      "replay_pnl_eur": -2019.483645935698
+    },
+    {
+      "day": "2027-01-04",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 152,
+      "max_da_error_eur_mwh": 4.845410458642618e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 10414.046727733874,
+      "replay_pnl_eur": 10414.044970004024
+    },
+    {
+      "day": "2027-01-05",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 168,
+      "max_da_error_eur_mwh": 4.921816471181728e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 42753.132307052416,
+      "replay_pnl_eur": 42753.12958592996
+    },
+    {
+      "day": "2027-01-06",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 162,
+      "max_da_error_eur_mwh": 4.884194012788612e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -746.3813164423309,
+      "replay_pnl_eur": -746.38078924412
+    },
+    {
+      "day": "2027-01-07",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 164,
+      "max_da_error_eur_mwh": 4.795572982629892e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 26598.57070458952,
+      "replay_pnl_eur": 26598.57361867917
+    },
+    {
+      "day": "2027-01-08",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 180,
+      "max_da_error_eur_mwh": 4.987230884978544e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 1323.1996147476743,
+      "replay_pnl_eur": 1323.1956351266554
+    },
+    {
+      "day": "2027-01-09",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 136,
+      "max_da_error_eur_mwh": 4.088909216903858e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 10124.280521676366,
+      "replay_pnl_eur": 10124.281970843716
+    },
+    {
+      "day": "2027-01-10",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 176,
+      "max_da_error_eur_mwh": 4.654920773816684e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 25134.15427205131,
+      "replay_pnl_eur": 25134.154999607017
+    },
+    {
+      "day": "2027-01-11",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 148,
+      "max_da_error_eur_mwh": 4.9802192435777215e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -7836.559548881527,
+      "replay_pnl_eur": -7836.564966786116
+    },
+    {
+      "day": "2027-01-12",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 140,
+      "max_da_error_eur_mwh": 4.9915927178290076e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 7047.377870894041,
+      "replay_pnl_eur": 7047.375842594013
+    },
+    {
+      "day": "2027-01-13",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 160,
+      "max_da_error_eur_mwh": 4.890762503606538e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 10671.122866861386,
+      "replay_pnl_eur": 10671.1252981652
+    },
+    {
+      "day": "2027-01-14",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 144,
+      "max_da_error_eur_mwh": 4.955124101968522e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -10573.457493774204,
+      "replay_pnl_eur": -10573.4587360739
+    },
+    {
+      "day": "2027-01-15",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 168,
+      "max_da_error_eur_mwh": 4.813348046184274e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 4782.388215126208,
+      "replay_pnl_eur": 4782.396480207251
+    },
+    {
+      "day": "2027-01-16",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 154,
+      "max_da_error_eur_mwh": 4.9254111871732675e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -26134.33854893842,
+      "replay_pnl_eur": -26134.33499272104
+    },
+    {
+      "day": "2027-01-17",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 132,
+      "max_da_error_eur_mwh": 4.641815955608308e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 7845.078360218297,
+      "replay_pnl_eur": 7845.080746340413
+    },
+    {
+      "day": "2027-01-18",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 148,
+      "max_da_error_eur_mwh": 4.893569622055338e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -4348.069409422,
+      "replay_pnl_eur": -4348.068565797107
+    },
+    {
+      "day": "2027-01-19",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 116,
+      "max_da_error_eur_mwh": 3.803697649118476e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -113.72855630097249,
+      "replay_pnl_eur": -113.72699124170049
+    },
+    {
+      "day": "2027-01-20",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 180,
+      "max_da_error_eur_mwh": 4.9678431864208505e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -49982.154576895795,
+      "replay_pnl_eur": -49982.156642126545
+    },
+    {
+      "day": "2027-01-21",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 158,
+      "max_da_error_eur_mwh": 4.950217697796688e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 46110.472132696385,
+      "replay_pnl_eur": 46110.47830493374
+    },
+    {
+      "day": "2027-01-22",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 150,
+      "max_da_error_eur_mwh": 4.7803303417026655e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -26188.457561112504,
+      "replay_pnl_eur": -26188.459844661294
+    },
+    {
+      "day": "2027-01-23",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 180,
+      "max_da_error_eur_mwh": 4.464066790887955e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -27637.95236535544,
+      "replay_pnl_eur": -27637.943583679178
+    },
+    {
+      "day": "2027-01-24",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 178,
+      "max_da_error_eur_mwh": 4.958640141694559e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -25927.37334578104,
+      "replay_pnl_eur": -25927.37115340418
+    },
+    {
+      "day": "2027-01-25",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 132,
+      "max_da_error_eur_mwh": 4.820628196000598e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 4596.643910239531,
+      "replay_pnl_eur": 4596.643352957144
+    },
+    {
+      "day": "2027-01-26",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 128,
+      "max_da_error_eur_mwh": 4.4250157259284606e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 2404.046621850282,
+      "replay_pnl_eur": 2404.046393021813
+    },
+    {
+      "day": "2027-01-27",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 166,
+      "max_da_error_eur_mwh": 4.440841069452972e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 9152.616163560251,
+      "replay_pnl_eur": 9152.615791957167
+    },
+    {
+      "day": "2027-01-28",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 142,
+      "max_da_error_eur_mwh": 4.3877396514346856e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -8518.852775162422,
+      "replay_pnl_eur": -8518.852207393493
+    },
+    {
+      "day": "2027-01-29",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 126,
+      "max_da_error_eur_mwh": 4.7015323779930895e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 11642.489367552262,
+      "replay_pnl_eur": 11642.491018909872
+    },
+    {
+      "day": "2027-01-30",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 116,
+      "max_da_error_eur_mwh": 4.857891887155574e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 2591.0156969210625,
+      "replay_pnl_eur": 2591.0158090103105
+    },
+    {
+      "day": "2027-01-31",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 106,
+      "max_da_error_eur_mwh": 4.9784767028882015e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -2851.3418969387453,
+      "replay_pnl_eur": -2851.3426278328257
+    },
+    {
+      "day": "2027-02-01",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 114,
+      "max_da_error_eur_mwh": 4.7948431742383946e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -45714.30407720887,
+      "replay_pnl_eur": -45714.30191307492
+    },
+    {
+      "day": "2027-02-02",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 152,
+      "max_da_error_eur_mwh": 4.972888244481055e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 11124.69201951344,
+      "replay_pnl_eur": 11124.692951057554
+    },
+    {
+      "day": "2027-02-03",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 180,
+      "max_da_error_eur_mwh": 4.756537009598105e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -32417.352158564292,
+      "replay_pnl_eur": -32417.349143615673
+    },
+    {
+      "day": "2027-02-04",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 138,
+      "max_da_error_eur_mwh": 4.974831328752316e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 7333.617889021637,
+      "replay_pnl_eur": 7333.619264637695
+    },
+    {
+      "day": "2027-02-05",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 142,
+      "max_da_error_eur_mwh": 4.986814954577312e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -6993.758675921529,
+      "replay_pnl_eur": -6993.759131541603
+    },
+    {
+      "day": "2027-02-06",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 100,
+      "max_da_error_eur_mwh": 4.963198944096803e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -12918.803673606744,
+      "replay_pnl_eur": -12918.803490991364
+    },
+    {
+      "day": "2027-02-07",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 148,
+      "max_da_error_eur_mwh": 4.966250409665918e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -576.4367443909202,
+      "replay_pnl_eur": -576.4377119128178
+    },
+    {
+      "day": "2027-02-08",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 126,
+      "max_da_error_eur_mwh": 4.502568194908463e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -5984.054055292489,
+      "replay_pnl_eur": -5984.054467703366
+    },
+    {
+      "day": "2027-02-09",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 172,
+      "max_da_error_eur_mwh": 4.9228165543979685e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -40275.03277360678,
+      "replay_pnl_eur": -40275.041420984315
+    },
+    {
+      "day": "2027-02-10",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 134,
+      "max_da_error_eur_mwh": 4.677587633494795e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -6649.499732020146,
+      "replay_pnl_eur": -6649.502628424025
+    },
+    {
+      "day": "2027-02-11",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 156,
+      "max_da_error_eur_mwh": 4.866974796158274e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -2692.4648600122446,
+      "replay_pnl_eur": -2692.46244899883
+    },
+    {
+      "day": "2027-02-12",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 172,
+      "max_da_error_eur_mwh": 4.65807772656035e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 2293.750395447713,
+      "replay_pnl_eur": 2293.750099364667
+    },
+    {
+      "day": "2027-02-13",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 128,
+      "max_da_error_eur_mwh": 4.3576884934282134e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 3253.9647256734556,
+      "replay_pnl_eur": 3253.965395632269
+    },
+    {
+      "day": "2027-02-14",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 160,
+      "max_da_error_eur_mwh": 4.680975709447921e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 9299.703552464473,
+      "replay_pnl_eur": 9299.704925105894
+    },
+    {
+      "day": "2027-02-15",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 160,
+      "max_da_error_eur_mwh": 4.5995314856384084e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 9986.06341885229,
+      "replay_pnl_eur": 9986.064590653687
+    },
+    {
+      "day": "2027-02-16",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 156,
+      "max_da_error_eur_mwh": 4.37683441560921e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 28660.458358263586,
+      "replay_pnl_eur": 28660.45416616036
+    },
+    {
+      "day": "2027-02-17",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 180,
+      "max_da_error_eur_mwh": 4.4061304507181376e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 12601.839182123165,
+      "replay_pnl_eur": 12601.854770099677
+    },
+    {
+      "day": "2027-02-18",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 166,
+      "max_da_error_eur_mwh": 4.9804844977074936e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -16902.014136695336,
+      "replay_pnl_eur": -16902.012347639316
+    },
+    {
+      "day": "2027-02-19",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 144,
+      "max_da_error_eur_mwh": 4.344007163581409e-05,
+      "max_order_fill_error_mw": 4.543473411466881e-05,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 4796.727849227351,
+      "replay_pnl_eur": 4796.731409966684
+    },
+    {
+      "day": "2027-02-20",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 176,
+      "max_da_error_eur_mwh": 4.904587957810236e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -65870.17641652124,
+      "replay_pnl_eur": -65870.17071555078
+    },
+    {
+      "day": "2027-02-21",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 172,
+      "max_da_error_eur_mwh": 4.781075521620437e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 8147.574122570948,
+      "replay_pnl_eur": 8147.571821993144
+    },
+    {
+      "day": "2027-02-22",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 74,
+      "max_da_error_eur_mwh": 4.914266212807661e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -1210.9727612594902,
+      "replay_pnl_eur": -1210.9734778764016
+    },
+    {
+      "day": "2027-02-23",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 162,
+      "max_da_error_eur_mwh": 4.227448167171133e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -7180.620609419615,
+      "replay_pnl_eur": -7180.62167510459
+    },
+    {
+      "day": "2027-02-24",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 142,
+      "max_da_error_eur_mwh": 4.551598907198695e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 11580.592590664703,
+      "replay_pnl_eur": 11580.5902676792
+    },
+    {
+      "day": "2027-02-25",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 166,
+      "max_da_error_eur_mwh": 4.157935764226295e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 8.853738661858358,
+      "replay_pnl_eur": 8.85733509341344
+    },
+    {
+      "day": "2027-02-26",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 146,
+      "max_da_error_eur_mwh": 4.909351682158558e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 6693.600680461712,
+      "replay_pnl_eur": 6693.599965845575
+    },
+    {
+      "day": "2027-02-27",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 108,
+      "max_da_error_eur_mwh": 4.5823935423072726e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -4237.596070750267,
+      "replay_pnl_eur": -4237.5962544307
+    },
+    {
+      "day": "2027-02-28",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 98,
+      "max_da_error_eur_mwh": 4.933848598653867e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 2755.270643352375,
+      "replay_pnl_eur": 2755.2719425067853
+    },
+    {
+      "day": "2027-03-01",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 122,
+      "max_da_error_eur_mwh": 4.3784950818803736e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 18699.107871636585,
+      "replay_pnl_eur": 18699.105303028904
+    },
+    {
+      "day": "2027-03-02",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 164,
+      "max_da_error_eur_mwh": 4.999957278783995e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -26700.50069003264,
+      "replay_pnl_eur": -26700.502769812672
+    },
+    {
+      "day": "2027-03-03",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 110,
+      "max_da_error_eur_mwh": 4.354747875368048e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -176.94095406364735,
+      "replay_pnl_eur": -176.93872340835696
+    },
+    {
+      "day": "2027-03-04",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 174,
+      "max_da_error_eur_mwh": 4.783436301636357e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 1394.3680063593574,
+      "replay_pnl_eur": 1394.368376229692
+    },
+    {
+      "day": "2027-03-05",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 76,
+      "max_da_error_eur_mwh": 4.6097194172034506e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 1310.1140075482863,
+      "replay_pnl_eur": 1310.11304305958
+    },
+    {
+      "day": "2027-03-06",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 94,
+      "max_da_error_eur_mwh": 4.893315700371659e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 148.80824325799503,
+      "replay_pnl_eur": 148.80736755657426
+    },
+    {
+      "day": "2027-03-07",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 82,
+      "max_da_error_eur_mwh": 4.5497630331681194e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 3497.645062647958,
+      "replay_pnl_eur": 3497.645801704857
+    },
+    {
+      "day": "2027-03-08",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 112,
+      "max_da_error_eur_mwh": 4.8585274839751946e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 4427.120026575947,
+      "replay_pnl_eur": 4427.119978847506
+    },
+    {
+      "day": "2027-03-09",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 138,
+      "max_da_error_eur_mwh": 4.6192279640422385e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 6108.694740090586,
+      "replay_pnl_eur": 6108.694579531697
+    },
+    {
+      "day": "2027-03-10",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 132,
+      "max_da_error_eur_mwh": 4.8855264893177264e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 33697.0744347968,
+      "replay_pnl_eur": 33697.073504226
+    },
+    {
+      "day": "2027-03-11",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 80,
+      "max_da_error_eur_mwh": 3.970290921273545e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 4246.950082067103,
+      "replay_pnl_eur": 4246.949334689253
+    },
+    {
+      "day": "2027-03-12",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 154,
+      "max_da_error_eur_mwh": 4.691648359766987e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": -11369.159775071783,
+      "replay_pnl_eur": -11369.159836834828
+    },
+    {
+      "day": "2027-03-13",
+      "status": "paired",
+      "source": "original_book",
+      "reason": null,
+      "order_count": 140,
+      "max_da_error_eur_mwh": 4.647844266969514e-05,
+      "max_order_fill_error_mw": 0.0,
+      "removal_rounding_mw": 0.0,
+      "receipt_pnl_eur": 5829.495390397652,
+      "replay_pnl_eur": 5829.495745046337
+    }
+  ],
+  "pinned": [
+    {
+      "day": "2026-12-13",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-14",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-15",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-16",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-17",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-18",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-19",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-20",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-21",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-22",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-23",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-24",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-25",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-26",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-27",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-28",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-29",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-30",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2026-12-31",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-01",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-02",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-03",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-04",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-05",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-06",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-07",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-08",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-09",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-10",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-11",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-12",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-13",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-14",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-15",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-16",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-17",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-18",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-19",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-20",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-21",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-22",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-23",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-24",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-25",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-26",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-27",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-28",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-29",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-30",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-01-31",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-01",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-02",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-03",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-04",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-05",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-06",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-07",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-08",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-09",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-10",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-11",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-12",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-13",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-14",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-15",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-16",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-17",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-18",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-19",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-20",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-21",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-22",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-23",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-24",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-25",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-26",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-27",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-02-28",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-01",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-02",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-03",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-04",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-05",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-06",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-07",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-08",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-09",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-10",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-11",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-12",
+      "pinned_book_parity": true,
+      "reason": null
+    },
+    {
+      "day": "2027-03-13",
+      "pinned_book_parity": true,
+      "reason": null
+    }
+  ],
+  "gate_order": {
+    "2026-12-13": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-14": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-15": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-16": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-17": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-18": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-19": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-20": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-21": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-22": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-23": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-24": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-25": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-26": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-27": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-28": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-29": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-30": {
+      "parity": true,
+      "reason": null
+    },
+    "2026-12-31": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-01": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-02": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-03": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-04": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-05": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-06": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-07": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-08": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-09": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-10": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-11": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-12": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-13": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-14": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-15": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-16": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-17": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-18": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-19": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-20": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-21": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-22": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-23": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-24": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-25": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-26": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-27": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-28": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-29": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-30": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-01-31": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-01": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-02": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-03": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-04": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-05": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-06": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-07": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-08": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-09": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-10": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-11": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-12": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-13": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-14": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-15": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-16": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-17": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-18": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-19": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-20": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-21": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-22": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-23": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-24": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-25": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-26": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-27": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-02-28": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-01": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-02": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-03": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-04": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-05": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-06": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-07": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-08": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-09": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-10": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-11": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-12": {
+      "parity": true,
+      "reason": null
+    },
+    "2027-03-13": {
+      "parity": true,
+      "reason": null
+    }
+  },
+  "excluded": []
+}

@@ -256,7 +256,7 @@ def _actual_mw(modules, day, gate):
     }
 
 
-def _production_forecasts(frame, official, feeds, archive, repo):
+def _production_forecasts(frame, official, feeds, archive, repo, *, extra_components=None):
     archive_info = _verified_archive(archive, frame["gate_utc"].iloc[0])
     modules, digests = _source_modules(repo)
     selector = modules["strategy"]
@@ -347,7 +347,10 @@ def _production_forecasts(frame, official, feeds, archive, repo):
                 continue
             if not pd.DatetimeIndex(frame_for_day["delivery_utc"]).equals(expected):
                 raise ValueError(f"Production model returned a misaligned grid on {day.date()}.")
-            for target, values in _actual_mw(modules, frame_for_day, gate).items():
+            physical = _actual_mw(modules, frame_for_day, gate)
+            if extra_components is not None:
+                physical.update(extra_components(modules, frame_for_day, gate))
+            for target, values in physical.items():
                 forecast.loc[expected, target] = values
             spread, anchor, cap = np.asarray(recorded, dtype=float).T
             forecast.loc[expected, "da"] = anchor

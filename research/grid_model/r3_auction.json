@@ -1,0 +1,93 @@
+{
+  "target": "da",
+  "metric": "day_ahead_price_daily_mae_eur_per_mwh",
+  "phases": {
+    "fresh": {
+      "test_window": {
+        "start_utc": "2026-12-13T00:00:00+00:00",
+        "stop_utc_exclusive": "2027-02-24T00:00:00+00:00"
+      },
+      "baseline": {
+        "run_id": "20261129T034219Z_dev_grid_component_da_auction_fresh_production_b6302d",
+        "daily_mae": 16.984768,
+        "n_days": 73,
+        "status": "BASELINE"
+      },
+      "clean_vs_production": {
+        "run_id": "20261129T034219Z_dev_grid_component_da_auction_fresh_clean_664b3a",
+        "daily_mae": 6.69479,
+        "n_days": 73,
+        "status": "PASS",
+        "delta": 10.289978,
+        "t": 13.46445,
+        "t_required": 1.666294,
+        "bootstrap_lower": 9.171339,
+        "gate_alpha": 0.05,
+        "verdict": ""
+      },
+      "parity": {
+        "canonical_summaries": true,
+        "production_predictions": true,
+        "clean_predictions": true
+      }
+    },
+    "r3_latest": {
+      "test_window": {
+        "start_utc": "2027-02-24T00:00:00+00:00",
+        "stop_utc_exclusive": "2027-03-14T00:00:00+00:00"
+      },
+      "baseline": {
+        "run_id": "20261129T034219Z_dev_grid_component_da_auction_r3_latest_production_5567b3",
+        "daily_mae": 15.572798,
+        "n_days": 18,
+        "status": "BASELINE"
+      },
+      "clean_vs_production": {
+        "run_id": "20261129T034219Z_dev_grid_component_da_auction_r3_latest_clean_0efc30",
+        "daily_mae": 8.658781,
+        "n_days": 18,
+        "status": "PASS",
+        "delta": 6.914017,
+        "t": 6.259963,
+        "t_required": 1.739607,
+        "bootstrap_lower": 5.399845,
+        "gate_alpha": 0.05,
+        "verdict": ""
+      },
+      "parity": {
+        "canonical_summaries": true,
+        "production_predictions": true,
+        "clean_predictions": true
+      }
+    },
+    "r3_all": {
+      "test_window": {
+        "start_utc": "2026-12-13T00:00:00+00:00",
+        "stop_utc_exclusive": "2027-03-14T00:00:00+00:00"
+      },
+      "baseline": {
+        "run_id": "20261129T034219Z_dev_grid_component_da_auction_r3_all_production_23e684",
+        "daily_mae": 16.705477,
+        "n_days": 91,
+        "status": "BASELINE"
+      },
+      "clean_vs_production": {
+        "run_id": "20261129T034219Z_dev_grid_component_da_auction_r3_all_clean_1d1ef2",
+        "daily_mae": 7.083272,
+        "n_days": 91,
+        "status": "PASS",
+        "delta": 9.622205,
+        "t": 13.845421,
+        "t_required": 1.661961,
+        "bootstrap_lower": 8.756218,
+        "gate_alpha": 0.05,
+        "verdict": ""
+      },
+      "parity": {
+        "canonical_summaries": true,
+        "production_predictions": true,
+        "clean_predictions": true
+      }
+    }
+  }
+}
