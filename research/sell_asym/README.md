@@ -76,3 +76,78 @@ OWN re-clear reproduces DA in 100 % and fills in 99.7 % of 3,576 hours. k 0.0087
   vs DA_{D-1}, symmetric |qbar| clip.
 
 Reproduce: `kz.py` (krejzac → /tmp/sf_asym), `diag0.py`, `proxy.py`, `reclear.py` (needs `/tmp/sf_asym/h/base.parquet`).
+
+---
+
+# Round 2 (2026-11-29): adaptive / convex asymmetry on the HEAD book, data to 12-11
+
+Pre-registration: `PREREG_R2.md`, written before any grid PnL. Scripts: `r2_measure.py`, `r2_base.py`, `r2_proxy.py`,
+`r2_reclear.py`. Outputs: `out_r2_*.txt`.
+
+**What is new vs round 1 (A1–A10, all KILL)**:
+- The base is the master HEAD book (ew5-nel-8-44, α 0.60, ladder 8..44, EWMA bias, extra wind/load jumps), not UNI55.
+- Data runs further: the proxy goes to 12-11 and the re-clear to 09-21.
+- Triggers are adaptive: trailing tail shape (B1/B2) and trailing own side payoff (B3).
+- B4–B7 size day-mean conviction convexly or concavely, with mirror controls.
+- B8–B10 skew one ladder side by price.
+
+**Data cutoffs**:
+- krejzac days to 2027-12-11. The proxy runs on mirror r3.csv to 12-09 (last complete days).
+- Ŝ (pre-tilt) is available only to 09-21. It comes from the stale VM copy `/tmp/sf_r3x` and is used only for that history. After 09-21, S = 0 in the proxy.
+- The re-clear uses curves 2027-04-05..09-21 (170 days, all 24 h). Sanity check: OWN re-clear vs logged fills has corr 1.0000 and mean|d| 0.03 MW.
+
+## R2.1 Leak re-measure (krejzac, one-sided SELL days, us − Els)
+
+| window | n | gap EUR/d | t |
+|---|---|---|---|
+| May–Jun | 13 | −64.8k | −3.31 |
+| 04-05..06-30 | 17 | −66.1k | −4.23 |
+| OOS 07-01..09-21 | 14 | +26.8k | +1.23 |
+| OOS 09-22..12-11 | 14 | +63.5k | +2.15 |
+| OOS 07-01..12-11 | 28 | +45.1k | +2.46 |
+| r3 all | 71 | −5.9k (−1.1k per r3 day) | −0.51 |
+
+The leak was a window effect of the old book, and it has reversed OOS. On OOS sell days we were net short −26 MW.
+
+The daily mean spread skew is within ±0.3 in every era (r3 +0.09 [−0.12, +0.33]). The downside/upside semi-deviation
+ratio is 0.93–1.09. On our realised r3 long days, losses are not fatter than wins: win +30.1k, loss −25.1k, skew +0.65.
+
+## R2.2 Results
+
+Δ vs master, EUR/day (t). The proxy is K 0.0195; K 0.03 gives the same signs. Re-clear k is 0.02; k 0.0087 and k 0.028 give the same signs.
+
+| id | proxy HIST | proxy R3 all | proxy OOS 07-01..12-11 | re-clear 04-05..09-21 | re-clear OOS 07-01..09-21 | z | verdict |
+|---|---|---|---|---|---|---|---|
+| B1 SEMI_L | +304 (2.20) | +19 | 0 | 0 (never triggers) | 0 | 1.56 | KILL (inert in r3) |
+| B2 SEMI_LS | +243 (1.69) | −12 (−0.26) | −73 | −133 (−1.03) | −273 | 0.47 | KILL |
+| B3 SIDE | +233 (1.19) | −455 (−1.07) | −593 | +727 (1.06), ex5 −483 | +1586 (1.13) | 1.59 | KILL |
+| B4 CVX15 | +973 (2.82) | +2562 (3.02) | +1407 (1.11) | −1398 (−1.01), ex5 −2935 | −2190 (−0.91) | 1.28 | KILL (live worse) |
+| B5 CCV05 | −1267 (−3.38) | −3363 (−3.50) | −2250 | −234 (−0.16) | +234 | <0 | KILL |
+| B6 LTAIL | −365 (−1.36) | −1513 (−2.01) | −557 | +744 (0.69), ex5 −881 | +2297 (1.21) | −0.47 | KILL |
+| B7 STAIL | −902 (−3.45) | −1850 (−3.05) | −1693 | −978 (−1.04) | −2064 | <0 | KILL |
+| B8 SKB4 | – | – | – | −218 (−0.47) | +515 (0.72) | – | KILL (diagnostic) |
+| B9 SKS4 | – | – | – | −630 (−1.37) | −554 | – | KILL |
+| B10 SKBL4 | – | – | – | −63 (−0.16) | +749 (1.29) | – | KILL |
+
+z is (t_hist + t_reclear)/√2. Tier B needs z ≥ 2; no candidate reaches it.
+
+**Asymmetry mirror tests**:
+- Every long-side cut gains on sell days and loses about the same or more on buy days:
+  - B6: re-clear sell +7.0k, buy −6.0k.
+  - B8: re-clear sell +4.7k, buy −7.0k.
+  - B6 proxy, R3: sell +3.9k, buy −10.7k.
+- B6 beats its mirror B7 on the re-clear, but B6 alone is negative on history (t −1.36) and on full r3 (t −2.01). This is the same sign-timing trade seen in round 1, not a payoff asymmetry.
+
+**B4 convex sizing**:
+- On the proxy it is the only positive result: HIST t 2.82, R3 t 3.02.
+- It gains on both buy and sell days. That makes it a size/convexity effect, like the earlier Ŝ×1.048 size tilts, not asymmetry.
+- On the curve re-clear it loses: −1.4k/d, t −1.01, ex5 −2.9k, Aug −6.7k. Its proxy OOS 07-01..09-21 is also negative (−454, ex5 −3140).
+- The linear proxy misses the extra price impact of 1.5× size in the real curves. Tier A fails on "live not worse".
+
+## Verdict R2: all 10 KILL, no live change proposed
+
+The sell-day leak is gone OOS (+45k/d vs Els, t 2.46). The market shows no fat-tail asymmetry. No adaptive, convex or
+price-skew rule clears Tier A or Tier B. Any future change here needs the user's explicit OK.
+
+The open lead is not asymmetry. It is size convexity under curve impact (B4 wins on the proxy and loses on the re-clear). If it is pursued, it should
+be a separate pre-registered size study scored on the re-clear first.

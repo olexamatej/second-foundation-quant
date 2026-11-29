@@ -1,0 +1,40 @@
+krejzac complete days 2025-01-01..2027-12-11 n 1075
+
+== Leak: one-sided SELL days, us vs Els vs Meow (EUR/day; side hit = sign(implied MW) == day side)
+window                   n       us      Els     Meow  gap Els     t  leak/d  us MW Els MW  hit us/Els/Meow (one-sided)
+r3 all 11-23..12-11     71    +5721   +11590    +8670    -5869 -0.51   -1085   -6.7   -8.5 0.53/0.52/0.59 (n 151)
+11-23..04-04            26   -10334   +11093   +15306   -21427 -1.20   -4189   +5.6   -5.4 0.48/0.43/0.53 (n 58)
+May-Jun (task)          13   -12501   +52272    -1245   -64773 -3.31  -13804   +5.5  -46.1 0.58/0.62/0.65 (n 26)
+04-05..06-30            17   -10604   +55452     +322   -66056 -4.23  -12908   +5.2  -46.8 0.53/0.58/0.69 (n 36)
+OOS 07-01..09-21        14   +19966    -6789    -1202   +26756 +1.23   +4513  -25.7   +8.6 0.62/0.58/0.73 (n 26)
+OOS 09-22..12-11        14   +41115   -22371   +16352   +63486 +2.15  +10973  -26.6  +15.0 0.55/0.55/0.45 (n 31)
+OOS 07-01..12-11        28   +30541   -14580    +7575   +45121 +2.46   +7704  -26.1  +11.8 0.58/0.56/0.58 (n 57)
+
+== All regimes, r3 all and OOS 07-01..12-11 (EUR/day, our implied MW, long share)
+  r3 all 11-23..12-11  one_sided_sell  n 71 us    +5721 Els   +11590 Meow    +8670 usMW   -6.7 long-share 0.49
+  r3 all 11-23..12-11  one_sided_buy   n 80 us   +21651 Els   +10562 Meow   +17699 usMW  +12.9 long-share 0.56
+  r3 all 11-23..12-11  mixed           n233 us    +2038 Els    +4858 Meow    +3679 usMW   +3.0 long-share 0.48
+  OOS 07-01..12-11     one_sided_sell  n 28 us   +30541 Els   -14580 Meow    +7575 usMW  -26.1 long-share 0.39
+  OOS 07-01..12-11     one_sided_buy   n 29 us   +42170 Els   +51563 Meow   +30135 usMW  +27.8 long-share 0.59
+  OOS 07-01..12-11     mixed           n107 us    +2225 Els    +1388 Meow    +1178 usMW   +8.4 long-share 0.53
+
+== Sell days by month (us / Els, EUR/day, n)
+  2026-11: n3 -79.3k/-81.8k | 2026-12: n5 -3.1k/+37.9k | 2027-01: n9 -3.2k/-31.1k | 2027-02: n5 +4.7k/+58.2k | 2027-03: n4 -2.6k/+83.5k | 2027-04: n4 -4.4k/+65.8k | 2027-05: n4 +1.8k/+14.5k | 2027-06: n9 -18.9k/+69.1k | 2027-07: n5 +21.1k/-7.3k | 2027-08: n4 -16.4k/+9.8k | 2027-09: n9 +54.3k/-30.1k | 2027-10: n2 +2.5k/-23.6k | 2027-11: n5 -12.9k/-29.5k | 2027-12: n3 +128.5k/+18.0k
+
+== Daily mean spread (24 h) by era: skew, kurtosis, tails, and sell-day vs buy-day severity
+  arch23           n 365 sd 32.5 skew-0.26 [-0.49,-0.04] kurt +0.1 p5 -58.3 p95 +51.6 bot10  -61.1 top10  +52.4  semi-dev down/up 1.08
+  arch24           n 365 sd 37.3 skew-0.29 [-0.56,+0.01] kurt +0.3 p5 -66.9 p95 +56.5 bot10  -71.4 top10  +59.5  semi-dev down/up 1.09
+  r1               n 211 sd 38.5 skew+0.28 [+0.05,+0.51] kurt -0.3 p5 -67.0 p95 +67.1 bot10  -67.5 top10  +67.9  semi-dev down/up 0.93
+  r2               n 480 sd 37.3 skew-0.07 [-0.31,+0.16] kurt +0.2 p5 -58.2 p95 +64.6 bot10  -63.6 top10  +67.7  semi-dev down/up 1.01
+  r3 ..04-04       n 133 sd 45.7 skew+0.12 [-0.23,+0.43] kurt -0.2 p5 -71.9 p95 +70.8 bot10  -76.8 top10  +79.0  semi-dev down/up 0.98
+  r3 04-05..06-30  n  87 sd 41.4 skew-0.05 [-0.48,+0.42] kurt -0.1 p5 -57.5 p95 +67.6 bot10  -69.8 top10  +70.9  semi-dev down/up 1.00
+  r3 07-01..09-21  n  83 sd 38.3 skew+0.27 [-0.25,+0.71] kurt +0.4 p5 -63.7 p95 +62.6 bot10  -67.8 top10  +69.0  semi-dev down/up 0.93
+  r3 09-22..12-11  n  81 sd 39.3 skew-0.03 [-0.39,+0.30] kurt -0.6 p5 -63.7 p95 +58.1 bot10  -68.6 top10  +63.6  semi-dev down/up 1.01
+  r3 all           n 384 sd 41.7 skew+0.09 [-0.12,+0.33] kurt -0.1 p5 -67.5 p95 +65.5 bot10  -72.8 top10  +72.8  semi-dev down/up 0.97
+
+== Our realised day-mean component dm = 24*qbar*ybar, split by sign of qbar (EUR/day)
+  r3 ..04-04       n133 long-share 0.46 | long: n 61 dm   +2327 hit 0.56 win  +24377 loss  -25440 skew -0.56 | short: n 72 dm   -1469 hit 0.49 win  +10801 loss  -13076 skew -1.45
+  r3 04-05..06-30  n 87 long-share 0.52 | long: n 45 dm   +3509 hit 0.56 win  +17144 loss  -13535 skew -0.03 | short: n 42 dm   +1260 hit 0.57 win   +9071 loss   -9155 skew -0.06
+  r3 07-01..09-21  n 83 long-share 0.54 | long: n 45 dm   -2914 hit 0.40 win  +25349 loss  -21756 skew +0.07 | short: n 38 dm  +16296 hit 0.47 win  +51146 loss  -15069 skew +2.00
+  r3 09-22..12-11  n 81 long-share 0.49 | long: n 40 dm  +12648 hit 0.55 win  +57624 loss  -42324 skew +0.58 | short: n 27 dm  +32739 hit 0.63 win  +72722 loss  -35233 skew +0.95
+  r3 all           n384 long-share 0.50 | long: n191 dm   +3532 hit 0.52 win  +30115 loss  -25074 skew +0.65 | short: n179 dm   +8102 hit 0.53 win  +29283 loss  -15321 skew +2.63

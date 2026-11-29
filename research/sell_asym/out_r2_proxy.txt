@@ -1,0 +1,217 @@
+days 1801: 2023-01-02..2027-12-09  (r3 from data/mirror/r3.csv; S = 0 after 2027-09-21)
+  B1 SEMI_L    trigger share HIST 0.13  r3 0.00
+  B2 SEMI_LS   trigger share HIST 0.14  r3 0.02
+  B3 SIDE      trigger share HIST 0.28  r3 0.15
+  B4 CVX15     trigger share HIST 0.33  r3 0.36
+  B5 CCV05     trigger share HIST 0.33  r3 0.36
+  B6 LTAIL     trigger share HIST 0.17  r3 0.18
+  B7 STAIL     trigger share HIST 0.16  r3 0.18
+  rho>1.10 share HIST 0.27 r3 0.01
+
+===== K 0.0195   (Δ EUR/day vs master target book; ex5 = drop 5 best days)
+  base arch23                     -93 t-0.06 worst -170677 q05 -42197 ex5  -1377 m+5/-7
+  base arch24                   +1171 t+0.66 worst -170040 q05 -47353 ex5   -609 m+8/-4
+  base r1                       +6978 t+2.62 worst -148441 q05 -38520 ex5  +3702 m+6/-1
+  base r2                       +8384 t+4.35 worst -177138 q05 -45377 ex5  +6436 m+12/-5
+  base HIST arch+r1+r2          +4146 t+4.29 worst -177138 q05 -45376 ex5  +3438 m+31/-16
+  base r3 11-23..04-04         +17644 t+3.85 worst -118052 q05 -44512 ex5 +11620 m+5/-1
+  base r3 04-05..06-30          +6789 t+1.70 worst  -99043 q05 -43132 ex5  +1570 m+3/-0
+  base OOS 07-01..09-21          +388 t+0.08 worst -177656 q05 -46791 ex5  -5738 m+1/-2
+  base OOS 09-22..12-11 S=0    +10736 t+2.05 worst  -94551 q05 -54716 ex5  +2564 m+4/-0
+  base OOS 07-01..12-11         +5434 t+1.54 worst -177656 q05 -53192 ex5   +974 m+5/-1
+  base R3 all                   +9994 t+4.19 worst -177656 q05 -47006 ex5  +7678 m+13/-1
+--- B1 SEMI_L
+  arch23                 n 364    +362 t+1.28 worst  -23848 q05  -3989 ex5    -61 m+5/-4
+  arch24                 n 365    +902 t+2.11 worst  -30034 q05  -6006 ex5   +259 m+4/-5
+  r1                     n 210     +89 t+0.69 worst   -5474 q05     +0 ex5    -41 m+1/-0
+  r2                     n 480    -102 t-1.00 worst  -48847 q05     +0 ex5   -103 m+0/-1
+  HIST arch+r1+r2        n1419    +304 t+2.20 worst  -48847 q05   -649 ex5   +125 m+10/-10
+  r3 11-23..04-04        n 133     +55 t+1.00 worst      +0 q05     +0 ex5     +0 m+1/-0
+  r3 04-05..06-30        n  87      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..09-21       n  83      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 09-22..12-11 S=0   n  79      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..12-11       n 162      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  R3 all                 n 382     +19 t+1.00 worst      +0 q05     +0 ex5     +0 m+1/-0
+  by krejzac regime (2025+): one_sided_sell:+159(n211) one_sided_buy:-249(n218) mixed:-3(n643)
+--- B2 SEMI_LS
+  arch23                 n 364    +362 t+1.28 worst  -23848 q05  -3989 ex5    -61 m+5/-4
+  arch24                 n 365    +902 t+2.11 worst  -30034 q05  -6006 ex5   +259 m+4/-5
+  r1                     n 210    -250 t-0.87 worst  -41205 q05    -11 ex5   -494 m+1/-3
+  r2                     n 480    -134 t-1.24 worst  -48847 q05     +0 ex5   -155 m+1/-3
+  HIST arch+r1+r2        n1419    +243 t+1.69 worst  -48847 q05  -1471 ex5    +64 m+11/-15
+  r3 11-23..04-04        n 133     +55 t+1.00 worst      +0 q05     +0 ex5     +0 m+1/-0
+  r3 04-05..06-30        n  87      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..09-21       n  83    -143 t-0.75 worst   -9150 q05     +0 ex5   -304 m+0/-1
+  OOS 09-22..12-11 S=0   n  79      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..12-11       n 162     -73 t-0.75 worst   -9150 q05     +0 ex5   -151 m+0/-1
+  R3 all                 n 382     -12 t-0.26 worst   -9150 q05     +0 ex5    -63 m+1/-1
+  by krejzac regime (2025+): one_sided_sell:-322(n211) one_sided_buy:-230(n218) mixed:-5(n643)
+--- B3 SIDE
+  arch23                 n 364    +303 t+0.89 worst  -32227 q05  -9558 ex5    -65 m+6/-5
+  arch24                 n 365    +930 t+1.83 worst  -30034 q05  -8711 ex5   +158 m+8/-2
+  r1                     n 210    +138 t+0.24 worst  -51971 q05  -8173 ex5   -619 m+4/-2
+  r2                     n 480    -308 t-1.34 worst  -61347 q05  -2686 ex5   -519 m+2/-7
+  HIST arch+r1+r2        n1419    +233 t+1.19 worst  -61347 q05  -6932 ex5    +27 m+20/-15
+  r3 11-23..04-04        n 133    -557 t-0.81 worst  -28693 q05 -12084 ex5  -1409 m+1/-2
+  r3 04-05..06-30        n  87     -41 t-0.67 worst   -4298 q05     +0 ex5    -76 m+0/-1
+  OOS 07-01..09-21       n  83    +954 t+1.05 worst  -17623 q05  -3752 ex5   -535 m+1/-2
+  OOS 09-22..12-11 S=0   n  79   -2218 t-1.59 worst  -77595 q05 -11173 ex5  -2892 m+0/-2
+  OOS 07-01..12-11       n 162    -593 t-0.71 worst  -77595 q05  -6314 ex5  -1432 m+1/-3
+  R3 all                 n 382    -455 t-1.07 worst  -77595 q05  -4804 ex5   -946 m+2/-6
+  by krejzac regime (2025+): one_sided_sell:-1080(n211) one_sided_buy:-351(n218) mixed:+18(n643)
+--- B4 CVX15
+  arch23                 n 364      +0 t+0.00 worst  -52096 q05 -13871 ex5   -564 m+5/-6
+  arch24                 n 365    +216 t+0.31 worst  -72004 q05 -19837 ex5   -548 m+8/-4
+  r1                     n 210   +1529 t+1.64 worst  -45228 q05 -16016 ex5   +297 m+5/-2
+  r2                     n 480   +2042 t+3.01 worst  -64893 q05 -17508 ex5  +1290 m+13/-4
+  HIST arch+r1+r2        n1419    +973 t+2.82 worst  -72004 q05 -16800 ex5   +716 m+30/-16
+  r3 11-23..04-04        n 133   +5162 t+2.96 worst  -71439 q05 -15838 ex5  +2538 m+4/-1
+  r3 04-05..06-30        n  87    +739 t+0.71 worst  -43889 q05 -13087 ex5   -845 m+2/-1
+  OOS 07-01..09-21       n  83    -454 t-0.27 worst  -47834 q05 -24000 ex5  -3140 m+1/-2
+  OOS 09-22..12-11 S=0   n  79   +3362 t+1.77 worst  -34802 q05 -24683 ex5   +367 m+4/-0
+  OOS 07-01..12-11       n 162   +1407 t+1.11 worst  -47834 q05 -24361 ex5   -289 m+5/-1
+  R3 all                 n 382   +2562 t+3.02 worst  -71439 q05 -17940 ex5  +1605 m+11/-3
+  by krejzac regime (2025+): one_sided_sell:+4298(n211) one_sided_buy:+6514(n218) mixed:-73(n643)
+--- B5 CCV05
+  arch23                 n 364     -32 t-0.06 worst  -55367 q05 -12828 ex5   -615 m+6/-5
+  arch24                 n 365    -460 t-0.62 worst  -87021 q05 -23135 ex5  -1251 m+4/-8
+  r1                     n 210   -1959 t-1.97 worst  -68921 q05 -30320 ex5  -2975 m+2/-5
+  r2                     n 480   -2514 t-3.31 worst  -89261 q05 -34133 ex5  -3137 m+4/-13
+  HIST arch+r1+r2        n1419   -1267 t-3.38 worst  -89261 q05 -26225 ex5  -1525 m+16/-30
+  r3 11-23..04-04        n 133   -6359 t-3.27 worst -102350 q05 -53331 ex5  -8216 m+1/-4
+  r3 04-05..06-30        n  87    -855 t-0.77 worst  -52370 q05 -18672 ex5  -2321 m+1/-2
+  OOS 07-01..09-21       n  83    +149 t+0.08 worst  -60502 q05 -17514 ex5  -2525 m+2/-1
+  OOS 09-22..12-11 S=0   n  79   -4771 t-2.09 worst  -97490 q05 -37262 ex5  -7063 m+0/-4
+  OOS 07-01..12-11       n 162   -2250 t-1.52 worst  -97490 q05 -36226 ex5  -3762 m+1/-5
+  R3 all                 n 382   -3363 t-3.50 worst -102350 q05 -43277 ex5  -4208 m+3/-11
+  by krejzac regime (2025+): one_sided_sell:-4989(n211) one_sided_buy:-7757(n218) mixed:-247(n643)
+--- B6 LTAIL
+  arch23                 n 364    +406 t+1.42 worst  -23848 q05  -2956 ex5    -22 m+7/-4
+  arch24                 n 365    +550 t+1.04 worst  -48081 q05 -12558 ex5   -227 m+5/-7
+  r1                     n 210    -754 t-1.02 worst  -68921 q05  -9046 ex5  -1651 m+2/-5
+  r2                     n 480   -1476 t-2.63 worst  -80663 q05 -22483 ex5  -1928 m+5/-12
+  HIST arch+r1+r2        n1419    -365 t-1.36 worst  -80663 q05 -12652 ex5   -588 m+19/-27
+  r3 11-23..04-04        n 133   -3054 t-1.94 worst -102350 q05 -33398 ex5  -4384 m+1/-4
+  r3 04-05..06-30        n  87    -936 t-0.94 worst  -52370 q05 -13395 ex5  -1765 m+1/-2
+  OOS 07-01..09-21       n  83   +2005 t+1.51 worst  -50237 q05     +0 ex5   -420 m+2/-1
+  OOS 09-22..12-11 S=0   n  79   -3249 t-1.88 worst  -77595 q05 -34187 ex5  -4998 m+1/-3
+  OOS 07-01..12-11       n 162    -557 t-0.51 worst  -77595 q05 -19497 ex5  -1982 m+3/-3
+  R3 all                 n 382   -1513 t-2.01 worst -102350 q05 -21773 ex5  -2293 m+5/-9
+  by krejzac regime (2025+): one_sided_sell:+3868(n211) one_sided_buy:-10662(n218) mixed:+99(n643)
+--- B7 STAIL
+  arch23                 n 364    -438 t-1.07 worst  -55367 q05  -9753 ex5   -890 m+4/-7
+  arch24                 n 365   -1010 t-1.99 worst  -87021 q05 -13125 ex5  -1325 m+4/-8
+  r1                     n 210   -1205 t-1.78 worst  -59936 q05 -18068 ex5  -1920 m+4/-3
+  r2                     n 480   -1038 t-2.01 worst  -89261 q05 -14939 ex5  -1583 m+5/-11
+  HIST arch+r1+r2        n1419    -902 t-3.45 worst  -89261 q05 -13410 ex5  -1113 m+17/-29
+  r3 11-23..04-04        n 133   -3304 t-2.74 worst  -69216 q05 -29767 ex5  -4445 m+1/-4
+  r3 04-05..06-30        n  87     +82 t+0.16 worst  -19814 q05  -4697 ex5   -730 m+1/-2
+  OOS 07-01..09-21       n  83   -1856 t-1.44 worst  -60502 q05 -16299 ex5  -3064 m+0/-3
+  OOS 09-22..12-11 S=0   n  79   -1522 t-0.99 worst  -97490 q05 -12663 ex5  -2912 m+1/-2
+  OOS 07-01..12-11       n 162   -1693 t-1.70 worst  -97490 q05 -16414 ex5  -2578 m+1/-5
+  R3 all                 n 382   -1850 t-3.05 worst  -97490 q05 -19705 ex5  -2333 m+3/-11
+  by krejzac regime (2025+): one_sided_sell:-8857(n211) one_sided_buy:+2905(n218) mixed:-346(n643)
+
+===== K 0.03   (Δ EUR/day vs master target book; ex5 = drop 5 best days)
+  base arch23                    -485 t-0.33 worst -173406 q05 -43134 ex5  -1757 m+5/-7
+  base arch24                    +623 t+0.35 worst -171033 q05 -47775 ex5  -1136 m+8/-4
+  base r1                       +6377 t+2.40 worst -150192 q05 -39866 ex5  +3130 m+6/-1
+  base r2                       +7736 t+4.03 worst -180152 q05 -45696 ex5  +5813 m+12/-5
+  base HIST arch+r1+r2          +3597 t+3.73 worst -180152 q05 -46396 ex5  +2895 m+31/-16
+  base r3 11-23..04-04         +16810 t+3.69 worst -119589 q05 -45161 ex5 +10835 m+5/-1
+  base r3 04-05..06-30          +6552 t+1.64 worst  -99544 q05 -43387 ex5  +1340 m+3/-0
+  base OOS 07-01..09-21          +452 t+0.10 worst -178641 q05 -46485 ex5  -5673 m+1/-2
+  base OOS 09-22..12-11 S=0    +10764 t+2.05 worst  -94449 q05 -54732 ex5  +2589 m+4/-0
+  base OOS 07-01..12-11         +5481 t+1.55 worst -178641 q05 -53284 ex5  +1029 m+5/-1
+  base R3 all                   +9669 t+4.07 worst -178641 q05 -46719 ex5  +7364 m+13/-1
+--- B1 SEMI_L
+  arch23                 n 364    +403 t+1.41 worst  -22374 q05  -3867 ex5    -27 m+5/-4
+  arch24                 n 365    +955 t+2.22 worst  -29744 q05  -5967 ex5   +306 m+4/-5
+  r1                     n 210     +93 t+0.70 worst   -5459 q05     +0 ex5    -41 m+1/-0
+  r2                     n 480    -101 t-1.00 worst  -48248 q05     +0 ex5   -102 m+0/-1
+  HIST arch+r1+r2        n1419    +329 t+2.37 worst  -48248 q05   -643 ex5   +148 m+10/-10
+  r3 11-23..04-04        n 133     +55 t+1.00 worst      +0 q05     +0 ex5     +0 m+1/-0
+  r3 04-05..06-30        n  87      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..09-21       n  83      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 09-22..12-11 S=0   n  79      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..12-11       n 162      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  R3 all                 n 382     +19 t+1.00 worst      +0 q05     +0 ex5     +0 m+1/-0
+  by krejzac regime (2025+): one_sided_sell:+164(n211) one_sided_buy:-246(n218) mixed:-3(n643)
+--- B2 SEMI_LS
+  arch23                 n 364    +403 t+1.41 worst  -22374 q05  -3867 ex5    -27 m+5/-4
+  arch24                 n 365    +955 t+2.22 worst  -29744 q05  -5967 ex5   +306 m+4/-5
+  r1                     n 210    -236 t-0.83 worst  -40618 q05    -11 ex5   -489 m+1/-3
+  r2                     n 480    -131 t-1.23 worst  -48248 q05     +0 ex5   -153 m+1/-3
+  HIST arch+r1+r2        n1419    +270 t+1.87 worst  -48248 q05  -1294 ex5    +89 m+11/-15
+  r3 11-23..04-04        n 133     +55 t+1.00 worst      +0 q05     +0 ex5     +0 m+1/-0
+  r3 04-05..06-30        n  87      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..09-21       n  83    -144 t-0.76 worst   -9139 q05     +0 ex5   -301 m+0/-1
+  OOS 09-22..12-11 S=0   n  79      +0 t +nan worst      +0 q05     +0 ex5     +0 m+0/-0
+  OOS 07-01..12-11       n 162     -74 t-0.76 worst   -9139 q05     +0 ex5   -149 m+0/-1
+  R3 all                 n 382     -12 t-0.27 worst   -9139 q05     +0 ex5    -62 m+1/-1
+  by krejzac regime (2025+): one_sided_sell:-311(n211) one_sided_buy:-227(n218) mixed:-3(n643)
+--- B3 SIDE
+  arch23                 n 364    +364 t+1.07 worst  -31831 q05  -9350 ex5    -10 m+6/-5
+  arch24                 n 365   +1004 t+1.96 worst  -29744 q05  -8369 ex5   +222 m+8/-2
+  r1                     n 210    +209 t+0.36 worst  -51087 q05  -7787 ex5   -565 m+4/-2
+  r2                     n 480    -270 t-1.17 worst  -60484 q05  -2648 ex5   -490 m+2/-7
+  HIST arch+r1+r2        n1419    +291 t+1.48 worst  -60484 q05  -6496 ex5    +82 m+20/-15
+  r3 11-23..04-04        n 133    -509 t-0.74 worst  -28504 q05 -11875 ex5  -1380 m+1/-2
+  r3 04-05..06-30        n  87     -42 t-0.67 worst   -4263 q05     +0 ex5    -76 m+0/-1
+  OOS 07-01..09-21       n  83    +995 t+1.09 worst  -17310 q05  -3879 ex5   -517 m+1/-2
+  OOS 09-22..12-11 S=0   n  79   -2196 t-1.58 worst  -77453 q05 -10807 ex5  -2873 m+0/-2
+  OOS 07-01..12-11       n 162    -561 t-0.68 worst  -77453 q05  -6336 ex5  -1411 m+1/-3
+  R3 all                 n 382    -425 t-1.00 worst  -77453 q05  -4730 ex5   -926 m+2/-6
+  by krejzac regime (2025+): one_sided_sell:-1034(n211) one_sided_buy:-308(n218) mixed:+59(n643)
+--- B4 CVX15
+  arch23                 n 364    -182 t-0.39 worst  -54082 q05 -14217 ex5   -736 m+5/-6
+  arch24                 n 365     -65 t-0.09 worst  -72763 q05 -20478 ex5   -819 m+7/-5
+  r1                     n 210   +1264 t+1.36 worst  -46440 q05 -16810 ex5    +55 m+5/-2
+  r2                     n 480   +1715 t+2.54 worst  -66109 q05 -18340 ex5   +973 m+12/-5
+  HIST arch+r1+r2        n1419    +704 t+2.05 worst  -72763 q05 -17891 ex5   +451 m+28/-18
+  r3 11-23..04-04        n 133   +4756 t+2.75 worst  -73062 q05 -17027 ex5  +2174 m+4/-1
+  r3 04-05..06-30        n  87    +579 t+0.56 worst  -44715 q05 -14132 ex5   -972 m+2/-1
+  OOS 07-01..09-21       n  83    -647 t-0.38 worst  -48357 q05 -24506 ex5  -3311 m+1/-2
+  OOS 09-22..12-11 S=0   n  79   +3125 t+1.65 worst  -35283 q05 -25018 ex5   +158 m+4/-0
+  OOS 07-01..12-11       n 162   +1193 t+0.94 worst  -48357 q05 -24859 ex5   -496 m+5/-1
+  R3 all                 n 382   +2293 t+2.72 worst  -73062 q05 -18564 ex5  +1352 m+11/-3
+  by krejzac regime (2025+): one_sided_sell:+3983(n211) one_sided_buy:+6200(n218) mixed:-353(n643)
+--- B5 CCV05
+  arch23                 n 364     +86 t+0.17 worst  -54778 q05 -12208 ex5   -507 m+6/-5
+  arch24                 n 365    -274 t-0.37 worst  -85887 q05 -22446 ex5  -1074 m+5/-7
+  r1                     n 210   -1784 t-1.80 worst  -68032 q05 -29908 ex5  -2809 m+2/-5
+  r2                     n 480   -2282 t-3.02 worst  -88154 q05 -32842 ex5  -2914 m+4/-13
+  HIST arch+r1+r2        n1419   -1084 t-2.90 worst  -88154 q05 -25530 ex5  -1346 m+17/-29
+  r3 11-23..04-04        n 133   -6047 t-3.14 worst -101475 q05 -52211 ex5  -7929 m+1/-4
+  r3 04-05..06-30        n  87    -769 t-0.69 worst  -51522 q05 -18482 ex5  -2259 m+1/-2
+  OOS 07-01..09-21       n  83    +231 t+0.12 worst  -60806 q05 -17132 ex5  -2475 m+2/-1
+  OOS 09-22..12-11 S=0   n  79   -4704 t-2.07 worst  -97292 q05 -37029 ex5  -6990 m+0/-4
+  OOS 07-01..12-11       n 162   -2176 t-1.47 worst  -97292 q05 -35967 ex5  -3697 m+1/-5
+  R3 all                 n 382   -3203 t-3.35 worst -101475 q05 -42347 ex5  -4059 m+3/-11
+  by krejzac regime (2025+): one_sided_sell:-4779(n211) one_sided_buy:-7531(n218) mixed:-67(n643)
+--- B6 LTAIL
+  arch23                 n 364    +464 t+1.61 worst  -22374 q05  -2457 ex5    +27 m+7/-4
+  arch24                 n 365    +646 t+1.21 worst  -47223 q05 -12206 ex5   -141 m+6/-6
+  r1                     n 210    -664 t-0.90 worst  -68032 q05  -8489 ex5  -1575 m+2/-5
+  r2                     n 480   -1349 t-2.42 worst  -79505 q05 -22327 ex5  -1811 m+5/-12
+  HIST arch+r1+r2        n1419    -269 t-1.00 worst  -79505 q05 -12195 ex5   -495 m+20/-26
+  r3 11-23..04-04        n 133   -2916 t-1.87 worst -101475 q05 -32873 ex5  -4275 m+1/-4
+  r3 04-05..06-30        n  87    -896 t-0.90 worst  -51522 q05 -12970 ex5  -1736 m+1/-2
+  OOS 07-01..09-21       n  83   +2062 t+1.54 worst  -49850 q05     +0 ex5   -395 m+2/-1
+  OOS 09-22..12-11 S=0   n  79   -3196 t-1.86 worst  -77453 q05 -33684 ex5  -4941 m+1/-3
+  OOS 07-01..12-11       n 162    -502 t-0.46 worst  -77453 q05 -19561 ex5  -1941 m+3/-3
+  R3 all                 n 382   -1432 t-1.91 worst -101475 q05 -21516 ex5  -2221 m+5/-9
+  by krejzac regime (2025+): one_sided_sell:+3938(n211) one_sided_buy:-10494(n218) mixed:+191(n643)
+--- B7 STAIL
+  arch23                 n 364    -378 t-0.93 worst  -54778 q05  -9059 ex5   -836 m+4/-7
+  arch24                 n 365    -920 t-1.83 worst  -85887 q05 -12728 ex5  -1237 m+4/-8
+  r1                     n 210   -1120 t-1.67 worst  -59353 q05 -17662 ex5  -1854 m+4/-3
+  r2                     n 480    -933 t-1.82 worst  -88154 q05 -14551 ex5  -1486 m+5/-11
+  HIST arch+r1+r2        n1419    -815 t-3.13 worst  -88154 q05 -12969 ex5  -1030 m+17/-29
+  r3 11-23..04-04        n 133   -3131 t-2.63 worst  -67764 q05 -29235 ex5  -4297 m+1/-4
+  r3 04-05..06-30        n  87    +127 t+0.25 worst  -19523 q05  -4562 ex5   -706 m+1/-2
+  OOS 07-01..09-21       n  83   -1831 t-1.42 worst  -60806 q05 -15422 ex5  -3044 m+0/-3
+  OOS 09-22..12-11 S=0   n  79   -1508 t-0.99 worst  -97292 q05 -12403 ex5  -2909 m+1/-2
+  OOS 07-01..12-11       n 162   -1674 t-1.69 worst  -97292 q05 -15478 ex5  -2562 m+1/-5
+  R3 all                 n 382   -1771 t-2.94 worst  -97292 q05 -19413 ex5  -2257 m+3/-11
+  by krejzac regime (2025+): one_sided_sell:-8716(n211) one_sided_buy:+2962(n218) mixed:-258(n643)
