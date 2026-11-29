@@ -650,3 +650,18 @@ market_full replays live days without `_forecasts`/`_notices`, so the selector's
 - Pre-registered rule: extras supported live if B - C > 0 with t >= 1.5 and no reversal; ruled out if B - C <= 0 or t < 1. Result **B - C = -41 EUR/day (t -0.06)** on the same-code matrix (earlier pair `..._dbd8b3` vs `..._10deb8`, same `code_sha256` `0fa4717e7d56`: -41, t -0.06 as well). Integrity: equal code hash, C = nofeeds, causality on, 355 days differ. Fingerprint equality was dropped as a check (the live SQLite hash is part of it and changes continuously).
 - Read: no live support for the model's feed-based extras (`solar_rev`, `wind_rev`, `load_rev`, `returning_outage_mw`) at this sample size; archive evidence for them is unchanged (they carry the archive ablations in `research/thermal_feeds`). Removal still needs its own positive dev gate; none exists. Gains are fragile to a handful of days (2026-01-09 +94k, 2026-01-22 -96k, 2025-08-19 -76k, 2025-10-05 -66k).
 - **Next if pursued:** more live days. The index now holds 451 live days to 2026-04-24; the feeds in `_thermal_live_feeds.py` stop at 2026-02-09, so the extras and overlay tests could add 74 days (about 3 min of GET pulls plus a rebuild).
+
+## [02:30 CET] HOLD→KILL load-solar-anom (anom_c 6) — gain is Aug–Sep 2025 only, recent 3 months negative
+
+Local fixed-price replay, `research/sf_oos_adaptive/replay.py` copy with the overlay as an arm (/tmp/sflsa), 60/60 MW and
+10 orders, 2025-01-01..2026-01-25. The shift was nonzero on 376 of 390 days. Paired Δ vs active:
+
+| window | Δ €/d | t | ex-top5 | days won |
+|---|---|---|---|---|
+| 20 MW era, Jan–Jul 30 | +416 | +0.36 | −182k | 101/211 |
+| 60a, Jul 31–Oct 31 | +3412 | +2.17 | +106k | 52/93 |
+| 60b, Nov 1–Jan 25 | −550 | −0.41 | −129k | 40/86 |
+| all | +918 | +1.16 | +66k | 193/390 |
+
+- Monthly Δ: Aug +229k, Sep +75k. Every other month is between −68k and +96k.
+- Tier B: z = (0.71 hist + 1.44 live)/√2 = 1.52 < 2, and the most recent subperiod is negative. Not deploying.
