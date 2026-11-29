@@ -1,0 +1,28 @@
+halves 93 88 days
+net~S      A→B R2oos 0.57 K=0.0145: base +6029/d | Δ +415/d t 0.48 ex5 +38504 tot +37k | flips 0.06
+net~S      A→B R2oos 0.57 K=0.0290: base +6029/d | Δ +1750/d t 0.63 ex5 +232932 tot +154k | flips 0.16
+net~S      A→B R2oos 0.57 K=0.0414: base +6029/d | Δ +2074/d t 0.33 ex5 +289124 tot +182k | flips 0.39
+net~S      B→A R2oos 0.58 K=0.0145: base +163/d | Δ +575/d t 0.82 ex5 +15636 tot +53k | flips 0.05
+net~S      B→A R2oos 0.58 K=0.0290: base +163/d | Δ +3167/d t 1.61 ex5 +191839 tot +295k | flips 0.14
+net~S      B→A R2oos 0.58 K=0.0414: base +163/d | Δ +7473/d t 1.81 ex5 +274625 tot +695k | flips 0.32
+net~S+lag  A→B R2oos 0.62 K=0.0145: base +6029/d | Δ +765/d t 0.67 ex5 +54137 tot +67k | flips 0.05
+net~S+lag  A→B R2oos 0.62 K=0.0290: base +6029/d | Δ +2839/d t 0.84 ex5 +164059 tot +250k | flips 0.17
+net~S+lag  A→B R2oos 0.62 K=0.0414: base +6029/d | Δ +2142/d t 0.39 ex5 -55854 tot +189k | flips 0.33
+net~S+lag  B→A R2oos 0.60 K=0.0145: base +163/d | Δ +1278/d t 1.62 ex5 +58178 tot +119k | flips 0.06
+net~S+lag  B→A R2oos 0.60 K=0.0290: base +163/d | Δ +4335/d t 1.92 ex5 +154132 tot +403k | flips 0.16
+net~S+lag  B→A R2oos 0.60 K=0.0414: base +163/d | Δ +6889/d t 1.73 ex5 +42625 tot +641k | flips 0.29
+net~lag    A→B R2oos 0.31 K=0.0145: base +6029/d | Δ +961/d t 0.70 ex5 -9857 tot +85k | flips 0.06
+net~lag    A→B R2oos 0.31 K=0.0290: base +6029/d | Δ +1551/d t 0.56 ex5 -62758 tot +137k | flips 0.12
+net~lag    A→B R2oos 0.31 K=0.0414: base +6029/d | Δ +1595/d t 0.44 ex5 +47830 tot +140k | flips 0.18
+net~lag    B→A R2oos 0.18 K=0.0145: base +163/d | Δ +1175/d t 1.34 ex5 +13957 tot +109k | flips 0.06
+net~lag    B→A R2oos 0.18 K=0.0290: base +163/d | Δ +3169/d t 1.69 ex5 -5595 tot +295k | flips 0.15
+net~lag    B→A R2oos 0.18 K=0.0414: base +163/d | Δ +4186/d t 1.64 ex5 +142 tot +389k | flips 0.20
+ORACLE net A: Δ +1327/d t 0.30 ex5 -34934 tot +123k
+ORACLE net B: Δ -5596/d t -1.20 ex5 -513093 tot -492k
+
+Check 4: spread ridge on gate features, coefficients per half and OOS
+spread~S A→B coef [4.434 0.103] | corr oos 0.085 | proxy Δ +1571/d t 0.24 ex5 +251213 tot +138k
+spread~S B→A coef [3.39  0.215] | corr oos 0.034 | proxy Δ +6765/d t 1.79 ex5 +242329 tot +629k
+spread~S+lag A→B coef [ 4.035e+00  1.220e-01 -2.000e-03 -3.000e-03 -0.000e+00] | corr oos 0.074 | proxy Δ +833/d t 0.13 ex5 +152546 tot +73k
+spread~S+lag B→A coef [ 3.647e+00  4.130e-01  1.000e-03 -5.000e-03 -2.400e-01] | corr oos 0.019 | proxy Δ +1814/d t 0.38 ex5 -14281 tot +169k
+pre Jan-Jun spread~S coef [-3.454  0.677]
