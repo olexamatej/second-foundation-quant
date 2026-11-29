@@ -36,6 +36,8 @@ if not hasattr(strategy_v2rd, "HOUR_DAYS"):
     strategy_v2rd = importlib.reload(strategy_v2rd)
 strategy_v2rd.HOUR_DAYS = HOUR_BIAS_DAYS
 
+# Operator-approved 180 MW D−2 loss guard. Rollback: False.
+POST_LOSS_SIZE = True
 FUEL_LIMITS = False
 WIND_LEVEL = False
 THERMAL_MERIT = True

@@ -478,6 +478,21 @@ switch after the five-date PnL gate failed. Set
 reload. Verify `-holiday-load` on accepted rounds and the spread-shift log on a
 qualifying delivery date.
 
+**Post-loss size guard.** For a 180 MW round, a complete D−2 team loss of
+at least €34,951.02 triggers a one-day cut to 75% of the planned order sizes
+at the same limits. The runner uses the existing opening market-data read,
+checks its simulated release cutoff against the gate, and leaves size at 100%
+when the complete result is unavailable. Both the initial clipped book and
+any rejection fallback follow the same sizing. The operator approved the
+switch after the conditional replay missed its dev gate. [Replay evidence](../research/post_loss_size/README.md)
+
+Deploy the updated checkout and restart the existing `sf-bot` on Ramsay's
+designated writer. Check the next accepted round's `revision`, `error`,
+`left_s`, and `order_size_factor`. A triggered round logs
+`order_size_factor=0.75` and `post_loss_pnl_eur`. For immediate rollback, set
+`POST_LOSS_SIZE = False` in `bot/strategy.py`. The next round hot-reloads the
+change.
+
 **Wind level.** The default `v2rs-fuel-trailing-kguard-nosolar-wind-level-thermal-nuc`
 adds a gate-time daily wind offset before building either fuel-aware or base
 limits. The adjustment uses complete settled archive days and the opening

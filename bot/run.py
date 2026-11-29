@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 from sf_hackathon_client import APIError, GameClient, Order, SubmissionRequest  # noqa: E402
 
 import bot.strategy as strategy  # noqa: E402
+from bot import post_loss_size  # noqa: E402
 
 URL = os.environ.get("SF_HACKATHON_API_URL", "https://hackathon.ana.secfo.dev")
 LOG = ROOT / "runs" / "live" / "bot.jsonl"
@@ -196,8 +197,10 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
     left = lambda: (deadline - status["server_time"]).total_seconds() - (time.monotonic() - t0)  # noqa: E731
     t0 = time.monotonic()
     row: dict[str, Any] = {"round": str(rnd["id"]), "error": ""}
+    round_data = {}
     try:
-        spreads = merge_live(spreads, client.get_round_data())
+        round_data = client.get_round_data()
+        spreads = merge_live(spreads, round_data)
     except Exception as exc:
         row["error"] += f"data: {exc}; "
     brief = client.get_round_brief(rnd["id"])
@@ -245,6 +248,11 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
                 signal.setitimer(signal.ITIMER_REAL, 0)
         else:
             fuel_status["feed"] = "skipped"
+    loss = None
+    if getattr(strategy, "POST_LOSS_SIZE", False):
+        loss = post_loss_size.previous_loss(round_data, brief)
+        row["post_loss_pnl_eur"] = loss
+        row["order_size_factor"] = post_loss_size.SIZE_FACTOR if loss is not None else 1.0
     orders: tuple[Order, ...] = ()
     budget = max(1, int(left() - SAFETY_S - 2))
     signal.alarm(budget)
@@ -254,6 +262,7 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
         except Exception as exc:  # decide still runs (cold)
             row["error"] += f"warm: {type(exc).__name__}: {exc}; "
         orders = clip(strategy.decide(brief, spreads), brief["order_constraints"], set(brief["products"]))
+        orders = post_loss_size.resize(orders, brief["order_constraints"], loss)
     except Late:
         row["error"] += f"strategy over {budget}s, empty book; "
     except Exception as exc:
@@ -285,7 +294,8 @@ def play(client: GameClient, rnd: dict[str, Any], status: dict[str, Any], spread
             row["error"] += f"submit {exc.status_code} {exc.code}; "
             if exc.status_code == 422 and exc.code != "round_not_ready" and not fell_back:
                 try:
-                    orders, fell_back = fallback_book(brief, spreads), True
+                    orders = post_loss_size.resize(fallback_book(brief, spreads), brief["order_constraints"], loss)
+                    fell_back = True
                     row["error"] += f"resubmitting v0 book ({len(orders)}); "
                     row["n_orders"] = len(orders)
                     continue
