@@ -1,0 +1,56 @@
+== SELL-day leak, EUR/day (n sell days); us = mirror team.pnl_eur; side-right share on sell days / on all one-sided days
+window                         n       us     t      Els     Meow | short%: us Els Meow | 1-sided hit: us Els Meow | mixed us  buy us
+r3 all 11-23..12-09           70    +4390 +0.51   +12103    +8890 | 0.49 0.51 0.57 | 0.53 0.52 0.60 |   +1992  +22432
+Nov-Apr 11-23..04-04          26   -10186 -1.38   +11093   +15306 | 0.50 0.46 0.58 | 0.48 0.43 0.53 |   +1182   +4986
+May-Jun (task window)         13   -12501 -1.30   +52272    -1245 | 0.38 0.77 0.62 | 0.58 0.62 0.65 |   +1334  +28556
+Apr05-Jun30                   17   -10604 -1.43   +55452     +322 | 0.35 0.82 0.65 | 0.53 0.58 0.69 |   +2694  +19117
+Jul-Sep22 (OOS 1)             14   +19966 +0.72    -6789    -1202 | 0.57 0.43 0.57 | 0.62 0.58 0.73 |   -2471  +34471
+Sep23-Dec09 (OOS 2, fresh)    13   +36375 +1.21   -22221   +18131 | 0.54 0.31 0.46 | 0.55 0.59 0.48 |   +7784  +52231
+OOS 07-01..12-09              27   +27867 +1.38   -14219    +8107 | 0.56 0.37 0.52 | 0.58 0.58 0.60 |   +2225  +44619
+
+check: mirror pnl vs krejzac us pnl, max |d| per day: 13621.360874603843
+leak as share: sell-day total / all-day total (us), r3: 0.31 M of 2.54 M
+
+== by month, sell days: n, us EUR/d, Els, Meow, our mean net MW, share long
+  2026-11: n 3 us   -79255 Els   -81805 Meow   -42235 qbar  +47.2 long 1.00
+  2026-12: n 5 us    -3138 Els   +37863 Meow    +2422 qbar   +0.8 long 0.40
+  2027-01: n 9 us    -3157 Els   -31145 Meow   +30880 qbar   +1.1 long 0.44
+  2027-02: n 5 us    +4716 Els   +58165 Meow   +38979 qbar   -2.5 long 0.40
+  2027-03: n 4 us    -1636 Els   +83501 Meow    +9937 qbar   +0.8 long 0.50
+  2027-04: n 4 us    -4437 Els   +65788 Meow    +5415 qbar   +4.1 long 0.75
+  2027-05: n 4 us    +1836 Els   +14468 Meow   -14603 qbar   +0.6 long 0.50
+  2027-06: n 9 us   -18874 Els   +69074 Meow    +4692 qbar   +7.7 long 0.67
+  2027-07: n 5 us   +21119 Els    -7251 Meow    +1088 qbar  -15.9 long 0.40
+  2027-08: n 4 us   -16369 Els    +9755 Meow    -2651 qbar   -2.0 long 0.75
+  2027-09: n 9 us   +54313 Els   -30058 Meow    +7100 qbar  -53.6 long 0.11
+  2027-10: n 2 us    +2485 Els   -23605 Meow    +2738 qbar  +12.0 long 0.50
+  2027-11: n 5 us   -12860 Els   -29464 Meow   -15888 qbar  +25.5 long 0.80
+  2027-12: n 2 us  +141400 Els   +39182 Meow  +117055 qbar  -84.5 long 0.00
+
+== leg anatomy on SELL days (linear q_leg*y, EUR/day; mean MW in brackets)
+window                         n      net            shape             jump       rest(S+MM)   sbar
+r3 all 11-23..12-09    sell   70    +4390     +136 ( -0.6)   +15951 ( -7.6)   -11696 ( +3.2)  +0.97
+r3 all 11-23..12-09    buy    79   +22432    +2731 ( +0.3)   +22890 (+12.3)    -3190 ( +0.2)  +1.45
+Nov-Apr 11-23..04-04   sell   26   -10186    +4555 ( -2.4)   +39953 (-23.2)   -54693 (+31.3)  +2.05
+Nov-Apr 11-23..04-04   buy    32    +4986     -220 ( -0.7)   +25014 (+14.1)   -19808 (-10.4)  +1.52
+May-Jun (task window)  sell   13   -12501    -6396 ( +1.3)    -4838 ( +4.9)    -1267 ( -0.8)  +1.02
+May-Jun (task window)  buy    13   +28556   +13464 ( +1.9)   +23829 (+13.4)    -8737 ( -1.2)  -0.72
+Apr05-Jun30            sell   17   -10604    -4632 ( +1.3)    -1196 ( +6.3)    -4777 ( -2.3)  +2.39
+Apr05-Jun30            buy    19   +19117    +6224 ( +1.1)   +24840 (+14.0)   -11948 ( -5.1)  -2.59
+Jul-Sep22 (OOS 1)      sell   14   +19966    -7878 ( +2.3)    -6234 ( -1.8)   +34079 (-26.2)  -2.76
+Jul-Sep22 (OOS 1)      buy    12   +34471   +11863 ( +3.4)     -143 ( -6.9)   +22751 (+17.5)  +7.31
+Sep23-Dec09 (OOS 2, fr sell   13   +36375    +6162 ( -2.7)   +14262 ( -0.7)   +15952 (-14.1)   +nan
+Sep23-Dec09 (OOS 2, fr buy    16   +52231    -2361 ( -0.7)   +33600 (+21.2)   +20992 (+14.7)   +nan
+OOS 07-01..12-09       sell   27   +27867    -1118 ( -0.1)    +3634 ( -1.3)   +25351 (-20.4)  -2.76
+OOS 07-01..12-09       buy    28   +44619    +3735 ( +1.1)   +19139 ( +9.2)   +21745 (+15.9)  +7.31
+
+== realised driver means (EUR/MWh, 24h) by label, r3; gate fd = provider mean - DA view as implied spread
+           y  wind_imp  solar_imp  load_imp  th_imp  resid  fd_w  fd_s  fd_l
+lab                                                                         
+buy    54.97     23.24      14.06      9.13    9.95  -1.41 -0.41  0.33   0.0
+mixed  -2.52    -12.14      -0.31      0.10    8.38   1.45 -2.35  0.57   0.0
+sell  -58.17    -51.58     -13.87     -4.00    7.96   3.33 -1.66 -0.05   0.0
+  corr(realised wind_imp, gate fd_w) day level r3: +0.34
+  corr(realised solar_imp, gate fd_s) day level r3: -0.00
+  corr(realised load_imp, gate fd_l) day level r3: +nan
+  dominant driver on r3 sell days: {'wind': 0.77, 'residual': 0.09, 'solar': 0.09, 'load': 0.06}

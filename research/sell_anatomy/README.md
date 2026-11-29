@@ -114,3 +114,71 @@ and we do not have that source.
 
 Run order: `prep.py` (into `/tmp/sell_anat`) → `reclear.py` → `build.py` → `feats.py` → `fingerprint.py` → `score.py`,
 `anatomy.py`, `oracle.py`. Scratch files are in `/tmp/sell_anat/`.
+
+## Round 2 PRE-REGISTRATION (written 2026-11-29 ~05:25 UTC, after leak2/fingerprint2 diagnostics, before any round-2 PnL)
+- Flag: round-1 `cons` walk-forward P(sell), unchanged features (selected on arch/r1/r2 only) and unchanged threshold
+  (p ≥ 2/3 quantile over D-182..D-2). Nothing re-tuned on r3.
+- Candidates: `q05` (round-1 long ×0.5, re-scored on fresh data) and **new** `t05` (only the positive part of the tilt legs,
+  shape + wind jump (+ HEAD extra wind/load EUR), ×0.5 on flagged days; Ŝ leg untouched).
+- Scoring: proxy K 0.0195/0.03 on hist + r3 (replay base to 09-22; logged-net base to 12-09), re-clear k 0.02 on
+  04-05..09-21 vs HEAD; OOS 07-01..12-09 (proxy) and 07-01..09-21 (re-clear) shown separately. Tier A / Tier B as in the task.
+
+## Round 2 results (2026-11-29): fresh r3 data to 12-09
+**Data.** Mirror `data/mirror/r3.csv` is settled to 2027-12-10 11:00, so the last full day is 12-09. Krejzac days run to
+12-11, and the label rule matches 1073/1073 of them. Curves and the `pnl_vm` own-book log end at 09-21. The pre-tilt Ŝ comes from
+the **stale `/tmp/sf_r3x` logs** (via prep.py) and ends at 09-22, so after that the proxy uses the logged net as its base book (base B).
+Mirror and krejzac disagree on our PnL on 5 of 382 days (for example 04-13: 14.1k vs 0.4k). No VM and no game API were used.
+
+**New compared with round 1:** fresh OOS 07-01..12-09 for the pre-registered `cons` flag, a leg-specific cut (`t05`), a
+long-conditional AUC, and placebo, unconditional and dose controls. Nothing from the round-1 dead list was retested as a new idea.
+
+### Leak (mirror team.pnl_eur on sell days, EUR/day) — `out_leak2.txt`
+| window | n | us | Els | Meow |
+|---|---|---|---|---|
+| r3 all 11-23..12-09 | 70 | +4,390 (t 0.51) | +12.1k | +8.9k |
+| Nov–Apr | 26 | −10,186 | | |
+| May–Jun | 13 | −12,501 | +52,272 | −1,245 |
+| Jul–Sep22 | 14 | +19,966 | −6.8k | |
+| Sep23–Dec09 | 13 | +36,375 | −22.2k | +18.1k |
+| **OOS 07-01..12-09** | 27 | **+27,867 (t 1.38)** | −14,219 | +8,107 |
+
+**The leak reversed out of sample.** Our short share on sell days rose from 0.38 in May–Jun to 0.56 OOS. The one-sided-day hit
+rate OOS is similar across teams: us 0.58, Els 0.58, Meow 0.60.
+Leg anatomy on sell days (linear q_leg·y):
+- May–Jun: shape −6.4k (+1.3 MW), jump −4.8k (+4.9 MW), rest −1.3k.
+- OOS: shape −1.1k, jump +3.6k (−1.3 MW), rest (Ŝ + MM) +25.4k (−20.4 MW).
+
+Realised drivers on r3 sell days were wind −51.6, solar −13.9 and load −4.0 EUR/MWh. Wind was dominant on 77% of those days. At gate time,
+the provider-mean wind deviation correlates +0.34 with the realised wind component at day level; for solar the correlation is about 0.
+
+### Fingerprint (walk-forward, `cons`, sell vs all) — `out_fingerprint2.txt`
+| arch | r1 | r2 | r3 | May–Jun | OOS 07-01..09-22 | OOS 09-23.. | OOS 07-01..12-09 |
+|---|---|---|---|---|---|---|---|
+| .544 | .601 | .617 | .564 | .527 | .588 | .647 | **.617** (162 d, 27 sells) |
+
+- **Flag hit rate OOS:** the flag fired on 22 days. P(sell|flag) = .273 vs a base rate of .167; P(buy|flag) = .091 vs .173.
+- **Sell vs buy AUC:** .634 OOS.
+- **Long-conditional AUC** (P(sell) given the gate book is long): unstable (r2 .680, r3 .534, OOS .399). The flag ranks sell days in general,
+  but it does not pick out the days on which our long position is wrong.
+
+### Scores (increment over HEAD 2a9c2b4) — `out_score2.txt`
+| candidate | proxy hist K.0195 | proxy r3 | proxy OOS 07-01..12-09 (B) | re-clear 04-05..09-21 | re-clear OOS 07-01..09-21 | verdict |
+|---|---|---|---|---|---|---|
+| Nq05 (long ×0.5) | +54 t0.41 ex5 −77 | −45 t−0.22 | −29 t−0.19 | +314 t1.13 ex5 −145 | +133 t1.02 | KILL (z 1.09) |
+| **Nt05** (positive tilt legs ×0.5) | +188 t1.32 ex5 +46 (K.03: +227 t1.60) | −14 t−0.09 | +217 t2.12 ex5 +10 | +435 t1.33 ex5 −157 | +125 t1.66 | WATCH, near miss (Tier A FAIL, z 1.87) |
+| Nb05 (buy cap ×0.5) | – | – | – | −22 t−0.04 ex5 −931 | – | KILL |
+
+- **Nt05 robustness:** the re-clear result holds at k 0.0087 / 0.028 (+422 / +445).
+- **Controls for Nt05 (not candidates):**
+  - Placebo flag shifted by D-7: re-clear −201 (t −0.35), proxy hist −128.
+  - Unconditional (every day): proxy hist −572 (t −1.49); re-clear +796 (t 0.36, ex5 −1761).
+  - Dose ×0 on flagged days: re-clear +749 (t 1.02, ex5 −507).
+  - Reading: the flag carries the effect, since the placebo is negative. Halving is about the right dose.
+- **Oracle:** to break even on its own, Nt05 needs about +24.3k on each flagged sell day vs −26.6k on each flagged buy day.
+
+**Verdict.** No live change. The sell-day leak behind this task was a May–Jun episode, and it reversed OOS. Nt05 is the
+best fix found. It passes the fresh-data proxy (t 2.12), but it fails Tier A (hist t 1.32, re-clear ex-top-5 < 0) and Tier B (z 1.87).
+Keep it on the watch list and re-score it when curves past 09-21 exist. Any deployment needs the user's explicit OK.
+
+Round-2 run order: `/tmp/sell_anat2/prep.py` (round-1 prep on the stale `/tmp/sf_r3x` logs) → `build2.py` → `leak2.py` →
+`feats2.py` → `fingerprint2.py` → `reclear2.py` → `score2.py`. Scratch files are in `/tmp/sell_anat2/`.

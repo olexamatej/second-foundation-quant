@@ -1,0 +1,88 @@
+== cons flag: flagged days, P(sell|flag), P(buy|flag) vs base; AUC sell-vs-buy (mixed dropped)
+  arch              n  730 flagged  71 | P(sell|flag) 0.197 base 0.207 | P(buy|flag) 0.169 base 0.208 | AUC sell-vs-buy 0.594
+  r1                n  211 flagged 101 | P(sell|flag) 0.297 base 0.251 | P(buy|flag) 0.129 base 0.175 | AUC sell-vs-buy 0.698
+  r2                n  480 flagged 149 | P(sell|flag) 0.255 base 0.183 | P(buy|flag) 0.128 base 0.212 | AUC sell-vs-buy 0.696
+  r3 ..06-30        n  220 flagged  97 | P(sell|flag) 0.216 base 0.195 | P(buy|flag) 0.165 base 0.232 | AUC sell-vs-buy 0.607
+  OOS 07-01..09-22  n   84 flagged   5 | P(sell|flag) 0.400 base 0.167 | P(buy|flag) 0.200 base 0.143 | AUC sell-vs-buy 0.548
+  OOS 09-23..12-09  n   78 flagged  17 | P(sell|flag) 0.235 base 0.167 | P(buy|flag) 0.059 base 0.205 | AUC sell-vs-buy 0.707
+  OOS 07-01..12-09  n  162 flagged  22 | P(sell|flag) 0.273 base 0.167 | P(buy|flag) 0.091 base 0.173 | AUC sell-vs-buy 0.634
+  r3 flagged days by month: {'2026-11': 1, '2026-12': 5, '2027-01': 8, '2027-02': 23, '2027-03': 24, '2027-04': 20, '2027-05': 13, '2027-06': 3, '2027-07': 3, '2027-08': 2, '2027-09': 1, '2027-10': 4, '2027-11': 9, '2027-12': 3}
+
+===== LINEAR PROXY increment EUR/day (flag cons)
+-- q05 K 0.0195
+   A replay  arch23             n 365      +0 t +nan ex5    +nan
+   A replay  arch24             n 365     -77 t-0.57 ex5    -217
+   A replay  r1                 n 211    +309 t+0.63 ex5    -292
+   A replay  r2                 n 475     +84 t+0.26 ex5    -287
+   A replay  HIST               n1416     +54 t+0.41 ex5     -77
+   A replay  r3 ..09-22         n 298     -45 t-0.22 ex5    -262
+   A replay  r3 May-Jun         n  56    +265 t+0.71 ex5    -342
+   A replay  OOS 07-01..09-22   n  83     +73 t+0.66 ex5     -48
+   B logged  r3 all ..12-09     n 382      -9 t-0.06 ex5    -207
+   B logged  r3 May-Jun         n  61     +87 t+0.36 ex5    -306
+   B logged  OOS 07-01..12-09   n 162     -29 t-0.19 ex5    -200
+   B logged  OOS 09-23..12-09   n  78     +73 t+0.27 ex5    -268
+     B OOS 07-01..12-09 by label (sum kEUR): {'buy': -14.2, 'mixed': 1.9, 'sell': 7.6}
+-- q05 K 0.03
+   A replay  arch23             n 365      +0 t +nan ex5    +nan
+   A replay  arch24             n 365     -63 t-0.47 ex5    -206
+   A replay  r1                 n 211    +393 t+0.80 ex5    -224
+   A replay  r2                 n 475    +150 t+0.47 ex5    -234
+   A replay  HIST               n1416     +93 t+0.69 ex5     -44
+   A replay  r3 ..09-22         n 298     -26 t-0.13 ex5    -247
+   A replay  r3 May-Jun         n  56    +273 t+0.73 ex5    -339
+   A replay  OOS 07-01..09-22   n  83     +76 t+0.67 ex5     -48
+   B logged  r3 all ..12-09     n 382      -2 t-0.02 ex5    -202
+   B logged  r3 May-Jun         n  61     +89 t+0.37 ex5    -305
+   B logged  OOS 07-01..12-09   n 162     -22 t-0.15 ex5    -195
+   B logged  OOS 09-23..12-09   n  78     +87 t+0.32 ex5    -261
+-- t05 K 0.0195
+   A replay  arch23             n 365      +0 t +nan ex5    +nan
+   A replay  arch24             n 365     -21 t-0.14 ex5    -180
+   A replay  r1                 n 211    +741 t+1.42 ex5     +58
+   A replay  r2                 n 475    +247 t+0.74 ex5    -157
+   A replay  HIST               n1416    +188 t+1.32 ex5     +46
+   A replay  r3 ..09-22         n 298     -15 t-0.08 ex5    -229
+   A replay  r3 May-Jun         n  56    +458 t+1.11 ex5    -242
+   A replay  OOS 07-01..09-22   n  83    +144 t+1.36 ex5     -14
+   B logged  r3 all ..12-09     n 382     -14 t-0.09 ex5    -176
+   B logged  r3 May-Jun         n  61    +234 t+0.55 ex5    -413
+   B logged  OOS 07-01..12-09   n 162    +217 t+2.12 ex5     +10
+   B logged  OOS 09-23..12-09   n  78    +309 t+1.65 ex5     -64
+     B OOS 07-01..12-09 by label (sum kEUR): {'buy': -1.5, 'mixed': 11.2, 'sell': 25.6}
+-- t05 K 0.03
+   A replay  arch23             n 365      +0 t +nan ex5    +nan
+   A replay  arch24             n 365      -8 t-0.05 ex5    -168
+   A replay  r1                 n 211    +826 t+1.58 ex5    +126
+   A replay  r2                 n 475    +317 t+0.94 ex5    -100
+   A replay  HIST               n1416    +227 t+1.60 ex5     +80
+   A replay  r3 ..09-22         n 298      +3 t+0.02 ex5    -212
+   A replay  r3 May-Jun         n  56    +466 t+1.12 ex5    -240
+   A replay  OOS 07-01..09-22   n  83    +147 t+1.36 ex5     -14
+   B logged  r3 all ..12-09     n 382     -20 t-0.12 ex5    -181
+   B logged  r3 May-Jun         n  61    +233 t+0.55 ex5    -414
+   B logged  OOS 07-01..12-09   n 162    +217 t+2.14 ex5     +11
+   B logged  OOS 09-23..12-09   n  78    +310 t+1.68 ex5     -61
+
+===== CURVE RE-CLEAR increment EUR/day vs N (HEAD), flag cons; k 0.02 [k 0.0087 / 0.028 mean]
+base N by window: {'04-05..09-21': 10624, 'OOS 07-01..09-21': 5971} | N on sell days 04-05..:  8459  OOS sell: 24863
+  Nq05: | 04-05..09-21:   +314 t+1.13 ex5   -145 | May-Jun:   +315 t+0.52 ex5   -519 | OOS 07-01..09-21:   +133 t+1.02 ex5    -29  [+295/+327]
+      by label (sum kEUR, 04-05..): {'buy': -11.4, 'mixed': -18.9, 'sell': 83.6}
+      oracle per sell day +21102, per buy day -20383, per mixed +1238
+  Nt05: | 04-05..09-21:   +435 t+1.33 ex5   -157 | May-Jun:   +546 t+0.71 ex5   -615 | OOS 07-01..09-21:   +125 t+1.66 ex5     +0  [+422/+445]
+      by label (sum kEUR, 04-05..): {'buy': -7.4, 'mixed': -26.5, 'sell': 107.9}
+      oracle per sell day +24256, per buy day -26565, per mixed +1916
+  Nb05: | 04-05..09-21:    -22 t-0.04 ex5   -931 | May-Jun:   -738 t-0.62 ex5  -1819 | OOS 07-01..09-21:    -78 t-0.70 ex5   -114  [-122/+49]
+      by label (sum kEUR, 04-05..): {'buy': -23.3, 'mixed': -142.9, 'sell': 162.4}
+      oracle per sell day +27573, per buy day -33656, per mixed +1543
+
+===== Tier check (proxy hist = A HIST K .0195; live = re-clear 04-05..09-21)
+  q05: hist +54 t+0.41 | live +314 t+1.13 ex5 -145 | Tier A FAIL | Tier B z +1.09 FAIL
+  t05: hist +188 t+1.32 | live +435 t+1.33 ex5 -157 | Tier A FAIL | Tier B z +1.87 FAIL
+
+===== CONTROLS for t05 (not candidates): unconditional (every day), placebo flag (D-7 shift), dose t0
+  proxy t05 uncond      : HIST n1416    -572 t-1.49 ex5    -829 | B OOS 07-01..12-09 n 162    +109 t+0.07 ex5   -1894
+  proxy t05 placebo D-7 : HIST n1416    -128 t-0.52 ex5    -352 | B OOS 07-01..12-09 n 162    +268 t+1.05 ex5    -127
+  re-clear Nt05 uncond      : 04-05..09-21 n 170    +796 t+0.36 ex5   -1761 | OOS n  83   +4488 t+1.41 ex5    -462
+  re-clear Nt05 placebo D-7 : 04-05..09-21 n 170    -201 t-0.35 ex5    -981 | OOS n  83     +69 t+0.42 ex5     -91
+  re-clear Nt0 (dose x0) cons flag: 04-05..09-21 n 170    +749 t+1.02 ex5    -507 | OOS n  83     +95 t+0.72 ex5     -68
