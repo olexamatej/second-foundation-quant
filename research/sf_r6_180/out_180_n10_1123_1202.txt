@@ -1,0 +1,60 @@
+WARN 2026-12-02: logged book max 59.3 MW/hour does not fit book cap 180.0
+=== window 2026-11-23..2026-12-02 cap 180 MW (book 180): 156 hours, 10 days (of 10 requested); rebuild-exact share 0.000; Ŝ source: inverted from book
+
+[1] crowd (decoded team net, all teams incl. us; hours 06-23)
+  sd net hour 731 MW | sd day-mean net 563 | mean net +352 | mean |net| 692 | ambig mean 4402 MW/h
+  net ~ Ŝ: 19.0 MW per € (t 15.7), corr 0.79; crowd agrees with sign(Ŝ) 0.89
+  crowd ~ Ŝ (excl. us), per-day slopes: mean 12.5 MW/€ ± 2.0 SE (n 10 days) | 60 MW ref 16–19; ≥28 = crowding ×2
+
+[2] K (€/MWh per MW of team net; tax share = K·slope)
+  br (fundamentals residual ~ net): hour K +0.0298 (t 11.8, n 156) | day K +0.0273 (t 4.5, n 10) | tax share 0.56
+  cr (spread ~ Ŝ + net): pooled hour K +0.0188 (t 1.6), b_Ŝ -0.60 | day-FE hour K +0.0297 (t 3.1) | day level K -0.0384 (t -0.7, n 10)
+  naive (spread − Ŝ) ~ net, no Ŝ control (cr's spurious row): K +0.0710 (t 9.1)
+  corr(Ŝ, spread) -0.410 | corr(Ŝ, spread + 0.029·net) -0.190
+
+[3] edge: sign(Ŝ)·spread €/MWh (and our logged PnL €/day share) by cut
+        n   edge  agree_mw   pnl_day
+absb                                
+<5     45  -4.11    374.06  -2078.31
+5-10   16 -35.22    514.49  -3220.23
+10-13   1 -71.34   -261.02   -128.62
+13-25  41 -23.40    367.48  -6339.32
+25+    53 -42.99    931.71 -23865.58
+             n   edge  agree_mw   pnl_day
+aq                                       
+Q1 against  39 -14.64    -75.28  -4164.68
+Q2          39 -19.49    431.82  -4152.27
+Q3          39 -31.07    755.64 -10068.47
+Q4 with     39 -38.84   1176.29 -17246.64
+  edge |Ŝ| bucket × agreement quartile:
+aq     Q1 against     Q2     Q3  Q4 with
+absb                                    
+<5          -5.63  -8.22  -5.74    23.96
+5-10       -32.09 -36.79 -23.13   -42.22
+10-13      -71.34    NaN    NaN      NaN
+13-25      -21.57 -44.37 -18.15    -6.71
+25+          2.54  11.28 -51.58   -52.03
+  our logged PnL -35632 €/day over 10 days (hours 06-23 with a full book)
+
+[4] re-clear vs live H13 (paired daily Δ, all three K_self)
+  baseline H13 re-cleared: K0.0087 -74623/d | K0.02 -76928/d | K0.028 -78559/d | logged -35632/d
+  flip |Ŝ|<6             flips 0.29 || K0.0087:   +3339/d t +2.21 ex5 -1k d+7/−3 | K0.02:   +3351/d t +2.22 ex5 -1k d+7/−3 | K0.028:   +3360/d t +2.23 ex5 -1k d+7/−3
+  flip |Ŝ|<13            flips 0.40 || K0.0087:  +20537/d t +2.22 ex5 +4k d+8/−2 | K0.02:  +20674/d t +2.24 ex5 +5k d+8/−2 | K0.028:  +20770/d t +2.26 ex5 +6k d+8/−2
+  cut |Ŝ|<13             flips 0.40 || K0.0087:  +13752/d t +2.59 ex5 +6k d+8/−2 | K0.02:  +14142/d t +2.65 ex5 +7k d+8/−2 | K0.028:  +14417/d t +2.70 ex5 +8k d+8/−2
+  half size (cap/2)      flips 0.00 || K0.0087:  +37016/d t +2.25 ex5 -5k d+8/−2 | K0.02:  +39088/d t +2.36 ex5 +4k d+9/−1 | K0.028:  +40555/d t +2.44 ex5 +11k d+9/−1
+  Ŝ − 0.029·net_hat      flips 0.34 || K0.0087:  +25565/d t +1.47 ex5 -97k d+6/−4 | K0.02:  +25146/d t +1.47 ex5 -97k d+6/−4 | K0.028:  +24849/d t +1.47 ex5 -98k d+6/−4
+  Ŝ − 0.0145·net_hat     flips 0.19 || K0.0087:   -5736/d t -0.85 ex5 -107k d+3/−7 | K0.02:   -5673/d t -0.84 ex5 -107k d+3/−7 | K0.028:   -5628/d t -0.83 ex5 -108k d+4/−6
+  no H13 (WEAK_S 0)      flips 0.00 || K0.0087:      +0/d t  +nan ex5 +0k d+0/−0 | K0.02:      +0/d t  +nan ex5 +0k d+0/−0 | K0.028:      +0/d t  +nan ex5 +0k d+0/−0
+
+[5] team day PnL (failover api/teams/day; caps seen [np.float64(180.0)]); full_buy mean -13343/d
+                     mean        sd   n     us    t
+team                                               
+Haminka mnaminka   5639.6   27766.4  10  False  0.6
+qs595             -3322.1   27681.4  10  False -0.4
+gex               -3820.5  128540.5  10  False -0.1
+Lambda Mačka      -7421.2  146242.1  10  False -0.2
+Mixstars          -8233.0   36747.5  10  False -0.7
+Bazar             -8939.7   24408.7  10  False -1.2
+Shift Happens    -10356.3   76146.0  10  False -0.4
+Meow             -14499.8   37827.9  10  False -1.2
+  us: rank 18 of 21
