@@ -149,7 +149,9 @@ HOLIDAY_LOAD_MW = -334.5436
 # b3 = D-4..D-2 mean 08-15 UTC realised - DA-view solar (GW). Market-order increment netted into the unified ladder.
 # Exact curve re-clear k 0.02: S26 60 MW +535/d (t 1.74), S27 180 MW +2,514/d (t 2.20, ex5 +903), newest-60 +3,419/d,
 # placebo 0/19, PASS_A. Approved by the user 2026-11-29 for summer 2028. Rollback: SOLAR_BIAS_GAIN = 0.0.
-SOLAR_BIAS_GAIN = 12.0
+# 2026-11-29 06:3x: C2 OFF (user-approved). Live 71 d (2028-06-03..08-13) proxy -352k, -5.0k/day, 2.75 sd below the
+# backtest +2.6k/day (2027 Apr-Sep); June-August 2028 persistence premise failed. Re-enable: 12.0.
+SOLAR_BIAS_GAIN = 0.0
 if solar_bias is not None:
     solar_bias.tap()
 # A selector hot-reload can precede loading its dependencies from the new checkout.
