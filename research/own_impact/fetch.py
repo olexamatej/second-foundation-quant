@@ -74,7 +74,47 @@ def main() -> None:
                     print("not available", d)
                 time.sleep(4.0)
             d += timedelta(days=1)
-    print(f"fetched {n} new curve days; pnl last day {last}")
+        # VM unreachable -> our settled orders straight from the API (round id = curves' source_round_id)
+        api = CACHE / "pnl_api.jsonl"
+        got = {json.loads(x)["day"] for x in api.read_text().splitlines()} if api.exists() else set()
+        m = 0
+        for f in sorted(CACHE.glob("curves_*.json")):
+            day = f.stem[7:]
+            if day <= str(last) or day in got or m >= a.max_days:
+                continue
+            rid = json.loads(f.read_text())["days"][0]["source_round_id"]
+            try:
+                tr = c.get_team_results(rid)
+            except APIError as exc:
+                print(f"team results {day}: {exc.status_code}")
+                break
+            time.sleep(4.0)
+            if not (tr.get("score") or {}).get("pnl_complete"):
+                continue
+            row = {"round": rid, "day": day, "submitted_utc": None, "voided_by": tr.get("voided_by"), "hours": [
+                {"hour": str(o["delivery_utc"])[11:13], "side": o["side"], "price": o["price_eur_mwh"], "mw": o["volume_mw"],
+                 "filled": o.get("filled_mw"), "da": o.get("day_ahead_price_eur_mwh"),
+                 "realised": o.get("realised_price_eur_mwh"), "pnl": o.get("pnl_eur")} for o in tr.get("orders", [])]}
+            with api.open("a") as fh:
+                fh.write(json.dumps(row, default=str) + "\n")
+            m += 1
+        last_curve = max(f.stem[7:] for f in CACHE.glob("curves_*.json"))
+        if n == 0 and last_curve < str(date.today()):  # curves beyond the pnl log: walk on from the last curve day
+            d = date.fromisoformat(last_curve) + timedelta(days=1)
+            while n < a.max_days:
+                try:
+                    cv = c.get_day_ahead_curves(delivery_from=d, delivery_to=d + timedelta(days=1))
+                except APIError as exc:
+                    print(f"curves {d}: {exc.status_code}")
+                    break
+                dd = cv.get("days") or []
+                if not (dd and dd[0].get("available") and cv.get("products")):
+                    break
+                (CACHE / f"curves_{d}.json").write_text(json.dumps(cv, default=str))
+                n += 1
+                d += timedelta(days=1)
+                time.sleep(4.0)
+    print(f"fetched {n} new curve days, {m} team-result days via API; VM pnl last day {last}")
 
 
 if __name__ == "__main__":

@@ -142,7 +142,9 @@ def load_curves() -> dict[str, dict]:
 
 def load_rounds() -> list[dict]:
     rows = {}
-    for line in (CACHE / "pnl.jsonl").read_text().splitlines():
+    api = CACHE / "pnl_api.jsonl"  # team results via API when the VM log is unreachable (VM log wins)
+    lines = (api.read_text().splitlines() if api.exists() else []) + (CACHE / "pnl.jsonl").read_text().splitlines()
+    for line in lines:
         r = json.loads(line)
         if r.get("voided_by"):
             continue
@@ -153,8 +155,14 @@ def load_rounds() -> list[dict]:
 def build() -> pd.DataFrame:
     curves = load_curves()
     rows = []
-    for r in load_rounds():
-        ph = phase_of(r["submitted_utc"])
+    R = load_rounds()
+    first60 = min([r["day"] for r in R if r.get("submitted_utc") and phase_of(r["submitted_utc"]) >= 60] or ["9999"])
+    for r in R:
+        if r.get("submitted_utc"):
+            ph = phase_of(r["submitted_utc"])
+        else:  # API rows: phase from the largest per-hour book
+            g = max(sum(o["mw"] for o in r["hours"] if o["hour"] == h) for h in {o["hour"] for o in r["hours"]})
+            ph = 180 if g > 60.001 else 60 if (g > 20.001 or r["day"] >= first60) else 20
         by_h: dict[str, list] = {}
         for o in r["hours"]:
             by_h.setdefault(o["hour"], []).append(o)
