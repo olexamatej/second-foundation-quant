@@ -1,5 +1,9 @@
 # Fresh SF research data (shared by all SF threads)
 
+> **⚠ 2026-11-29 05:05 UTC: do NOT use sf-vm / 10.77.42.1 or the game API for data.** The VM crashed at ~04:51. Live runs LOCALLY now (sf-bot); never start the VM `second-foundation-bot` (two writers = 409). The game API shares its rate limit with the live bot (429 at 05:04).
+> Read data ONLY from the read-only mirror: index `https://sf.krejzac.cz/api/agent/v1` (read first), R3 CSV `https://sf.krejzac.cz/api/agent/v1/rounds/r3/analysis?format=csv`, teams `/api/agent/v1/teams`, market `https://sf.krejzac.cz/api/market/days` and `/api/market/range` (no `/agent/v1`).
+> Bid curves are not on the mirror: use `data/sf_shadow/curves/`; at most a one-off GET day-ahead-curves (≥2 s apart, never in a loop, stop on 429). The VM sections and `refresh.sh` below are **obsolete**.
+
 Last refresh: **2026-11-29 04:19 UTC** (wall clock). At that point the R3 CSV held rows through simulated **2027-07-18**, settled through **2027-07-17 11:00**. The live strategy was `…-holiday-load-rhatu0.55` (1dc4ceb).
 The game runs one simulated day per 20 s round, so this data goes stale within minutes. Re-run the refresh before quoting any numbers.
 

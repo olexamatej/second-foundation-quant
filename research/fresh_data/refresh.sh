@@ -2,6 +2,7 @@
 # Refresh SF research data from Lufy's VM (sf-vm) into /tmp/sf_r3x. Read-only on the VM's live files; no game API calls.
 # Usage: bash research/fresh_data/refresh.sh
 set -euo pipefail
+echo "refresh.sh is disabled (2026-11-29): sf-vm is off-limits. Use the sf.krejzac.cz mirror, see research/FRESH_DATA.md" >&2; exit 1
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 PY="$REPO/.venv/bin/python"
 OUT=/tmp/sf_r3x; mkdir -p "$OUT/data" "$OUT/fresh"
