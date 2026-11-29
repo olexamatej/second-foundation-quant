@@ -223,7 +223,7 @@ def _compare_months(paired: list[tuple[str, float]], scale: float) -> list[dict]
     return result
 
 
-def _market_window(query: str, *, weather: bool) -> tuple[str, date, date]:
+def _market_window(path: Path, query: str, *, weather: bool) -> tuple[str, date, date]:
     """Keep legacy end/days, plus explicit start/end(/stop)/round date bounds."""
     params = parse_qs(query, keep_blank_values=True, max_num_fields=8)
     allowed = {"source", "end", "days", "start", "stop", "round"}
@@ -246,23 +246,7 @@ def _market_window(query: str, *, weather: bool) -> tuple[str, date, date]:
         end = delivery_date(end_raw)
         return source, end - timedelta(days=count - 1), end + timedelta(days=1)
     bound_params = {key: value for key, value in params.items() if key in {"round", "start", "end", "stop"}}
-    if "round" not in bound_params:
-        start = bound_params.get("start", ["2025-07-31"])[0]
-        end = bound_params.get("stop", bound_params.get("end", ["2025-09-30"]))[0]
-        if "stop" in bound_params:
-            from datetime import date as date_type
-            try:
-                end = (date_type.fromisoformat(end) - timedelta(days=1)).isoformat()
-            except ValueError:
-                end = "invalid"
-        try:
-            if min(start, end) >= "2025-10-01":
-                bound_params["round"] = ["r3"]
-            elif max(start, end) <= "2025-07-30":
-                bound_params["round"] = ["r1"]
-        except TypeError:
-            pass
-    start, stop, bounds = resolve_bounds(bound_params, allow_round=True)
+    start, stop, bounds = resolve_bounds(path, bound_params)
     if bounds["days"] > (366 if weather else MAX_MARKET_RANGE_DAYS):
         raise ValueError("Explicit weather windows are limited to 366 days")
     return source, start, stop
@@ -478,7 +462,7 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["api", "agent", "v1", "oracle-gap"]:
                 return self.send_oracle_gap(url.query)
             if parts == ["api", "agent", "v1", "schema"]:
-                return self.send_json(schema())
+                return self.send_json(schema(self.market_db))
             if parts == ["api", "agent", "v1", "runs", "compare"]:
                 try:
                     return self.send_json(compare_runs(self.runs_dir, url.query))
@@ -593,7 +577,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(analysis)
             if parts == ["api", "market", "range"]:
                 try:
-                    source, start, stop = _market_window(url.query, weather=False)
+                    source, start, stop = _market_window(self.market_db, url.query, weather=False)
                 except (KeyError, ValueError, OverflowError) as error:
                     return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
                 payload = market_range(self.market_db, self.history_dirs, source, start, stop)
@@ -601,7 +585,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(payload)
             if parts == ["api", "weather"]:
                 try:
-                    source, start, stop = _market_window(url.query, weather=True)
+                    source, start, stop = _market_window(self.market_db, url.query, weather=True)
                 except (KeyError, ValueError, OverflowError) as error:
                     return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
                 return self.send_json(weather_range(self.market_db, self.history_dirs, source, start, stop))
@@ -640,7 +624,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError(f"Allowed query fields: {', '.join(sorted(allowed))}")
                 params["round"] = [tail[0]]
                 bound_params = {key: value for key, value in params.items() if key in {"round", "start", "end", "stop"}}
-                start, stop, bounds = resolve_bounds(bound_params)
+                start, stop, bounds = resolve_bounds(self.market_db, bound_params, settled_only=tail[1] == "competitors")
                 if tail[1] == "analysis":
                     payload = analysis(self.market_db, bounds, start, stop, params)
                     fields = params.get("fields", [None])[0]

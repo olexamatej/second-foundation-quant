@@ -14,7 +14,7 @@ curl -fsS "$lab/api/oracle/parts?strategy=current" \
 
 ## Joined round analysis
 
-Round 2 means **2025-07-31 through 2025-09-30 UTC**, 62 days / 1,488 delivery hours at 60 MW. The later `r3` route covers **2025-10-01 through 2025-11-29 UTC**, 60 days / 1,440 hours. R3 is a date window, not a fixed 180 MW capacity phase: use each day's `order_constraints` and Oracle limits. The joined API makes both windows explicit; do not infer them from an open-ended leaderboard query.
+Round 2 is the **60 MW phase**, starting on simulated delivery day **2025-07-31 UTC**. Round 3 starts at **04:00 CET on the event clock**, not on a fixed simulated delivery date. The API detects the transition from the first indexed 20-second, 180 MW brief. The default round window ends on its latest indexed delivery day (latest settled day for `competitors`); use explicit dates to pin a reproducible window.
 
 ```sh
 curl -fsS "$lab/api/agent/v1/rounds/r2/analysis?start=2025-08-01&end=2025-08-07" \
@@ -24,15 +24,15 @@ curl -fsS "$lab/api/agent/v1/rounds/r2/diagnosis?group_by=hour,weekday,driver,re
 curl -fsS "$lab/api/agent/v1/rounds/r2/hours/2025-08-14T07:00:00Z/explain" | jq .
 curl -fsS "$lab/api/agent/v1/rounds/r2/competitors" | jq '{summary,leader_stability,teams,daily}'
 curl -fsS "$lab/api/agent/v1/schema?dataset=round2" | jq .
-curl -fsS "$lab/api/agent/v1/rounds/r3/analysis?start=2025-11-29&end=2025-11-29" \
-  | jq '{window,coverage,summary}'
+# Once R3 is listed by schema:
+# curl -fsS "$lab/api/agent/v1/rounds/r3/analysis" | jq '{window,coverage,summary}'
 ```
 
 - `analysis` returns one row per UTC delivery hour joining the market, four-provider known-at-gate outlook, realised fundamentals, published own result, impact-aware Oracle and a **labelled diagnostic nowcast**. It includes round/release provenance, order limits and coverage. Use `start/end` or `start/stop` (exclusive), `fields=...` for selected dotted fields, or `format=csv`.
 - `diagnosis` adds daily series and ranked hour, weekday, fundamental-driver, spread-regime and execution slices plus top gap hours/days. Its ex-post slices overlap and are not causal ablations.
 - `hours/{timestamp}/explain` separates gate-known inputs from ex-post outcomes and links the actual submission/settlement. `internal_signal_status=not_persisted` means the API cannot reconstruct the bot's private reasoning. `diagnostic_forecast_to_decision` is a simple public-forecaster transform, **not the deployed signal or a backtest**.
 - `competitors` returns observed daily team PnL/ranks, winner frequency and equal-PnL clusters. Style labels are inferred. Rivals' hourly positions, gate signals and strategies are not published.
-- `schema` documents UTC joins, units, coverage and availability. Null means unavailable, never zero. Check `expected_hours`, `indexed_hours`, `settled_hours`, team/forecast coverage and round/release provenance before comparing. In the current R3 snapshot, 2025-11-04 through 2025-11-08 have market/realised data but no own hourly PnL (120 null hours); daily competitor PnL is a separate published feed and can still exist for those dates.
+- `schema` documents UTC joins, units, coverage and availability. Null means unavailable, never zero. Check `expected_hours`, `indexed_hours`, `settled_hours`, team/forecast coverage and round/release provenance before comparing. Daily competitor PnL is a separate published feed and can exist even when hourly own results are missing.
 
 The legacy market/weather routes also accept explicit `start=YYYY-MM-DD&end=YYYY-MM-DD` (or exclusive `stop`, or `round=r1|r2|r3`) in addition to `source=live|archive&end=...&days=...`.
 

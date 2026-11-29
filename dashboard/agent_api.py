@@ -38,9 +38,9 @@ def catalog() -> dict:
             },
             "round_analysis": {
                 "path": "api/agent/v1/rounds/r2/analysis",
-                "alternatives": ["api/agent/v1/rounds/r3/analysis (2025-10-01 through 2025-11-29; per-day capacities)"],
+                "alternatives": ["api/agent/v1/rounds/r3/analysis (once 180 MW delivery days are indexed)"],
                 "query": {"start": "optional YYYY-MM-DD", "end": "optional inclusive YYYY-MM-DD", "stop": "optional exclusive YYYY-MM-DD", "fields": "optional comma-separated dotted row keys", "format": "json or csv"},
-                "description": "Joined hourly market, known-at-gate forecasts, ex-post fundamentals, own results, impact-aware Oracle and simple diagnostic nowcast. No local joining needed. R2 defaults to 2025-07-31..2025-09-30; r3 defaults to 2025-10-01..2025-11-29.",
+                "description": "Joined hourly market, known-at-gate forecasts, ex-post fundamentals, own results, impact-aware Oracle and simple diagnostic nowcast. No local joining needed. R2 begins on simulated delivery day 2025-07-31 and defaults to the latest indexed R2 day. R3 starts at 04:00 CET on the event clock and is detected from the first 20-second, 180 MW brief.",
             },
             "round_diagnosis": {
                 "path": "api/agent/v1/rounds/r2/diagnosis",

@@ -29,12 +29,9 @@ else:
     from rounds import round_context, round_execution
     from weather import DA_WEIGHTS, SPREAD_PER_MW, _da_blend, _finite
 
+R1_START = date(2025, 1, 1)
 R2_START = date(2025, 7, 31)
-R2_END = date(2025, 9, 30)
-R3_START = date(2025, 10, 1)
-R3_END = date(2025, 11, 29)
 MAX_RANGE_DAYS = 1500
-ROUND_PHASES = (("r1", date.min, date(2025, 7, 30)), ("r2", R2_START, R2_END), ("r3", R3_START, R3_END))
 TECHS = ("wind", "solar", "load")
 COMPONENTS = (*TECHS, "thermal", "residual")
 STATUS_ORDER = ("wrong_side", "flat", "below_oracle_size", "at_or_above_oracle_size", "unpaired", "unknown_position", "zero_spread")
@@ -88,8 +85,40 @@ def _total(rows: list[dict]) -> dict:
     }
 
 
-def _phase(day: date) -> str:
-    return next(name for name, start, end in ROUND_PHASES if start <= day <= end)
+def _r3_start(path: Path) -> date | None:
+    """Use the actual 20-second / 180 MW brief, not the calendar of simulated delivery dates."""
+    from sf_harness.market_index import connect
+
+    if not path.is_file():
+        return None
+    with connect(path) as db:
+        row = db.execute(
+            "SELECT MIN(b.delivery_day) FROM briefs b JOIN games g USING (game_id)"
+            " WHERE b.game_id = (SELECT game_id FROM releases ORDER BY id DESC LIMIT 1)"
+            " AND b.history_revision = g.history_revision"
+            " AND json_extract(b.payload_json, '$.voided_by') IS NULL"
+            " AND json_extract(b.payload_json, '$.round_interval_seconds') = 20"
+            " AND json_extract(b.payload_json, '$.order_constraints.max_buy_mw_per_product') = 180"
+            " AND json_extract(b.payload_json, '$.order_constraints.max_sell_mw_per_product') = 180"
+        ).fetchone()
+    return date.fromisoformat(row[0]) if row[0] else None
+
+
+def _phase(day: date, r3_start: date | None) -> str:
+    if day < R2_START:
+        return "r1"
+    return "r3" if r3_start is not None and day >= r3_start else "r2"
+
+
+def _round_windows(path: Path, *, settled_only: bool = False) -> dict[str, tuple[date, date]]:
+    r3_start = _r3_start(path)
+    latest = {}
+    for value, _, complete in indexed_market(path):
+        if not settled_only or complete:
+            day = date.fromisoformat(value)
+            latest[_phase(day, r3_start)] = day
+    starts = {"r1": R1_START, "r2": R2_START, "r3": r3_start}
+    return {name: (start, latest[name]) for name, start in starts.items() if start is not None and name in latest}
 
 
 def _hour_key(value) -> str | None:
@@ -174,7 +203,7 @@ def _cap(meta: dict, oracle: dict) -> tuple[float, float]:
     return float(rules.get("max_buy_mw_per_product") or fallback), float(rules.get("max_sell_mw_per_product") or fallback)
 
 
-def _hour(market: dict, outlook: dict | None, realised: dict | None, meta: dict) -> dict:
+def _hour(market: dict, outlook: dict | None, realised: dict | None, meta: dict, r3_start: date | None) -> dict:
     ts = _hour_key(market["delivery_utc"])
     day = ts[:10]
     oracle = market.get("oracle_result") or {}
@@ -237,7 +266,7 @@ def _hour(market: dict, outlook: dict | None, realised: dict | None, meta: dict)
         "data_version": market.get("data_version"),
         "first_seen_utc": market.get("first_seen_utc"),
         "gate_utc": meta.get("gate_utc"),
-        "phase": _phase(date.fromisoformat(day)),
+        "phase": _phase(date.fromisoformat(day), r3_start),
         "capacity_phase_mw": cap_buy if cap_buy == cap_sell else None,
         "hour_utc": int(ts[11:13]),
         "weekday_utc": date.fromisoformat(day).weekday(),
@@ -271,55 +300,61 @@ def _hour(market: dict, outlook: dict | None, realised: dict | None, meta: dict)
 
 
 @lru_cache(maxsize=24)
-def _rows_cached(path: Path, mtime_ns: int, start: date, stop: date) -> tuple[dict, ...]:
-    del mtime_ns  # invalidates the read-only cache when the SQLite file changes
+def _rows_cached(path: Path, fingerprint: tuple, start: date, stop: date) -> tuple[dict, ...]:
+    del fingerprint  # invalidates on commits to the SQLite file or its WAL
+    r3_start = _r3_start(path)
     outlook, realised, metas, _ = _live_context(path, start, stop)
     rows = []
     for market in indexed_market(path, (start, stop), with_team=True, with_oracle=True):
         ts = _hour_key(market["delivery_utc"])
         round_id = market.get("round_id")
-        rows.append(_hour(market, outlook.get((round_id, ts)), realised.get((round_id, ts)), metas.get(ts[:10], {})))
+        rows.append(_hour(market, outlook.get((round_id, ts)), realised.get((round_id, ts)), metas.get(ts[:10], {}), r3_start))
     return tuple(rows)
 
 
 def joined_rows(path: Path, start: date, stop: date) -> list[dict]:
     if not path.is_file():
         return []
-    return [dict(row) for row in _rows_cached(path.resolve(), path.stat().st_mtime_ns, start, stop)]
+    path = path.resolve()
+    fingerprint = []
+    for file in (path, path.with_name(path.name + "-wal")):
+        try:
+            stat = file.stat()
+        except FileNotFoundError:
+            fingerprint.append(None)
+        else:
+            fingerprint.append((stat.st_ino, stat.st_size, stat.st_mtime_ns))
+    return [dict(row) for row in _rows_cached(path, tuple(fingerprint), start, stop)]
 
 
-def resolve_bounds(query: dict[str, list[str]], *, allow_round: bool = True) -> tuple[date, date, dict]:
-    allowed = {"round", "start", "end", "stop"} if allow_round else {"start", "end", "stop"}
+def resolve_bounds(path: Path, query: dict[str, list[str]], *, settled_only: bool = False) -> tuple[date, date, dict]:
+    allowed = {"round", "start", "end", "stop"}
     if set(query) - allowed or any(len(values) != 1 for values in query.values()):
         raise ValueError(f"Expected one each of {', '.join(sorted(allowed))}")
     selected = query.get("round", [None])[0]
-    if "round" in query and selected is None:
-        raise ValueError("round cannot be empty")
     if selected is not None:
-        if selected not in {name for name, _, _ in ROUND_PHASES}:
+        if selected not in {"r1", "r2", "r3"}:
             raise ValueError("round must be r1, r2, or r3")
-        default_start, default_end = next((start, end) for name, start, end in ROUND_PHASES if name == selected)
+        window = _round_windows(path, settled_only=settled_only).get(selected)
+        if window is None:
+            raise ValueError(f"No {'settled ' if settled_only else ''}indexed delivery days for {selected.upper()}")
+        default_start, default_end = (day.isoformat() for day in window)
     else:
-        default_start, default_end = R2_START, R2_END
+        if "start" not in query or not ({"end", "stop"} & query.keys()):
+            raise ValueError("Specify start and end (or stop) for a date window without a round")
+        default_start, default_end = "", ""
+    if "stop" in query and "end" in query:
+        raise ValueError("Use either inclusive end or exclusive stop, not both")
     try:
-        start = date.fromisoformat(query.get("start", [default_start.isoformat()])[0])
-        if "stop" in query:
-            if "end" in query:
-                raise ValueError("Use either inclusive end or exclusive stop, not both")
-            stop = date.fromisoformat(query["stop"][0])
-        else:
-            end = date.fromisoformat(query.get("end", [default_end.isoformat()])[0])
-            stop = end + timedelta(days=1)
-    except ValueError as error:
-        if str(error).startswith("Use either"):
-            raise
+        start = date.fromisoformat(query.get("start", [default_start])[0])
+        stop = (date.fromisoformat(query["stop"][0]) if "stop" in query else
+                date.fromisoformat(query.get("end", [default_end])[0]) + timedelta(days=1))
+    except (ValueError, OverflowError) as error:
         raise ValueError("start, end and stop must be YYYY-MM-DD") from error
-    if default_start == date.min:
-        default_start = date.min + timedelta(days=1)
-    if default_end == date.max:
-        default_end = date.max - timedelta(days=1)
-    if start < default_start or stop - timedelta(days=1) > default_end or not 1 <= (stop - start).days <= MAX_RANGE_DAYS:
-        raise ValueError(f"Window must be inside the selected round and contain 1..{MAX_RANGE_DAYS} days")
+    if not 1 <= (stop - start).days <= MAX_RANGE_DAYS:
+        raise ValueError(f"Window must contain 1..{MAX_RANGE_DAYS} days")
+    if selected is not None and not (window[0] <= start and stop - timedelta(days=1) <= window[1]):
+        raise ValueError("Window must be inside the selected indexed round")
     return start, stop, {"round": selected, "start": start.isoformat(), "end": (stop - timedelta(days=1)).isoformat(), "stop_exclusive": stop.isoformat(), "days": (stop - start).days}
 
 
@@ -363,6 +398,9 @@ def _daily(rows: list[dict], start: date, stop: date) -> list[dict]:
 
 def diagnosis(path: Path, bounds: dict, start: date, stop: date, query: dict[str, list[str]]) -> dict:
     rows = joined_rows(path, start, stop)
+    sides_by_day = defaultdict(set)
+    for row in rows:
+        sides_by_day[row["delivery_utc"][:10]].add(row["spread_side"])
     allowed = {"hour", "weekday", "driver", "regime", "day", "strategy", "phase", "fill_status"}
     requested = query.get("group_by", ["hour,weekday,driver,regime"])[0].split(",")
     if set(requested) - allowed or len(set(requested)) != len(requested) or not all(requested):
@@ -370,7 +408,7 @@ def diagnosis(path: Path, bounds: dict, start: date, stop: date, query: dict[str
     key_functions = {
         "hour": lambda row: str(row["hour_utc"]), "weekday": lambda row: str(row["weekday_utc"]),
         "driver": lambda row: row["dominant_driver"],
-        "regime": lambda row: "mixed" if {row2["spread_side"] for row2 in rows if row2["delivery_utc"][:10] == row["delivery_utc"][:10]} >= {"buy", "sell"} else row["spread_side"],
+        "regime": lambda row: "mixed" if sides_by_day[row["delivery_utc"][:10]] >= {"buy", "sell"} else row["spread_side"],
         "day": lambda row: row["delivery_utc"][:10], "strategy": lambda row: row["strategy"] or "unknown",
         "phase": lambda row: f"{row['phase']}:{row['capacity_phase_mw']}MW", "fill_status": lambda row: row["fill_status"],
     }
@@ -438,7 +476,7 @@ def explain(path: Path, logs: Path, timestamp: str) -> dict | None:
             "note": "Ex-post forecast errors and Oracle are not causes of the gate decision. The simple nowcast is a diagnostic, not the bot's signal."}
 
 
-def schema() -> dict:
+def schema(path: Path) -> dict:
     fields = {
         "delivery_utc": {"type": "datetime", "unit": "UTC hour", "availability": "key", "description": "Join key. Market timestamps are normalized to whole UTC hours."},
         "round_id": {"type": "string", "availability": "gate", "description": "Captured round identity; use with delivery_utc and history_revision for round context."},
@@ -463,9 +501,11 @@ def schema() -> dict:
     for tech in ("solar", "load"):
         fields.update({key.replace("wind", tech): {**value, "description": value["description"].replace("wind", tech)}
                        for key, value in list(fields.items()) if key.startswith("forecasts.wind.")})
-    return {"version": 1, "datasets": {"r1": {"start": "2025-01-01", "end": "2025-07-30", "capacity_mw": 20},
-            "r2": {"start": R2_START.isoformat(), "end": R2_END.isoformat(), "capacity_mw": 60, "days": 62, "expected_hours": 1488},
-            "r3": {"start": R3_START.isoformat(), "end": R3_END.isoformat(), "capacity_mw": "per-day order_constraints; not a fixed 180 MW phase", "days": 60, "expected_hours": 1440}},
+    capacities = {"r1": 20, "r2": 60, "r3": 180}
+    datasets = {name: {"start": start.isoformat(), "end": end.isoformat(), "capacity_mw": capacities[name],
+                       "days": (end - start).days + 1, "expected_hours": ((end - start).days + 1) * 24}
+                for name, (start, end) in _round_windows(path).items()}
+    return {"version": 1, "datasets": datasets,
             "timezone": "UTC; delivery_utc is the start of the delivery hour; end is inclusive, stop is exclusive",
             "oracle_model": _oracle_meta(), "forecast_constants": {"da_weights": {key: list(value) for key, value in DA_WEIGHTS.items()}, "spread_per_mw": SPREAD_PER_MW},
             "join": "Use delivery_utc; for exact release or execution provenance also match round_id and history_revision. Daily team PnL is keyed by UTC delivery day and team_id.",
@@ -499,7 +539,10 @@ def competitors(path: Path, bounds: dict, start: date, stop: date) -> dict:
         from .teams_analysis import teams_overview
     else:
         from teams_analysis import teams_overview
-    overview = teams_overview(path, span="all", end_day=bounds["end"], include_daily_pnl=True)
+    try:
+        overview = teams_overview(path, span="all", end_day=bounds["end"], include_daily_pnl=True)
+    except KeyError as error:
+        raise ValueError("Competitor leaderboard has no published results for the requested end day") from error
     positions = {day: index for index, day in enumerate(overview["available_days"])}
     if bounds["start"] not in positions or bounds["end"] not in positions:
         raise ValueError("Competitor leaderboard has no published results for the requested boundary days")
