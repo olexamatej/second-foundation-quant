@@ -1,4 +1,4 @@
-"""Join original 180 MW releases to the frozen 500-day panel."""
+"""Join original market releases to a frozen forecast panel."""
 
 from datetime import date
 from hashlib import file_digest
@@ -16,11 +16,11 @@ PREFIX_STOP = date(2026, 12, 13)
 STOP = date(2027, 2, 24)
 
 
-def _validate_overlap(prefix: Path, fresh: Path) -> None:
-    first = pd.Timestamp(FRESH_START, tz="UTC")
+def _validate_overlap(prefix: Path, fresh: Path, fresh_start: date, prefix_stop: date) -> None:
+    first = pd.Timestamp(fresh_start, tz="UTC")
     prefix_truth = panel._feed(prefix / "feeds", first, "truth")
     fresh_truth = panel._feed(fresh / "feeds", first, "truth")
-    for day in extension_capture._dates(FRESH_START, PREFIX_STOP):
+    for day in extension_capture._dates(fresh_start, prefix_stop):
         delivery = pd.Timestamp(day, tz="UTC")
         products = panel._products(delivery)
         filename = f"{day}.json.gz"
@@ -48,26 +48,29 @@ def _validate_overlap(prefix: Path, fresh: Path) -> None:
             raise ValueError(f"Different released fundamentals in overlap on {day}")
 
 
-def merge(prefix: Path, fresh: Path, dest: Path, *, stop: date = STOP) -> tuple[Path, Path]:
+def merge(prefix: Path, fresh: Path, dest: Path, *, stop: date = STOP,
+          prefix_stop: date = PREFIX_STOP) -> tuple[Path, Path]:
     """Verify the overlap and return the merged official and feeds directories.
 
-    All daily files on the first 500 days retain the original prefix source.
-    Three-day feeds switch on December 11, the start of the old short chunk.
+    All daily files before prefix_stop retain the original prefix source.
+    Three-day feeds switch at the start of the chunk containing prefix_stop.
     Pass the same exclusive stop when loading the combined panel.
     """
     prefix, fresh, dest = (Path(root).resolve() for root in (prefix, fresh, dest))
     if dest in (prefix, fresh):
         raise ValueError("The merged panel needs a separate destination")
-    if (FRESH_START - START).days % 3:
-        raise ValueError("The fresh capture must align with the original three-day chunks")
+    if not START < prefix_stop < stop:
+        raise ValueError("Expected an exclusive stop beyond a nonempty frozen prefix")
+    fresh_start = prefix_stop - ((prefix_stop - START).days % 3) * extension_capture.DAY
 
     prefix_manifest = prefix / "official" / "manifest.json"
     fresh_manifest = fresh / "official" / "manifest.json"
-    old = extension_capture._manifest(prefix_manifest, START, PREFIX_STOP)
-    new = extension_capture.verify_capture(fresh, first=FRESH_START, last=stop)
+    old = extension_capture._manifest(prefix_manifest, START, prefix_stop)
+    new = extension_capture.verify_capture(fresh, first=fresh_start, last=stop)
     if old["team"] != new["team"]:
         raise ValueError("The frozen panel and fresh capture belong to different teams")
-    _validate_overlap(prefix, fresh)
+    if fresh_start < prefix_stop:
+        _validate_overlap(prefix, fresh, fresh_start, prefix_stop)
 
     digests = {}
     for name, source in (("prefix", prefix_manifest), ("fresh", fresh_manifest)):
@@ -79,8 +82,8 @@ def merge(prefix: Path, fresh: Path, dest: Path, *, stop: date = STOP) -> tuple[
         "team": old["team"],
         "start": str(START),
         "stop": str(stop),
-        "extension_start": str(PREFIX_STOP),
-        "fresh_capture_start": str(FRESH_START),
+        "extension_start": str(prefix_stop),
+        "fresh_capture_start": str(fresh_start),
         "source_manifest_sha256": digests,
     }
     official, feeds = dest / "official", dest / "feeds"
@@ -91,13 +94,13 @@ def merge(prefix: Path, fresh: Path, dest: Path, *, stop: date = STOP) -> tuple[
     feeds.mkdir(parents=True, exist_ok=True)
 
     for first, _ in extension_capture._chunks(START, stop):
-        source = prefix if first < FRESH_START else fresh
+        source = prefix if first < fresh_start else fresh
         for label in ("truth", "notices", "quotes"):
             filename = f"{first}-{label}.json.gz"
             extension_capture._link(source / "feeds" / filename, feeds / filename)
 
     for day in extension_capture._dates(START, stop):
-        source = prefix if day < PREFIX_STOP else fresh
+        source = prefix if day < prefix_stop else fresh
         filename = f"{day}.json.gz"
         extension_capture._link(source / "official" / filename, official / filename)
         for label in ("curves", "forecasts", "book"):

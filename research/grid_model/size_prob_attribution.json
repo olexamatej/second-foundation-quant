@@ -1,0 +1,167 @@
+{
+  "native_run_id": "20261129T041731Z_dev_grid_actual_books_clean_fill_conditioned_sizing_f3eae9",
+  "candidate_run_id": "20261129T041731Z_dev_grid_actual_books_clean_fill_conditioned_sizing_3826f0",
+  "first_delivery_day_utc": "2027-06-19",
+  "last_delivery_day_utc": "2027-07-05",
+  "split_at_utc": null,
+  "incremental_rt_impact_eur_mwh_per_mw": 0.02,
+  "data_fingerprint": "0af67fde0ffcfc2c",
+  "fill_change_tolerance_mwh": 1e-08,
+  "gross_fill_definition": "Sum of hourly absolute net filled MWh.",
+  "paired_gate": {
+    "passed": false,
+    "baseline_run_id": "20261129T041731Z_dev_grid_actual_books_clean_fill_conditioned_sizing_f3eae9",
+    "identical": false,
+    "raw_delta": -2697.621894,
+    "trimmed_delta": -2555.484895,
+    "bootstrap_p5": -4332.821413,
+    "dm_stat": -2.851045,
+    "dm_p": 0.011556,
+    "dm_lag": 2,
+    "cvar_baseline": -12478.595884,
+    "cvar_candidate": -12182.353945,
+    "paired_tail_gain": 296.241938,
+    "cvar_ok": true,
+    "checks": {
+      "trimmed_gain_positive": false,
+      "block_bootstrap_p5_positive": false,
+      "risk_adj_not_worse": false,
+      "t_clears_required": false
+    },
+    "se": 917.936388,
+    "t_stat": -2.851045,
+    "n_trials": 1,
+    "z_required": 1.745884,
+    "mde": 2373.676721,
+    "n_tried": 3,
+    "shrink_delta": -4058.282497,
+    "risk_adj_gain": -1107.024986,
+    "risk_penalty": 0.5,
+    "alpha": 0.05,
+    "binding_checks": [
+      "block_bootstrap_p5_positive",
+      "t_clears_required"
+    ]
+  },
+  "windows": {
+    "all": {
+      "paired_days": 17,
+      "pnl_change_eur_per_day": -2697.62189445074,
+      "all_hours": {
+        "hours": 408,
+        "native_gross_filled_mwh": 12914.79,
+        "candidate_gross_filled_mwh": 12431.135999999999,
+        "gross_filled_change_mwh": -483.6539999999999,
+        "net_filled_change_mwh": -779.294,
+        "absolute_hourly_filled_change_mwh": 1049.062,
+        "net_fill_buy_and_sell_hours": {
+          "buy": {
+            "native": 185,
+            "candidate": 185
+          },
+          "sell": {
+            "native": 183,
+            "candidate": 183
+          }
+        },
+        "pnl_change_eur": -45859.57220566258,
+        "position_at_native_spread_eur": -46793.02836420479,
+        "da_reclear_eur": 123.86862256219634,
+        "incremental_rt_impact_eur": 809.5875359800006,
+        "receipt_reconciliation_eur": 1.1390000054234406e-11
+      },
+      "changed_fill": {
+        "hours": 360,
+        "native_gross_filled_mwh": 12484.664999999999,
+        "candidate_gross_filled_mwh": 12001.011,
+        "gross_filled_change_mwh": -483.6539999999999,
+        "net_filled_change_mwh": -779.294,
+        "absolute_hourly_filled_change_mwh": 1049.0620000000001,
+        "net_fill_buy_and_sell_hours": {
+          "buy": {
+            "native": 179,
+            "candidate": 179
+          },
+          "sell": {
+            "native": 181,
+            "candidate": 181
+          }
+        },
+        "pnl_change_eur": -45859.57220566258,
+        "position_at_native_spread_eur": -46793.02836420479,
+        "da_reclear_eur": 123.86862256219634,
+        "incremental_rt_impact_eur": 809.5875359800006,
+        "receipt_reconciliation_eur": 1.1390000054234406e-11
+      },
+      "unchanged_fill": {
+        "hours": 48,
+        "native_gross_filled_mwh": 430.125,
+        "candidate_gross_filled_mwh": 430.125,
+        "gross_filled_change_mwh": 0.0,
+        "net_filled_change_mwh": 0.0,
+        "absolute_hourly_filled_change_mwh": 0.0,
+        "net_fill_buy_and_sell_hours": {
+          "buy": {
+            "native": 6,
+            "candidate": 6
+          },
+          "sell": {
+            "native": 2,
+            "candidate": 2
+          }
+        },
+        "pnl_change_eur": 0.0,
+        "position_at_native_spread_eur": 0.0,
+        "da_reclear_eur": 0.0,
+        "incremental_rt_impact_eur": 0.0,
+        "receipt_reconciliation_eur": 0.0
+      },
+      "increased_absolute_fill": {
+        "hours": 158,
+        "native_gross_filled_mwh": 4010.8729999999996,
+        "candidate_gross_filled_mwh": 4293.576999999999,
+        "gross_filled_change_mwh": 282.70400000000006,
+        "net_filled_change_mwh": -199.13400000000004,
+        "absolute_hourly_filled_change_mwh": 282.70400000000006,
+        "net_fill_buy_and_sell_hours": {
+          "buy": {
+            "native": 44,
+            "candidate": 44
+          },
+          "sell": {
+            "native": 114,
+            "candidate": 114
+          }
+        },
+        "pnl_change_eur": -1906.7361386657408,
+        "position_at_native_spread_eur": -1630.942226805737,
+        "da_reclear_eur": 0.0,
+        "incremental_rt_impact_eur": -275.7939118600002,
+        "receipt_reconciliation_eur": -1.7905676941154525e-12
+      },
+      "decreased_absolute_fill": {
+        "hours": 202,
+        "native_gross_filled_mwh": 8473.792000000001,
+        "candidate_gross_filled_mwh": 7707.433999999999,
+        "gross_filled_change_mwh": -766.358,
+        "net_filled_change_mwh": -580.1600000000001,
+        "absolute_hourly_filled_change_mwh": 766.358,
+        "net_fill_buy_and_sell_hours": {
+          "buy": {
+            "native": 135,
+            "candidate": 135
+          },
+          "sell": {
+            "native": 67,
+            "candidate": 67
+          }
+        },
+        "pnl_change_eur": -43952.83606699684,
+        "position_at_native_spread_eur": -45162.08613739905,
+        "da_reclear_eur": 123.86862256219634,
+        "incremental_rt_impact_eur": 1085.3814478400009,
+        "receipt_reconciliation_eur": 1.3180567748349858e-11
+      }
+    }
+  }
+}

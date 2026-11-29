@@ -427,3 +427,15 @@ Repeat the frozen raw spread-sign filter against actual submitted orders for the
 
 ### KILL grid-as-played-all-r3
 The unmodified raw spread veto lost 184.46 EUR/day against actual orders across all 208 settled 180 MW days through June 18 at incremental RT K=0.02 (paired t −0.16). Dropping the five best and five worst gave −311.17 EUR/day; 27 newly settled days averaged −1,044.18. The original 70-day middle-60 result +581.54 EUR/day did not generalize. Evidence: 20261129T041155Z_dev_grid_actual_books_clean_spread_veto_2ddd2a.
+
+### HYPOTHESIS grid-fill-conditional-sizing
+Change only submitted MW with twice the smoothed probability of profit given execution, estimated from same-hour paired clean DA/settlement errors on mature 180 MW days. Compare original vs resized orders on the 208 known days and independently on June 19–July 5, 2027 (17 newly settled dates), all four impact scenarios. Freeze before scoring. See research/grid_model/PRICE_SIZING.md.
+
+### HYPOTHESIS grid-fill-payoff-sizing
+Separate registered sizing flag with the same simulated fills, using normalized signed settlement-to-auction margin in place of win frequency. Compare payoff-weighted size with native MW and probability-weighted size on the same 208 and 17 days. No search.
+
+### KILL grid-fill-conditional-sizing
+At K=0.02, same-hour paired-error probability sizing gained 579 EUR/day on the 208 previously examined days then lost 2,698 EUR/day on all 17 reserved days (t −2.85); trimming both tails left −1,460/day. Replayed 4,982 original orders on the forward window and changed filled MW in 360 of 408 hours. Keep original sizes. Evidence: 20261129T041731Z_dev_grid_actual_books_clean_fill_conditioned_sizing_3826f0.
+
+### KILL grid-fill-payoff-sizing
+Payoff-based sizing gained 655 EUR/day on the earlier 208 days, then lost 2,486/day (t −2.57) on the 17 new days, with −1,446/day after symmetric trimming. Reduced absolute fills cost 42,349 EUR on the forward sample; increased absolute fills gained 93 EUR. Keep original sizes. Evidence: 20261129T041731Z_dev_grid_actual_books_clean_fill_conditioned_sizing_8647dd.
