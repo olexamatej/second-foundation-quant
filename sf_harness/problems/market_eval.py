@@ -110,8 +110,10 @@ def _live_days(
     stop: date | None,
     archive_last_day: str | None,
 ) -> tuple[list[dict], list[dict], list[list], dict]:
+    # Fail loudly: a missing DB used to score an archive-only window under the
+    # market_full name (a stale MetaCentrum worker that never set SF_MARKET_DB).
     if not db_path.is_file():
-        return [], [], [], {"live_db": None}
+        raise FileNotFoundError(f"market_full needs the live market DB, not found at {db_path} (set SF_MARKET_DB)")
     stop_bound = stop or date(2100, 1, 1)
     with connect(db_path) as db:
         db.execute("BEGIN")
