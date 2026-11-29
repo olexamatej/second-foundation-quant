@@ -1,0 +1,39 @@
+history n 550 2023-07-01..2024-12-31 base re-clear +11466 €/d, fixed-price +11889
+live    n 553 2025-01-10..2026-07-16 base re-clear +6509 €/d (orders-removed days 343)
+
+B0const
+  hist rc    Δ     -11 €/d t -0.09 ex5    -149 months +6/−11 halves t +0.58/-1.37 | 2023:+270 2024:-153
+  hist fp    Δ     -34 €/d t -0.26 ex5    -171 months +6/−11 halves t +0.34/-1.30 | 2023:+227 2024:-166
+  live rc    Δ    -245 €/d t -1.78 ex5    -365 months +7/−12 halves t -0.40/-1.76 | 2025:-217 2026:-297
+  z -1.32 same_sign True worst_half_t -1.76 -> FAIL
+
+B1dhat3
+  hist rc    Δ    -107 €/d t -0.79 ex5    -216 months +9/−8 halves t +0.14/-1.40 | 2023:+3 2024:-162
+  hist fp    Δ    -113 €/d t -0.83 ex5    -219 months +9/−8 halves t -0.08/-1.20 | 2023:-23 2024:-158
+  live rc    Δ    -206 €/d t -1.11 ex5    -371 months +7/−12 halves t -1.35/-0.45 | 2025:-513 2026:+350
+  z -1.35 same_sign True worst_half_t -1.40 -> FAIL
+
+B2nl3
+  hist rc    Δ     -31 €/d t -0.22 ex5    -189 months +7/−10 halves t +0.54/-1.46 | 2023:-15 2024:-39
+  hist fp    Δ     -47 €/d t -0.34 ex5    -199 months +7/−10 halves t +0.38/-1.41 | 2023:-43 2024:-50
+  live rc    Δ    -415 €/d t -2.33 ex5    -555 months +5/−14 halves t -2.49/-1.12 | 2025:-713 2026:+123
+  z -1.80 same_sign True worst_half_t -2.49 -> FAIL
+
+B3hour4
+  hist rc    Δ     -51 €/d t -0.35 ex5    -200 months +9/−8 halves t +0.92/-1.84 | 2023:+181 2024:-167
+  hist fp    Δ     -68 €/d t -0.45 ex5    -219 months +8/−9 halves t +0.74/-1.76 | 2023:+140 2024:-172
+  live rc    Δ    -327 €/d t -2.01 ex5    -447 months +6/−13 halves t -1.35/-1.55 | 2025:-315 2026:-348
+  z -1.67 same_sign True worst_half_t -1.84 -> FAIL
+
+B4short2
+  hist rc    Δ    -380 €/d t -2.01 ex5    -543 months +6/−12 halves t -1.52/-1.32 | 2023:-627 2024:-255
+  hist fp    Δ    -347 €/d t -1.85 ex5    -503 months +6/−12 halves t -1.46/-1.15 | 2023:-571 2024:-234
+  live rc    Δ    -210 €/d t -1.09 ex5    -359 months +9/−10 halves t -0.11/-1.36 | 2025:-263 2026:-114
+  z -2.19 same_sign True worst_half_t -1.52 -> FAIL
+
+        v  t_hist  t_live  d_live  ex5_live     z     A     B
+ B0const   -0.09   -1.78 -245.48   -364.96 -1.32 False False
+ B1dhat3   -0.79   -1.11 -205.53   -370.90 -1.35 False False
+   B2nl3   -0.22   -2.33 -415.11   -555.01 -1.80 False False
+ B3hour4   -0.35   -2.01 -326.86   -446.69 -1.67 False False
+B4short2   -2.01   -1.09 -210.16   -358.80 -2.19 False False
