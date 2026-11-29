@@ -1,0 +1,17 @@
+             field_tilt    field_mid  spread_d  solar_d  residual_d
+period                                                             
+r2 H1       -119.500577    63.456011      3.95     6.73       -2.71
+r2 H2        322.777453   -71.170488      6.86     7.84       -0.75
+r3 Nov-Dec   680.880063  1443.676723    -12.97     3.36      -12.81
+r3 Jan         9.573051     6.802235     -7.35     6.39       -9.77
+r3 Feb      -271.807189  -158.138136    -19.90   -14.10        5.58
+r3 Mar     -1676.175660  -550.740976     -4.59    -5.40        4.82
+r3 Apr     -1242.018254  -457.935237     -7.46   -16.81        1.92
+r3 months: residual_d = -5.61 -0.0071 * field_tilt  -> tilt for residual 0: -788 MW; corr -0.79
+all 6 periods: residual_d = -3.90 -0.0059 * field_tilt  -> tilt for residual 0: -659 MW; corr -0.71
+structural: game K 0.0195 EUR/MWh per MW of net -> a -12 EUR residual = ~615 MW of excess field midday buying; our max extra short (180 MW cap less live book) closes at most ~3.5 EUR of it.
+
+monthly persistence 2025-01..2027-04 (lag-1 month autocorr; sign repeat rate):
+  spread_d    ac1 +0.26  same sign next month 0.63  months<0 0.43  sd of month means 10.3
+  solar_d     ac1 +0.24  same sign next month 0.59  months<0 0.36  sd of month means 10.6
+  residual_d  ac1 +0.60  same sign next month 0.74  months<0 0.61  sd of month means 4.7
