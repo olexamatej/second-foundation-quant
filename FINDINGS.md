@@ -286,3 +286,6 @@ Night gate caveats. Against our **actual** night PnL on traded nights 07-31..12-
 
 ### HYPOTHESIS thermal-nuc-pinned-archive (dev, historical only)
 - Compare the 8b774cb all-hours selector with the same selector disabling only its nuclear return correction. Expect positive on-minus-off PnL confined to announced nuclear return hours. Both 60 and 180 MW use the same historical events. Exact cutoff, parity checks, decision rule and limits are registered in research/thermal_nuc_pinned/README.md. This is a separate question from thermal-nuc-attrib on the later night-filtered policy.
+### HYPOTHESIS direct-ridge-shape-8b774cb (2026-11-29, dev)
+- Reconstruct the pinned thermal/no-wind/no-solar V2RS spread at its book and remove only the centered noncalendar direct ridge. Expect native over flat by at least one paired MDE if hourly selection survives both spring and later spread regimes. The selector, model fits, level, structural features, stores, order and fill rules stay frozen.
+- Compare captured live rounds only, 2025-04-01 through 2025-10-27 UTC, against matched trailing-day and hour-of-week references. Require flag-off parity, consistent within-day alignment and economic gain after dropping five best days. Missing coverage or wide uncertainty leaves the mechanism unresolved. Protocol and slices are in research/direct_ridge_shape/README.md.
