@@ -53,3 +53,60 @@ day level is ~3× too large; the within-day shape is what earns money.
   02-01..06-06 on logged-book days; proxy 02-01..07-19). History run = sign check (AGENTS.md: history Δ must not be negative).
 - Pass (Tier B, research only, no deploy): OOS re-clear Δ > 0 at all three K with t ≥ 2 at K 0.02 and ex-top-5 > 0.
   If history Δ is negative, it FAILS the AGENTS.md deploy gate regardless, and is reported as "live-only lead".
+
+## RESULTS (computed after both pre-registrations; scripts a.py → h.py, outputs in out/*.txt)
+**VERDICT: KILL** (main model and the S1 follow-up). Nothing to deploy.
+
+### 1. Day direction is not predictable at the gate on live 60 MW (step A, `out/a.txt`)
+| | history 2023-07..2024-12 (550 d) | live 60 MW 2025-07-31..2026-07-19 (306–327 d) |
+|---|---|---|
+| lag-1 autocorr of day-mean spread | **+0.34** | **+0.09** |
+| corr(m010, day-mean spread D) | +0.25 (t 6.1) | **+0.02 (t 0.4)** |
+| corr(r7, day-mean spread D) | +0.19 (t 4.5) | +0.03 (t 0.7) |
+| corr(da1 = DA(D−1) vs 28 d, y) | +0.20 (t 4.7) | +0.10 (t 2.2) |
+| corr(mean Ŝ(D), y) / slope y on mean Ŝ | +0.36 (t 9.0) / 0.94 | +0.13 (t 2.9) / **0.33** |
+| sign hit on day direction: sign(m010) / sign(r7) / sign(mean Ŝ) | 0.58 / 0.57 / 0.60 | 0.54 / 0.48 / 0.54 |
+| ridge r̂ (residual y − Ŝ) OOS corr | +0.067 (t 1.38), walk-forward | +0.073 (t 1.27) frozen; +0.169 (t 2.99) expanding |
+| sign(Ŝm + r̂) day hit vs sign(Ŝm) | 0.606 vs 0.604 | 0.552 vs 0.539 |
+
+One-sided live 60 MW days (teams_all `regime`, n 125–134): hit on the day side is m010 0.507, r7 0.448, da1 0.522,
+dda 0.545, mean Ŝ 0.496, Ŝm+r̂ 0.504. **No gate-legal feature calls the side of a one-sided day better than a coin.**
+The persistence the leaders' stance follows (m010, sf_r7_ps) carried day direction on history but not on live.
+
+Signal gate (pre-reg step 0): history OOS t 1.38 < 2 → **KILL** already here. The overlay was still run (descriptive).
+
+### 2. Overlay Ŝ' = Ŝ + w·r̂ (paired daily Δ vs w = 0, v2rs+H13 book)
+| test | cap | w = 1.0 (primary) Δ €/day, t, ex-top-5 k€ | w = 0.5 |
+|---|---|---|---|
+| history 550 d, K 0.02 | 60 | +203, t 0.43, −70 | +318, t 1.24, +53 |
+| history 550 d, K 0.02 | 180 | −892, t −0.66, −1046 | +300, t 0.43, −188 |
+| live re-clear 173 d (12-01..06-06), K 0.02 | 60 | +263, t 0.25, −103 | +392, t 0.73, −24 |
+| live re-clear 173 d, K 0.02 | 180 | +299, t 0.11, −377 | +1074, t 0.83, −58 |
+| live proxy 306 d (07-31..07-19), K 0.02 | 60 | −827, t −0.69, −588 | −437, t −0.69, −305 |
+| live proxy 306 d, K 0.02 | 180 | −1933, t −0.62, −1417 | −491, t −0.33, −581 |
+K 0.0087 / 0.028 change these by < 10 % (full tables `out/c.txt`, `out/e.txt`; months +/−: history 8/7, live re-clear 4/3,
+proxy 5/7 at w 1.0 cap 60). Combined z (w 1.0, cap 60, K 0.02) = (0.43 + 0.25)/√2 = 0.48. **Fails Tier A and Tier B.**
+The expanding-refit variant (x1.0) is worse on live (re-clear −663 €/day, t −0.66).
+Validation: re-clear of the logged book on the stripped curves reproduces the logged DA in 3539/3539 h; the rebuilt
+v2rs+H13 base correlates 0.915 daily with logged ACT (it ignores kguard/nonight/thermal overlays, so Δ isolates the tilt).
+
+### 3. S1 day-level shrink (pre-reg 2), `out/h.txt`
+β = 0.24 from live 07-31..01-31. OOS 2026-02-01..: re-clear 111 d cap 60 K 0.02 **−667 €/day (t −0.36), ex5 −336k**;
+cap 180 +553 (t 0.10), ex5 −802k. Proxy 169 d cap 60 −954 (t −0.45). History sign check: **−2740 €/day (t −3.27)** at
+cap 60, −8353 (t −3.49) at 180. β = 0.5: re-clear −520 (t −0.44), history −641 (t −1.35). **KILL.** Shrinking the Ŝ
+day level does not help even though its live slope is 0.33: the day-level part of our PnL is ≈ 0 either way.
+
+## Interpretation
+- At 60 MW, live day-level spread has almost no persistence (lag-1 0.09 vs 0.34 on history), so every feature built on
+  recent spreads (m010, r7) loses its day-direction power; DA-level features keep a weak edge (da1 t 2.2) that is too small
+  to pay after the book.
+- The leaders' day stance follows m010 (sf_r7_ps), but m010 does not predict day direction on live. Their day-level
+  gains on trend days are therefore either information we don't have at the gate here (live forecast vintages, not
+  tested) or luck; this test cannot tell which.
+
+## Ranked candidates
+1. **None deployable.** Day-direction overlay: KILL (signal t 1.38 hist, overlay z 0.48). S1 shrink: KILL.
+2. Only untested lead: gate-known **forecast revisions** (wind/solar/load between issues) as a day-direction feature on
+   live; needs the live vintage cache joined per day (not done here, see Gate legality). round2_daily_level tried a
+   forecast-conditioned day residual before; check its verdict first.
+3. Do not retry m010/r7 persistence tilts at any κ or w on live 60/180 MW: day persistence is gone.

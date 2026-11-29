@@ -860,3 +860,8 @@ Rapid changes in forecast thermal headroom may reveal a scarcity transition even
 Got `20261129T020037Z_dev_round2_direct_payoff_d38aa4` against `20261129T020002Z_dev_round2_incumbent_9b6682`. On the 86 paired settled 60 MW days the direct payoff model lost €4,386.67/day, with bootstrap p5 −€13,531.32/day and Newey-West t −0.79 against 1.66 required. `GATE[dev]: FAIL`, `NOISE`. Two delivery months were positive and three negative. Flag-off parity and the as-of prefix audit passed.
 
 Kill the preregistered ridge, action grid and sizing recipe against the active incumbent under the captured Round 2 fixed-price proxy. The shipping checks were contingent on a passing dev comparison.
+
+## KILL sf_r8_dd-day-direction (2026-11-29)
+- Pre-registered in research/sf_r8_dd/README.md before results. Gate-legal day-direction model (ridge on m010, r7, DA(D−1) level/change, mean Ŝ, D̂ gap, weekend) for the day-level residual, tilt Ŝ' = Ŝ + w·r̂.
+- Signal: history walk-forward OOS corr 0.067 (t 1.38); live 60 MW frozen 0.073 (t 1.27). Live day-mean spread lag-1 autocorr 0.09 vs 0.34 on history; corr(m010, day spread) live 0.02 vs hist 0.25. On one-sided live days no feature beats a coin (0.45–0.55).
+- Overlay w 1.0, cap 60, K 0.02: history +203 €/day t 0.43 ex5 −70k; live re-clear 173 d +263 t 0.25 ex5 −103k; proxy 306 d −827 t −0.69. Combined z 0.48. Fails Tier A/B. Follow-up S1 (shrink Ŝ day level, β 0.24 from first live half): OOS re-clear −667 €/day t −0.36, history −2740 t −3.27. KILL.
