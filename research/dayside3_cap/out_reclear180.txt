@@ -1,0 +1,46 @@
+
+######## book cap 180
+
+=== era 60a: 344 days | base β0.10 n 349  Δ   +5169 €/d  t +2.59  ex5 +1036.6k  pos 0.55  halves t +1.57/+2.11  months +11/−3
+    decomposition €/d: day-mean part    +3406 (t +1.94) | intraday part    +1762 (t +2.94)
+    β 0.05             level    +2922 €/d | Δ vs base n 349  Δ   -2247 €/d  t -2.29  ex5 -1065.3k  pos 0.46  halves t -1.37/-1.87  months +3/−11
+    β 0.025            level    +1536 €/d | Δ vs base n 349  Δ   -3633 €/d  t -2.45  ex5 -1684.7k  pos 0.45  halves t -1.48/-1.99  months +3/−11
+    shape-only β0.10   level    +1462 €/d | Δ vs base n 349  Δ   -3707 €/d  t -2.02  ex5 -1799.6k  pos 0.50  halves t -1.35/-1.52  months +4/−10
+    day-only β0.10     level    +3500 €/d | Δ vs base n 349  Δ   -1668 €/d  t -2.94  ex5  -744.3k  pos 0.44  halves t -0.78/-3.38  months +4/−10
+
+=== era 60f: 51 days | base β0.10 n  54  Δ   +4591 €/d  t +1.53  ex5   -21.2k  pos 0.54  halves t +1.01/+0.95  months +4/−0
+    decomposition €/d: day-mean part    +2040 (t +0.86) | intraday part    +2551 (t +1.32)
+    β 0.05             level    +2577 €/d | Δ vs base n  54  Δ   -2014 €/d  t -1.34  ex5  -256.7k  pos 0.48  halves t -0.94/-0.76  months +1/−3
+    β 0.025            level    +1359 €/d | Δ vs base n  54  Δ   -3232 €/d  t -1.44  ex5  -394.6k  pos 0.46  halves t -0.97/-0.85  months +0/−4
+    shape-only β0.10   level    +2320 €/d | Δ vs base n  54  Δ   -2271 €/d  t -1.00  ex5  -376.8k  pos 0.44  halves t -0.81/-0.53  months +0/−4
+    day-only β0.10     level    +1788 €/d | Δ vs base n  54  Δ   -2803 €/d  t -1.41  ex5  -252.2k  pos 0.43  halves t -1.37/-0.60  months +1/−3
+
+=== era 180: 8 days | base β0.10 n  10  Δ  -35632 €/d  t -2.49  ex5  -403.4k  pos 0.30  halves t -2.42/-1.65  months +0/−2
+    decomposition €/d: day-mean part   -32805 (t -2.23) | intraday part    -2827 (t -1.44)
+    β 0.05             level   -17378 €/d | Δ vs base n  10  Δ  +18254 €/d  t +2.51  ex5   -22.7k  pos 0.80  halves t +2.45/+1.65  months +2/−0
+    β 0.025            level    -8574 €/d | Δ vs base n  10  Δ  +27058 €/d  t +2.50  ex5   -34.6k  pos 0.80  halves t +2.43/+1.65  months +2/−0
+    shape-only β0.10   level    -2444 €/d | Δ vs base n  10  Δ  +33188 €/d  t +2.25  ex5   -41.4k  pos 0.70  halves t +2.17/+1.49  months +2/−0
+    day-only β0.10     level   -33806 €/d | Δ vs base n  10  Δ   +1826 €/d  t +0.98  ex5   -35.1k  pos 0.60  halves t -0.39/+2.19  months +2/−0
+
+######## book cap 60
+
+=== era 60a: 344 days | base β0.10 n 349  Δ   +3255 €/d  t +2.47  ex5  +721.5k  pos 0.53  halves t +1.68/+1.80  months +11/−3
+    decomposition €/d: day-mean part    +2392 (t +2.02) | intraday part     +862 (t +2.13)
+    β 0.05             level    +2692 €/d | Δ vs base n 349  Δ    -563 €/d  t -1.35  ex5  -345.5k  pos 0.49  halves t -1.41/-0.48  months +5/−9
+    β 0.025            level    +1536 €/d | Δ vs base n 349  Δ   -1719 €/d  t -2.07  ex5  -861.0k  pos 0.48  halves t -1.53/-1.36  months +3/−11
+    shape-only β0.10   level    +1281 €/d | Δ vs base n 349  Δ   -1974 €/d  t -1.62  ex5 -1061.6k  pos 0.50  halves t -1.40/-0.83  months +6/−8
+    day-only β0.10     level    +2794 €/d | Δ vs base n 349  Δ    -461 €/d  t -0.97  ex5  -300.5k  pos 0.48  halves t +0.15/-1.76  months +6/−8
+
+=== era 60f: 51 days | base β0.10 n  54  Δ   +3024 €/d  t +1.29  ex5   -44.2k  pos 0.54  halves t +0.64/+1.00  months +4/−0
+    decomposition €/d: day-mean part    +1917 (t +0.91) | intraday part    +1106 (t +0.79)
+    β 0.05             level    +2461 €/d | Δ vs base n  54  Δ    -563 €/d  t -0.54  ex5  -126.9k  pos 0.54  halves t -0.01/-0.75  months +2/−2
+    β 0.025            level    +1359 €/d | Δ vs base n  54  Δ   -1665 €/d  t -1.01  ex5  -257.4k  pos 0.46  halves t -0.40/-0.90  months +0/−4
+    shape-only β0.10   level    +2175 €/d | Δ vs base n  54  Δ    -849 €/d  t -0.43  ex5  -278.2k  pos 0.48  halves t -0.09/-0.44  months +1/−3
+    day-only β0.10     level    +2089 €/d | Δ vs base n  54  Δ    -935 €/d  t -0.67  ex5  -124.9k  pos 0.44  halves t -0.82/-0.28  months +1/−3
+
+=== era 180: 8 days | base β0.10 n  10  Δ  -22572 €/d  t -2.63  ex5  -263.3k  pos 0.20  halves t -2.29/-1.91  months +0/−2
+    decomposition €/d: day-mean part   -20056 (t -2.22) | intraday part    -2516 (t -1.67)
+    β 0.05             level   -16937 €/d | Δ vs base n  10  Δ   +5635 €/d  t +2.79  ex5   -13.2k  pos 0.80  halves t +1.86/+2.68  months +2/−0
+    β 0.025            level    -8574 €/d | Δ vs base n  10  Δ  +13998 €/d  t +2.72  ex5   -25.2k  pos 0.80  halves t +2.22/+2.08  months +2/−0
+    shape-only β0.10   level    -2484 €/d | Δ vs base n  10  Δ  +20089 €/d  t +2.25  ex5   -31.4k  pos 0.70  halves t +1.96/+1.73  months +2/−0
+    day-only β0.10     level   -23763 €/d | Δ vs base n  10  Δ   -1191 €/d  t -0.59  ex5   -33.8k  pos 0.60  halves t -1.73/+1.02  months +1/−1
