@@ -129,3 +129,40 @@ The dashboard can evaluate every checked-in bot policy, including the live selec
 
 - Wind lost €113,592.77 on the 29 matched dates (−€3,916.99/day, t −2.50 versus 1.70). The observed-price replay earned €53,629.46 with wind off and lost €59,963.31 with wind on. Both arms passed causality. Flag-off control `20261128T233113Z_dev_thermal_nofuel_wind_shadow_f3d23a`. Wind-on candidate `20261128T233127Z_dev_thermal_nofuel_wind_shadow_75fb89`.
 - This is corroborating evidence for the existing wind-off default. It holds published prices fixed and measures the effect of applying the wind correction to the same later book. The replay does not estimate market-price changes from the alternative orders.
+
+## [HYPOTHESIS] crowd-adapt-phase2-20261129
+- **Context:** Phase 2 live data (`2025-07-31..2025-10-14`, 76 settled days via Dashboard API `/api/market/analysis`) shows fundamental skill is intact (`corr(our_mw, s_fund) = +0.179`, `slope = +0.1938 EUR/MWh/MW`) while crowd residual drag tripled (`corr(our_mw, s_resid) = -0.445`, `slope = -0.1902 EUR/MWh/MW`, net slope `+0.0036`). Crucially:
+  1. Partial/aggressive fills (`|mw| < 35`) lose `-69,687 EUR` (`edge -4.62 = fund +5.52 + resid -10.14`) vs full fills (`>=55 MW`) `+154,199 EUR` (`edge +2.28 = fund +13.20 + resid -10.93`).
+  2. Night hours `00-05 UTC` lose `-196,598 EUR` (`fund +0.93 + resid -10.81 = -9.88`).
+- **Mechanism & Strategy:** `sf_harness/strategies/crowd_adapt.py` (with one flag per mechanic, defaults reproducing live `v2rs` with `thermal=True, wind=False`) and replay wrappers `bot/strategy_v2rs_{base_live,passive,off8,cost8,k3,passive_k3,passive_cost8,night0}.py`.
+- **Pre-registered test plan (MetaCentrum remote eval + live replay):**
+  1. Full Phase 2 live replay (`2025-07-31..2025-10-14`, 76 days at 60 MW) via `scripts/remote_eval.py replay` to test paired daily delta & t-stat against `v2rs_base_live` (and `v2rs_base_live` vs `v2rs` / `v2rb`).
+  2. Historical archive sign check (`market_historical`, 549 days `2023-07-01..2024-12-31` at 60 MW) via `scripts/remote_eval.py eval` gated against `v2rs_base_live` baseline.
+  3. **Decision rule:** A candidate moves to **KEEP/PROMOTE-CANDIDATE** (ready for curve re-clearing at K=0.0087/0.02/0.028) only if Phase 2 live replay paired daily Δ vs `v2rs_base_live` has `t >= 2.0`, survives top-5 day removal, AND historical archive Δ is non-negative (`>= 0`). Otherwise **HOLD** or **KILL**.
+
+### [00:42] HYPOTHESIS wrong-side-fix-online-refit · Explore
+- **Diagnosis (Round 2 `2025-07-31..2025-09-29`, 60 MW, 1,440 h):**
+  1. `bot/strategy.py` (`v2rs`) suffered **49.9% wrong-side hours** (52.5% in Sep, −151k EUR; 69.6% wrong-side on `residual`-dominated hours, 73.4% in Sep).
+  2. Daily `corr(our_pos, residual) = -0.717` (hourly Sep `-0.530`) while `corr(our_pos, fundamentals) = +0.233`. Crowded 60 MW signals (`recent_y12`, `recent_d7`, `v2rb drift_shift`, `-wind_da`) have `corr(x, residual) = -0.44..-0.47` (`+0.43` for `wind_da`), completely erasing fundamental edge.
+  3. Live 2025 forecaster accuracy inverted across all 3 technologies relative to the frozen 2023–2024 `v2` training set (`wind`: f1 best→worst, f3/f4 best; `solar`: f3/f4 best→worst, f1 best by 300–500 MW; `load`: f2 worst→best by 180–250 MW). Provider-vs-DA deviations are uncrowded (`corr(dev, spread) = ±0.17..0.36`, `corr(dev, res) ≈ 0`), yet frozen `v2` has ~0 or wrong sign on them.
+- **Expected:** Strictly gate-causal online recency-weighted ridge refitting (`bot/strategy_v2_adaptive.py`, `sf_harness/strategies/wrong_side_fix.py`) on recorded OOS `(X_gate, s_v2_oos)` vs settled `spread` (`t + 1h <= gate`) + dropping `wind_level` + testing lag removal, `online_dhat`, and `soft_sizing` should sharply reduce wrong-side hours and improve daily PnL on Round 2 (60 MW) without hurting Round 1 or 549-day historical archive.
+- **Protocol:** One boolean flag per mechanic in `WrongSideFix.DEFAULTS` (`drop_wind_level`, `online_spread`, `online_no_lags`, `online_fast_hl`, `online_residual`, `online_dhat`, `no_drift_shift`, `soft_sizing`, `no_agg_shift`); all flags off reproduces `bot.strategy.decide` (`[IDENTICAL]`). Evaluate on MetaCentrum across Round 2 (`live_market` `2025-07-31..2025-09-30`), full live 2025 (`live_market` `2025-01-15..2025-09-30`), and full archive (`market_historical` 549 d at 60 MW and 180 MW).
+
+### HYPOTHESIS — `round2-daily-fundamental-level`
+- Mechanic: gate-known daily forecast wind and net load predict the uncorrected book's daily spread residual; use a trailing, settled-only regularized fit and add one constant to the book's 24-hour profile. No change to the ladder or checked-in live selector.
+- Expected: at least 2× dev MDE vs `live_bots:active`, with the effect concentrated on persistent-spread days. See `research/round2_daily_level/README.md` for the pinned recipe and Round 2 → full-panel decision rules.
+
+### [00:51] HOLD wrong-side-fix-online-refit (Round 2 60d MetaCentrum `3f8d2413` + `166989a6`; R1 & 549d archive pending VPN recovery)
+- **Got (MetaCentrum `live_replay`, fixed-price, all `[causal-ok]`, 60 MW, Round 2 `2025-07-31..2025-09-28`):**
+  - `active` (`20261128T234534Z_dev_bot_active_72a731` / `20261128T234524Z_dev_bot_active_4bd73a`): Aug `+39,965` + Sep `-48,214` = **`-8,249 EUR`** (drops `v2rd` D-hat bias on `v2r` fallback).
+  - `v2a_nowind` (fair baseline: `v2` + working `v2rd` D-hat bias + `v2rs` ladder, no `wind_level`; `..._49fc23` / `..._98b19e`): Aug `+251,900` + Sep `+18,709` = **`+270,609 EUR`**.
+  - `v2a_pure_fast` (pure gate-known outlook online recency-weighted ridge `hl=21d`, no lags, no frozen `s_v2`; `..._566e9c` / `..._98a4f9`): Aug `+261,512` + Sep `+352,084` = **`+613,595 EUR`** (`+342,986 EUR` over `v2a_nowind`, `+621,844 EUR` over `active`).
+  - `v2a_fast` (`hl=21d` + `s_v2`, no lags; `..._69f528` / `..._57223f`): Aug `+261,105` + Sep `+350,359` = **`+611,464 EUR`**.
+  - `v2a_resid` (`s_v2` + online residual ridge `hl=45d`; `..._f507df` / `..._bed325`): Aug **`+354,158`** + Sep `+216,956` = **`+571,114 EUR`**.
+  - `v2a_nolags` (`hl=45d`, no lags; `..._457cae` / `..._53af3c`): Aug `+314,829` + Sep `+228,151` = **`+542,980 EUR`**.
+  - `v2a_pure` (pure outlook `hl=45d`; `..._be4168` / `..._a73f4e`): Aug `+288,874` + Sep `+243,025` = **`+531,899 EUR`**.
+- **Why / next:** HOLD pending retrieval of already-submitted MetaCentrum jobs (`8229bf72` R1 Jul, `f923abba` R1 Jun, `3d05a20d` 549d archive baseline) and remaining R1 + 549d archive candidate gates + K-grid (`0.0087 / 0.02 / 0.028`) & wrong-side % verification once `10.77.42.1` VPN/VM recovers.
+
+### HOLD — `round2-daily-fundamental-level`
+- Got: replay candidate implemented; remote Round 2 baseline submission timed out at Eval Hub and no job ID was returned. VM SSH also timed out; direct MetaCentrum access was not available with the current credentials. Neither eval result nor `[IDENTICAL]` is verified. No bot changes.
+- Why / next: restore access, check the queue for `round2-daily-fundamental-level-r2-base` before resubmitting, then run Round 2 baseline/parity/candidate and repeat on the full panel. This HOLD is infrastructure-only, not a verdict on the mechanic.
