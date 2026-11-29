@@ -86,3 +86,14 @@ Paired Δ = arm − NEW, €/day, k 0.02:
   - The live v2 already carries this exact revision (`{tech}_rev = blend(v11) − blend(v03)`, `bot/_v2_core.EXTRA_COLS`) whenever the bot's forecast feed is up. The audit re-clear builds R_hat without extras, so part of this small Δ is probably already in the live book.
 - **No fresh test is possible.** There is no vintage data for 08-08+ without a game-API call. Any future revisit needs the live bot to log `get_forecasts` per day, which is a bot change and not part of this research.
 - No live change is recommended.
+
+## 5. Addendum 2026-11-29: fresh-data check on the read-only mirror (sf.krejzac.cz)
+
+Re-checked whether the mirror now exposes vintages for the fresh holdout (delivery 2027-08-08+). Cached under `data/rev_timing/mirror/`.
+- `api/agent/v1/schema`: no issue-time, `create_date` or vintage field. `history_revision` is described as release provenance only.
+- `api/weather` (e.g. 2027-10-10..11): one value per provider and hour (`forecasters[4]`, `da_view`, realised). No issue time.
+- `api/agent/v1/rounds/{id}` (2027-10-10): one `brief.outlook`, `history_revision` 0. This is the v11 snapshot (§1).
+- `rounds/r3/analysis` csv (`data/mirror/r3.csv`, 2026-11-23..2027-12-11, 9216 h): `history_revision` is 0 on every row. `forecasts.<tech>.forecasters_mw` is the single gate snapshot.
+- Vintage caches on disk end at 2027-07-01 (`sf-cleanroom/data/live/forecasts.parquet`). `data/live_forecasts/live_runs.parquet` ends at 2026-02-18. The live bot fetches all three runs (`feeds 3456` = 12 series × 96 quarter-hours × 3 runs in `runs/live/bot.jsonl`), but it does not log the values.
+
+Conclusion: the fresh holdout still cannot be built from allowed sources, so the verdict stays **KILL** (P2 REV03 near miss, HIST t 1.93). The cheapest way to revisit is a future bot-side log of per-run forecasts. That is a bot change, so it needs the user's OK and is not done here.
