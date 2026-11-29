@@ -1,0 +1,19 @@
+engine 6s, days 550 2023-07-01..2024-12-31
+base H13 (06-23) K0.0087: +11661/d
+base H13 (06-23) K0.02: +11114/d
+base H13 (06-23) K0.028: +10727/d
+U1 s0.5 K0.0087: flagged 131 d | Δ -1508.1/d t -4.87 tot -829k ex5 -958k mo +2/−16
+U1 s0.5 K0.02: flagged 131 d | Δ -1408.2/d t -4.59 tot -774k ex5 -905k mo +2/−16
+U1 s0.5 K0.028: flagged 131 d | Δ -1337.4/d t -4.39 tot -736k ex5 -867k mo +2/−16
+U1 s0.33 K0.0087: flagged 131 d | Δ -2043.6/d t -4.91 tot -1124k ex5 -1295k mo +2/−16
+U1 s0.33 K0.02: flagged 131 d | Δ -1924.8/d t -4.67 tot -1059k ex5 -1233k mo +2/−16
+U1 s0.33 K0.028: flagged 131 d | Δ -1840.7/d t -4.49 tot -1012k ex5 -1188k mo +2/−16
+U2 s0.5 K0.0087: flagged 129 d | Δ -1574.4/d t -4.97 tot -866k ex5 -964k mo +2/−16
+U2 s0.5 K0.02: flagged 129 d | Δ -1473.8/d t -4.70 tot -811k ex5 -911k mo +2/−16
+U2 s0.5 K0.028: flagged 129 d | Δ -1402.5/d t -4.51 tot -771k ex5 -874k mo +2/−16
+U2 s0.33 K0.0087: flagged 129 d | Δ -2133.0/d t -5.02 tot -1173k ex5 -1304k mo +2/−16
+U2 s0.33 K0.02: flagged 129 d | Δ -2013.3/d t -4.78 tot -1107k ex5 -1241k mo +2/−16
+U2 s0.33 K0.028: flagged 129 d | Δ -1928.6/d t -4.61 tot -1061k ex5 -1197k mo +2/−16
+CALIBRATION history (day-level):
+  U1 n 550: Spearman +0.085 (t +1.99); err ratio flagged/rest 1.03
+  U2 n 550: Spearman +0.127 (t +3.01); err ratio flagged/rest 1.04
