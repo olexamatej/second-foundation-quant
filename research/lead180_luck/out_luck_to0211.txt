@@ -1,0 +1,230 @@
+r3 days 81 (2026-11-23..2027-02-11), r2 days 452, r1 days 239
+
+== r3 per-team concentration ==
+                        total_k  rank      mean         sd     t   top5_k    ex5_k   ex10_k  exbot5_k  t_excess
+team                                                                                                           
+Shift Happens            546.71     1   6749.57   75787.95  0.80   970.51  -423.79  -885.94   1195.22      1.31
+Mixstars                 467.97     2   5777.47   51233.73  1.01   617.94  -149.97  -488.72    983.32      1.65
+Meow                     324.05     3   4000.65   44552.74  0.81   463.12  -139.06  -416.87    759.19      1.49
+Pastikari                 96.62     4   1192.83  117012.86  0.09  1314.92 -1218.31 -2030.79   1426.18      0.27
+Lož nemá nohy             82.96     5   1024.15   63529.18  0.15   768.09  -685.14 -1011.14    860.95      0.38
+Els Quantre Fantàstics    -9.57     6   -118.14   71873.00 -0.01   890.16  -899.72 -1381.71    728.15      0.30
+qs595                    -70.10     7   -865.38   28201.80 -0.28   291.77  -361.86  -526.39    206.83      0.24
+Optimize to Monetize     -80.08     8   -988.67   48865.67 -0.18   539.17  -619.25  -906.36    575.96      0.26
+bahnaci.cz              -123.70     9  -1527.12   34182.57 -0.40   350.30  -474.00  -652.48    311.25      0.19
+aLLMighty aLLMonds      -174.39    10  -2152.93   52469.28 -0.37   675.57  -849.95 -1152.54    279.69     -0.06
+fritezovane opice       -244.20    11  -3014.87   67930.48 -0.40   768.47 -1012.67 -1457.87    462.95     -0.19
+Lambda Mačka            -255.04    12  -3148.58  139082.77 -0.20  1445.04 -1700.07 -2668.09   1204.72     -0.09
+Watt Street             -292.46    13  -3610.66   81859.51 -0.40  1010.30 -1302.77 -1641.63    689.08     -0.23
+Gaians                  -452.31    14  -5584.03   42742.45 -1.18   369.76  -822.06  -999.22    137.17     -1.24
+gex                     -575.28    15  -7102.17   60814.60 -1.05   719.03 -1294.31 -1590.14    115.31     -0.75
+2Good2BeTrue            -724.98    16  -8950.36   97502.93 -0.83  1083.16 -1808.14 -2285.12    497.23     -0.82
+Haminka mnaminka        -818.93    17 -10110.27   62906.31 -1.45   339.67 -1158.60 -1363.32    225.90     -1.15
+U235                    -950.13    18 -11730.06   93105.74 -1.13   917.82 -1867.95 -2520.94     52.50     -1.12
+Bazar                  -1125.27    19 -13892.17   56327.04 -2.22   428.78 -1554.05 -1706.37   -197.31     -2.01
+Margin Call Me         -1255.42    20 -15499.05  121651.73 -1.15  1168.01 -2423.43 -3134.56     95.88     -1.15
+nahé op(i)ce           -2007.05    21 -24778.38  117832.69 -1.89   931.69 -2938.73 -3408.16   -392.14     -1.82
+
+== r2 (60 MW) per-team ==
+                        total_k  rank     t  t_excess    ex5_k
+team                                                          
+Gaians                  2620.51     1  3.43      2.58  2015.21
+fritezovane opice       2456.62     2  3.33      2.13  1841.06
+Els Quantre Fantàstics  2353.22     3  2.79      1.91  1690.92
+2Good2BeTrue            1944.75     4  3.96      1.18  1453.92
+nahé op(i)ce            1837.50     5  2.21      0.80  1170.98
+Meow                    1772.92     6  3.63      0.64  1400.22
+aLLMighty aLLMonds      1652.88     7  1.80      0.37  1021.53
+Lož nemá nohy           1479.62     8  2.07      0.14   843.54
+Shift Happens           1448.87     9  1.93      0.06   827.10
+Lambda Mačka            1431.16    10  1.96      0.03   890.40
+gex                     1394.56    11  1.88     -0.04   843.42
+bahnaci.cz              1035.34    12  1.51     -0.86   537.61
+Optimize to Monetize     989.54    13  1.72     -0.77   428.78
+Pastikari                922.80    14  1.59     -0.68   492.68
+Margin Call Me           701.66    15  0.82     -1.03   116.92
+Haminka mnaminka         635.17    16  1.89     -1.41   287.07
+Bazar                    605.75    17  1.06     -1.57    92.81
+U235                     441.18    18  0.71     -1.63   -94.61
+Mixstars                 359.01    19  0.49     -2.00  -227.71
+Watt Street             -185.09    20 -0.25     -2.76  -790.49
+qs595                   -239.06    21 -0.41     -3.12  -612.67
+
+== excess-t persistence across rounds ==
+                        r1_t  r2_t  r3_t  r2_rank  r3_rank
+team                                                      
+Shift Happens          -0.76  0.06  1.31        9        1
+Mixstars                1.12 -2.00  1.65       19        2
+Meow                   -0.89  0.64  1.49        6        3
+Pastikari               0.16 -0.68  0.27       14        4
+Lož nemá nohy          -1.43  0.14  0.38        8        5
+Els Quantre Fantàstics  1.77  1.91  0.30        3        6
+qs595                  -0.74 -3.12  0.24       21        7
+Optimize to Monetize   -0.33 -0.77  0.26       13        8
+bahnaci.cz              1.69 -0.86  0.19       12        9
+aLLMighty aLLMonds      1.11  0.37 -0.06        7       10
+fritezovane opice      -0.06  2.13 -0.19        2       11
+Lambda Mačka           -3.82  0.03 -0.09       10       12
+Watt Street            -0.61 -2.76 -0.23       20       13
+Gaians                  0.93  2.58 -1.24        1       14
+gex                     1.00 -0.04 -0.75       11       15
+2Good2BeTrue            0.85  1.18 -0.82        4       16
+Haminka mnaminka       -1.59 -1.41 -1.15       16       17
+U235                   -2.70 -1.63 -1.12       18       18
+Bazar                  -2.36 -1.57 -2.01       17       19
+Margin Call Me         -1.05 -1.03 -1.15       15       20
+nahé op(i)ce           -0.68  0.80 -1.82        5       21
+spearman r2->r3 t_excess 0.008  r1->r2 0.304  r1->r3 0.277
+
+== r3 monthly k EUR (leaders, r2 leaders, us, field median) ==
+day                     2026-11  2026-12  2027-01  2027-02
+team                                                      
+Shift Happens           -110.30   417.46   188.24    51.32
+Mixstars                 -86.70   409.51   223.88   -78.71
+Meow                    -145.63   366.44   137.64   -34.39
+Pastikari               -168.48  -657.77  1192.32  -269.45
+qs595                    -18.51    65.08    90.21  -206.88
+Lambda Mačka             -58.20   574.04   310.94 -1081.81
+Els Quantre Fantàstics  -320.09   604.44  -308.27    14.35
+fritezovane opice       -274.53   110.38   -61.99   -18.06
+Gaians                  -294.15   210.22  -124.16  -244.22
+bahnaci.cz              -336.13   312.14    36.05  -135.76
+median                  -189.14   231.71   -61.99   -34.39
+ndays                      8.00    31.00    31.00    11.00
+
+monthly ranks
+day                     2026-11  2026-12  2027-01  2027-02
+team                                                      
+Shift Happens               7.0      5.0      5.0      3.0
+Mixstars                    5.0      6.0      4.0     13.0
+Meow                        8.0      7.0      6.0     11.0
+Pastikari                  10.0     20.0      1.0     17.0
+qs595                       2.0     14.0      7.0     15.0
+Lambda Mačka                4.0      4.0      2.0     21.0
+Els Quantre Fantàstics     16.0      3.0     15.0      4.0
+fritezovane opice          12.0     13.0     11.0     10.0
+Gaians                     13.0     12.0     14.0     16.0
+bahnaci.cz                 17.0      8.0      8.0     14.0
+spearman of monthly team totals between full months:
+day      2026-12  2027-01
+day                      
+2026-12     1.00    -0.07
+2027-01    -0.07     1.00
+r2 adjacent-month spearman of team totals: mean 0.08 (n 13), values [ 0.14 -0.06  0.4  -0.24  0.32  0.04 -0.17  0.12  0.15  0.   -0.11 -0.12
+  0.5 ]
+
+== r3 daily correlation (leaders, us) ==
+team                    Shift Happens  Mixstars  Meow  Pastikari  qs595  Lambda Mačka  Els Quantre Fantàstics  fritezovane opice  Gaians  bahnaci.cz
+team                                                                                                                                                
+Shift Happens                    1.00      0.46  0.30       0.33   0.30          0.50                    0.56               0.36    0.48        0.70
+Mixstars                         0.46      1.00  0.50       0.53   0.62          0.60                    0.50               0.44    0.37        0.50
+Meow                             0.30      0.50  1.00       0.39   0.25          0.35                    0.42               0.54    0.50        0.50
+Pastikari                        0.33      0.53  0.39       1.00   0.18          0.46                    0.20               0.48    0.40        0.31
+qs595                            0.30      0.62  0.25       0.18   1.00          0.43                    0.25              -0.03    0.11        0.27
+Lambda Mačka                     0.50      0.60  0.35       0.46   0.43          1.00                    0.41               0.30    0.53        0.58
+Els Quantre Fantàstics           0.56      0.50  0.42       0.20   0.25          0.41                    1.00               0.48    0.65        0.64
+fritezovane opice                0.36      0.44  0.54       0.48  -0.03          0.30                    0.48               1.00    0.51        0.49
+Gaians                           0.48      0.37  0.50       0.40   0.11          0.53                    0.65               0.51    1.00        0.76
+bahnaci.cz                       0.70      0.50  0.50       0.31   0.27          0.58                    0.64               0.49    0.76        1.00/home/dev/projects/personal/second-foundation-quant/research/lead180_luck/luck.py:93: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  ex = r3.sub(r3.mean(1), axis=0)
+/home/dev/projects/personal/second-foundation-quant/research/lead180_luck/luck.py:99: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  E = ex.values; base = r3.mean(1).values.sum()
+/home/dev/projects/personal/second-foundation-quant/research/lead180_luck/luck.py:113: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  ex2 = r2.sub(r2.mean(1), axis=0); te2 = ex2.mean() / (ex2.std() / np.sqrt(len(r2)))
+
+
+corr with full_buy (r3):
+team
+qs595                    -0.39
+Mixstars                 -0.16
+Meow                     -0.03
+Bazar                     0.06
+Pastikari                 0.10
+nahé op(i)ce              0.12
+Els Quantre Fantàstics    0.12
+Lambda Mačka              0.14
+fritezovane opice         0.15
+gex                       0.19
+Shift Happens             0.27
+bahnaci.cz                0.31
+Watt Street               0.34
+Gaians                    0.35
+aLLMighty aLLMonds        0.38
+Margin Call Me            0.42
+Optimize to Monetize      0.47
+U235                      0.49
+Haminka mnaminka          0.49
+Lož nemá nohy             0.50
+2Good2BeTrue              0.56
+
+beta to full_buy by month (leaders, us, median):
+                        2026-11  2026-12  2027-01  2027-02
+team                                                      
+Shift Happens              0.25     0.26    -0.05    -0.02
+Mixstars                  -0.05     0.13    -0.21    -0.09
+Meow                       0.17     0.07    -0.11    -0.11
+Pastikari                  0.12     0.55    -0.41     0.04
+qs595                     -0.06    -0.03    -0.12     0.01
+Lambda Mačka               0.60     0.44    -0.49     0.23
+Els Quantre Fantàstics     0.16     0.10     0.04    -0.24
+fritezovane opice          0.31     0.28    -0.06    -0.38
+Gaians                     0.25     0.09     0.01     0.03
+bahnaci.cz                 0.20     0.09    -0.02    -0.01
+field median {'2026-11': 0.2, '2026-12': 0.18, '2027-01': 0.02, '2027-02': 0.0}
+
+== block-bootstrap (5d) rank distribution r3 ==
+                        obs_rank    p_top4  p_top10  rank_p05  rank_p50  rank_p95
+Shift Happens                  1  6.73e-01     0.95      1.00       3.0      11.0
+Mixstars                       2  6.82e-01     0.97      1.00       4.0       9.0
+Meow                           3  4.69e-01     0.96      1.00       5.0      10.0
+Pastikari                      4  3.89e-01     0.57      1.00       8.0      20.0
+Lož nemá nohy                  5  3.43e-01     0.68      1.00       7.0      17.0
+Els Quantre Fantàstics         6  2.03e-01     0.65      2.00       8.0      16.0
+qs595                          7  1.26e-01     0.64      3.00       9.0      16.0
+Optimize to Monetize           8  8.87e-02     0.69      4.00       9.0      14.0
+bahnaci.cz                     9  2.35e-02     0.67      5.00       9.0      14.0
+aLLMighty aLLMonds            10  6.85e-02     0.53      4.00      10.0      16.0
+fritezovane opice             11  9.32e-02     0.46      3.00      11.0      17.0
+Lambda Mačka                  12  2.92e-01     0.46      1.00      12.0      20.0
+Watt Street                   13  1.82e-01     0.45      2.00      12.0      19.0
+Gaians                        14  7.50e-03     0.20      7.95      13.0      17.0
+gex                           15  7.07e-02     0.28      4.00      15.0      20.0
+2Good2BeTrue                  16  1.68e-02     0.13      7.00      16.0      20.0
+Haminka mnaminka              17  8.13e-02     0.25      3.00      16.0      20.0
+U235                          18  6.07e-02     0.18      4.00      17.0      21.0
+Bazar                         19  7.25e-03     0.07     10.00      18.0      21.0
+Margin Call Me                20  1.17e-01     0.21      1.00      18.0      21.0
+nahé op(i)ce                  21  3.50e-03     0.03     13.95      21.0      21.0
+
+== no-skill null (sign-flip each team's daily excess) ==
+rank 1: observed      547k   null p50      801k  p95     1744k  P(null>=obs) 0.751
+rank 2: observed      468k   null p50      449k  p95      994k  P(null>=obs) 0.473
+rank 3: observed      324k   null p50      259k  p95      696k  P(null>=obs) 0.391
+rank 4: observed       97k   null p50      134k  p95      491k  P(null>=obs) 0.569
+rank 9: observed     -124k   null p50     -251k  p95      -23k  P(null>=obs) 0.178
+rank 21: observed    -2007k   null p50    -1523k  p95     -968k  P(null>=obs) 0.829
+cross-team sd of totals: observed 618k, null p50 569k p95 769k, P 0.338
+var of excess t across teams: 1.17 (no-skill ~1, lower if correlated); n teams |t|>2: 1 of 21 (null exp 1.0)
+team
+nahé op(i)ce             -1.70
+Bazar                    -1.59
+Margin Call Me           -0.96
+U235                     -0.85
+Haminka mnaminka         -0.81
+2Good2BeTrue             -0.53
+gex                      -0.37
+Gaians                   -0.33
+Lambda Mačka              0.11
+Watt Street               0.11
+fritezovane opice         0.26
+Pastikari                 0.53
+aLLMighty aLLMonds        0.60
+Lož nemá nohy             0.70
+Els Quantre Fantàstics    0.70
+qs595                     0.73
+Optimize to Monetize      0.96
+bahnaci.cz                1.12
+Shift Happens             1.81
+Meow                      1.88
+Mixstars                  2.23
+r2: var excess t 2.52; |t|>2: 5 of 21

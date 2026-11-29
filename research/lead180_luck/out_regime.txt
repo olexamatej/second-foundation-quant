@@ -1,0 +1,3 @@
+cap  20: days 239, mean R2(team pnl~FB) 0.06, FB-beta share of excess dispersion 0.04, median team daily sd 807 EUR/MW, field mean capture of oracle 12.7%, best team capture 20.3%, var(t_excess) 2.31
+cap  60: days 452, mean R2(team pnl~FB) 0.06, FB-beta share of excess dispersion 0.05, median team daily sd 573 EUR/MW, field mean capture of oracle 4.4%, best team capture 9.4%, var(t_excess) 2.52
+cap 180: days 101, mean R2(team pnl~FB) 0.08, FB-beta share of excess dispersion 0.08, median team daily sd 383 EUR/MW, field mean capture of oracle -1.4%, best team capture 3.3%, var(t_excess) 1.09
