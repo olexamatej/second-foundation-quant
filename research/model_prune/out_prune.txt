@@ -1,0 +1,135 @@
+csv 2026-11-23 00:00:00+00:00 2028-02-14 23:00:00+00:00 settled to 2028-02-13 11:00:00+00:00
+U60 hours 3180 days 133 2027-09-11 2028-02-13 fallback days 0
+VALIDATION night aq = a + b*24jz: a=+0.10 b=1.006 (expect 0, 1)  resid sd=0.95 EUR  |resid|<1 EUR share=0.95
+VALIDATION day aq = a + b1*sh + b2*jz*jw: a=+0.45 b1=1.21 (live 1.2) b2=43.8 (live 48)
+   corr(s_part, rt - r_ew) on U60 day hours = -0.131   sd(0.6-scaled part) = 10.8 EUR
+   corr(sh, rt - r_ew) on U60 day hours = -0.137   sd(0.6-scaled part) = 14.8 EUR
+   corr(x_wd, rt - r_ew) on U60 day hours = +0.232   sd(0.6-scaled part) = 40.6 EUR
+P1 slopes 2027-09-11 wn/wd/we/l = [18.8 -1.8  8.   0.3]  P5 aq/ex_w/ex_l = [1. 1. 1.]
+P1 slopes 2027-12-09 wn/wd/we/l = [18.3 11.4  7.4 -5.2]  P5 aq/ex_w/ex_l = [0.25 0.51 1.78]
+P1 slopes 2028-02-13 wn/wd/we/l = [19.6 14.7  7.1 -3.4]  P5 aq/ex_w/ex_l = [0.25 0.56 0.87]
+kappa EUR/MW by hour (median of curves): [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+
+VALIDATION OWN re-clear vs logged: |q_own - q| median 0.0 MW, |cp-da| median 0.0 EUR
+
+==== k=0.0087
+-- curve(re-clear): BASE +28714/d  t=+2.28  worst -133395  maxDD -363233  days 51
+   OWN   level   +28714/d worst  -133395 maxDD   -363233 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=51
+   P1    level    +9797/d worst   -82700 maxDD   -151195 | d vs BASE   -18917/d t=-2.18 ex5= -30048 worst= -211766 n=51
+   P0    level    -1435/d worst  -113411 maxDD   -284545 | d vs BASE   -30149/d t=-2.48 ex5= -44715 worst= -280073 n=51
+   P3    level    +7133/d worst   -97659 maxDD   -190550 | d vs BASE   -21581/d t=-2.45 ex5= -33114 worst= -197170 n=51
+   P5    level   +14379/d worst   -89266 maxDD   -262538 | d vs BASE   -14335/d t=-1.91 ex5= -23472 worst= -199120 n=51
+   P4    level   +19958/d worst   -85984 maxDD   -179044 | d vs BASE    -8756/d t=-1.65 ex5= -16389 worst= -108432 n=51
+   P7    level   +21273/d worst  -123074 maxDD   -300589 | d vs BASE    -7441/d t=-2.22 ex5= -12011 worst=  -73868 n=51
+   P8    level   +27355/d worst  -147774 maxDD   -360805 | d vs BASE    -1359/d t=-0.71 ex5=  -3541 worst=  -62283 n=51
+   P9    level   +29273/d worst  -133159 maxDD   -387298 | d vs BASE     +560/d t=+0.20 ex5=  -3140 worst=  -61303 n=51
+   P10   level   +28217/d worst  -136586 maxDD   -358390 | d vs BASE     -497/d t=-0.15 ex5=  -4206 worst=  -84815 n=51
+   P11   level   +28238/d worst  -136586 maxDD   -358440 | d vs BASE     -475/d t=-0.15 ex5=  -4182 worst=  -84815 n=51
+-- proxy(no-curve days): BASE +30162/d  t=+3.34  worst -163022  maxDD -405688  days 82
+   OWN   level   +30162/d worst  -163022 maxDD   -405688 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=82
+   P1    level   +16227/d worst  -162133 maxDD   -247541 | d vs BASE   -13935/d t=-2.33 ex5= -20331 worst= -210830 n=82
+   P0    level    +4301/d worst  -239067 maxDD   -460799 | d vs BASE   -25861/d t=-2.73 ex5= -35379 worst= -287764 n=82
+   P3    level   +14518/d worst  -156035 maxDD   -292410 | d vs BASE   -15644/d t=-2.18 ex5= -23831 worst= -204732 n=82
+   P5    level   +18955/d worst  -144759 maxDD   -298035 | d vs BASE   -11207/d t=-1.96 ex5= -17517 worst= -193455 n=82
+   P4    level   +22752/d worst  -124050 maxDD   -305487 | d vs BASE    -7410/d t=-1.78 ex5= -12414 worst= -148217 n=82
+   P7    level   +26133/d worst  -138201 maxDD   -364402 | d vs BASE    -4029/d t=-1.25 ex5=  -7948 worst=  -87476 n=82
+   P8    level   +29560/d worst  -191842 maxDD   -367926 | d vs BASE     -602/d t=-0.33 ex5=  -3046 worst=  -36581 n=82
+   P9    level   +33074/d worst  -166479 maxDD   -417971 | d vs BASE    +2912/d t=+1.58 ex5=    -85 worst=  -34706 n=82
+   P10   level   +30761/d worst  -180815 maxDD   -360709 | d vs BASE     +599/d t=+0.22 ex5=  -3196 worst=  -61843 n=82
+   P11   level   +30761/d worst  -180815 maxDD   -360709 | d vs BASE     +599/d t=+0.22 ex5=  -3196 worst=  -61843 n=82
+-- proxy(all days): BASE +29634/d  t=+4.04  worst -163022  maxDD -405688  days 133
+   OWN   level   +29634/d worst  -163022 maxDD   -405688 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=133
+   P1    level   +14054/d worst  -162133 maxDD   -247541 | d vs BASE   -15580/d t=-3.18 ex5= -19784 worst= -210830 n=133
+   P0    level    +2331/d worst  -239067 maxDD   -460799 | d vs BASE   -27303/d t=-3.68 ex5= -33452 worst= -287764 n=133
+   P3    level   +11873/d worst  -156035 maxDD   -292410 | d vs BASE   -17761/d t=-3.21 ex5= -22863 worst= -204732 n=133
+   P5    level   +17262/d worst  -144759 maxDD   -298035 | d vs BASE   -12372/d t=-2.75 ex5= -16259 worst= -193455 n=133
+   P4    level   +21942/d worst  -124050 maxDD   -305487 | d vs BASE    -7692/d t=-2.37 ex5= -10945 worst= -148217 n=133
+   P7    level   +24352/d worst  -138201 maxDD   -364402 | d vs BASE    -5282/d t=-2.24 ex5=  -7940 worst=  -87476 n=133
+   P8    level   +28793/d worst  -191842 maxDD   -367926 | d vs BASE     -841/d t=-0.63 ex5=  -2486 worst=  -63268 n=133
+   P9    level   +31647/d worst  -166479 maxDD   -417971 | d vs BASE    +2013/d t=+1.31 ex5=    +69 worst=  -60523 n=133
+   P10   level   +29809/d worst  -180815 maxDD   -364145 | d vs BASE     +176/d t=+0.09 ex5=  -2300 worst=  -81219 n=133
+   P11   level   +29818/d worst  -180815 maxDD   -364183 | d vs BASE     +184/d t=+0.09 ex5=  -2291 worst=  -81219 n=133
+
+==== k=0.02
+-- curve(re-clear): BASE +28714/d  t=+2.28  worst -133395  maxDD -363231  days 51
+   OWN   level   +28714/d worst  -133395 maxDD   -363231 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=51
+   P1    level    +9953/d worst   -83108 maxDD   -151002 | d vs BASE   -18761/d t=-2.16 ex5= -29839 worst= -211209 n=51
+   P0    level    -1945/d worst  -114654 maxDD   -298422 | d vs BASE   -30659/d t=-2.53 ex5= -45090 worst= -280574 n=51
+   P3    level    +7065/d worst   -98464 maxDD   -190919 | d vs BASE   -21649/d t=-2.45 ex5= -33168 worst= -198342 n=51
+   P5    level   +14440/d worst   -89266 maxDD   -263973 | d vs BASE   -14274/d t=-1.90 ex5= -23426 worst= -198358 n=51
+   P4    level   +20299/d worst   -85554 maxDD   -176647 | d vs BASE    -8415/d t=-1.59 ex5= -16046 worst= -107719 n=51
+   P7    level   +21301/d worst  -122872 maxDD   -300013 | d vs BASE    -7413/d t=-2.21 ex5= -12002 worst=  -74434 n=51
+   P8    level   +27321/d worst  -148892 maxDD   -361231 | d vs BASE    -1393/d t=-0.72 ex5=  -3586 worst=  -63402 n=51
+   P9    level   +29212/d worst  -133417 maxDD   -388053 | d vs BASE     +498/d t=+0.18 ex5=  -3182 worst=  -60886 n=51
+   P10   level   +28194/d worst  -136982 maxDD   -358316 | d vs BASE     -520/d t=-0.16 ex5=  -4228 worst=  -84390 n=51
+   P11   level   +28216/d worst  -136982 maxDD   -358400 | d vs BASE     -498/d t=-0.15 ex5=  -4203 worst=  -84390 n=51
+-- proxy(no-curve days): BASE +30164/d  t=+3.34  worst -163022  maxDD -405687  days 82
+   OWN   level   +30164/d worst  -163022 maxDD   -405687 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=82
+   P1    level   +16367/d worst  -165488 maxDD   -246718 | d vs BASE   -13797/d t=-2.30 ex5= -20214 worst= -214185 n=82
+   P0    level    +3694/d worst  -247188 maxDD   -478337 | d vs BASE   -26470/d t=-2.78 ex5= -36003 worst= -295885 n=82
+   P3    level   +14320/d worst  -159225 maxDD   -294944 | d vs BASE   -15844/d t=-2.21 ex5= -24028 worst= -207921 n=82
+   P5    level   +18998/d worst  -147428 maxDD   -298417 | d vs BASE   -11166/d t=-1.95 ex5= -17500 worst= -196125 n=82
+   P4    level   +22971/d worst  -123340 maxDD   -303693 | d vs BASE    -7193/d t=-1.73 ex5= -12210 worst= -149284 n=82
+   P7    level   +26036/d worst  -138234 maxDD   -364277 | d vs BASE    -4128/d t=-1.28 ex5=  -8029 worst=  -87655 n=82
+   P8    level   +29521/d worst  -192620 maxDD   -368089 | d vs BASE     -643/d t=-0.35 ex5=  -3075 worst=  -36352 n=82
+   P9    level   +33024/d worst  -166455 maxDD   -418963 | d vs BASE    +2860/d t=+1.56 ex5=   -122 worst=  -34694 n=82
+   P10   level   +30725/d worst  -181705 maxDD   -361739 | d vs BASE     +561/d t=+0.21 ex5=  -3205 worst=  -61221 n=82
+   P11   level   +30724/d worst  -181705 maxDD   -361739 | d vs BASE     +561/d t=+0.21 ex5=  -3205 worst=  -61221 n=82
+-- proxy(all days): BASE +29635/d  t=+4.04  worst -163022  maxDD -405687  days 133
+   OWN   level   +29635/d worst  -163022 maxDD   -405687 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=133
+   P1    level   +14211/d worst  -165488 maxDD   -246718 | d vs BASE   -15424/d t=-3.14 ex5= -19639 worst= -214185 n=133
+   P0    level    +1784/d worst  -247188 maxDD   -478337 | d vs BASE   -27851/d t=-3.75 ex5= -33999 worst= -295885 n=133
+   P3    level   +11737/d worst  -159225 maxDD   -294944 | d vs BASE   -17898/d t=-3.23 ex5= -22997 worst= -207921 n=133
+   P5    level   +17321/d worst  -147428 maxDD   -298417 | d vs BASE   -12314/d t=-2.73 ex5= -16213 worst= -196125 n=133
+   P4    level   +22213/d worst  -123340 maxDD   -303693 | d vs BASE    -7422/d t=-2.29 ex5= -10689 worst= -149284 n=133
+   P7    level   +24308/d worst  -138234 maxDD   -364277 | d vs BASE    -5327/d t=-2.25 ex5=  -7979 worst=  -87655 n=133
+   P8    level   +28756/d worst  -192620 maxDD   -368089 | d vs BASE     -879/d t=-0.66 ex5=  -2527 worst=  -64387 n=133
+   P9    level   +31598/d worst  -166455 maxDD   -418963 | d vs BASE    +1963/d t=+1.29 ex5=    +23 worst=  -60097 n=133
+   P10   level   +29783/d worst  -181705 maxDD   -364068 | d vs BASE     +148/d t=+0.07 ex5=  -2317 worst=  -80777 n=133
+   P11   level   +29792/d worst  -181705 maxDD   -364141 | d vs BASE     +157/d t=+0.08 ex5=  -2308 worst=  -80777 n=133
+   proxy validity on curve days: corr(day d P1-BASE curve vs proxy) = 1.00
+   P1-BASE halves (proxy all): 1st   -13721/d t=-1.98 ex5= -21950 worst= -214185 n=66 | 2nd   -17101/d t=-2.44 ex5= -25259 worst= -204895 n=67
+   P10-BASE halves: 1st    -1468/d t=-0.64 ex5=  -4007 worst=  -80777 n=66 | 2nd    +1740/d t=+0.52 ex5=  -3017 worst=  -63398 n=67
+   P11-BASE halves: 1st    -1420/d t=-0.61 ex5=  -3955 worst=  -80777 n=66 | 2nd    +1711/d t=+0.51 ex5=  -3049 worst=  -63398 n=67
+   P9-BASE halves: 1st     +920/d t=+0.47 ex5=  -1741 worst=  -37765 n=66 | 2nd    +2990/d t=+1.27 ex5=   -782 worst=  -60097 n=67
+   P1-BASE night 0-5:    -3621/d t=-2.39 ex5=  -5341 worst=  -72900 n=133
+   P1-BASE day 6-17:   -11597/d t=-3.12 ex5= -15055 worst= -154435 n=133
+   P1-BASE eve 18-23:     -208/d t=-0.16 ex5=  -2053 worst=  -55495 n=132
+
+==== k=0.028
+-- curve(re-clear): BASE +28714/d  t=+2.28  worst -133395  maxDD -363228  days 51
+   OWN   level   +28714/d worst  -133395 maxDD   -363228 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=51
+   P1    level   +10063/d worst   -83398 maxDD   -150865 | d vs BASE   -18651/d t=-2.15 ex5= -29691 worst= -210815 n=51
+   P0    level    -2306/d worst  -115534 maxDD   -313516 | d vs BASE   -31020/d t=-2.56 ex5= -45356 worst= -280928 n=51
+   P3    level    +7017/d worst   -99034 maxDD   -191179 | d vs BASE   -21697/d t=-2.46 ex5= -33206 worst= -199172 n=51
+   P5    level   +14484/d worst   -89266 maxDD   -264989 | d vs BASE   -14231/d t=-1.90 ex5= -23394 worst= -197819 n=51
+   P4    level   +20541/d worst   -85249 maxDD   -174949 | d vs BASE    -8173/d t=-1.55 ex5= -15803 worst= -107214 n=51
+   P7    level   +21320/d worst  -122729 maxDD   -299606 | d vs BASE    -7394/d t=-2.20 ex5= -11995 worst=  -74834 n=51
+   P8    level   +27297/d worst  -149684 maxDD   -361533 | d vs BASE    -1417/d t=-0.72 ex5=  -3618 worst=  -64194 n=51
+   P9    level   +29169/d worst  -133600 maxDD   -388588 | d vs BASE     +454/d t=+0.17 ex5=  -3212 worst=  -60592 n=51
+   P10   level   +28177/d worst  -137262 maxDD   -358263 | d vs BASE     -537/d t=-0.16 ex5=  -4243 worst=  -84089 n=51
+   P11   level   +28201/d worst  -137262 maxDD   -358372 | d vs BASE     -514/d t=-0.16 ex5=  -4217 worst=  -84089 n=51
+-- proxy(no-curve days): BASE +30165/d  t=+3.34  worst -163022  maxDD -405686  days 82
+   OWN   level   +30165/d worst  -163022 maxDD   -405686 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=82
+   P1    level   +16465/d worst  -167863 maxDD   -246135 | d vs BASE   -13700/d t=-2.28 ex5= -20131 worst= -216560 n=82
+   P0    level    +3264/d worst  -252937 maxDD   -490753 | d vs BASE   -26901/d t=-2.81 ex5= -36445 worst= -301634 n=82
+   P3    level   +14180/d worst  -161483 maxDD   -296739 | d vs BASE   -15985/d t=-2.22 ex5= -24168 worst= -210180 n=82
+   P5    level   +19028/d worst  -149318 maxDD   -298687 | d vs BASE   -11137/d t=-1.94 ex5= -17487 worst= -198015 n=82
+   P4    level   +23126/d worst  -122838 maxDD   -302424 | d vs BASE    -7039/d t=-1.69 ex5= -12067 worst= -150040 n=82
+   P7    level   +25967/d worst  -138258 maxDD   -364188 | d vs BASE    -4198/d t=-1.30 ex5=  -8086 worst=  -87782 n=82
+   P8    level   +29493/d worst  -193170 maxDD   -368204 | d vs BASE     -672/d t=-0.37 ex5=  -3099 worst=  -36189 n=82
+   P9    level   +32988/d worst  -166437 maxDD   -419666 | d vs BASE    +2823/d t=+1.54 ex5=   -148 worst=  -34687 n=82
+   P10   level   +30699/d worst  -182335 maxDD   -362469 | d vs BASE     +534/d t=+0.20 ex5=  -3212 worst=  -60781 n=82
+   P11   level   +30699/d worst  -182335 maxDD   -362469 | d vs BASE     +534/d t=+0.20 ex5=  -3212 worst=  -60781 n=82
+-- proxy(all days): BASE +29636/d  t=+4.04  worst -163022  maxDD -405686  days 133
+   OWN   level   +29636/d worst  -163022 maxDD   -405686 | d vs BASE       +0/d t=+0.00 ex5=     +0 worst=      +0 n=133
+   P1    level   +14322/d worst  -167863 maxDD   -246135 | d vs BASE   -15314/d t=-3.12 ex5= -19535 worst= -216560 n=133
+   P0    level    +1397/d worst  -252937 maxDD   -490753 | d vs BASE   -28239/d t=-3.79 ex5= -34386 worst= -301634 n=133
+   P3    level   +11641/d worst  -161483 maxDD   -296739 | d vs BASE   -17995/d t=-3.25 ex5= -23092 worst= -210180 n=133
+   P5    level   +17363/d worst  -149318 maxDD   -298687 | d vs BASE   -12273/d t=-2.72 ex5= -16180 worst= -198015 n=133
+   P4    level   +22404/d worst  -122838 maxDD   -302424 | d vs BASE    -7232/d t=-2.23 ex5= -10507 worst= -150040 n=133
+   P7    level   +24278/d worst  -138258 maxDD   -364188 | d vs BASE    -5358/d t=-2.27 ex5=  -8007 worst=  -87782 n=133
+   P8    level   +28729/d worst  -193170 maxDD   -368204 | d vs BASE     -907/d t=-0.68 ex5=  -2555 worst=  -65179 n=133
+   P9    level   +31563/d worst  -166437 maxDD   -419666 | d vs BASE    +1927/d t=+1.27 ex5=    -10 worst=  -59795 n=133
+   P10   level   +29764/d worst  -182335 maxDD   -364013 | d vs BASE     +129/d t=+0.06 ex5=  -2330 worst=  -80464 n=133
+   P11   level   +29774/d worst  -182335 maxDD   -364111 | d vs BASE     +138/d t=+0.07 ex5=  -2320 worst=  -80464 n=133
