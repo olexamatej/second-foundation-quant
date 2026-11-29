@@ -21,7 +21,16 @@ import urllib.error
 import urllib.request
 from typing import Any
 
-DEFAULT_HUB = os.environ.get("SF_EVAL_HUB_URL", "http://10.77.42.1/eval-hub")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+BUNDLE_ROOTS = ("sf_harness", "bot")
+
+for _line in (REPO_ROOT / ".env").read_text().splitlines() if (REPO_ROOT / ".env").is_file() else []:
+    _line = _line.strip()
+    if _line and not _line.startswith("#") and "=" in _line:
+        _k, _, _v = _line.partition("=")
+        os.environ.setdefault(_k.strip(), _v.strip())  # real env vars win over .env
+
+DEFAULT_HUB = os.environ.get("SF_EVAL_HUB_URL", "https://sf-eval.krejzac.cz")
 HUB_TOKEN = os.environ.get("SF_EVAL_HUB_TOKEN", "").strip()  # needed for a hub published through Cloudflare
 
 
@@ -29,8 +38,6 @@ def _auth(headers: dict[str, str]) -> dict[str, str]:
     """Add the hub token, plus a User-Agent: Cloudflare rejects Python-urllib's default one (error 1010)."""
     out = {**headers, "User-Agent": "sf-remote-eval/1"}
     return {**out, "Authorization": f"Bearer {HUB_TOKEN}"} if HUB_TOKEN else out
-REPO_ROOT = Path(__file__).resolve().parents[1]
-BUNDLE_ROOTS = ("sf_harness", "bot")
 
 
 def api_request(hub: str, method: str, path: str, payload: dict[str, Any] | None = None, timeout: int = 60) -> Any:
