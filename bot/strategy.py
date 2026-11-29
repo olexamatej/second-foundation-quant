@@ -66,7 +66,12 @@ SHAPE_MW_PER_EUR = 2.0
 # w = 1 for 00-11, 0.5 for 12-17, 0 after. Overlay vs b0.025+nobuy+shape14x2 at 20 MW/z: R2a +1.0k/day (t 1.0),
 # R2b +2.2 (2.1), R2c +1.1 (2.0), R3a +1.9 (1.0), R3b +3.0 (1.9); flat w also + everywhere. Our S_hat corr -0.17 with it.
 # Only the wind leg is gate-known (the brief has no D DA price). /tmp/sf_lufy/midjump_ov.py. Rollback: JUMP_MW_PER_Z = 0.0.
-JUMP_MW_PER_Z = 20.0
+# 2026-11-29: 20 -> 40 and night jump. In NIGHT_OFF_UTC hours the book is the jump alone, q = NIGHT_JUMP_MW_PER_Z * z
+# (no S_hat, no shape). Walk-forward vs b0.025+nobuy+shape14x2+jump20 (d3 harness, impact 0.0105; 0.028 similar):
+# day 40/night 20 R2a +1.7k/day (t 2.8), R2b +1.8k (3.2), R3 +4.1k (2.7), all t 5.1; night alone +1.3/+0.9/+1.4k, every
+# night hour positive; 200 day-permutation placebos all below. /tmp/sf_r3x/main/jcombo.py. Rollback: 20.0 and 0.0.
+JUMP_MW_PER_Z = 40.0
+NIGHT_JUMP_MW_PER_Z = 20.0
 JUMP_MU, JUMP_SD = 300.0, 2300.0
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
@@ -88,6 +93,7 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + (f"-nobuy{min(BUY_OFF_UTC)}-{max(BUY_OFF_UTC)}" if BUY_OFF_UTC else "")
         + (f"-shape{SHAPE_DAYS}x{SHAPE_MW_PER_EUR:g}" if SHAPE_MW_PER_EUR and SIZE_BETA else "")
         + (f"-jump{JUMP_MW_PER_Z:g}" if JUMP_MW_PER_Z and SIZE_BETA else "")
+        + (f"-njump{NIGHT_JUMP_MW_PER_Z:g}" if NIGHT_JUMP_MW_PER_Z and NIGHT_OFF_UTC and SIZE_BETA else "")
         + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
         + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
@@ -249,7 +255,8 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                  if SHAPE_MW_PER_EUR and SIZE_BETA else {})
         if SHAPE_MW_PER_EUR and SIZE_BETA:
             print("hour shape: " + (" ".join(f"{h}:{v:+.0f}" for h, v in sorted(shape.items())) or "off"), flush=True)
-        jz = wind_jump_z(brief, store=_live_writer) if JUMP_MW_PER_Z and SIZE_BETA else None
+        jz = wind_jump_z(brief, store=_live_writer) if (JUMP_MW_PER_Z or NIGHT_JUMP_MW_PER_Z) and SIZE_BETA else None
+        night_jump = bool(NIGHT_JUMP_MW_PER_Z and NIGHT_OFF_UTC and SIZE_BETA and jz is not None)
         if JUMP_MW_PER_Z and SIZE_BETA:
             print(f"wind jump: z={jz:+.2f}" if jz is not None else "wind jump: off", flush=True)
         tilt_mw = {h: SHAPE_MW_PER_EUR * shape.get(h, 0.0) + (JUMP_MW_PER_Z * jz * jump_weight(h) if jz is not None else 0.0)
@@ -258,11 +265,13 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         def recording_ladder(s_hat, d_hat, cap_mw, n, lo, hi):  # logs inputs only; the book is base_ladder's
             if QMAX_MW is not None:
                 cap_mw = min(cap_mw, QMAX_MW)
-            if tilt_mw:  # q += shape and jump MW, expressed as a shift of Ŝ through the beta sizing
+            if tilt_mw or night_jump:  # q += shape and jump MW, expressed as a shift of Ŝ through the beta sizing
                 try:
                     product = strategy_v2rs.v2.ladder_delivery.get()
                     h = pd.Timestamp(product).tz_convert("UTC").hour if product is not None else None
-                    if h in tilt_mw and np.isfinite(s_hat):
+                    if night_jump and h in NIGHT_OFF_UTC:  # night book = jump alone
+                        s_hat = NIGHT_JUMP_MW_PER_Z * jz * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
+                    elif h in tilt_mw and np.isfinite(s_hat):
                         s_hat = s_hat + tilt_mw[h] * 2 * strategy_v2rs.v2.K_REAL / SIZE_BETA
                 except Exception as error:
                     print(f"hour tilt: {type(error).__name__}", flush=True)
@@ -282,7 +291,8 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             old_sat_weak_buy = strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA
             strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA = SATURDAY_WEAK_BUY_NO_EXTRA
         try:
-            orders = drop_buys(drop_hours(strategy_v2rs.decide(brief, spreads, **kw), NIGHT_OFF_UTC), BUY_OFF_UTC)
+            orders = drop_buys(drop_hours(strategy_v2rs.decide(brief, spreads, **kw),
+                                          frozenset() if night_jump else NIGHT_OFF_UTC), BUY_OFF_UTC)
         finally:
             strategy_v2rs.ladder = base_ladder
             if _sat_weak_buy_supported:
