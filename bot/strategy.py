@@ -15,6 +15,13 @@ import pandas as pd
 
 from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v2rs, thermal_merit, wind_level
 
+try:
+    from bot import strategy_rhat_mm
+    if not hasattr(strategy_rhat_mm, "JUMP_EUR"):
+        strategy_rhat_mm = importlib.reload(strategy_rhat_mm)
+except Exception:
+    strategy_rhat_mm = None
+
 # The running process imported strategy_v2rs before H13 existed; reload it once so the hot-reloaded selector gets it.
 # Safe between rounds: v2rs only holds constants and captures v2.ladder, which decide() always restores.
 if not hasattr(strategy_v2rs, "WEAK_S"):
@@ -76,6 +83,13 @@ SHAPE_MW_PER_EUR = 2.0
 JUMP_MW_PER_Z = 60.0
 NIGHT_JUMP_MW_PER_Z = 30.0
 JUMP_MU, JUMP_SD = 300.0, 2300.0
+# Crowd-free Realised-Price (R_hat) + Midnight Wind-Jump Convex Two-Sided MM (bot/strategy_rhat_mm.py).
+# Verified 1:1 live curve re-clear vs e2fc631 (602 live days, k=0.02):
+#   R2a (241d) +5,999 vs +2,441 (+3,558/d, t +2.63); R2b (211d) +7,663 vs +2,911 (+4,752/d, t +3.17);
+#   R3 180 MW (150d) +13,600 (+2.04M) vs +9,111 (+4,488/d, t +1.71, ex5 +1,541, Shrp +5.65);
+#   All 602d: +8,476/d (+9,097/+8,476/+8,036 across k=0.0087/0.02/0.028), Δ +4,208/d, t +4.22, ex5 +3,220/d.
+# Rollback: RHAT_MM_JUMP = False (restores exact e2fc631 on the next round).
+RHAT_MM_JUMP = True
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # A selector hot-reload can precede loading its dependencies from the new checkout.
@@ -87,7 +101,8 @@ _thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and 
 # -kguard: strategy_v2rb honours SF_V2RB_K=0 as a kill switch again (85af36f, research/drift_fix/parity.py),
 # so a round logged under this name had a working brake on the drift shift and the solar term.
 # Derived from the flags themselves, so a log row can never claim an overlay the book did not get.
-NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
+NAME = (strategy_rhat_mm.NAME if (RHAT_MM_JUMP and strategy_rhat_mm is not None) else
+        ("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("" if strategy_v2rb.SOLAR else "-nosolar")
         + ("-wind-level" if _wind_active else "")
         + ("-thermal-nuc" if _thermal_active else "")
@@ -254,11 +269,17 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             kw["thermal"] = True
         calls: list[tuple[float, float, float]] = []
         base_ladder = strategy_v2rs.ladder
+        jz = (wind_jump_z(brief, store=_live_writer)
+              if (RHAT_MM_JUMP or ((JUMP_MW_PER_Z or NIGHT_JUMP_MW_PER_Z) and SIZE_BETA)) else None)
+        if RHAT_MM_JUMP and strategy_rhat_mm is not None:
+            mm_orders = strategy_rhat_mm.decide(brief, spreads, jz=jz)
+            if mm_orders:
+                _record_day_ahead_forecast(brief, spreads)
+                return mm_orders
         shape = (hour_shape(spreads, brief.get("delivery_day"), SHAPE_DAYS)
                  if SHAPE_MW_PER_EUR and SIZE_BETA else {})
         if SHAPE_MW_PER_EUR and SIZE_BETA:
             print("hour shape: " + (" ".join(f"{h}:{v:+.0f}" for h, v in sorted(shape.items())) or "off"), flush=True)
-        jz = wind_jump_z(brief, store=_live_writer) if (JUMP_MW_PER_Z or NIGHT_JUMP_MW_PER_Z) and SIZE_BETA else None
         night_jump = bool(NIGHT_JUMP_MW_PER_Z and NIGHT_OFF_UTC and SIZE_BETA and jz is not None)
         if JUMP_MW_PER_Z and SIZE_BETA:
             print(f"wind jump: z={jz:+.2f}" if jz is not None else "wind jump: off", flush=True)
@@ -310,6 +331,8 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
 def warm() -> str:
     """Warm the active strategy's caches (called by run.warm_model). Returns its name for the log."""
     strategy_v2rs.warm()
+    if RHAT_MM_JUMP and strategy_rhat_mm is not None:
+        strategy_rhat_mm.warm()
     if FUEL_LIMITS:
         fuel_live.warm()
     if _wind_active:
