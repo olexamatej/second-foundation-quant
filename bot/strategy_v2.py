@@ -19,6 +19,8 @@ day's gate_frame row from local history. Without inputs it falls back to v1 (the
 
 from __future__ import annotations
 
+from contextvars import ContextVar
+from datetime import datetime
 import os
 from typing import Any
 
@@ -34,6 +36,7 @@ LAM = 50.0
 K_REAL = 0.0195  # EUR/MWh realised move per MW of our position (research/discovery.md)
 BETA = float(os.environ.get("SF_V2_BETA", "1.0"))  # dE[spread]/dDA used to spread the ladder
 MIN_TRANCHE_MW = 1.0
+ladder_delivery: ContextVar[datetime | None] = ContextVar("ladder_delivery", default=None)
 
 
 def _gate(brief: dict[str, Any]) -> pd.Timestamp:
@@ -109,6 +112,16 @@ def ladder(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: flo
     return out
 
 
+def ladder_for_product(product: datetime, s_hat: float, d_hat: float, cap_mw: float,
+                       n: int, lo: float, hi: float) -> list[tuple[str, float, float]]:
+    """Expose the product to the active ladder while keeping its six-argument call contract."""
+    token = ladder_delivery.set(product)
+    try:
+        return ladder(s_hat, d_hat, cap_mw, n, lo, hi)
+    finally:
+        ladder_delivery.reset(token)
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     pred = predict(brief, spreads)
     if pred is None:
@@ -122,6 +135,6 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
     for product, r in zip(brief["products"], pred.itertuples(index=False)):
         side = "buy" if r.s_hat > 0 else "sell"
         cap = float(lim.get(f"max_{side}_mw_per_product") or 0.0)
-        for sd, price, vol in ladder(r.s_hat, r.d_hat, cap, n, lo, hi):
+        for sd, price, vol in ladder_for_product(product, r.s_hat, r.d_hat, cap, n, lo, hi):
             orders.append({"delivery_utc": product, "side": sd, "price_eur_mwh": price, "volume_mw": vol})
     return orders

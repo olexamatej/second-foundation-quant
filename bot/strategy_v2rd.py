@@ -155,7 +155,7 @@ def book(brief: dict[str, Any], pred: pd.DataFrame, shift: float) -> list[dict[s
         side = "buy" if r.s_hat > 0 else "sell"
         cap = float(lim.get(f"max_{side}_mw_per_product") or 0.0)
         sh = _HOUR_SHIFT.get(pd.to_datetime(product, utc=True).hour, shift) if hourly else shift
-        for sd, price, vol in v2.ladder(r.s_hat, r.d_hat + sh, cap, n, lo, hi):
+        for sd, price, vol in v2.ladder_for_product(product, r.s_hat, r.d_hat + sh, cap, n, lo, hi):
             orders.append({"delivery_utc": product, "side": sd, "price_eur_mwh": price, "volume_mw": vol})
     return orders
 

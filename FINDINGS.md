@@ -13,3 +13,19 @@ Append-only decision log for the 180 MW phase and clean-slate `v3` workstreams.
 ### KILL solar-generation-provider-shape-replay · small physical gain, fragile trading
 - Matched 74 full-feed 60 MW days, 2026-02-10..04-24, fingerprint `53d88d64d2a7768b`. Native `20261129T022506Z_dev_bot_active_313e06`, off `20261129T022638Z_dev_solar_provider4_shape_c9554f` [IDENTICAL], on `20261129T022637Z_dev_solar_provider4_shape_1f351a` +€599.14/day, t 1.39 vs 1.67, GATE[dev] FAIL / NOISE, MDE €1,070.91/day. Three positive months, but ex-top-5 −€77.75/day. Daylight drove all Δ, with €37,194 of the €44,337 total in retrospective wind-shortfall hours.
 - The weight fitted on 163 prior released days reduced normalized shape RMSE from 983.72 to 968.08 MW. Perfect timing `20261129T022508Z_dev_solar_provider4_shape_oracle_337c57` gained +€7,978.08/day, captured 13.2% of headroom and retained +€5,503.38/day ex-top-5. Leave this flag off. With two failed solar overlay gates, move to Explore and compare a distinct model of current-day solar residuals. [Protocol and evidence](research/_archive/solar_generation_forensics/provider_timing_replay.md).
+
+### HYPOTHESIS · round2-saturday-weak-buy-no-extra
+
+Remove only v2rs's aggressive tranche offset when the product is Saturday UTC and the spread forecast is strictly between zero and WEAK_S. Expect about one paired MDE of PnL from avoiding adverse Saturday buy fills. Run the fixed rule against the pinned current-source H13 proxy, with earlier Round 2 outcomes for attribution and a subsequent chronological window for the paired dev gate. Preregistered in `research/round2_saturday/README.md`.
+
+### KILL · round2-saturday-weak-buy-no-extra
+
+The frozen H13 proxy comparison `20261129T022406Z_dev_round2_saturday_weak_buy_f733af` versus `20261129T022222Z_dev_round2_transfer_incumbent_903387` returned `GATE[dev]: FAIL` / `NOISE` on 17 fresh days, including two Saturdays. The change cost €28.25 total, or €1.66 per day, with t −1.08 versus 1.75 required. The parity, target-only limit change, and prefix checks passed. Kill the flag for this H13 parent.
+
+### HYPOTHESIS · round2-saturday-weak-buy-no-extra-hb14
+
+Transfer the identical frozen flag to the newly published HB14 selector in `1b2ef60`. The per-UTC-hour DA bias changes the limits at which the same weak buying signal can fill, so the effect could differ from the H13 result. Run once against unpatched HB14 on the same pinned capture, with exact flag-off parity and the same target-only checks. Expect about one paired MDE if the original hypothesis transfers. Treat the viewed panel as a portability check. The preregistered outcome is KILL on FAIL or NOISE, or HOLD for untouched evidence on a PASS with Saturday-only gain.
+
+### KILL · round2-saturday-weak-buy-no-extra-hb14
+
+On the same 17-day portability panel, `20261129T022700Z_dev_round2_saturday_weak_buy_afae4b` versus the unpatched HB14 `20261129T022546Z_dev_round2_transfer_incumbent_b2a477` returned `GATE[dev]: FAIL` / `NOISE`. Δ was −€1.66/day and −€28.25 total, with t −1.08 versus 1.75 required. Flag-off books and scores were identical. The as-of capture did not contain a Saturday weak-buy order jointly exposed to HB14's hourly correction. Kill the fixed transfer on the available evidence, with the interacting regime still unmeasured.

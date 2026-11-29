@@ -31,6 +31,7 @@ FRAC = float(os.environ.get("SF_V2RS_FRAC", "0.5"))
 # ladder instead of OFF. Live re-clear 60 MW 120 d +426 EUR/day (t 2.41); history 550 d t 1.41. WEAK_S = 0 disables it.
 WEAK_S = float(os.environ.get("SF_V2RS_WEAK_S", "13"))  # EUR/MWh
 WEAK_OFF = float(os.environ.get("SF_V2RS_WEAK_OFF", "10"))  # EUR/MWh
+SATURDAY_WEAK_BUY_NO_EXTRA = os.environ.get("SF_V2RS_SATURDAY_WEAK_BUY_NO_EXTRA", "0") == "1"
 _base_ladder = v2.ladder
 
 
@@ -59,6 +60,12 @@ def ladder(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: flo
     q = min(cap_mw, abs(s_hat) / (2 * v2.K_REAL))
     na = min(n, max(1, round(n * FRAC)))
     off = WEAK_OFF if abs(s_hat) < WEAK_S else OFF
+    if SATURDAY_WEAK_BUY_NO_EXTRA and 0 < s_hat < WEAK_S:
+        product = v2.ladder_delivery.get()
+        if product is not None:
+            delivery = pd.Timestamp(product)
+            if delivery.tzinfo is not None and delivery.tz_convert("UTC").day_of_week == 5:
+                off = 0.0
     out = _tranches(s_hat, d_hat, q * FRAC, na, lo, hi, off)
     if na < n and FRAC < 1:
         out += _tranches(s_hat, d_hat, q * (1 - FRAC), n - na, lo, hi, 0.0)

@@ -57,7 +57,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         for product, r in zip(brief["products"], pred.itertuples(index=False)):
             side = "buy" if r.s_hat > 0 else "sell"
             cap = float(lim.get(f"max_{side}_mw_per_product") or 0.0)
-            for sd, price, vol in v2.ladder(r.s_hat, r.d_hat, cap, n, lo, hi):
+            for sd, price, vol in v2.ladder_for_product(product, r.s_hat, r.d_hat, cap, n, lo, hi):
                 orders.append({"delivery_utc": product, "side": sd, "price_eur_mwh": price, "volume_mw": vol})
         return orders
     except Exception:
