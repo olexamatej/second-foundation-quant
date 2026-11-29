@@ -1,0 +1,7 @@
+mixed           n 53 meanŜ   1.25 Ŝ<0 0.38 |Ŝ| 12.87 lvl   -2.3 tr10>0 0.57 lvl(D-2)>0 0.53 us   3.63 lead   3.11
+one_sided_buy   n 25 meanŜ   2.79 Ŝ<0 0.44 |Ŝ| 12.65 lvl   47.8 tr10>0 0.64 lvl(D-2)>0 0.40 us   0.66 lead  26.41
+one_sided_sell  n 14 meanŜ   4.87 Ŝ<0 0.21 |Ŝ| 15.33 lvl  -45.0 tr10>0 0.79 lvl(D-2)>0 0.57 us -18.24 lead -20.07
+P(up | tr10>0) 0.28 P(up | tr10<0) 0.26
+P(up | D-2 lvl>0) 0.22 P(up | D-2<0) 0.33
+corr(lvl, sh) day 0.11  corr(lvl,tr10) -0.08  corr(lvl,l2) -0.1
+leader beta to lvl (EUR/day per EUR/MWh): 481.0  ours 174.0
