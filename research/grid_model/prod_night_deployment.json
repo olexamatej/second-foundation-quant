@@ -1,0 +1,213 @@
+{
+  "version": "ew5-nel-8-44",
+  "pinned_commit": "2a9c2b44c8ef4264b597bfe5fba0d05df1b33e7a",
+  "vm_checkout_head": "cf02c850c641a3595c8ff8576dd19f5c8c0ddd2c",
+  "strategy_sources": {
+    "bot/strategy.py": {
+      "git_blob_sha1": "b9bff255e9c746e5532a9b8a8ce26bfff2c7c036",
+      "sha256": "15bfe9eb03feef64c101ead30388214c044e668f60602ca667a3a5c67efdd296"
+    },
+    "bot/strategy_rhat_mm.py": {
+      "git_blob_sha1": "f111f78c9d447b6ce1159532f2a0624481a79403",
+      "sha256": "8feb9b73d8ab92e3d8a0abc0555bcce6f2e638bbf0058a064ec2db3f9b306ea5"
+    }
+  },
+  "accepted_source": "runs/live/bot.jsonl",
+  "settled_source": "runs/live/pnl.jsonl",
+  "accepted_submissions": [
+    {
+      "day": "2027-09-11",
+      "round_id": "ff3d407e-6d43-42ae-af1d-f5a7da202084",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-12",
+      "round_id": "f5529907-878e-483b-96bb-3b2310d989d4",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-13",
+      "round_id": "0f13f74f-fed9-4afd-b94f-a74422bffbfd",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-14",
+      "round_id": "d7bb8e68-a6b3-446f-b1ea-74160f0079f0",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-15",
+      "round_id": "6f64e573-5799-45f0-a8b2-a9a989f87c09",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-16",
+      "round_id": "78fab689-30f1-4f98-b0a6-e3b19125390f",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-17",
+      "round_id": "fd846074-2b05-4783-b5cd-7347008850df",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-18",
+      "round_id": "ef151d20-b0df-4936-a02a-143bb6df769a",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-19",
+      "round_id": "2ace1c3c-e8ee-4731-8526-7a8e0320d930",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-20",
+      "round_id": "82e2a272-7ea2-43c7-bd0f-2aac47b6a67f",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-21",
+      "round_id": "b5e0bb26-23c4-4616-9774-d675c3ed12b9",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-22",
+      "round_id": "fef5edfd-5e69-4f6a-b81c-ca606cf0fe26",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-23",
+      "round_id": "9b519820-414e-4ef8-a868-4bb5b3b89328",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-24",
+      "round_id": "891fa976-c9c2-4820-9eac-5b83046e0a7a",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-25",
+      "round_id": "6210640c-bbe1-4812-852a-bbecfab1bd1a",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-26",
+      "round_id": "a4d39e83-7c8a-47e5-ab9b-4b5444982b33",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-27",
+      "round_id": "57c7d1bb-a946-4273-93a3-192d0e379955",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    }
+  ],
+  "settled_receipts": [
+    {
+      "day": "2027-09-11",
+      "round_id": "ff3d407e-6d43-42ae-af1d-f5a7da202084",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-12",
+      "round_id": "f5529907-878e-483b-96bb-3b2310d989d4",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-13",
+      "round_id": "0f13f74f-fed9-4afd-b94f-a74422bffbfd",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-14",
+      "round_id": "d7bb8e68-a6b3-446f-b1ea-74160f0079f0",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-15",
+      "round_id": "6f64e573-5799-45f0-a8b2-a9a989f87c09",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-16",
+      "round_id": "78fab689-30f1-4f98-b0a6-e3b19125390f",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-17",
+      "round_id": "fd846074-2b05-4783-b5cd-7347008850df",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-18",
+      "round_id": "ef151d20-b0df-4936-a02a-143bb6df769a",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-19",
+      "round_id": "2ace1c3c-e8ee-4731-8526-7a8e0320d930",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-20",
+      "round_id": "82e2a272-7ea2-43c7-bd0f-2aac47b6a67f",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-21",
+      "round_id": "b5e0bb26-23c4-4616-9774-d675c3ed12b9",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-22",
+      "round_id": "fef5edfd-5e69-4f6a-b81c-ca606cf0fe26",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-23",
+      "round_id": "9b519820-414e-4ef8-a868-4bb5b3b89328",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-24",
+      "round_id": "891fa976-c9c2-4820-9eac-5b83046e0a7a",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    },
+    {
+      "day": "2027-09-25",
+      "round_id": "6210640c-bbe1-4812-852a-bbecfab1bd1a",
+      "revision": 1,
+      "strategy": "v2rs-kguard-nosolar-thermal-nuc-h13-nonight-shape14x2-jump80-njump40-b0.025-hb14-sat-weak-buy0-holiday-load-rhatu0.6-ew5-nel-8-44"
+    }
+  ]
+}

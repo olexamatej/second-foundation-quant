@@ -1,0 +1,55 @@
+{
+  "source": "Named canonical paired run summaries and daily scores",
+  "period": "2026-11-23 through 2027-09-18",
+  "days": 300,
+  "scenarios": {
+    "0": {
+      "run_id": "20261129T044641Z_dev_grid_ew5_nel_production_night_tranche_b49f89",
+      "baseline_run_id": "20261129T044625Z_dev_grid_ew5_nel_production_night_tranche_b6a00c",
+      "delta_eur_day": 283.328459,
+      "paired_t": 0.862012,
+      "passed": false,
+      "drop_top_5": -36.814228011820965,
+      "drop_bottom_5": 661.4713650837673,
+      "drop_both_5": 342.32868232729,
+      "positive_months": 8,
+      "negative_months": 3
+    },
+    "0.0087": {
+      "run_id": "20261129T044657Z_dev_grid_ew5_nel_production_night_tranche_70981d",
+      "baseline_run_id": "20261129T044657Z_dev_grid_ew5_nel_production_night_tranche_c2a7c0",
+      "delta_eur_day": 141.861916,
+      "paired_t": 0.433593,
+      "passed": false,
+      "drop_top_5": -170.45200552526592,
+      "drop_bottom_5": 531.1521686277778,
+      "drop_both_5": 220.16542521356425,
+      "positive_months": 8,
+      "negative_months": 3
+    },
+    "0.02": {
+      "run_id": "20261129T044657Z_dev_grid_ew5_nel_production_night_tranche_1bd20e",
+      "baseline_run_id": "20261129T044657Z_dev_grid_ew5_nel_production_night_tranche_88420c",
+      "delta_eur_day": -41.881984,
+      "paired_t": -0.128479,
+      "passed": false,
+      "drop_top_5": -344.3512356491141,
+      "drop_bottom_5": 361.8870054148274,
+      "drop_both_5": 61.16430102273318,
+      "positive_months": 8,
+      "negative_months": 3
+    },
+    "0.028": {
+      "run_id": "20261129T044658Z_dev_grid_ew5_nel_production_night_tranche_d54d3f",
+      "baseline_run_id": "20261129T044658Z_dev_grid_ew5_nel_production_night_tranche_fb61db",
+      "delta_eur_day": -171.966161,
+      "paired_t": -0.528049,
+      "passed": false,
+      "drop_top_5": -467.4657348518387,
+      "drop_bottom_5": 242.0532615472517,
+      "drop_both_5": -51.40286654599706,
+      "positive_months": 8,
+      "negative_months": 3
+    }
+  }
+}

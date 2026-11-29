@@ -482,3 +482,9 @@ Predict signed additional fills at each existing price level and their condition
 
 ### KILL grid-tranche-forecast
 The joint transfer policy gained €161.02/day on the 17 fresh days, t=0.36, and lost €102.57/day on all 280 days, t=−0.92, versus unchanged native books at K=0.02. Runs 20261129T043608Z_dev_grid_actual_books_tranche_forecast_9fd9aa and 20261129T043742Z_dev_grid_actual_books_tranche_forecast_14e385. The component comparison favors conditioning the spread on execution (fresh +€776/day, t=2.34; all +€144/day, t=2.37). The auction forecast lowered fill MAE to 1.14 MWh vs 2.77 MWh using historical crossings. In 106 fresh hours it anticipated a fill but gave the best profitable move nonpositive estimated payoff. Keep the native book.
+
+### HYPOTHESIS grid-prod-night-increment
+On the production EW5/NEL selector at 2a9c2b4, changing just the existing gated overnight jump from 40 to 60 MW/z might improve expected fills against the new actual price ladder. Reserve all 20 newly settled 180 MW dates August 30–September 18 inclusive before scoring. Test paired change on original curves and explicit publication gates, spec in research/grid_model/PROD_NIGHT_INCREMENT.md.
+
+### KILL grid-prod-night-increment
+Keep 40 MW/z on EW5/NEL. Exact accepted-book replay on all 15 September 11–25 dates gave −€67 to −€65/day for 60 versus 40 at K=0.02, t≈−0.05, with −€1,292/day on the later seven dates. Runs 20261129T050139Z_dev_grid_prod_ew5_night_40_to_60_9759e6 and 20261129T050144Z_dev_grid_prod_ew5_night_40_to_60_1d886b bound exchange-cent ambiguity. Pinned source on 300 days gave −€41.88/day, t=−0.13, run 20261129T044657Z_dev_grid_ew5_nel_production_night_tranche_1bd20e. The original 20-day reserved replay's +€803/day changed to −€1,046/day after dropping its five best days. No live configuration change.
