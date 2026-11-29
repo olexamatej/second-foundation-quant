@@ -1,0 +1,12 @@
+hist 14628 2023-05-02 00:00:00+00:00 2024-12-31 11:00:00+00:00
+       wmean  wdisp   wrev    f1f4
+mean  3410.3  731.3   42.2  -368.0
+std   2176.2  383.0  553.7  1300.7
+  active share: W3 0.182 W4/W5 0.221
+live 13488 2025-01-01 00:00:00+00:00 2026-07-16 23:00:00+00:00
+       wmean  wdisp   wrev    f1f4
+mean  4091.2  864.0   36.9  -365.4
+std   2399.5  432.2  648.2  1542.2
+  active share: W3 0.204 W4/W5 0.187
+parity vs atlas live (n=10104): nan nan nan
+parity vs atlas live n=10080 [np.float64(1.0), np.float64(1.0), np.float64(1.0)] max|dmean| 0.0
