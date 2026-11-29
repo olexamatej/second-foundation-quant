@@ -43,3 +43,13 @@ history OOS = days 121..550. Live: model frozen on all 550 history days (PRIMARY
 2. **Tier B** (small tweak): combined z = (t_hist + t_live)/√2 ≥ 2 at kreal 0.02, live Δ not negative at any K,
    ex-top-5 > 0 on live.
 3. Otherwise **KILL**. A pass at 180 only, or only at w = 0.5, is reported but is not a pass.
+
+## PRE-REGISTRATION 2 (written ~03:05 UTC, after the main KILL, before running the test below)
+Diagnostic from step A (not a test): the slope of day-mean spread on day-mean Ŝ is 0.87–0.96 on history (2023, 2024)
+but 0.24–0.34 in **every** live 60 MW sub-window (07-31..11-02 0.30, 12-01..03-31 0.25, 04-01..07-31 0.31). The live Ŝ
+day level is ~3× too large; the within-day shape is what earns money.
+**Candidate S1 (day-level shrink):** Ŝ'_h = Ŝ_h − (1 − β)·shm_D, shm_D = mean Ŝ over D (gate-known), hour shape unchanged.
+- β estimated ONLY on live 60 MW 2025-07-31..2026-01-31 (= 0.24). Test window: 2026-02-01..latest (re-clear
+  02-01..06-06 on logged-book days; proxy 02-01..07-19). History run = sign check (AGENTS.md: history Δ must not be negative).
+- Pass (Tier B, research only, no deploy): OOS re-clear Δ > 0 at all three K with t ≥ 2 at K 0.02 and ex-top-5 > 0.
+  If history Δ is negative, it FAILS the AGENTS.md deploy gate regardless, and is reported as "live-only lead".
