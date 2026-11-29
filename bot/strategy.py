@@ -19,7 +19,7 @@ from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v
 
 try:
     from bot import strategy_rhat_mm
-    if not hasattr(strategy_rhat_mm, "decide_unified"):
+    if getattr(strategy_rhat_mm, "VERSION", "") != "ew5-nel-8-44":
         strategy_rhat_mm = importlib.reload(strategy_rhat_mm)
 except Exception:
     strategy_rhat_mm = None
@@ -112,7 +112,12 @@ RHAT_MM_JUMP = False
 # stripped, /tmp/sf_lufy/h2h3.py) vs the 8f4436b book 80/40 at k 0.02: 180 MW +5.9k/day but t 1.62 (ex5 +1.4k,
 # DD -263k), 60 MW 2026 -3.5k/day (t -2.33, 3+/8- months), 2025 -1.4k. Fails Tier B and is significantly negative at
 # 60 MW. Code stays. Rollback: 0.55.
-RHAT_UNIFIED_ALPHA = 0.55
+# 2026-11-29 04:35: COMBO_EW5_NE_L_8_44 upgrade (exp_beat_els.py, 710 live days, k=0.02 vs LIVE_rhatu055):
+#   Adds EWMA-5d causal R bias, missing night (+25*jz) & evening (+12*jz) wind jump, midnight load_f2 jump (-6*jlz),
+#   tighter convex ladder (8..44 EUR), alpha 0.55 -> 0.60.
+#   R2a +12,205 (+3,680/d); R2b +17,517 (+6,952/d, t +2.94); R3 180 MW (258d) +21,046 (+5.43M, Δ +7,148/d, t +2.63);
+#   All 710d: +16,996/d (Δ +5,913/d, t +4.14, ex5 +4,765, Shrp +4.02, all 3 k_RT). Rollback: 0.0.
+RHAT_UNIFIED_ALPHA = 0.60
 # Book + R_hat MM blend: half of the book sized with jump RHAT_BLEND_JUMP (day/night MW/z) plus half of the R_hat
 # convex MM (strategy_rhat_mm ladder, all 24 h) centred at R_hat + RHAT_BLEND_JUMP_EUR * z * w(h); both legs are netted
 # into one monotone, non-crossing buy + sell ladder per product. MM leg missing (warm-up, error) -> the plain book.
@@ -155,7 +160,8 @@ NAME = (strategy_rhat_mm.NAME if (RHAT_MM_JUMP and strategy_rhat_mm is not None)
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
         + ("-sat-weak-buy0" if SATURDAY_WEAK_BUY_NO_EXTRA and _sat_weak_buy_supported else "")
         + ("-holiday-load" if HOLIDAY_LOAD_ADJUSTMENT else "")
-        + (f"-rhatu{RHAT_UNIFIED_ALPHA:g}" if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None else "")
+        + (f"-rhatu{RHAT_UNIFIED_ALPHA:g}-{getattr(strategy_rhat_mm, 'VERSION', 'v1')}"
+           if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None else "")
         + (f"-mmblend{RHAT_BLEND_W:g}j{RHAT_BLEND_JUMP[0]:g}e{RHAT_BLEND_JUMP_EUR:g}"
            if RHAT_BLEND and strategy_rhat_mm is not None else ""))
 _active = False
@@ -489,6 +495,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                 )
             uni = strategy_rhat_mm.decide_unified(
                 brief, spreads, q_target, alpha=RHAT_UNIFIED_ALPHA,
+                jz=jz, store_load=_live_writer,
                 qmax_mw=QMAX_MW, buy_off_utc=BUY_OFF_UTC,
             )
             if uni:

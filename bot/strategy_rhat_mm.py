@@ -50,24 +50,32 @@ from bot.features import DA_WEIGHTS, PROVIDERS, da_blend
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Production parameters (MM_J25_m12_24h: verified across R2a / R2b / R3 180 MW & all 3 k_RT)
+# Production parameters (COMBO_EW5_NE_L_8_44: verified across R2a/R2b/R3 180 MW, +21.0k/d on 258d 180 MW, t=+4.14 on 710d)
+VERSION = "ew5-nel-8-44"
 JUMP_EUR = float(os.environ.get("SF_RHAT_JUMP_EUR", "25.0"))
-M_START = float(os.environ.get("SF_RHAT_M_START", "12.0"))
-M_END = float(os.environ.get("SF_RHAT_M_END", "62.0"))
+M_START = float(os.environ.get("SF_RHAT_M_START", "8.0"))
+M_END = float(os.environ.get("SF_RHAT_M_END", "44.0"))
 POWER = float(os.environ.get("SF_RHAT_POWER", "1.5"))
 N_TRANCHES = int(os.environ.get("SF_RHAT_N_TRANCHES", "10"))
-HOUR_DAYS = int(os.environ.get("SF_RHAT_HOUR_DAYS", "14"))
-PRIOR_W = 3.0
+HOUR_DAYS = int(os.environ.get("SF_RHAT_HOUR_DAYS", "21"))
+BIAS_HL_DAYS = float(os.environ.get("SF_RHAT_BIAS_HL", "5.0"))
+PRIOR_W = 2.0
 MIN_HOURS = 72
 MAX_ABS_BIAS = 100.0
 MIN_TRANCHE_MW = 1.0
 ARCH_LAM = 150.0
+# Extra orthogonal physical shifts for unified execution (hours under-weighted in q_live + midnight load_f2 jump)
+EXTRA_NIGHT_WIND_EUR = float(os.environ.get("SF_RHAT_EXTRA_NIGHT_W", "25.0"))
+EXTRA_EVE_WIND_EUR = float(os.environ.get("SF_RHAT_EXTRA_EVE_W", "12.0"))
+LOAD_F2_JUMP_EUR = float(os.environ.get("SF_RHAT_LOAD_F2_EUR", "-6.0"))
+LOAD_F2_SD = 1200.0
+LOAD_H23_LOG = ROOT / "runs" / "live" / "load_f2_h23.json"
 NIGHT_OFF_UTC: frozenset[int] = frozenset()
 QMAX_MW: float | None = float(os.environ["SF_RHAT_QMAX"]) if os.environ.get("SF_RHAT_QMAX") else None
 USE_ARCH_BLEND = os.environ.get("SF_RHAT_ARCH_BLEND", "1") != "0"
 
 NAME = (
-    f"rhat-mm-j{JUMP_EUR:g}-m{M_START:g}-{M_END:g}-rhb{HOUR_DAYS}"
+    f"rhat-mm-j{JUMP_EUR:g}-m{M_START:g}-{M_END:g}-ew{BIAS_HL_DAYS:g}"
     + ("-bld" if USE_ARCH_BLEND else "-v2only")
     + ("-nonight" if NIGHT_OFF_UTC else "-24h")
     + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
@@ -304,7 +312,7 @@ def _causal_r_bias(
     gate: pd.Timestamp,
     hours: np.ndarray,
 ) -> np.ndarray | None:
-    """Strictly causal 14-day per-UTC-hour R - r_raw bias (only hours with t + 1h <= gate)."""
+    """Strictly causal EWMA (hl=5d over 21d) per-UTC-hour R - r_raw bias (only hours with t + 1h <= gate)."""
     if not len(spreads) or not {"delivery_utc", "spread", "da"} <= set(spreads.columns):
         return None
     sp = spreads[["delivery_utc", "spread", "da"]].dropna()
@@ -319,6 +327,8 @@ def _causal_r_bias(
 
     res_list: list[float] = []
     hr_list: list[int] = []
+    w_list: list[float] = []
+    gate_ns = int(gate.value)
     for t_val, spread_val, da_val in zip(
         pd.to_datetime(win["delivery_utc"], utc=True),
         win["spread"].to_numpy(float),
@@ -329,15 +339,18 @@ def _causal_r_bias(
             continue
         rt_val = da_val + spread_val
         if np.isfinite(rt_val):
+            age_d = max(0.0, (gate_ns - int(t_val.value)) / (86400.0 * 1e9))
             res_list.append(rt_val - raw)
             hr_list.append(int(t_val.hour))
+            w_list.append(0.5 ** (age_d / BIAS_HL_DAYS))
 
     if len(res_list) < MIN_HOURS:
         return None
 
     res_arr = np.asarray(res_list, dtype=float)
     hr_arr = np.asarray(hr_list, dtype=int)
-    g_mean = float(np.mean(res_arr))
+    w_arr = np.asarray(w_list, dtype=float)
+    g_mean = float(np.sum(w_arr * res_arr) / max(float(np.sum(w_arr)), 1e-9))
     if not np.isfinite(g_mean) or abs(g_mean) > MAX_ABS_BIAS:
         return None
 
@@ -345,7 +358,8 @@ def _causal_r_bias(
     for i, h in enumerate(hours):
         mh = hr_arr == int(h)
         cnt = int(mh.sum())
-        b = (float(res_arr[mh].sum()) + PRIOR_W * g_mean) / (cnt + PRIOR_W) if cnt >= 3 else g_mean
+        ws = float(w_arr[mh].sum())
+        b = (float(np.sum(w_arr[mh] * res_arr[mh])) + PRIOR_W * g_mean) / (ws + PRIOR_W) if cnt >= 3 else g_mean
         out[i] = float(np.clip(b, -MAX_ABS_BIAS, MAX_ABS_BIAS))
     return out
 
@@ -479,19 +493,77 @@ def decide(
         return None
 
 
+def load_f2_jump_z(brief: dict[str, Any], path: Path = LOAD_H23_LOG, store: bool = False) -> float:
+    """Standardized midnight load_forecaster_2 jump: (load_f2(D,00) - load_f2(D-1,23)) / 1200.
+
+    Strictly gate-legal; persists D's 23:00 value for next round and seeds from live.sqlite3 if needed.
+    """
+    try:
+        day = str(brief.get("delivery_day"))[:10]
+        rows_raw = brief.get("outlook") or []
+        if isinstance(rows_raw, dict):
+            rows_raw = rows_raw.get("rows") or rows_raw.get("data") or []
+        by_h: dict[int, float] = {}
+        for r in rows_raw:
+            v = r.get("load_forecaster_2")
+            tk = r.get("delivery_utc") or r.get("delivery_start")
+            if tk is not None and isinstance(v, (int, float)) and np.isfinite(v):
+                by_h[int(pd.Timestamp(tk).tz_convert("UTC").hour)] = float(v)
+        try:
+            saved = json.loads(path.read_text())
+        except (OSError, ValueError):
+            saved = {}
+        prev_day = str((pd.Timestamp(day) - pd.Timedelta(days=1)).date())
+        prev_val = saved.get(prev_day)
+        if prev_val is None:
+            # One-shot read-only fallback from local live.sqlite3 briefs for zero cold-start
+            db = ROOT / "data" / "market_index" / "live.sqlite3"
+            if db.exists():
+                try:
+                    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=0.5)
+                    try:
+                        row = con.execute("SELECT payload_json FROM briefs WHERE delivery_day = ?", (prev_day,)).fetchone()
+                    finally:
+                        con.close()
+                    if row:
+                        pb = json.loads(row[0]).get("outlook") or []
+                        for r in pb:
+                            tk = r.get("delivery_utc") or r.get("delivery_start")
+                            v = r.get("load_forecaster_2")
+                            if tk and int(pd.Timestamp(tk).tz_convert("UTC").hour) == 23 and isinstance(v, (int, float)) and np.isfinite(v):
+                                prev_val = float(v)
+                                break
+                except Exception:
+                    pass
+        if store and 23 in by_h:
+            saved[day] = by_h[23]
+            keep = dict(sorted(saved.items())[-30:])
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(keep))
+            tmp.replace(path)
+        if prev_val is None or 0 not in by_h:
+            return 0.0
+        return float(np.clip((by_h[0] - float(prev_val)) / LOAD_F2_SD, -4.0, 4.0))
+    except Exception:
+        return 0.0
+
+
 def decide_unified(
     brief: dict[str, Any],
     spreads: pd.DataFrame,
     q_target_by_product: dict[Any, float],
-    alpha: float = 0.45,
+    alpha: float = 0.60,
+    jz: float | None = None,
+    store_load: bool = False,
     qmax_mw: float | None = None,
     buy_off_utc: frozenset[int] = frozenset(),
 ) -> list[dict[str, Any]] | None:
     """Execute the live selector's exact per-product MW target through crowd-free R_hat convex two-sided MM.
 
-    R_hat_unified(t) = r_blend(t) + alpha * q_target_by_product[t]
-    Preserves 100% of all live selector overlays (wind jump, shape, holiday load, thermal, BUY_OFF_UTC, QMAX_MW)
-    while adding crowd-free fair-value protection and two-sided liquidity capture (zero crossings).
+    R_hat_unified(t) = r_blend_ew5(t) + alpha * q_target[t] + extra_night_eve_wind(t) + load_f2_jump(t)
+    Preserves 100% of all live selector overlays while adding EWMA-5d R bias, missing night/evening wind jump,
+    midnight load_f2 jump, and tightened convex MM (8..44 EUR, 0 crossings).
     """
     try:
         _load_cache()
@@ -540,12 +612,21 @@ def decide_unified(
             cap_buy = min(cap_buy, float(qmax_mw))
             cap_sell = min(cap_sell, float(qmax_mw))
 
+        jz_val = float(jz) if (jz is not None and np.isfinite(jz)) else 0.0
+        jlz_val = load_f2_jump_z(brief, store=store_load)
+        extra = np.array([
+            (EXTRA_NIGHT_WIND_EUR * jz_val if int(h) < 6 else EXTRA_EVE_WIND_EUR * jz_val if int(h) >= 18 else 0.0)
+            + LOAD_F2_JUMP_EUR * jlz_val * (1.0 if int(h) < 12 else 0.5)
+            for h in hours
+        ], dtype=float)
+
         q_vals = np.array([float(q_target_by_product.get(p, 0.0)) for p in brief["products"]], dtype=float)
-        r_adj = r_hat + float(alpha) * q_vals
+        r_adj = r_hat + float(alpha) * q_vals + extra
 
         print(
-            f"rhat-unified({src}): a={alpha:.2f} mean|q|={float(np.mean(np.abs(q_vals))):.1f}MW "
-            f"mean_R^={float(np.nanmean(r_adj)):.1f} b_v2={float(np.mean(b_v2)) if b_v2 is not None else float('nan'):+.1f} "
+            f"rhat-unified({src}-ew5): a={alpha:.2f} jz={jz_val:+.2f} jlz={jlz_val:+.2f} "
+            f"mean|q|={float(np.mean(np.abs(q_vals))):.1f}MW mean_R^={float(np.nanmean(r_adj)):.1f} "
+            f"b_v2={float(np.mean(b_v2)) if b_v2 is not None else float('nan'):+.1f} "
             f"b_arch={float(np.mean(b_arch)) if b_arch is not None else float('nan'):+.1f}",
             flush=True,
         )
