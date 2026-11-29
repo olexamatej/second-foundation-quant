@@ -1,0 +1,21 @@
+pre corr(team pnl, wind-fd trader pnl) {'EQF': np.float64(0.43), 'Meow': np.float64(0.45), 'us': np.float64(0.32)}
+  EQF resid vs us corr 0.31
+run corr(team pnl, wind-fd trader pnl) {'EQF': np.float64(-0.06), 'Meow': np.float64(-0.02), 'us': np.float64(-0.11)}
+  EQF resid vs us corr -0.02
+corr day sw vs c_wind all 0.35
+
+WFD g=2 K=0.0195: hist 1793 (t 2.39, n 480)  r3 inc 1276 (t 1.24, n 300) ex5 32 worst -67466 H1 2458 H2 94 new60 284 (t 0.17) run 137 z 2.57 A True B True
+  by month {Period('2026-11', 'M'): -2475.0, Period('2026-12', 'M'): 699.0, Period('2027-01', 'M'): 1484.0, Period('2027-02', 'M'): 498.0, Period('2027-03', 'M'): 9777.0, Period('2027-04', 'M'): 1004.0, Period('2027-05', 'M'): -4411.0, Period('2027-06', 'M'): 4144.0, Period('2027-07', 'M'): 1579.0, Period('2027-08', 'M'): -1551.0, Period('2027-09', 'M'): -35.0}
+  hist by year {2025: 3599.0, 2026: 940.0}
+
+WFD g=2 K=0.03: hist 1671 (t 2.23, n 480)  r3 inc 1186 (t 1.15, n 300) ex5 -54 worst -67983 H1 2324 H2 48 new60 266 (t 0.16) run 102 z 2.39 A False B True
+  by month {Period('2026-11', 'M'): -2633.0, Period('2026-12', 'M'): 590.0, Period('2027-01', 'M'): 1318.0, Period('2027-02', 'M'): 363.0, Period('2027-03', 'M'): 9609.0, Period('2027-04', 'M'): 925.0, Period('2027-05', 'M'): -4504.0, Period('2027-06', 'M'): 4074.0, Period('2027-07', 'M'): 1525.0, Period('2027-08', 'M'): -1554.0, Period('2027-09', 'M'): 10.0}
+  hist by year {2025: 3485.0, 2026: 814.0}
+
+WFD g=4 K=0.0195: hist 3137 (t 2.10, n 480)  r3 inc 2241 (t 1.10, n 300) ex5 -234 worst -126313 H1 4675 H2 -193 new60 86 (t 0.03) run -107 z 2.26 A False B True
+  by month {Period('2026-11', 'M'): -3412.0, Period('2026-12', 'M'): 1075.0, Period('2027-01', 'M'): 2480.0, Period('2027-02', 'M'): 1023.0, Period('2027-03', 'M'): 18957.0, Period('2027-04', 'M'): 1711.0, Period('2027-05', 'M'): -9250.0, Period('2027-06', 'M'): 8053.0, Period('2027-07', 'M'): 2713.0, Period('2027-08', 'M'): -3402.0, Period('2027-09', 'M'): -658.0}
+  hist by year {2025: 6784.0, 2026: 1414.0}
+
+WFD g=4 K=0.03: hist 2651 (t 1.78, n 480)  r3 inc 1882 (t 0.92, n 300) ex5 -577 worst -127693 H1 4210 H2 -445 new60 -114 (t -0.03) run -326 z 1.91 A False B False
+  by month {Period('2026-11', 'M'): -3851.0, Period('2026-12', 'M'): 684.0, Period('2027-01', 'M'): 1916.0, Period('2027-02', 'M'): 567.0, Period('2027-03', 'M'): 18374.0, Period('2027-04', 'M'): 1392.0, Period('2027-05', 'M'): -9620.0, Period('2027-06', 'M'): 7785.0, Period('2027-07', 'M'): 2452.0, Period('2027-08', 'M'): -3545.0, Period('2027-09', 'M'): -759.0}
+  hist by year {2025: 6329.0, 2026: 914.0}

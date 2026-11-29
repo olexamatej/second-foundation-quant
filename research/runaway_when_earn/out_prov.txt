@@ -1,0 +1,33 @@
+wind da_view-wavg mean abs 0.0 chk comp corr 1.0
+  wind prov 1 pre: MAE 2071 vs daview 1955  hourly corr(sig,comp) -0.258 day corr -0.249
+  wind prov 1 run: MAE 1872 vs daview 1747  hourly corr(sig,comp) -0.192 day corr -0.234
+  wind prov 2 pre: MAE 2080 vs daview 1955  hourly corr(sig,comp) 0.158 day corr 0.126
+  wind prov 2 run: MAE 1798 vs daview 1747  hourly corr(sig,comp) 0.094 day corr 0.113
+  wind prov 3 pre: MAE 1992 vs daview 1955  hourly corr(sig,comp) 0.277 day corr 0.327
+  wind prov 3 run: MAE 1784 vs daview 1747  hourly corr(sig,comp) 0.245 day corr 0.258
+  wind prov 4 pre: MAE 2112 vs daview 1955  hourly corr(sig,comp) 0.210 day corr 0.195
+  wind prov 4 run: MAE 1775 vs daview 1747  hourly corr(sig,comp) 0.186 day corr 0.240
+  wind prov eq pre: MAE 1887 vs daview 1955  hourly corr(sig,comp) 0.322 day corr 0.339
+  wind prov eq run: MAE 1670 vs daview 1747  hourly corr(sig,comp) 0.277 day corr 0.328
+solar da_view-wavg mean abs 0.0 chk comp corr 1.0
+  solar prov 1 pre: MAE 914 vs daview 872  hourly corr(sig,comp) -0.008 day corr 0.031
+  solar prov 1 run: MAE 1510 vs daview 1532  hourly corr(sig,comp) 0.154 day corr 0.253
+  solar prov 2 pre: MAE 998 vs daview 872  hourly corr(sig,comp) -0.055 day corr -0.044
+  solar prov 2 run: MAE 1597 vs daview 1532  hourly corr(sig,comp) 0.087 day corr 0.101
+  solar prov 3 pre: MAE 880 vs daview 872  hourly corr(sig,comp) 0.073 day corr 0.083
+  solar prov 3 run: MAE 1767 vs daview 1532  hourly corr(sig,comp) -0.225 day corr -0.289
+  solar prov 4 pre: MAE 970 vs daview 872  hourly corr(sig,comp) -0.061 day corr -0.150
+  solar prov 4 run: MAE 1690 vs daview 1532  hourly corr(sig,comp) 0.028 day corr -0.054
+  solar prov eq pre: MAE 892 vs daview 872  hourly corr(sig,comp) -0.073 day corr -0.099
+  solar prov eq run: MAE 1522 vs daview 1532  hourly corr(sig,comp) 0.092 day corr 0.066
+load da_view-wavg mean abs 0.0 chk comp corr 1.0
+  load prov 1 pre: MAE 959 vs daview 915  hourly corr(sig,comp) 0.156 day corr 0.275
+  load prov 1 run: MAE 803 vs daview 675  hourly corr(sig,comp) -0.211 day corr -0.269
+  load prov 2 pre: MAE 1237 vs daview 915  hourly corr(sig,comp) -0.224 day corr -0.379
+  load prov 2 run: MAE 702 vs daview 675  hourly corr(sig,comp) 0.199 day corr 0.126
+  load prov 3 pre: MAE 1002 vs daview 915  hourly corr(sig,comp) 0.076 day corr 0.078
+  load prov 3 run: MAE 713 vs daview 675  hourly corr(sig,comp) 0.131 day corr 0.163
+  load prov 4 pre: MAE 995 vs daview 915  hourly corr(sig,comp) 0.077 day corr 0.221
+  load prov 4 run: MAE 796 vs daview 675  hourly corr(sig,comp) -0.131 day corr -0.046
+  load prov eq pre: MAE 915 vs daview 915  hourly corr(sig,comp) -0.000 day corr -0.019
+  load prov eq run: MAE 675 vs daview 675  hourly corr(sig,comp) -0.022 day corr -0.043

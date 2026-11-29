@@ -1,0 +1,35 @@
+== pre n=173
+EQF meanPnL 2151 R2in 0.11 cvR2blk -0.06 cvR2comp -0.10 MW {'night': -14, 'morn': 77, 'solar': -97, 'eve': 20, 'late': -78} const -416 contrib {'night': -148, 'morn': 353, 'solar': 3680, 'eve': 370, 'late': -1687}
+Meow meanPnL 6980 R2in 0.09 cvR2blk -0.09 cvR2comp -0.14 MW {'night': -36, 'morn': 59, 'solar': -47, 'eve': 32, 'late': -47} const 5741 contrib {'night': -388, 'morn': 269, 'solar': 1789, 'eve': 590, 'late': -1022}
+us meanPnL 157 R2in 0.10 cvR2blk -0.16 cvR2comp -0.24 MW {'night': 1, 'morn': 26, 'solar': -19, 'eve': 27, 'late': -28} const -599 contrib {'night': 15, 'morn': 119, 'solar': 715, 'eve': 505, 'late': -598}
+== run n=127
+EQF meanPnL 16660 R2in 0.26 cvR2blk 0.15 cvR2comp 0.09 MW {'night': -75, 'morn': -10, 'solar': 152, 'eve': -83, 'late': -18} const 5151 contrib {'night': 2555, 'morn': 118, 'solar': 7563, 'eve': 522, 'late': 750}
+Meow meanPnL 13041 R2in 0.23 cvR2blk 0.07 cvR2comp 0.09 MW {'night': -34, 'morn': 16, 'solar': 76, 'eve': 3, 'late': -42} const 6640 contrib {'night': 1141, 'morn': -188, 'solar': 3754, 'eve': -20, 'late': 1715}
+us meanPnL 6520 R2in 0.11 cvR2blk 0.01 cvR2comp -0.04 MW {'night': 22, 'morn': -13, 'solar': 49, 'eve': 9, 'late': -53} const 2540 contrib {'night': -750, 'morn': 145, 'solar': 2451, 'eve': -56, 'late': 2189}
+wsur
+            EQF   Meow     us   n
+wsur                             
+windNeg  1457.0  783.0  444.0  43
+mid       332.0   26.0 -194.0  42
+windPos   326.0  847.0  579.0  42
+ssur
+           EQF    Meow     us   n
+ssur                             
+solNeg   -64.0  -242.0 -259.0  43
+mid     -117.0  -346.0  269.0  42
+solPos  2297.0  2245.0  819.0  42
+sp
+          EQF    Meow     us   n
+sp                              
+spNeg   659.0  -100.0  -57.0  68
+spPos  1457.0  1756.0  885.0  59
+wkd
+          EQF    Meow     us   n
+wkd                             
+wkday  1159.0   489.0  -49.0  90
+wkend   957.0  1167.0  877.0  37
+our exact block pnl kEUR run {'eve': 311.0, 'late': 165.0, 'morn': -15.0, 'night': 128.0, 'solar': 239.0}  mean net MW {'eve': 10.0, 'late': -17.0, 'morn': -5.0, 'night': -2.0, 'solar': 27.0}
+corr pnl        EQF  Meow    us
+EQF   1.00  0.49  0.42
+Meow  0.49  1.00  0.48
+us    0.42  0.48  1.00
