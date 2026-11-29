@@ -57,5 +57,32 @@ Uvnitř dne vychází sklon rezidua na hodinový tok týmů z křivek −0,0005 
 - Pokud jde o confound v EUR, zůstane rozdíl ≈ +4.
 - Pooled regrese s dummy cap60: identifikace přichází ze ztrojnásobení Fc.
 
-## 4. Aktualizace z 60MW dat
-**01:07 CET:** WireGuard na tomto stroji je dole, dashboard i `ssh sf-vm` hlásí timeout a rozhraní wg chybí. 60MW data zatím nemám. `refresh.sh` čeká do 02:45 a po obnovení spojení pustí `analyze.py` a `test60.py`. Verdikt v1 zatím platí.
+## 4. Aktualizace z 60MW dat (02:50 CET, 389 dní: 290 @20 MW, 99 @60 MW; `out_v2.txt`, `out_test60.txt`)
+WireGuard byl dole 01:00–02:43. Data jsou dotažená přes `fetch_par.py`, 4 team-days z listopadu 2025 vrátily 502.
+
+**Předregistrovaný test: vyšel MECHANISMUS, ne confound.**
+| | 20 MW | 60 MW | předpověď mechanismus / confound |
+|---|---:|---:|---:|
+| rS ve dnech sell≥3 | +6,08 ± 0,61 (n 82) | **+17,44 ± 2,85** (n 8) | +13…16 / ≈ +6 |
+| rozdíl sell − none | +6,22 ± 0,98 | **+18,80 ± 3,14** | ≈ +12…18 / ≈ +4…6 |
+| rS ve dnech buy≥3 | −1,93 ± 1,76 | **−16,80 ± 1,42** (n 16) | zrcadlově |
+| sklon rS ~ Fc + lag | −0,030 ± 0,006 (pooled) | **−0,052 ± 0,007** | stejný / ≈ 0 |
+| na plného prodejce | +0,65 ± 0,20 | **+3,42 ± 0,66** | ×3 / ×1 |
+
+- Horse race N proti Fc: Fc vede (−0,059 ± 0,009), N má opačné znaménko (+0,59), než předpovídá EUR svět. Interakce Fc×c60 vychází −0,020 ± 0,008, takže efekt na MW je **při 60 MW větší**, ne menší. Odezva je konvexní: křivka/nerovnováha se zostřuje.
+- Rozklad při 60 MW: rD ~ Fc **+0,016 ± 0,012**, v souladu s mechanikou k_DA = +0,0075. rR ~ Fc **−0,036 ± 0,013** je přímý důkaz, že realised se hýbe s pozicemi týmů.
+- Celý vzorek: month FE −0,042 ± 0,005, bootstrap 90% CI [−0,053; −0,037], placebo v archivu stále +0,004.
+- Náš vlastní fill uvnitř dne (day FE): −0,080 ± 0,025, t 3,3. Naše pozice se počítá do nerovnováhy.
+- **Slabina:** jen 8 dní sell≥3 při 60 MW. Buy strana (16 dní) ale ukazuje totéž zrcadlově.
+
+## 5. Finální verdikt (pro 180 MW)
+**Efekt je reálný, mechanický a škáluje s MW, mírně nadlineárně.** Teams posouvají DA (malý vliv) i realised (velký vliv).
+
+| | bodově | 90% CI | zdroj |
+|---|---:|---:|---|
+| kk_DA | 0,0075 | 0,0068–0,0086 | živé křivky; rD@60 +0,016 ± 0,012 nevyvrací |
+| kk_realised | 0,044 | 0,033–0,055 | rS@60 minus k_DA; přímo rR@60 0,036 (0,015–0,058) |
+| **kk celkem (spread, na MW Fc)** | **0,052** | **0,041–0,063** | rS ~ Fc + lag @60 |
+
+- Doporučení pro `Ŝ_adj = Ŝ − kk·F̂_crowd`: **kk = 0,05**, konzervativně 0,035 (v1 / pooled). Při 180 MW to znamená ≈ **+9 EUR/MWh na každý tým v plném prodeji**. Konvexita naznačuje, že skutečná hodnota při 180 MW může být ještě vyšší, ale extrapolace ×3 změřená není.
+- Self-impact: vlastní 180 MW × ~0,05 ≈ 9 EUR/MWh. `realised_k = 0,0195` je spíš podhodnocené.

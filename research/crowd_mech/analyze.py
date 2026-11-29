@@ -88,16 +88,25 @@ def nw(X: np.ndarray, y: np.ndarray, lags: int = 3) -> tuple[np.ndarray, np.ndar
     return b, np.sqrt(np.diag(V))
 
 
+def jl(path: Path) -> list[dict]:
+    out = []
+    for x in path.read_text().splitlines():
+        try:
+            out.append(json.loads(x))
+        except ValueError:
+            pass
+    return out
+
+
 def latest(path: Path, col: str) -> pd.Series:
-    d = pd.DataFrame([json.loads(x) for x in path.read_text().splitlines() if x.strip()])
+    d = pd.DataFrame(jl(path))
     d["t"] = pd.to_datetime(d.delivery_utc, utc=True)
     return d.drop_duplicates("t", keep="last").set_index("t")[col]
 
 
 def own_flow(path: Path) -> pd.Series:
     by = {}
-    for line in path.read_text().splitlines():
-        r = json.loads(line)
+    for r in jl(path):
         if not r.get("voided_by") and (r["day"] not in by or r.get("submitted_utc", "") > by[r["day"]].get("submitted_utc", "")):
             by[r["day"]] = r
     return pd.Series({d: np.mean([(1 if h["side"] == "buy" else -1) * float(h.get("filled") or 0) for h in r["hours"]])
@@ -227,8 +236,7 @@ def within_day_own() -> None:
     L = wx_frame("wx_*.json")
     L["rS"] = L.spread - design(L) @ b
     rows = []
-    for line in (D / "vm_pnl.jsonl").read_text().splitlines():
-        r = json.loads(line)
+    for r in jl(D / "vm_pnl.jsonl"):
         if r.get("voided_by"):
             continue
         for h in r["hours"]:
