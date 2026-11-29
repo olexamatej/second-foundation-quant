@@ -18,6 +18,11 @@ from dateutil.easter import easter
 from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v2rs, thermal_merit, wind_level
 
 try:
+    from bot import solar_bias
+except Exception:
+    solar_bias = None
+
+try:
     from bot import strategy_rhat_mm
     if getattr(strategy_rhat_mm, "VERSION", "") != "ew5-nel-8-44":
         strategy_rhat_mm = importlib.reload(strategy_rhat_mm)
@@ -130,15 +135,6 @@ RHAT_UNIFIED_ALPHA = 0.60
 # Not live: waits for the user's OK and a re-check on post-04-04 data. Enable: True (and RHAT_UNIFIED_ALPHA = 0.0).
 RHAT_BLEND = False
 RHAT_BLEND_W = 0.5
-# C2 solar-bias leg (research/s_c2_reclear, user OK 2026-11-29): q += clip(-GAIN * b3 * w_h, +-CAP) MW, then +-QMAX.
-# b3 = mean over D-4..D-2 of the daily 08-15 UTC mean (realised solar - DA-view solar) in GW, all three days complete
-# (else no leg). w_h = sd_h / max(max_{08-15} sd, 0.3), sd = D's DA-view solar (GW) from the brief, 0 where sd < 0.3.
-# Exact curve re-clear, summers 4-9: 2026 (60 MW, leg/3) +535/d t 1.74, 2027 (180 MW) +2.5k/d t 2.20, z 2.79,
-# placebo 0/19, worst -48k; spring 2028 linear proxy +2.3k/d. Realised solar comes from the round's get_round_data
-# (gate-known, D-2 latest), tapped from run.merge_live and kept in runs/live/solar_se.json. Rollback: 0.0.
-SOLAR_BIAS_GAIN = 12.0
-SOLAR_BIAS_CAP_MW = 60.0
-SOLAR_DA_WEIGHTS = (0.366, 0.069, 0.377, 0.188)
 RHAT_BLEND_JUMP = (120.0, 60.0)
 RHAT_BLEND_JUMP_EUR = 60.0
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
@@ -146,6 +142,13 @@ SATURDAY_WEAK_BUY_NO_EXTRA = True
 # Operator override of the 60 MW holiday PnL gate. Rollback: False.
 HOLIDAY_LOAD_ADJUSTMENT = True
 HOLIDAY_LOAD_MW = -334.5436
+# C2_12 summer solar-bias leg (bot/solar_bias.py, research/s_c2_reclear): months 4-9, q += clip(-12*b3*w_h, +-60) MW,
+# b3 = D-4..D-2 mean 08-15 UTC realised - DA-view solar (GW). Market-order increment netted into the unified ladder.
+# Exact curve re-clear k 0.02: S26 60 MW +535/d (t 1.74), S27 180 MW +2,514/d (t 2.20, ex5 +903), newest-60 +3,419/d,
+# placebo 0/19, PASS_A. Approved by the user 2026-11-29 for summer 2028. Rollback: SOLAR_BIAS_GAIN = 0.0.
+SOLAR_BIAS_GAIN = 12.0
+if solar_bias is not None:
+    solar_bias.tap()
 # A selector hot-reload can precede loading its dependencies from the new checkout.
 _sat_weak_buy_supported = (hasattr(strategy_v2rs, "aggressive_offset")
                           and hasattr(strategy_v2rs.v2, "ladder_for_product"))
@@ -174,8 +177,8 @@ NAME = (strategy_rhat_mm.NAME if (RHAT_MM_JUMP and strategy_rhat_mm is not None)
         + (f"-rhatu{RHAT_UNIFIED_ALPHA:g}-{getattr(strategy_rhat_mm, 'VERSION', 'v1')}"
            if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None else "")
         + (f"-mmblend{RHAT_BLEND_W:g}j{RHAT_BLEND_JUMP[0]:g}e{RHAT_BLEND_JUMP_EUR:g}"
-           if RHAT_BLEND and strategy_rhat_mm is not None else ""))
-NAME += f"-sbias{SOLAR_BIAS_GAIN:g}" if SOLAR_BIAS_GAIN else ""
+           if RHAT_BLEND and strategy_rhat_mm is not None else "")
+        + (f"-sb{SOLAR_BIAS_GAIN:g}" if SOLAR_BIAS_GAIN > 0 and solar_bias is not None else ""))
 _active = False
 
 
@@ -193,164 +196,6 @@ def _record_day_ahead_forecast(brief: dict[str, Any], spreads: pd.DataFrame) -> 
         enqueue(brief, spreads)
     except Exception as error:
         print(f"nuclear price forecast queue: {type(error).__name__}", flush=True)
-
-
-SOLAR_SE_LOG = Path(__file__).resolve().parent.parent / "runs" / "live" / "solar_se.json"
-
-
-def _solar_da_gw(row: dict[str, Any]) -> float | None:
-    f = [row.get(f"solar_forecaster_{i}") for i in range(1, 5)]
-    if not all(isinstance(v, (int, float)) and np.isfinite(v) for v in f):
-        return None
-    return float(sum(w * float(v) for w, v in zip(SOLAR_DA_WEIGHTS, f))) / 1000.0
-
-
-def solar_day_errors(data: dict[str, Any]) -> dict[str, float]:
-    """Day -> mean 08-15 UTC (realised - DA-view) solar in GW, for days with all 8 midday hours in the round data."""
-    dav: dict[pd.Timestamp, float] = {}
-    for r in data.get("outlook") or []:
-        v = _solar_da_gw(r)
-        if v is not None:
-            dav[pd.Timestamp(r.get("delivery_start") or r["delivery_utc"]).tz_convert("UTC")] = v
-    err: dict[str, list[float]] = {}
-    for r in data.get("realised_fundamentals") or []:
-        t = pd.Timestamp(r["delivery_start"]).tz_convert("UTC")
-        s = r.get("solar_mw")
-        if 8 <= t.hour <= 15 and r.get("realised_available") and isinstance(s, (int, float)) and np.isfinite(s) and t in dav:
-            err.setdefault(t.strftime("%Y-%m-%d"), []).append(float(s) / 1000.0 - dav[t])
-    return {d: float(np.mean(v)) for d, v in err.items() if len(v) == 8}
-
-
-def _record_round_solar(data: dict[str, Any], path: Path = SOLAR_SE_LOG) -> None:
-    import json
-
-    new = solar_day_errors(data)
-    if not new:
-        return
-    try:
-        saved = json.loads(path.read_text())
-    except Exception:
-        saved = {}
-    saved.update(new)
-    saved = dict(sorted(saved.items())[-30:])
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(saved))
-    tmp.replace(path)
-
-
-def _install_round_data_tap() -> None:
-    """Wrap run.merge_live once so each round's get_round_data also feeds _record_round_solar (no runner restart)."""
-    main = sys.modules.get("__main__")
-    orig = getattr(main, "merge_live", None)
-    if not _live_writer or orig is None or getattr(orig, "_solar_tap", False):
-        return
-
-    def merge_live(spreads, data, _orig=orig):
-        try:
-            _record_round_solar(data)
-        except Exception as exc:
-            print(f"solar tap: {type(exc).__name__}: {exc}", flush=True)
-        return _orig(spreads, data)
-
-    merge_live._solar_tap = True
-    main.merge_live = merge_live
-
-
-if SOLAR_BIAS_GAIN:
-    try:
-        _install_round_data_tap()
-    except Exception as _exc:
-        print(f"solar tap install: {type(_exc).__name__}: {_exc}", flush=True)
-
-
-def solar_bias_mw(brief: dict[str, Any], se: dict[str, float]) -> dict[Any, float]:
-    """Product -> C2 leg MW for delivery day D (empty when any of D-4..D-2 is missing or the gain is 0)."""
-    if not SOLAR_BIAS_GAIN:
-        return {}
-    day = date.fromisoformat(str(brief["delivery_day"])[:10])
-    vals = [se.get((day - timedelta(days=k)).isoformat()) for k in (4, 3, 2)]
-    if any(v is None or not np.isfinite(v) for v in vals):
-        return {}
-    b3 = float(np.mean(vals))
-    sd = {}
-    for r in brief.get("outlook") or []:
-        v = _solar_da_gw(r)
-        if v is not None:
-            sd[pd.Timestamp(r["delivery_utc"]).tz_convert("UTC")] = v
-    peak = max([v for t, v in sd.items() if 8 <= t.hour <= 15] or [0.0])
-    out = {}
-    for p in brief["products"]:
-        v = sd.get(pd.Timestamp(p).tz_convert("UTC"))
-        if v is not None and v >= 0.3:
-            out[p] = float(np.clip(-SOLAR_BIAS_GAIN * b3 * v / max(peak, 0.3), -SOLAR_BIAS_CAP_MW, SOLAR_BIAS_CAP_MW))
-    return out
-
-
-def shift_ladder(product: Any, os_: list[dict[str, Any]], x: float, cap_buy: float, cap_sell: float,
-                 lo: float, hi: float, n_max: int) -> list[dict[str, Any]]:
-    """One product's non-crossing buy + sell ladder whose net demand is clip(N(p) + x, -cap_sell, cap_buy) at every
-    clearing price p, N(p) = buy MW with limit >= p - sell MW with limit <= p. Steps are evaluated at each limit and
-    0.01 EUR either side of it, so a shift inside the no-trade gap is kept, not lost between grid points."""
-    def n_at(q: float) -> float:
-        b = sum(float(o["volume_mw"]) for o in os_ if o["side"] == "buy" and float(o["price_eur_mwh"]) >= q - 1e-9)
-        s = sum(float(o["volume_mw"]) for o in os_ if o["side"] == "sell" and float(o["price_eur_mwh"]) <= q + 1e-9)
-        return float(np.clip(b - s + x, -cap_sell, cap_buy))
-    base = {float(o["price_eur_mwh"]) for o in os_} | {lo, hi}
-    grid = sorted({round(min(hi, max(lo, q + d)), 2) for q in base for d in (-0.01, 0.0, 0.01)})
-    n = [n_at(q) for q in grid]
-    buys, sells = [], []
-    for i, q in enumerate(grid):
-        pos, pos_up = max(n[i], 0.0), (max(n[i + 1], 0.0) if i + 1 < len(grid) else 0.0)
-        neg, neg_dn = max(-n[i], 0.0), (max(-n[i - 1], 0.0) if i > 0 else 0.0)
-        if pos - pos_up > 1e-9:
-            buys.append((q, pos - pos_up))
-        if neg - neg_dn > 1e-9:
-            sells.append((q, neg - neg_dn))
-    out = []
-    for side, tr in (("buy", buys), ("sell", sells)):
-        for q, v in _compress(tr, n_max):
-            v = float(np.floor(v * 1000.0) / 1000.0)
-            if v >= 0.1:
-                out.append({"delivery_utc": product, "side": side, "price_eur_mwh": round(q, 2), "volume_mw": v})
-    return out
-
-
-def add_solar_bias(brief: dict[str, Any], orders: list[dict[str, Any]], se: dict[str, float] | None = None) -> list[dict[str, Any]]:
-    """Shift each product's net demand curve by the C2 leg (market tranche, netted), then cap each side at QMAX.
-
-    Any failure returns the book unchanged."""
-    if not SOLAR_BIAS_GAIN or not orders:
-        return orders
-    try:
-        import json
-
-        if se is None:
-            se = json.loads(SOLAR_SE_LOG.read_text()) if SOLAR_SE_LOG.exists() else {}
-        leg = {p: v for p, v in solar_bias_mw(brief, se).items() if abs(v) >= 0.1}
-        if not leg:
-            print(f"solar bias: no leg (days in log {len(se)})", flush=True)
-            return orders
-        lim = brief["order_constraints"]
-        lo, hi = float(lim["price_floor_eur_mwh"]), float(lim["price_cap_eur_mwh"])
-        n_max = int(lim.get("max_orders_per_side_per_product") or 1)
-        caps = {s: float(lim.get(f"max_{s}_mw_per_product") or 0.0) for s in ("buy", "sell")}
-        if QMAX_MW is not None:
-            caps = {s: min(c, float(QMAX_MW)) for s, c in caps.items()}
-        by_p: dict[Any, list[dict[str, Any]]] = {}
-        rest = []
-        for o in orders:
-            (by_p.setdefault(o["delivery_utc"], []) if o["delivery_utc"] in leg else rest).append(o)
-        kept = []
-        for p, x in leg.items():
-            kept += shift_ladder(p, by_p.get(p, []), x, caps["buy"], caps["sell"], lo, hi, n_max)
-        vals = list(leg.values())
-        se_days = [se[(date.fromisoformat(str(brief["delivery_day"])[:10]) - timedelta(days=k)).isoformat()] for k in (4, 3, 2)]
-        print(f"solar bias: b3={np.mean(se_days):+.3f}GW leg {min(vals):+.1f}..{max(vals):+.1f}MW on {len(leg)}h, "
-              f"orders {len(orders)} -> {len(rest) + len(kept)}", flush=True)
-        return rest + kept
-    except Exception as exc:
-        print(f"solar bias skipped: {type(exc).__name__}: {exc}", flush=True)
-        return orders
 
 
 SHAT_LOG = Path(__file__).resolve().parent.parent / "runs" / "live" / "shat_final.jsonl"
@@ -560,6 +405,70 @@ def net_ladder(orders: list[dict[str, Any]], n_max: int, min_mw: float = 0.1) ->
     return out
 
 
+def _with_solar_bias(brief: dict[str, Any], orders: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Add the summer solar-bias leg as a market order per product, netted exactly into the non-crossing ladder.
+
+    The net position at every clearing price shifts by the leg and is clipped to the side caps (deepest tranches go
+    first), which is how the re-clear scored it. Any failure returns the book unchanged.
+    """
+    if SOLAR_BIAS_GAIN <= 0 or solar_bias is None or not orders:
+        return orders
+    try:
+        legs = solar_bias.legs(brief, SOLAR_BIAS_GAIN)
+        if not legs:
+            return orders
+        lim = brief["order_constraints"]
+        lo, hi = float(lim["price_floor_eur_mwh"]), float(lim["price_cap_eur_mwh"])
+        n_max = int(lim.get("max_orders_per_side_per_product") or 1)
+        caps = {"buy": float(lim.get("max_buy_mw_per_product") or 0.0),
+                "sell": float(lim.get("max_sell_mw_per_product") or 0.0)}
+        if QMAX_MW is not None:
+            caps = {k: min(v, float(QMAX_MW)) for k, v in caps.items()}
+        out: list[dict[str, Any]] = []
+        for product in dict.fromkeys(o["delivery_utc"] for o in orders):
+            book = [o for o in orders if o["delivery_utc"] == product]
+            leg = legs.get(product, 0.0)
+            if abs(leg) < 1.0:
+                out += book
+                continue
+            side, other = ("buy", "sell") if leg > 0 else ("sell", "buy")
+            sgn = 1.0 if leg > 0 else -1.0
+            own = [(float(o["price_eur_mwh"]), float(o["volume_mw"])) for o in book if o["side"] == side]
+            opp = sorted(((float(o["price_eur_mwh"]), float(o["volume_mw"])) for o in book if o["side"] == other),
+                         reverse=(other == "buy"))
+            # A market order of |leg| on `side` nets against our nearest opposite tranches: each consumed tranche
+            # becomes a `side` tranche one cent inside its price, which keeps the net position at every clearing
+            # price equal to book + leg with no crossing.
+            rest, kept_opp = abs(leg), []
+            for price, vol in opp:
+                take = min(vol, rest)
+                if take > 1e-9:
+                    own.append((round(price - 0.01 * sgn, 2), take))
+                    rest -= take
+                if vol - take > 1e-9:
+                    kept_opp.append((price, vol - take))
+            if rest > 1e-9:
+                own.append((hi if leg > 0 else lo, rest))
+            for sd, levels in ((side, own), (other, kept_opp)):
+                levels = sorted(levels, reverse=(sd == "buy"))
+                kept, used = [], 0.0
+                for price, vol in levels:  # nearest the money first; trim the deepest beyond the cap
+                    vol = min(vol, caps[sd] - used)
+                    if vol <= 1e-9:
+                        break
+                    kept.append((price, vol))
+                    used += vol
+                for price, vol in _compress(kept, n_max):
+                    vol = float(np.floor(vol * 1000.0) / 1000.0)
+                    if vol >= 0.1:
+                        out.append({"delivery_utc": product, "side": sd,
+                                    "price_eur_mwh": round(min(hi, max(lo, price)), 2), "volume_mw": vol})
+        return out
+    except Exception as exc:
+        print(f"solar_bias netting off: {type(exc).__name__}: {exc}", flush=True)
+        return orders
+
+
 def _mm_leg(brief: dict[str, Any], spreads: pd.DataFrame, jz: float | None) -> list[dict[str, Any]] | None:
     """R_hat convex MM orders centred at R_hat + RHAT_BLEND_JUMP_EUR * z * w(h), all 24 h; None when not ready."""
     if not (RHAT_BLEND and strategy_rhat_mm is not None and hasattr(strategy_rhat_mm, "decide_unified")):
@@ -669,7 +578,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                 qmax_mw=QMAX_MW, buy_off_utc=BUY_OFF_UTC,
             )
             if uni:
-                return add_solar_bias(brief, uni)
+                return _with_solar_bias(brief, uni)
         if mm_leg:
             w = RHAT_BLEND_W
             mixed = ([dict(o, volume_mw=(1.0 - w) * float(o["volume_mw"])) for o in orders]
@@ -677,8 +586,8 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             n_max = int(brief["order_constraints"].get("max_orders_per_side_per_product") or 1)
             blended = net_ladder(mixed, n_max)
             print(f"mm blend: book {len(orders)} + mm {len(mm_leg)} -> {len(blended)} orders", flush=True)
-            return add_solar_bias(brief, blended)
-        return add_solar_bias(brief, orders)
+            return blended
+        return orders
     finally:
         _active = False
 
