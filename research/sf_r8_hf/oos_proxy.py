@@ -26,7 +26,7 @@ for l in open(R + "runs/live/pnl.jsonl"):
 shat = {}
 for l in open(R + "runs/live/shat_final.jsonl"):
     r = json.loads(l)
-    if r["aligned"]:
+    if r["aligned"] and "-hb" not in r["strategy"]:  # hb rows already carry the hourly shift in d_hat
         shat[r["day"]] = r  # last row per day wins
 res = pd.Series({t: px[t][0] - dh[t] for t in px if t in dh}).sort_index()
 rows = []
