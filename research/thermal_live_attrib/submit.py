@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import remote_eval
 
 PANELS = {"full": ("thermal_live_full", "2025-01-01"), "sept": ("thermal_live_sept", "2025-09-01"),
-          "nofeeds": ("thermal_live_nofeeds", "2025-01-01")}
+          "nofeeds": ("thermal_live_nofeeds", "2025-01-01"), "market": ("market_full", "2025-01-01")}
 EXTRA = ["sf_harness/problems/thermal_live_replay.py", "sf_harness/problems/_thermal_live_feeds.py",
          "sf_harness/strategies/thermal_nuc_attrib.py"]
 
@@ -38,15 +38,21 @@ def bundle():
 
 
 if __name__ == "__main__":
+    # usage: submit.py ARM[,ARM...]  with ARM = panel:on|off[:noextras], e.g. market:on,nofeeds:on,full:on,full:off,full:off:noextras
+    # One bundle is built once and shared by every job, so the arms share a code_sha256.
     p = argparse.ArgumentParser()
-    p.add_argument("panel", choices=PANELS); p.add_argument("arm", choices=["on", "off"]); p.add_argument("--baseline")
+    p.add_argument("arms")
     a = p.parse_args()
-    problem, _ = PANELS[a.panel]
-    r = remote_eval.api_request(remote_eval.DEFAULT_HUB, "POST", "/api/jobs", {
-        "kind": "eval", "problem": problem, "dataset": "full", "zone": "dev",
-        "strategy": "sf_harness.strategies.thermal_nuc_attrib:STRATEGY",
-        "params": {"thermal": a.arm == "on"}, "baseline": a.baseline,
-        "note": f"thermal-nuc-attrib-live-feeds/{a.panel}/{a.arm}",
-        "causality_check": True, "timeout": 1800, "bundle_tar_gz_b64": bundle(),
-    })
-    print(r["job_id"])
+    code = bundle()
+    for arm in a.arms.split(","):
+        panel, flag, *rest = arm.split(":")
+        problem, start = PANELS[panel]
+        r = remote_eval.api_request(remote_eval.DEFAULT_HUB, "POST", "/api/jobs", {
+            "kind": "eval", "problem": problem, "dataset": "full", "zone": "dev",
+            "strategy": "sf_harness.strategies.thermal_nuc_attrib:STRATEGY",
+            "params": {"thermal": flag == "on", "extras": "noextras" not in rest},
+            "env": {"SF_MARKET_EVAL_START": start} if panel == "market" else {},
+            "note": f"thermal-nuc-attrib-matrix/{arm}", "causality_check": True, "timeout": 1800,
+            "bundle_tar_gz_b64": code,
+        })
+        print(arm, r["job_id"])
