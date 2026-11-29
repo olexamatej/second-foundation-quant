@@ -1,0 +1,73 @@
+team,win,set,n,r2
+Els Qu,pre,const,183,-0.039
+Els Qu,pre,hour24,183,-0.097
+Els Qu,pre,night_day,183,-0.031
+Els Qu,pre,wind,183,-0.054
+Els Qu,pre,solar,183,0.121
+Els Qu,pre,load,183,-0.041
+Els Qu,pre,shat_like,183,0.189
+Els Qu,pre,da_lag1,183,-0.044
+Els Qu,pre,fund_all,183,0.362
+Els Qu,pre,fund+hour24,183,0.147
+Els Qu,pre,XPOST_cwind_day,183,-0.061
+Els Qu,pre,XPOST_comps,183,0.01
+Els Qu,run,const,117,-0.125
+Els Qu,run,hour24,117,-0.023
+Els Qu,run,night_day,117,0.052
+Els Qu,run,wind,117,0.038
+Els Qu,run,solar,117,0.213
+Els Qu,run,load,117,0.019
+Els Qu,run,shat_like,117,-0.215
+Els Qu,run,da_lag1,117,-0.075
+Els Qu,run,fund_all,117,0.273
+Els Qu,run,fund+hour24,117,0.274
+Els Qu,run,XPOST_cwind_day,117,-0.024
+Els Qu,run,XPOST_comps,117,-0.066
+Meow,pre,const,183,-0.107
+Meow,pre,hour24,183,-0.246
+Meow,pre,night_day,183,-0.121
+Meow,pre,wind,183,-0.093
+Meow,pre,solar,183,-0.253
+Meow,pre,load,183,-0.138
+Meow,pre,shat_like,183,0.07
+Meow,pre,da_lag1,183,-0.112
+Meow,pre,fund_all,183,0.006
+Meow,pre,fund+hour24,183,-0.002
+Meow,pre,XPOST_cwind_day,183,-0.035
+Meow,pre,XPOST_comps,183,-0.033
+Meow,run,const,117,0.013
+Meow,run,hour24,117,0.142
+Meow,run,night_day,117,0.178
+Meow,run,wind,117,-0.025
+Meow,run,solar,117,0.26
+Meow,run,load,117,0.14
+Meow,run,shat_like,117,-0.027
+Meow,run,da_lag1,117,0.01
+Meow,run,fund_all,117,0.132
+Meow,run,fund+hour24,117,0.137
+Meow,run,XPOST_cwind_day,117,0.231
+Meow,run,XPOST_comps,117,0.319
+bahnac,pre,const,183,-0.1
+bahnac,pre,hour24,183,-0.182
+bahnac,pre,night_day,183,-0.103
+bahnac,pre,wind,183,-0.136
+bahnac,pre,solar,183,-0.246
+bahnac,pre,load,183,-0.126
+bahnac,pre,shat_like,183,-0.024
+bahnac,pre,da_lag1,183,-0.117
+bahnac,pre,fund_all,183,-0.17
+bahnac,pre,fund+hour24,183,-0.102
+bahnac,pre,XPOST_cwind_day,183,-0.102
+bahnac,pre,XPOST_comps,183,-0.105
+bahnac,run,const,117,-0.023
+bahnac,run,hour24,117,-0.331
+bahnac,run,night_day,117,-0.029
+bahnac,run,wind,117,0.035
+bahnac,run,solar,117,0.04
+bahnac,run,load,117,-0.052
+bahnac,run,shat_like,117,-0.063
+bahnac,run,da_lag1,117,-0.064
+bahnac,run,fund_all,117,0.01
+bahnac,run,fund+hour24,117,-0.131
+bahnac,run,XPOST_cwind_day,117,0.045
+bahnac,run,XPOST_comps,117,0.05

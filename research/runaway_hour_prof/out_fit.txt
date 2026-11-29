@@ -1,0 +1,23 @@
+team            Els Qu          Meow        bahnac       
+win                pre    run    pre    run    pre    run
+set                                                      
+XPOST_comps      0.010 -0.066 -0.033  0.319 -0.105  0.050
+XPOST_cwind_day -0.061 -0.024 -0.035  0.231 -0.102  0.045
+const           -0.039 -0.125 -0.107  0.013 -0.100 -0.023
+da_lag1         -0.044 -0.075 -0.112  0.010 -0.117 -0.064
+fund+hour24      0.147  0.274 -0.002  0.137 -0.102 -0.131
+fund_all         0.362  0.273  0.006  0.132 -0.170  0.010
+hour24          -0.097 -0.023 -0.246  0.142 -0.182 -0.331
+load            -0.041  0.019 -0.138  0.140 -0.126 -0.052
+night_day       -0.031  0.052 -0.121  0.178 -0.103 -0.029
+shat_like        0.189 -0.215  0.070 -0.027 -0.024 -0.063
+solar            0.121  0.213 -0.253  0.260 -0.246  0.040
+wind            -0.054  0.038 -0.093 -0.025 -0.136  0.035
+Els Qu pre {'const': np.float64(38.1), 'night': np.float64(59.7), 'wind_lvl': np.float64(-9.1), 'wind_shp': np.float64(3.2), 'solar_lvl': np.float64(-20.7), 'solar_shp': np.float64(-4.3), 'load_lvl': np.float64(2.4), 'load_shp': np.float64(15.2), 'shat_like': np.float64(34.4), 'da_lag1': np.float64(-28.5)}
+Els Qu pre hour24 [np.float64(-499.9), np.float64(277.9), np.float64(-20.1), np.float64(168.8), np.float64(-240.7), np.float64(217.8), np.float64(257.7), np.float64(29.1), np.float64(30.5), np.float64(-44.1), np.float64(53.6), np.float64(-422.8), np.float64(458.7), np.float64(-263.7), np.float64(-194.8), np.float64(16.6), np.float64(-38.6), np.float64(195.8), np.float64(64.2), np.float64(-201.9), np.float64(-61.0), np.float64(-445.8), np.float64(521.2), np.float64(-234.8)]
+Els Qu run {'const': np.float64(137.8), 'night': np.float64(-5.5), 'wind_lvl': np.float64(-11.1), 'wind_shp': np.float64(-33.0), 'solar_lvl': np.float64(-21.5), 'solar_shp': np.float64(4.0), 'load_lvl': np.float64(2.7), 'load_shp': np.float64(0.6), 'shat_like': np.float64(16.5), 'da_lag1': np.float64(-57.4)}
+Els Qu run hour24 [np.float64(253.9), np.float64(-420.8), np.float64(-16.9), np.float64(-89.8), np.float64(-395.7), np.float64(789.3), np.float64(-559.7), np.float64(178.2), np.float64(-108.5), np.float64(-62.3), np.float64(99.1), np.float64(411.8), np.float64(36.1), np.float64(355.0), np.float64(-425.2), np.float64(53.8), np.float64(-28.9), np.float64(-144.7), np.float64(212.0), np.float64(-333.9), np.float64(-71.5), np.float64(102.2), np.float64(-93.2), np.float64(-91.1)]
+Meow pre {'const': np.float64(27.8), 'night': np.float64(-11.6), 'wind_lvl': np.float64(-4.2), 'wind_shp': np.float64(8.7), 'solar_lvl': np.float64(-1.5), 'solar_shp': np.float64(-3.1), 'load_lvl': np.float64(-0.3), 'load_shp': np.float64(4.6), 'shat_like': np.float64(17.2), 'da_lag1': np.float64(1.8)}
+Meow pre hour24 [np.float64(-21.9), np.float64(-92.9), np.float64(127.8), np.float64(-19.0), np.float64(-239.9), np.float64(164.2), np.float64(122.0), np.float64(-62.8), np.float64(165.5), np.float64(33.2), np.float64(-70.5), np.float64(-194.7), np.float64(12.4), np.float64(61.4), np.float64(-41.8), np.float64(71.4), np.float64(25.2), np.float64(-80.2), np.float64(170.4), np.float64(-73.6), np.float64(72.9), np.float64(-316.7), np.float64(188.2), np.float64(-47.9)]
+Meow run {'const': np.float64(56.5), 'night': np.float64(-68.5), 'wind_lvl': np.float64(-2.2), 'wind_shp': np.float64(4.3), 'solar_lvl': np.float64(-12.8), 'solar_shp': np.float64(5.3), 'load_lvl': np.float64(2.3), 'load_shp': np.float64(-5.0), 'shat_like': np.float64(7.5), 'da_lag1': np.float64(30.3)}
+Meow run hour24 [np.float64(62.1), np.float64(-449.6), np.float64(-193.8), np.float64(117.7), np.float64(60.8), np.float64(505.8), np.float64(-513.7), np.float64(302.5), np.float64(-153.0), np.float64(21.1), np.float64(154.4), np.float64(134.3), np.float64(6.5), np.float64(202.7), np.float64(-12.4), np.float64(-278.5), np.float64(183.7), np.float64(214.7), np.float64(126.9), np.float64(-317.9), np.float64(35.6), np.float64(-42.1), np.float64(-203.1), np.float64(-52.9)]
