@@ -1,0 +1,18 @@
+--- dev n=344
+lag0   corr +0.256 | {'n': 344, 'mean': 5207, 't': np.float64(4.2), 'ex5': 1423, 'mon': '11+/1-'} | one-sided only {'n': 143, 'mean': 6304, 't': np.float64(2.3), 'ex5': 533, 'mon': '10+/2-'}
+l2     corr +0.079 | {'n': 344, 'mean': 1008, 't': np.float64(0.74), 'ex5': -31, 'mon': '8+/4-'} | one-sided only {'n': 143, 'mean': 1704, 't': np.float64(0.56), 'ex5': -134, 'mon': '8+/4-'}
+res2   corr +0.072 | {'n': 344, 'mean': 626, 't': np.float64(0.41), 'ex5': -174, 'mon': '7+/5-'} | one-sided only {'n': 143, 'mean': 778, 't': np.float64(0.23), 'ex5': -278, 'mon': '6+/6-'}
+l3     corr +0.035 | {'n': 344, 'mean': 1413, 't': np.float64(1.05), 'ex5': 91, 'mon': '8+/4-'} | one-sided only {'n': 143, 'mean': 2348, 't': np.float64(0.79), 'ex5': -60, 'mon': '7+/5-'}
+res3   corr +0.045 | {'n': 344, 'mean': 939, 't': np.float64(0.6), 'ex5': -101, 'mon': '8+/4-'} | one-sided only {'n': 143, 'mean': 701, 't': np.float64(0.2), 'ex5': -323, 'mon': '6+/6-'}
+m3_7   corr +0.067 | {'n': 344, 'mean': 2223, 't': np.float64(2.17), 'ex5': 386, 'mon': '8+/4-'} | one-sided only {'n': 143, 'mean': 3764, 't': np.float64(1.66), 'ex5': 160, 'mon': '8+/4-'}
+mkt3_7 corr +0.061 | {'n': 344, 'mean': 1715, 't': np.float64(1.6), 'ex5': 292, 'mon': '9+/3-'} | one-sided only {'n': 143, 'mean': 3293, 't': np.float64(1.4), 'ex5': 173, 'mon': '8+/4-'}
+res3_7 corr +0.045 | {'n': 344, 'mean': 2105, 't': np.float64(1.29), 'ex5': 299, 'mon': '6+/6-'} | one-sided only {'n': 143, 'mean': 3287, 't': np.float64(0.91), 'ex5': 45, 'mon': '5+/7-'}
+--- held-out n=208
+lag0   corr +0.149 | {'n': 208, 'mean': 1441, 't': np.float64(0.96), 'ex5': 5, 'mon': '2+/5-'} | one-sided only {'n': 91, 'mean': 796, 't': np.float64(0.26), 'ex5': -222, 'mon': '2+/5-'}
+l2     corr +0.017 | {'n': 208, 'mean': 1576, 't': np.float64(0.86), 'ex5': -76, 'mon': '4+/3-'} | one-sided only {'n': 91, 'mean': 3200, 't': np.float64(0.84), 'ex5': -113, 'mon': '5+/2-'}
+res2   corr -0.040 | {'n': 208, 'mean': -1136, 't': np.float64(-0.54), 'ex5': -669, 'mon': '2+/5-'} | one-sided only {'n': 91, 'mean': -825, 't': np.float64(-0.19), 'ex5': -508, 'mon': '4+/3-'}
+l3     corr +0.091 | {'n': 208, 'mean': 3681, 't': np.float64(2.14), 'ex5': 399, 'mon': '5+/2-'} | one-sided only {'n': 91, 'mean': 4404, 't': np.float64(1.25), 'ex5': 34, 'mon': '5+/2-'}
+res3   corr +0.083 | {'n': 208, 'mean': 2438, 't': np.float64(1.21), 'ex5': 85, 'mon': '5+/2-'} | one-sided only {'n': 91, 'mean': 2067, 't': np.float64(0.49), 'ex5': -234, 'mon': '5+/2-'}
+m3_7   corr -0.068 | {'n': 208, 'mean': -1235, 't': np.float64(-1.12), 'ex5': -472, 'mon': '3+/4-'} | one-sided only {'n': 91, 'mean': -3951, 't': np.float64(-1.78), 'ex5': -566, 'mon': '3+/4-'}
+mkt3_7 corr -0.090 | {'n': 208, 'mean': -1230, 't': np.float64(-0.89), 'ex5': -530, 'mon': '5+/2-'} | one-sided only {'n': 91, 'mean': -3701, 't': np.float64(-1.27), 'ex5': -611, 'mon': '3+/4-'}
+res3_7 corr -0.066 | {'n': 208, 'mean': -3691, 't': np.float64(-1.84), 'ex5': -1122, 'mon': '2+/5-'} | one-sided only {'n': 91, 'mean': -9346, 't': np.float64(-2.31), 'ex5': -1204, 'mon': '1+/6-'}
