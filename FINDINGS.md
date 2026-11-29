@@ -471,3 +471,9 @@ Reallocate one average submitted tranche between more and less aggressive price 
 
 ### KILL grid-marginal-allocation
 All 263 settled 180 MW dates through August 12 paired. At K=0.02 book-only, plus clean DA, and plus settlement yielded −€33.67, −€36.67 and −€40.60/day against native receipts. All 15 reserved days were flat to the cent for each arm; auction and full models moved volume in 13 and 9 hours but never changed net fills. Hindsight best permitted action or hold was worth €5,855.47/day on those same dates. No deployment. Forward runs 20261129T043024Z_dev_grid_actual_books_tranche_reallocation_cbf20b and 20261129T043024Z_dev_grid_actual_books_tranche_reallocation_b4dbad; full 20261129T043111Z_dev_grid_actual_books_tranche_reallocation_b2fbbe, t=−1.85.
+
+### HYPOTHESIS · order-size-response
+Re-clearing the actual ladder should produce diminishing incremental EUR per quarter of submitted volume, particularly at 180 MW. Test half versus full and feasible doubling within cap on matched R2 and R3 dev days. A 28-mature-day full-minus-half trigger may recover one MDE or more where the extra volume persistently loses. Decision rule and fixed size grid in research/order_size_response/README.md.
+
+### KILL · order-size-response
+At K=0.02 the second half of the submitted book earned €937/day at 60 MW and €835/day at 180 MW. Full-size PnL was 1.59× and 1.64× half-size PnL. A request to double from the actual book hit side caps and showed NOISE in both phases. The 28-mature-day marginal-return rule lost €616/day at 60 MW (t −1.38, run 20261129T043407Z_dev_order_size_response_7ff22a) and €475/day at 180 MW (t −1.04, run 20261129T043308Z_dev_order_size_response_9f3652). Both dev gates failed. Retain actual sizing. Full stress and exposure evidence in research/order_size_response/README.md.

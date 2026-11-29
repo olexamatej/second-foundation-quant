@@ -1,0 +1,38 @@
+{
+  "receipt": "20261129T043236Z_dev_grid_trading_incumbent_receipts_0a0298",
+  "excluded": [],
+  "scenarios": {
+    "0.02": {
+      "1": "20261129T043236Z_dev_order_size_response_1b9e12",
+      "0.25": "20261129T043252Z_dev_order_size_response_90ad2f",
+      "0.5": "20261129T043312Z_dev_order_size_response_737e9c",
+      "0.75": "20261129T043333Z_dev_order_size_response_fe503f",
+      "2.0": "20261129T043354Z_dev_order_size_response_7fd959",
+      "adaptive": "20261129T043407Z_dev_order_size_response_7ff22a"
+    },
+    "0.0": {
+      "1": "20261129T043407Z_dev_order_size_response_fdbede",
+      "0.25": "20261129T043407Z_dev_order_size_response_2c7be7",
+      "0.5": "20261129T043407Z_dev_order_size_response_aad95f",
+      "0.75": "20261129T043408Z_dev_order_size_response_7db784",
+      "2.0": "20261129T043408Z_dev_order_size_response_642f44",
+      "adaptive": "20261129T043408Z_dev_order_size_response_f75780"
+    },
+    "0.0087": {
+      "1": "20261129T043408Z_dev_order_size_response_99524d",
+      "0.25": "20261129T043408Z_dev_order_size_response_7c05f1",
+      "0.5": "20261129T043408Z_dev_order_size_response_9bd6ce",
+      "0.75": "20261129T043409Z_dev_order_size_response_892c4e",
+      "2.0": "20261129T043409Z_dev_order_size_response_b7e54e",
+      "adaptive": "20261129T043409Z_dev_order_size_response_805b20"
+    },
+    "0.028": {
+      "1": "20261129T043409Z_dev_order_size_response_556db8",
+      "0.25": "20261129T043409Z_dev_order_size_response_bae56a",
+      "0.5": "20261129T043409Z_dev_order_size_response_c3d5f1",
+      "0.75": "20261129T043410Z_dev_order_size_response_773e1d",
+      "2.0": "20261129T043410Z_dev_order_size_response_3aea85",
+      "adaptive": "20261129T043410Z_dev_order_size_response_98df5d"
+    }
+  }
+}
