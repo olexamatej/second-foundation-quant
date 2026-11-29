@@ -1,0 +1,2 @@
+real k=0: mean +576 t +1.58
+placebo n 19: mean of means -322, sd 399; share of placebo t >= real t: 0.00; placebo t pctl 50/90/max -0.79 0.42 1.14
