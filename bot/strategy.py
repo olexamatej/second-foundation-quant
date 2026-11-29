@@ -57,6 +57,31 @@ def _record_day_ahead_forecast(brief: dict[str, Any], spreads: pd.DataFrame) -> 
         print(f"nuclear price forecast queue: {type(error).__name__}", flush=True)
 
 
+SHAT_LOG = Path(__file__).resolve().parent.parent / "runs" / "live" / "shat_final.jsonl"
+
+
+def _log_traded_shat(brief: dict[str, Any], calls: list[tuple[float, float, float]]) -> None:
+    """Append the cap and the Ŝ/D̂ each product's ladder was actually built from (research/sf_r6_180 check kit)."""
+    if not _live_writer:
+        return
+    try:
+        import json
+        from datetime import datetime, timezone
+
+        lim = brief.get("order_constraints") or {}
+        products = [str(p) for p in brief.get("products") or []]
+        row = {"utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "day": str(brief.get("delivery_day")),
+               "round": str(brief.get("round_id") or brief.get("id") or ""), "strategy": NAME,
+               "cap_buy": lim.get("max_buy_mw_per_product"), "cap_sell": lim.get("max_sell_mw_per_product"),
+               "n_per_side": lim.get("max_orders_per_side_per_product"),
+               "aligned": len(calls) == len(products), "products": products,
+               "s_hat": [round(c[0], 4) for c in calls], "d_hat": [round(c[1], 4) for c in calls]}
+        with SHAT_LOG.open("a") as fh:
+            fh.write(json.dumps(row) + "\n")
+    except Exception as error:
+        print(f"shat log: {type(error).__name__}", flush=True)
+
+
 def drop_hours(orders: list[dict[str, Any]], hours_utc: frozenset[int]) -> list[dict[str, Any]]:
     """Orders without the products whose delivery starts in one of the given UTC hours."""
     if not hours_utc:
@@ -75,7 +100,24 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             kw["wind"] = True
         if _thermal_active:
             kw["thermal"] = True
-        orders = drop_hours(strategy_v2rs.decide(brief, spreads, **kw), NIGHT_OFF_UTC)
+        calls: list[tuple[float, float, float]] = []
+        base_ladder = strategy_v2rs.ladder
+
+        def recording_ladder(s_hat, d_hat, cap_mw, n, lo, hi):  # logs inputs only; the book is base_ladder's
+            try:
+                if len(calls) >= len(brief.get("products") or []):  # a fallback re-run starts a fresh pass
+                    calls.clear()
+                calls.append((float(s_hat), float(d_hat), float(cap_mw)))
+            except Exception:
+                pass
+            return base_ladder(s_hat, d_hat, cap_mw, n, lo, hi)
+
+        strategy_v2rs.ladder = recording_ladder
+        try:
+            orders = drop_hours(strategy_v2rs.decide(brief, spreads, **kw), NIGHT_OFF_UTC)
+        finally:
+            strategy_v2rs.ladder = base_ladder
+        _log_traded_shat(brief, calls)
         _record_day_ahead_forecast(brief, spreads)
         return orders
     finally:
