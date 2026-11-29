@@ -34,7 +34,7 @@ class Round2(LiveMarketProblem):
             raise ValueError("Round 2 research replay is dev only")
         start = date.fromisoformat(os.environ.get("SF_ROUND2_SCORE_START", START.isoformat()))
         stop = date.fromisoformat(os.environ.get("SF_ROUND2_STOP", STOP.isoformat()))
-        if not FLOOR <= start < stop <= STOP:
+        if not FLOOR <= start < stop:
             raise ValueError("Invalid Round 2 scoring bounds")
         warm, scored, hashes = [], [], []
         with connect(Path(os.environ["SF_MARKET_DB"])) as db:
@@ -183,7 +183,7 @@ def incumbent_orders(split):
         return BotOrders("active").fit_predict(split, {})
 
 
-def payoff_orders(split):
+def payoff_orders(split, *, weekend_hour_pooling=False):
     feature_parts = []
     test = list(split.test_df["gate"].iloc[::24])
     for gate in split.train_df["gate"]:
@@ -200,12 +200,23 @@ def payoff_orders(split):
             X = pd.concat(feature_parts)
             joined = gate.spreads.set_index("delivery_utc").join(X, how="inner").dropna()
             if len(joined) >= 14 * 24:
+                training = joined.iloc[:, 2:].to_numpy()
+                products = pd.DatetimeIndex(gate.brief["products"])
+                current = features
+                if weekend_hour_pooling and products[0].day_of_week >= 5:
+                    training = with_weekend_hours(training, joined.index)
+                    current = with_weekend_hours(features, products)
                 actions[day * 24:(day + 1) * 24, 0] = choose_orders(
-                    joined.iloc[:, 2:].to_numpy(), joined["da"].to_numpy(),
-                    joined["spread"].to_numpy(), features, gate.brief["order_constraints"],
+                    training, joined["da"].to_numpy(),
+                    joined["spread"].to_numpy(), current, gate.brief["order_constraints"],
                 )
         feature_parts.append(pd.DataFrame(features, index=pd.DatetimeIndex(gate.brief["products"])))
     return actions
+
+
+def with_weekend_hours(features, times):
+    weekend_hours = np.eye(24)[times.hour] * (times.day_of_week >= 5)[:, None]
+    return np.column_stack([features, weekend_hours])
 
 
 def choose_orders(X, da, spread, features, constraints):

@@ -62,3 +62,36 @@ VERDICT: t=-0.79 vs req=1.66 (deflate n=1) | shrink_Δ=-10909.6825 (tried #2) | 
 **KILL** the preregistered recipe. Monthly paired totals were positive in 2025-11 and 2026-06 and negative in 2025-09, 2025-10 and 2026-07. The curve re-clearing, impact sensitivity and separate historical sign check were reserved for a policy that cleared dev. The capture contained the 60 MW regime only.
 
 The paired diagnosis localized the loss to weekends. Mean Δ was +€401.80 on weekdays and −€16,756.90 on weekends. The first and second chronological halves had opposite signs, and Δ after removing the five best days was −€12,245.48/day.
+
+## Weekend follow-up
+
+The original weekend diagnostic used the same pinned capture as the primary study. It ran the incumbent (`20261129T021141Z_dev_round2_incumbent_973bf5`) and original policy (`20261129T021153Z_dev_round2_direct_payoff_204d1e`) on 12 complete Saturday–Sunday pairs. The original model offered 15,921 MWh of buys and filled 14,031 MWh, including 8,648 MWh on negative spreads. The incumbent offered 14,523 MWh of buys and filled 9,463 MWh, including 5,773 MWh on negative spreads. The original policy's losing buys cost €470,217 versus €222,382 for the incumbent. On sells, the original model earned €31,502 net versus €262,643 for the incumbent. Moving each submitted order to the price bounds while preserving side and size worsened the original model's PnL. No scored weekend day had more than seven calendar days since the last fully observed settlement. This points to the payoff forecast and order selection as well as execution.
+
+### Preregistration
+
+Test one default-off flag, `weekend_hour_pooling`. On weekends, augment the existing one-hot UTC-hour features with their interaction with the weekend indicator. Fit the same ridge jointly on all gate-visible observed rows, so the weekend hourly deviations are regularized toward the shared model. Apply the same payoff target, fill model, volume rule, action grid and ridge penalty. Use the exact original order path on weekdays. The expected lift is about one paired minimum detectable effect against the original weekend policy, with higher payoff on both Saturdays and Sundays. The previously scored weekends establish the perfect-execution ceiling and give diagnostic comparisons only.
+
+For the prospective comparison, pin the capture available at launch. Starting July 15, 2026 UTC, include all complete Saturday–Sunday pairs of 60 MW rounds in that snapshot. The policies still walk through weekdays and the earlier Round 2 warmup chronologically. Compare the single patch against the original and the frozen incumbent using the same delivery days and fingerprints. Require exact flag-off parity, weekend prefix invariance, and unchanged weekday orders. A KEEP requires prospective dev passes against both, with no WORSE or NOISE tag and gains in the predicted days. A gain against the original alone can justify HOLD for research if it passes the gate. Otherwise KILL on a failing or NOISE prospective comparison. If the captured window lacks enough complete later weekends to run the gate, stop at diagnostic results. This is a research comparison using recorded clearing prices. All shipping checks from the first study still apply.
+
+### Weekend results
+
+On the 12 previously viewed weekends, the patch (`20261129T021315Z_dev_round2_weekend_hour_pooling_8a964d`) changed PnL by −€7.51 per day versus the original. Saturday Δ was −€751.16 and Sunday Δ was +€736.15. The perfect-execution ceiling (`20261129T021314Z_dev_round2_perfect_execution_077759` versus `20261129T021312Z_dev_round2_direct_payoff_58645e`) was +€72,880.30 per day under the recorded-price fill model.
+
+The prospective evaluation pinned the 2026-07-15 through 2026-08-16 window. Every scored Saturday and Sunday had a settled matched brief at 60 MW. The five pairs began July 18, July 25, August 1, August 8 and August 15. The prospective run summaries share fingerprint `a6e88f86194f24b9`. The enabled policy passed prefix invariance and exact weekday order parity.
+
+| VM harness run | Mean EUR per weekend day |
+| --- | ---: |
+| Incumbent `20261129T021322Z_dev_round2_incumbent_b251b9` | +9,859.46 |
+| Original `20261129T021336Z_dev_round2_direct_payoff_5b4dd4` | +17,867.82 |
+| Flag off `20261129T021339Z_dev_round2_weekend_hour_pooling_8006bb` | +17,867.82, identical paired scores |
+| Enabled vs original `20261129T021342Z_dev_round2_weekend_hour_pooling_db7d7d` | +19,535.24 |
+| Enabled vs incumbent `20261129T021345Z_dev_round2_weekend_hour_pooling_03c3b9` | +19,535.24 |
+
+```text
+GATE[dev]: FAIL vs 20261129T021336Z_dev_round2_direct_payoff_5b4dd4 | raw_Δ=+1667.4186 | trimmed_Δ=+1091.3752 | boot_p5=+109.3177 | DM(lag=2) p=0.1184 | risk_adj_Δ=+1879.7176 | tail_Δ=+0.0000 | cvar_ok=True(info)
+VERDICT: t=1.73 vs req=1.83 (deflate n=1) | shrink_Δ=+588.4496 (tried #2) | MDE=2449.6192  <- NOISE: t below required, do not chase
+GATE[dev]: FAIL vs 20261129T021322Z_dev_round2_incumbent_b251b9 | raw_Δ=+9675.7830 | trimmed_Δ=+5564.3209 | boot_p5=-9121.2725 | DM(lag=2) p=0.4559 | risk_adj_Δ=+1713.7894 | tail_Δ=+28198.4888 | cvar_ok=False(info)
+VERDICT: t=0.78 vs req=1.83 (deflate n=1) | shrink_Δ=-4196.7787 (tried #2) | MDE=31495.3357  <- NOISE: t below required, do not chase
+```
+
+**KILL** this recipe. Against the original, Saturday Δ averaged +€3,031.29 and Sunday Δ +€303.55. Against the incumbent, Saturday Δ was −€5,742.89 and Sunday Δ +€25,094.45. Both prospective comparisons failed. The five pairs could detect effects of about €2,450/day against the original and €31,495/day against the incumbent at the harness's stated power. Both observed gains fell below those levels. The shipping checks remain contingent on a passing dev comparison.

@@ -894,3 +894,13 @@ On the same captured Round 2 panel the regime-weighted policy gained €686/day 
 
 ### KILL · r2-clean-fundamentals
 The opening-outlook model gained €2,948/day vs team receipts, t=0.62 vs 1.66, GATE[dev] FAIL / NOISE, with three positive and two negative months. Removing the five largest gains leaves −€2,884/day. Run 20261129T020706Z_dev_r2_new_fundamentals_12d141 and independent rerun 20261129T020914Z_dev_r2_new_fundamentals_1788fb. All three independent designs remain available as research implementations. No promotion.
+
+### HYPOTHESIS · round2-weekend-hour-pooling
+
+The viewed weekends show a large penalty on wrong-way buy fills and poor sell edge. Fit a weekend-by-UTC-hour interaction in the existing pooled conditional payoff and fill ridge, with the existing regularization and unchanged weekday policy. Expect a gain of about one paired MDE against the original payoff policy on weekends, with gains in both Saturday and Sunday. Test once against the original and the incumbent on complete later Round 2 weekends. Previously scored weekends are diagnostic. The decision rule is preregistered in `research/round2_payoff/README.md`.
+
+### KILL · round2-weekend-hour-pooling
+
+Five prospective complete 60 MW weekends, July 18 through August 16, 2026 UTC. `20261129T021342Z_dev_round2_weekend_hour_pooling_db7d7d` versus the original `20261129T021336Z_dev_round2_direct_payoff_5b4dd4` gained €1,667.42/day, `GATE[dev]: FAIL` and `NOISE` with t 1.73 versus 1.83 required. `20261129T021345Z_dev_round2_weekend_hour_pooling_03c3b9` versus incumbent `20261129T021322Z_dev_round2_incumbent_b251b9` gained €9,675.78/day, `GATE[dev]: FAIL` and `NOISE` with t 0.78 and negative bootstrap p5. Flag-off parity, prefix invariance and weekday order parity passed. The previously viewed twelve weekends showed −€7.51/day versus the original.
+
+Kill the preregistered pooled weekend-hour interaction at the existing ridge penalty. The data detected neither prospective gain at the required level. The incumbent comparison improved on Sundays and lost on Saturdays.
