@@ -1,81 +1,41 @@
-# AGENTS.md: hard rules
+# AGENTS.md — Operating Rules (180 MW Endgame)
 
-See `GLOSSARY.md` for terms (zones, gate, VERDICT, tried #N, lines, decisions). Zones: `dev` (free) · `select` (10 queries/problem) · `holdout` (2, locked; optional).
+Read [STATE.md](STATE.md) first for the live bot, current standings, verified physics, and confirmed dead-ends. Historical logs live in [docs/FINDINGS_ARCHIVE.md](docs/FINDINGS_ARCHIVE.md).
 
-1. **Holdout is locked.** Read, slice, plot or run `--zone holdout` only with explicit user approval in the current turn.
-2. **Single source of truth.** Every reported number comes from `sf-harness eval|ablate`. The causality probe and the budgets are automatic. The adapter's `feature_cols` must list every column known at gate closure, and `--no-causality-check` works on dev only. A number an agent reports is a claim until its run id's `runs/summary/<run_id>.json` shows the same value. Read runs through `leaderboard`, `ledger` and `diagnose`, never by listing or grepping `runs/`.
-3. **One mechanic = one flag** in `strategy.DEFAULTS`; defaults reproduce the base, so all flags off prints `[IDENTICAL]`.
-4. **The gate decides.** KEEP needs `GATE[dev]: PASS` with no `WORSE`/`NOISE` tag (`LIKELY WINNER'S CURSE` is a note on dev and blocks only a select candidate); PROMOTE needs select `GATE: PASS` against the current champion `*` (the free baseline only before the first PASS). `ablate`/`perturb` run on dev only.
-5. **FINDINGS.md is an append-only log.** Write a `HYPOTHESIS` entry before a run and a decision entry (`KEEP` / `HOLD` / `KILL` / `PROMOTE`) after it, linked by slug. Append only with `cat >> FINDINGS.md <<'EOF'`, never by rewriting the file; parallel appends then merge without conflicts. The ledger already holds every run.
-6. **Own path, no worktrees by default.** Parallel agents share the main checkout; each writes only its own new file (`sf_harness/strategies/<idea>.py`) or nothing, and only the lead commits. Use a worktree only when an agent must edit shared code, through `sf-swarm`, with ≤ 3 open. Worktrees share the main checkout's `runs/` and `data/`.
-7. **Tests are temporary.** Verify a change with a throwaway check (a script in `/tmp`, a CLI run), then delete it; never commit a test. `selfcheck --problem <p>` is the only standing check.
-8. **Conventional Commits.** Use `type(scope): imperative summary`, one logical change per commit. Types: `feat` `fix` `perf` `refactor` `docs` `chore`. Scope = the strategy, problem or module (`feat(ridge): add hour-of-day flag`). A kept experiment puts its evidence in the body: run id, `VERDICT:` line.
-9. **Push directly to `master`.** Rebase on the latest `origin/master` and push with `git push origin HEAD:master`. Do not create pull requests for this repository.
+## 4 Hard Safety Rules (Never Break)
+1. **Strict gate causality.** Every feature, weight, bias, and training row for delivery day `D` (gate `D−1 12:00 UTC`) may use only data released before that gate (`delivery_end <= gate`, `published_utc <= gate`, `create_date_utc <= gate`).
+2. **Single live order writer.** Only the team's designated live bot (currently ramsay's machine) sends orders. Never start `bot/run.py` or call `PUT /api/game/orders` elsewhere. Keep `.env` and API tokens out of git and tool output.
+3. **Human sign-off + instant rollback.** Never edit `bot/strategy.py` without explicit user approval and a tested 1-line rollback. Put prototypes in standalone modules (e.g., `bot/strategy_v3_*.py`).
+4. **Impact-aware evaluation.** Any sizing, ladder, or multi-player change must be scored by re-clearing on released DA curves (`bot/impact.py` / `clear_book`) plus realised self-impact `k_RT ∈ {0.0087, 0.02, 0.028}` EUR/MWh/MW. Fixed-price replay is diagnostic only.
 
-## Phases (T = total time)
-Lines are hats, not people (`GLOSSARY.md`): Eval · Data · Exploit · Explore.
+## Evaluation Gates (Multi-Player Reality, Not Zero-Team History)
+**Score = cumulative EUR PnL.** ~80% of total MW-rounds occur in the 180 MW phase (`03:00–07:00 UTC / 04:00–08:00 CET`).
 
-| Phase | Work | Ends when |
-|---|---|---|
-| Setup | `sf-discover` ∥ `sf-setup` | every `SETUP_DECISIONS.md` item decided, cent parity, blind scorer and as-of checks agree, valid submit, ceiling, 3+ open hypotheses |
-| Experiment | Exploit ∥ Explore, `sf-experiment` loop | the last ~25% of T starts (spend ≤ 3 select queries before then) |
-| Robustness | `sf-robustness` | freeze parity, select PASS, holdout 1× (if there is one) |
+Do **not** require `2023–24 history Δ ≥ 0` for multi-player, adaptive, sizing, or execution strategies — the 2023–24 archive has zero competing teams, so crowd-aware defenses and live-2026 recalibrations naturally lose there. Use two separate gates instead:
 
-Live market (a bid every tick): start with `sf-live`, which runs a fast subset of Setup until the bot bids, then these phases in full while it runs.
+1. **Physics / Signal Gate (crowd-free):**
+   - Measure physical imbalance prediction (`actual_tech - DA_live_view`, or implied fundamental spread) walk-forward across archive + all live days (`data/canonical/live_hourly.parquet`).
+   - Require positive OOS skill improvement in both 2025 and 2026 live halves (and lower MW MAE / higher correlation with physical imbalance).
+2. **Trading / 180 MW Gate (multi-player):**
+   - Re-clear on actual live 60 MW curves (`data/orders_decode/curves/`) split into **2025** vs **2026** OOS, plus **180 MW crowd-scaling stress worlds** (`crowd ×1.0`, `×1.7`, `×2.5`) across `k_RT ∈ {0.0087, 0.02, 0.028}`.
+   - Ship / propose if the candidate beats the live baseline on live 60 MW (positive in both halves or `t ≥ 1.8`, surviving ex-top-5) **or** strongly dominates worst-case 180 MW crowd-overshoot regret without sacrificing base EV.
+   - Report: mean EUR/day, paired Δ, t-stat, ex-top-5, positive/negative month counts, Sharpe, and MaxDD.
+3. **Live 180 MW Mechanism Trigger (first 10–30 rounds):**
+   - Do not wait for noisy daily-PnL `t ≥ 3.0` on N=10 days (SD ≈ 100k EUR/day). Monitor high-SNR hourly mechanism metrics: `tax_share = K_br · slope(crowd_net ~ Ŝ)` and `corr(Ŝ, realised_spread)` over settled 180 MW hours. If `tax_share > 0.9` and `corr(Ŝ, spread) ≤ 0`, propose an immediate pivot to passive two-sided fair-value ladders / uncrowded `s_alpha`.
 
-## Hackathon infrastructure
+## Architecture & Workflow Rules
+- **Clean-slate strategies are encouraged.** Do not force every idea to be a 1-parameter flag patched onto frozen 2023 `v2`. Build standalone candidates (`bot/strategy_v3_*.py`, nonlinear/GBDT/quantile models, two-sided `R̂` ladders) and benchmark them directly against `bot/strategy.py`.
+- **One canonical live dataset.** Refresh and read `data/canonical/live_hourly.parquet` via `.venv/bin/python scripts/build_canonical_live.py` (opens `data/market_index/live.sqlite3` read-only `?mode=ro`). Do not build new ad-hoc scrapers into `/tmp/`.
+- **Fast local curve evals & VM/MetaCentrum runs.** Running focused local walk-forward + live-curve re-clear scripts on `data/market_index/live.sqlite3` (`mode=ro`) and `data/orders_decode/curves/` is allowed for fast iteration. For shared canonical runs, full harness evals, and large sweeps, **prefer the Lufy VM (`10.77.42.1`) and its MetaCentrum Eval Hub (`http://10.77.42.1/eval-hub/`)**.
+- **Own path.** Parallel agents write only to their own new folder (`research/<topic>/`) or standalone module (`bot/strategy_<name>.py`). Never mutate shared files while another agent is running.
+- **Keep `FINDINGS.md` concise and append-only.** Log new 180 MW hypotheses/decisions in `FINDINGS.md` and update `STATE.md` when the live bot or standings regime changes.
+- **Conventional Commits.** `type(scope): imperative summary`. Keep throwaway test scripts out of git.
 
-**Services.** Read the [infrastructure runbook](docs/INFRASTRUCTURE.md) for VM access, deployments, dashboard hosting, or VPN troubleshooting. Use your own [private access bundle and pinned SSH host key](docs/INFRASTRUCTURE.md#connect-to-the-vm). If the bundle is missing, ask the operator where it was extracted. Keep credentials out of Git and tool output.
-
-When adding, changing, moving, or retiring a deployed service, update the [service inventory](docs/INFRASTRUCTURE.md#service-inventory) and affected runbook steps in the same change. Follow the [verification steps](docs/INFRASTRUCTURE.md#keep-the-service-inventory-current) before calling the deployment complete.
-
-- **No local evals or tests (hard rule).** NEVER run `sf-harness eval|ablate|perturb`, bot backtests, pytest, or heavy tests on the local laptop/workstation. Always run them either on **MetaCentrum** (preferred for dev evals via Eval Hub / Dashboard API / `scripts/remote_eval.py`) or over SSH on the **VM** (`sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`).
-- **Main evaluator (VM).** Run select queries, VM-side checks, and fallback dev evals over SSH on `sf-hackathon` at `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant`, where canonical `data/` and `runs/` live. Use the VM ledger and baselines for comparisons. The Eval line runs `select` there one query at a time under the existing gate and budget rules.
-- **MetaCentrum remote dev evals (Dashboard & API).** Submit dev evaluations to MetaCentrum either from the dashboard UI (**Testy strategií → Spustit eval na MetaCentru**), via the Dashboard API (`http://10.77.42.1/dashboard/api/eval-jobs`), via the Eval Hub API (`http://10.77.42.1/eval-hub/api/jobs`), or via `python3 scripts/remote_eval.py`.
-  - **Datasets:** Every market eval targets either `dataset="historical"` (`problem="market_historical"`, original history archive only) or `dataset="full"` (`problem="market_full"`, original archive + all captured settled live rounds from `live.sqlite3`).
-  - **Submit via CLI (auto-bundles local `sf_harness/` + `bot/`):**
-    `python3 scripts/remote_eval.py eval --dataset full --strategy sf_harness.strategies.live_bots:v2rs --baseline <run_id> --note "<slug>" --wait`
-    (use `--dataset historical` for archive-only, `--start YYYY-MM-DD --stop YYYY-MM-DD` to slice, `--params '{...}'`, `--pull` to fetch summary/artifact locally).
-  - **Submit via Dashboard API:**
-    `curl -fsS -X POST http://10.77.42.1/dashboard/api/eval-jobs -H 'Content-Type: application/json' -d '{"dataset":"full","strategy":"v2rs","note":"<slug>"}'`
-    Then poll `GET http://10.77.42.1/dashboard/api/eval-jobs/{job_id}` until `status` is `done` or `failed`, and read `result.run_id` + `GET http://10.77.42.1/dashboard/api/runs/{run_id}` (note: when submitting uncommitted local code changes, use `scripts/remote_eval.py` or pass `bundle_tar_gz_b64` so the worker receives your overlay).
-  - **Check workers & queue:** `GET http://10.77.42.1/dashboard/api/eval-jobs` or `python3 scripts/remote_eval.py status`.
-- **Strategy Lab.** Open [the VPN dashboard](http://10.77.42.1/dashboard/) for market history, MetaCentrum eval submission, **Latest tests**, and harness runs.
-- **Live orders.** Use offline backtests on MetaCentrum or the VM for experiments. Leave the VM order writer off while the team bot is running elsewhere.
-
-### Strategy Lab API for analysis
-
-On WireGuard, start at the [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) with `curl -fsS`. Catalog paths are relative to `http://10.77.42.1/dashboard/`.
-
-- To analyze a round, find its ID with `api/agent/v1/rounds?day=YYYY-MM-DD`, open `api/agent/v1/rounds/{round_id}`, then follow `links.execution` for our orders and fills. Check the release and execution status before joining records.
-- For all teams and daily PnL, read `api/agent/v1/teams?days=all`. Join `daily[].published_pnl_eur` to `teams[].team_id`. For a specific day, read `api/teams/day?day=YYYY-MM-DD`.
-- For our gap to Oracle, read `api/agent/v1/oracle-gap?days=7` and sort breakdowns by `gap_eur`. Check `paired_hours` and `position_hours` first. Use `api/oracle/parts` for live `lacks` and historical strategy scorecards, then `api/market/analysis?day=YYYY-MM-DD` or the catalog's market and weather routes for the underlying inputs.
-- Pin `end=YYYY-MM-DD` for reproducible delivery windows. Cite endpoint, UTC window, coverage, Oracle model and run IDs where applicable. Published team PnL and hindsight diagnostics inform hypotheses. Report strategy performance and gate decisions from verified harness runs under rule 2.
-
-See the [API fields, models and examples](docs/STRATEGY_LAB_API.md).
-
-## Evaluation gate (anti-overfitting)
-Applies to every change to the live auction strategy (`bot/`), in addition to rule 4.
-- **Score = total EUR PnL.** ~75–80% of the remaining score comes from the 180 MW phase (04:00–08:00 CET); the rest is at 60 MW. Judge changes in €/day at 60 and 180 MW. 20 MW results are not decision evidence.
-- **Ship only if all of these hold:**
-  - Fresh live data gives t ≥ 2.5 on the paired daily Δ against the live strategy, re-cleared on the live curves with `bot/impact.clear_with_order`.
-  - The history Δ (2023-07..2024-12) is not negative.
-  - The change wins at all three self-impact K values (0.0087, 0.02 and 0.028 €/MWh per MW, combined). State which K each number uses.
-  - It survives dropping the top-5 days.
-  - The report gives the count of positive and negative months.
-- **History is a sign check only.** ~80 variants were already tuned on it (Bonferroni req t ≈ 3.24, `research/decide_drift/part2_out.txt`), so do not search for new signals there. Overlapping 30/90/550-day windows are not independent evidence. Example: solar had hist t 1.04 (`research/solar180/summary.md`) but live t −1.72 (`research/solar_live_eval/README.md`).
-- **Pre-register.** Write the decision rule (result → action) in the research README before you look at the result.
-- **Two different Ks.** Self-impact K (above) is not the drift strength `K = 0.5` (`SF_V2RB_K`) in `bot/strategy_v2rb.py`.
-
-## Exploit trap
-- Explore is gated against Exploit's clean core (no overlays), in a fixed slot agreed up front (≈ 20% of T).
-- **Stall trigger.** If 2–3 oracle-backed hypotheses in a row on Exploit come back `NOISE`, stop patching and move that hat to Explore.
-- **Blend** (Eval). Once Explore has a dev best, before Robustness, gate a 50/50 blend against each; if it beats both at t ≥ req, it is the new best. Correlation doesn't predict it (at 0.945, a blend still won at t=2.29).
-- ~80% of Experiment time goes to structural changes, not flags.
-
-## Team (one machine per person)
-- Each person runs agents only on their own machine.
-- Sync through git. After every decision, and at least every ~30 minutes, commit your strategy file, `runs/summary/` and FINDINGS, then run `git pull --rebase --autostash && git push`. `data/` is not in git, so everyone uses the same files from the shared drive.
-- The adapter is locked once Setup ends. Only Eval changes it and tells the others, who pull. Everyone then re-runs the baselines they gate against, because a change to the data, split or scorer makes old runs incomparable.
-- The Eval line runs select on the VM one query at a time. Sync Git and update the VM checkout right before `eval --zone select`, then commit and push the new summary right after. The budget, `tried #N` and the Bonferroni count see only the evaluator's runs, and two parallel queries both pass the budget check.
-- Gate against a baseline in the same VM ledger. If a baseline came from another machine and its artifacts are missing, re-run it on the VM with the same params before using `diagnose`.
+## Infrastructure (Lufy VM Primary)
+- **Lufy VM (`sf-hackathon` at `10.77.42.1` over WireGuard — PRIMARY, use it!):**
+  - **SSH / canonical evaluator:** `10.77.42.1` in `/srv/hackathon/apps/second-foundation-quant` (canonical `data/`, `runs/`, and `--zone select`).
+  - **Strategy Lab & Agent API:** `http://10.77.42.1/dashboard/` and `http://10.77.42.1/dashboard/api/agent/v1` (includes our own orders, fills, execution reconciliation, and Oracle breakdowns).
+  - **MetaCentrum Eval Hub:** `http://10.77.42.1/eval-hub/` (or via Dashboard UI / `scripts/remote_eval.py`).
+- **Live game & public standings:** `https://hackathon.ana.secfo.dev/screen/data` (read-only GET, real-time).
+- **Local live data:** `data/market_index/live.sqlite3` (always open read-only `mode=ro`), `data/orders_decode/curves/` (live DA curves), `data/history/` (2023–24 archive).
+- **Public backup mirror:** `https://sf.krejzac.cz` (read-only mirror, no VPN) and `https://sf-eval.krejzac.cz` (backup MetaCentrum hub). See [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md).
