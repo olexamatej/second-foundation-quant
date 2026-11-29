@@ -494,3 +494,99 @@ At the user's requested 50 MW/z, test whether reducing the size of the 60 MW/z w
 
 ### HOLD grid-prod-night-midpoint
 Keep EW5's 40 MW/z live. Against the accepted EW5 books, 50 lost €368/day over the first 15 matched dates and gained €367–€400/day over all 22 subsequently reserved dates at K = 0.02. The fresh paired t was 1.24–1.29 and the mean after dropping the best five days was −€242/day. Dropping the worst five gave +€751 to +€794/day. Canonical bounds 20261129T051143Z_dev_grid_prod_ew5_night_40_to_50_100df8 and 20261129T051149Z_dev_grid_prod_ew5_night_40_to_50_7fab55. Full results and the two source-replay comparisons belong in research/grid_model/PROD_NIGHT_INCREMENT.md.
+
+### HYPOTHESIS summer-solar-winsor
+An isolated extreme provider harms summer daylight solar MAE. Winsorize
+the outer forecasts to the inner two and target at least one MDE on
+the paired 2025–26 live summers.
+
+### HYPOTHESIS summer-solar-reliability
+Provider reliability changes by expected capacity factor. Weight each
+provider by its recent causal MAE in the matching daylight bin and target
+at least one MDE on the paired 2025–26 live summers.
+
+### HYPOTHESIS summer-solar-calibration
+The ensemble has conditional bias across summer solar capacity factors.
+Shrink a causal median residual correction in each daylight bin and
+target at least one MDE on the paired 2025–26 live summers.
+
+### HYPOTHESIS summer-solar-price-shift
+Apply the reliability-weighted solar correction to accepted summer book
+prices using the fixed archive solar coefficient, with a 12 EUR/MWh collar.
+Expect at least one MDE in summer 180 MW PnL if the physical correction is
+tradeable. Check the same mechanism with perfect solar as a hindsight
+diagnostic. Pre-registration in research/summer_solar/README.md.
+
+### KILL summer-solar-winsor
+On the four-provider mean, winsorizing outer provider values lost 4.89 MW
+of paired MAE on the 2025–26 live summers and was tagged NOISE.
+Run 20261129T054241Z_dev_summer_solar_f2c4d0.
+
+### KILL summer-solar-calibration
+On the four-provider mean, the shrunken daylight-bin median residual
+lost 1.27 MW of paired MAE on the 2025–26 live summers and was tagged NOISE.
+Run 20261129T054242Z_dev_summer_solar_c90697.
+
+### KEEP summer-solar-reliability
+Keep as a physical solar forecast candidate for trading research. GATE[dev]:
+PASS on 2025–26 (+4.92 MW paired MAE, t=3.25; run
+20261129T054612Z_dev_summer_solar_e0f8ac) and 2027 (+3.42 MW, t=1.97;
+run 20261129T054614Z_dev_summer_solar_c2cd50). Late 2027 was positive but
+NOISE and the archive sign was positive. Proceed to PnL replay.
+
+### HYPOTHESIS summer-solar-intraday-shape
+Fit capacity-normalized daylight residuals against provider contrasts and
+the whole-day forecast shape from mature live observations. Target a
+development MAE gain above the inverse-MAE ensemble, followed by live
+transfer and exact re-clearing only if the development gate passes.
+
+### KILL summer-solar-price-shift
+The reliability-based shift lost at all three K values. At K=0.02 the
+60 MW and 180 MW windows averaged −€32/day and −€131/day, respectively.
+Late-summer 180 MW lost €285/day. Ex-best-five also lost at both caps.
+Runs 20261129T054917Z_dev_summer_solar_price_shift_6a0b0d,
+20261129T054957Z_dev_summer_solar_price_shift_b51edd and
+20261129T055031Z_dev_summer_solar_price_shift_34025f.
+Hindsight solar returned +€4,876/day on the 180 MW panel, so the next
+experiment is a stronger signed-error forecast.
+Run 20261129T054958Z_dev_summer_solar_price_shift_oracle_4d2c6c.
+
+### HYPOTHESIS summer-solar-feasible-bias
+Re-test the fixed upstream C2_12 daylight lagged-bias signal as a legal
+submitted book using same-side cap headroom and tail tranche reallocation.
+Target a positive 180 MW summer gain of at least one MDE that survives
+all three K values and ex-best-five. Unlike a fill-based cap, the candidate
+uses only opening constraints and the submitted book.
+
+### KILL summer-solar-intraday-shape
+The capacity-normalized ridge passed on 2025–26 (MAE improvement 40.50 MW,
+t=2.26, run 20261129T055013Z_dev_summer_solar_c7fdab). The 2027 forecast
+gate was NOISE and the fresh April 2028 error increased by 203.44 MW.
+At K=0.02 accepted-book re-clear gained €366/day at 60 MW, lost €208/day
+at 180 MW, and lost €358/day in July–September at 180 MW. The 180 MW
+change lost at all three K values. Run
+20261129T055223Z_dev_summer_solar_price_shift_shape_4f6323.
+
+### HYPOTHESIS summer-solar-feasible-bias-combo
+Re-test the published C2S8 combination with the same gate-legal book
+transformation as the C2_12-only leg. Keep fixed gains and caps, check the
+archive sign and all three K values, and use fresh 2028 settled curves as a
+forward check of both fixed legs.
+
+### HOLD summer-solar-feasible-bias
+At 180 MW in 2027, the gate-feasible C2 leg gained €2,288/day at K=0.02
+(t=2.03), passed dev at all K values, and kept €751/day after removing
+the five best days. The July–September ex-best-five mean was negative.
+Archive sign was positive. On 41 new dates through May 11, 2028 the
+primary gain was €2,010/day, t=1.05, dev FAIL/NOISE, ex-five −€1,173/day.
+Runs 20261129T055430Z_dev_summer_solar_feasible_bias_59043f and
+20261129T060046Z_dev_summer_solar_feasible_bias_3f1713.
+
+### HOLD summer-solar-feasible-bias-combo
+The legal C2S8 book gained €3,013/day at 180 MW and €639/day at 60 MW at
+K=0.02, with positive archive sign and both dev gates passing in the old
+windows. July–September 2027 ex-five was negative. New 180 MW deliveries
+through May 11 gained €2,655/day, t=1.25, FAIL/NOISE, ex-five −€979/day.
+Hold for deployment and retain the fixed configuration as a research
+candidate. Runs 20261129T055857Z_dev_summer_solar_feasible_bias_anomaly_a5de1a
+and 20261129T060046Z_dev_summer_solar_feasible_bias_anomaly_211299.
