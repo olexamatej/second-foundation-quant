@@ -23,7 +23,10 @@ import os
 CAP = float(os.environ.get("CAP", "60")); LIM.update(max_buy_mw_per_product=CAP, max_sell_mw_per_product=CAP, max_orders_per_side_per_product=int(os.environ.get("NORD", "10")))
 OUT = Path("/tmp/wsf/out"); TAG = os.environ.get("TAG", "r2")
 arm, a, b = sys.argv[1], pd.Timestamp(sys.argv[2], tz="UTC"), pd.Timestamp(sys.argv[3], tz="UTC")
-decide = importlib.import_module(ARMS[arm]).decide
+if arm == "fullbook":
+    import bot.strategy as _s; _s.NIGHT_OFF_UTC = frozenset(); decide = _s.decide
+else:
+    decide = importlib.import_module(ARMS[arm]).decide
 hist = load_history(ROOT / "data/history")
 live = ld.live_spreads()
 allsp = pd.concat([hist[hist.delivery_utc < live.delivery_utc.min()], live], ignore_index=True)
