@@ -17,6 +17,9 @@ from pathlib import Path
 from typing import Any
 
 from sf_harness.market_index import connect, latest_market, latest_oracle_context, latest_own_results
+
+# Round 2 of the game: first 60 MW delivery day (leaderboard round 212).
+from .teams_analysis import ROUND2_START
 from sf_harness.oracle_core import (
     COMPONENTS,
     DEFAULT_LIVE_CAP_MW,
@@ -56,7 +59,7 @@ def _std(xs: list[float]) -> float:
     return round((sum((x - m) ** 2 for x in xs) / n) ** 0.5, 2)
 
 
-def _live_oracle_parts(market_db: Path, *, days: int | None = None, end: str | None = None, strategy: str | None = None) -> dict[str, Any] | None:
+def _live_oracle_parts(market_db: Path, *, days: int | None = None, end: str | None = None, strategy: str | None = None, start: str | None = None) -> dict[str, Any] | None:
     """Compute paired live Oracle attribution for a current or mixed-strategy window."""
     if not market_db.is_file():
         return None
@@ -87,6 +90,9 @@ def _live_oracle_parts(market_db: Path, *, days: int | None = None, end: str | N
         if end_d > date.fromisoformat(latest_complete) + timedelta(days=1):
             raise ValueError(f"end must not be later than latest complete day {latest_complete}")
         start_d = date.fromisoformat(bounds_row["lo"])
+        if start:
+            # A pinned window start (round=r2): clamp it to the live game bounds.
+            start_d = max(start_d, date.fromisoformat(start))
         if days is not None:
             start_d = max(start_d, end_d - timedelta(days=days))
         if start_d >= end_d:
@@ -439,8 +445,14 @@ def oracle_parts_payload(runs_dir: Path, market_db: Path, *, query: str = "") ->
     from urllib.parse import parse_qs
 
     params = parse_qs(query, keep_blank_values=True, max_num_fields=4)
-    if set(params) - {"days", "end", "strategy"}:
-        raise ValueError("Expected optional days=1..3650, end=YYYY-MM-DD and strategy=current|<exact label>")
+    if set(params) - {"days", "end", "strategy", "round"}:
+        raise ValueError("Expected optional days=1..3650, end=YYYY-MM-DD, round=r2 and strategy=current|<exact label>")
+    round_q = (params.get("round") or [""])[0]
+    start = None
+    if round_q:
+        if round_q != "r2":
+            raise ValueError("round must be r2")
+        start = ROUND2_START.isoformat()
     days_raw = (params.get("days") or [""])[0]
     days = None
     if days_raw:
@@ -470,11 +482,11 @@ def oracle_parts_payload(runs_dir: Path, market_db: Path, *, query: str = "") ->
         strategy = settled_strategy_labels(market_db, live_logs, [latest]).get(latest)
         if strategy is None:
             # No bot log on this host (e.g. the bot runs elsewhere): show all strategies, say so in meta.
-            live = _live_oracle_parts(market_db, days=days, end=end or None, strategy=None)
+            live = _live_oracle_parts(market_db, days=days, end=end or None, strategy=None, start=start)
             if live and isinstance(live.get("meta"), dict):
                 live["meta"]["warning"] = "No bot log on this host, so the current strategy is unknown: showing all strategies."
             return {"live": live, "historical_reports": _load_saved_historical_reports(runs_dir)}
     return {
-        "live": _live_oracle_parts(market_db, days=days, end=end or None, strategy=strategy),
+        "live": _live_oracle_parts(market_db, days=days, end=end or None, strategy=strategy, start=start),
         "historical_reports": _load_saved_historical_reports(runs_dir),
     }

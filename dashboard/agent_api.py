@@ -64,7 +64,7 @@ def catalog() -> dict:
             },
             "oracle_parts": {
                 "path": "api/oracle/parts",
-                "query": {"strategy": "current or exact reconciled label; omitted = mixed strategies", "days": "1..3650", "end": "optional YYYY-MM-DD"},
+                "query": {"strategy": "current or exact reconciled label; omitted = mixed strategies", "days": "1..3650", "end": "optional YYYY-MM-DD", "round": "r2 pins the window start at Round 2's first 60 MW delivery day (2025-07-31)"},
                 "description": "Paired live lacks, disjoint execution gap, overlapping ex-post fundamentals/tails/time and separate saved historical reports.",
             },
             "market_days": {

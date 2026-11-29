@@ -695,8 +695,8 @@ function HistoricalOracleView({
 }
 
 export function OraclePartsPage() {
-  const [scope, setScope] = useState<"current" | "mixed">("current");
-  const { data, error } = useOracleParts(scope === "current" ? "strategy=current" : "");
+  const [scope, setScope] = useState<"current" | "r2" | "mixed">("current");
+  const { data, error } = useOracleParts(scope === "current" ? "strategy=current" : scope === "r2" ? "round=r2" : "");
   const [mode, setMode] = useState<Mode>("live");
 
   const hasLive = Boolean(data?.live);
@@ -759,6 +759,7 @@ export function OraclePartsPage() {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <div className="inline-flex rounded-lg border bg-card p-1">
             <button onClick={() => setScope("current")} className={cn("rounded-md px-3 py-1.5", scope === "current" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>Current strategy</button>
+            <button onClick={() => setScope("r2")} className={cn("rounded-md px-3 py-1.5", scope === "r2" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>Round 2</button>
             <button onClick={() => setScope("mixed")} className={cn("rounded-md px-3 py-1.5", scope === "mixed" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>All live history</button>
           </div>
           {data.live?.meta && <span className="text-muted-foreground">{data.live.meta.strategy_filter ?? "mixed strategies"} · {data.live.meta.days} dní · coverage {data.live.meta.coverage_pct}% · {data.live.meta.start} → {data.live.meta.end}</span>}
