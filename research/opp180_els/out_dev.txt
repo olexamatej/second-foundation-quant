@@ -1,0 +1,34 @@
+== corr(dev, y), corr(dev, base book), mean dev*y by period/cap
+pre 20.0 226 days  corr(dev,y) -0.105  corr(dev,base) -0.153  corr(dev,qlog) -0.202
+pre 60.0 249 days  corr(dev,y) -0.047  corr(dev,base) -0.053  corr(dev,qlog) -0.152
+r3 180.0 220 days  corr(dev,y) -0.059  corr(dev,base) -0.154  corr(dev,qlog) -0.154
+
+== by r3 month corr(dev,y)
+{'2026-11': 0.208, '2026-12': -0.021, '2027-01': -0.029, '2027-02': -0.066, '2027-03': -0.245, '2027-04': -0.042, '2027-05': 0.079, '2027-06': -0.178}
+
+== variants (K 0.0195 then 0.03)
+dev fade -5 MW/10EUR               K=0.0195 hist     539 ( 2.59) n475 | live     511 ( 1.21) exT5      -6 n218 | zB  2.69 B | months -2.2 +0.2 +0.1 +0.5 +2.9 +0.2 -1.3 +1.6
+dev fade -10 MW/10EUR              K=0.0195 hist    1033 ( 2.50) n475 | live     986 ( 1.17) exT5     -46 n218 | zB  2.59 B | months -4.4 +0.3 +0.2 +1.0 +5.7 +0.4 -2.7 +3.2
+dev fade -10, day 06-23 only       K=0.0195 hist     643 ( 1.77) n475 | live     995 ( 1.28) exT5      -8 n218 | zB  2.16 B | months -2.5 +0.4 +0.7 +0.6 +5.6 +0.1 -2.4 +2.9
+dev fade -10, night 00-05 only     K=0.0195 hist     390 ( 3.26) n475 | live     -10 (-0.05) exT5    -186 n218 | zB  2.27 - | months -1.9 -0.0 -0.5 +0.4 +0.1 +0.3 -0.2 +0.4
+dev fade sign*10 MW (|dev|>5)      K=0.0195 hist     523 ( 2.05) n475 | live     651 ( 1.30) exT5     129 n218 | zB  2.37 A | months -2.5 -0.3 +0.7 +0.8 +3.6 +0.2 -1.5 +2.0
+
+dev fade -5 MW/10EUR               K=0.0300 hist     529 ( 2.56) n475 | live     494 ( 1.17) exT5     -23 n218 | zB  2.64 B | months -2.2 +0.2 +0.1 +0.5 +2.9 +0.2 -1.3 +1.6
+dev fade -10 MW/10EUR              K=0.0300 hist     996 ( 2.42) n475 | live     932 ( 1.11) exT5     -98 n218 | zB  2.50 B | months -4.5 +0.3 +0.1 +0.9 +5.7 +0.4 -2.7 +3.2
+dev fade -10, day 06-23 only       K=0.0300 hist     619 ( 1.71) n475 | live     951 ( 1.22) exT5     -51 n218 | zB  2.07 B | months -2.6 +0.3 +0.6 +0.5 +5.5 +0.1 -2.4 +2.8
+dev fade -10, night 00-05 only     K=0.0300 hist     378 ( 3.18) n475 | live     -19 (-0.11) exT5    -195 n218 | zB  2.17 - | months -1.9 -0.0 -0.5 +0.4 +0.1 +0.3 -0.3 +0.4
+dev fade sign*10 MW (|dev|>5)      K=0.0300 hist     503 ( 1.98) n475 | live     626 ( 1.25) exT5     105 n218 | zB  2.28 B | months -2.6 -0.4 +0.6 +0.8 +3.5 +0.2 -1.6 +2.0
+
+== pre-r3 halves for dev fade -10 (K 0.0195)
+2025-07-31 2025-11-30 123 1801 2.43
+2025-12-01 2026-04-30 146 1775 2.01
+2026-05-01 2026-11-22 206 49 0.09
+2026-11-23 2027-02-28 98 94 0.09
+2027-03-01 2027-04-30 61 3109 1.53
+2027-05-01 2027-06-30 61 245 0.18
+
+== EQF's other visible lever: a flat short tilt since March (const -48..-71 MW in Mar-Jun fits)
+flat short -20 MW all hours        K=0.0195 hist    -817 (-1.00) n475 | live    -443 (-0.31) exT5   -1569 n218 | zB -0.93 - | months +5.9 -3.3 +4.6 +2.6 -4.8 -1.4 -6.3 +4.0
+flat short -20 MW 06-23            K=0.0195 hist    -900 (-1.27) n475 | live    -395 (-0.31) exT5   -1447 n218 | zB -1.12 - | months +5.1 -1.7 +3.8 +2.2 -4.3 -1.0 -6.2 +3.0
+flat short -20 MW all hours        K=0.0300 hist    -899 (-1.11) n475 | live    -535 (-0.37) exT5   -1661 n218 | zB -1.05 - | months +5.9 -3.3 +4.4 +2.4 -4.9 -1.5 -6.4 +3.9
+flat short -20 MW 06-23            K=0.0300 hist    -959 (-1.36) n475 | live    -462 (-0.37) exT5   -1514 n218 | zB -1.22 - | months +5.1 -1.7 +3.7 +2.1 -4.4 -1.1 -6.3 +3.0

@@ -1,0 +1,22 @@
+one-sided r3 days: 94; EQF mean implied MW -17, long share 0.39
+EQF mean MW on buy-regime days -13  sell-regime -22
+
+corr(EQF implied MW, gate feature) on one-sided days (n, corr, t):
+  us    n=94 corr +0.45 t +4.8
+  dev   n=94 corr -0.37 t -3.8
+  z     n=94 corr -0.20 t -1.9
+  mom7  n=94 corr +0.22 t +2.2
+  m7    n=94 corr +0.13 t +1.2
+  m28   n=94 corr +0.08 t +0.8
+  dad   n=94 corr +0.05 t +0.5
+  wind  n=94 corr -0.08 t -0.8
+  y2    n=94 corr -0.01 t -0.1
+  sol   n=94 corr -0.31 t -3.2
+  load  n=94 corr -0.01 t -0.1
+
+multivariate R2 0.39, LOO R2 0.27, LOO sign hit 0.70 (base rate 0.61)
+
+by period: EQF mean implied MW on one-sided days (long share)
+  2026-11..2027-02 n=45 mean MW +3 long 0.51  our mean MW +4.9
+  2027-03..2027-04 n=23 mean MW -45 long 0.22  our mean MW +1.9
+  2027-05..2027-06 n=26 mean MW -27 long 0.35  our mean MW +9.8

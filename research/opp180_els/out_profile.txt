@@ -1,0 +1,32 @@
+coefficients: MW per unit of feature (units: const/night/midday/eve = MW; wind_lvl, *_sh = MW per GW; zw = MW per z; us = MW per (our MW/cap); dev10/sh10/dad10 = MW per 10 EUR; mom7 = MW per sign)
+
+r2 60MW    Els Quantr n=452 R2 0.46 CV  0.19 | const +14(+1.3) night +21(+1.1) midday +5(+0.2) eve -26(-1.4) wind_lvl -4(-3.5) solar_sh -4(-1.9) load_sh +9(+3.2) wind_sh -4(-1.7) zw +2(+0.9) us +19(+14.1) dev10 -5(-2.9) sh10 +3(+1.1) mom7 -3(-1.6) dad10 +3(+3.7)
+r2 60MW    bahnaci.cz n=452 R2 0.82 CV  0.75 | const +4(+0.8) night +9(+0.9) midday +22(+2.3) eve -19(-2.3) wind_lvl -1(-3.1) solar_sh -4(-4.4) load_sh +4(+2.8) wind_sh -4(-3.0) zw +1(+0.4) us +23(+35.4) dev10 -1(-1.9) sh10 +3(+2.2) mom7 +1(+0.7) dad10 +1(+2.5)
+r2 60MW    Meow       n=452 R2 0.18 CV  0.04 | const +13(+1.8) night +2(+0.1) midday +2(+0.1) eve -21(-1.6) wind_lvl -2(-2.2) solar_sh -2(-1.6) load_sh +6(+3.2) wind_sh -0(-0.2) zw +2(+1.0) us +4(+4.5) dev10 -2(-1.5) sh10 +5(+2.3) mom7 +0(+0.3) dad10 +1(+2.4)
+
+r3 all     Els Quantr n=218 R2 0.47 CV  0.22 | const -5(-0.2) night +43(+0.8) midday -20(-0.4) eve -86(-2.1) wind_lvl -1(-0.4) solar_sh -10(-2.0) load_sh +25(+3.4) wind_sh -2(-0.3) zw -27(-4.2) us +159(+4.9) dev10 -26(-6.9) sh10 +12(+1.7) mom7 +2(+0.4) dad10 -0(-0.0)
+r3 all     bahnaci.cz n=218 R2 1.00 CV  1.00 | const +1(+2.3) night -2(-2.2) midday -1(-1.5) eve -1(-1.9) wind_lvl -0(-0.2) solar_sh +0(+0.5) load_sh -0(-0.8) wind_sh +0(+0.4) zw -0(-1.2) us +180(+302.6) dev10 -0(-1.9) sh10 +0(+1.1) mom7 -0(-1.9) dad10 +0(+1.2)
+r3 all     Meow       n=218 R2 0.32 CV  0.10 | const +36(+2.0) night -13(-0.4) midday -1(-0.0) eve -39(-1.4) wind_lvl -6(-3.6) solar_sh -4(-1.4) load_sh +8(+1.7) wind_sh +7(+1.8) zw +10(+2.3) us +80(+3.7) dev10 -14(-5.4) sh10 +3(+0.6) mom7 +4(+1.5) dad10 +0(+0.2)
+
+r3 Nov-Feb Els Quantr n= 98 R2 0.57 CV  0.26 | const +4(+0.1) night +15(+0.2) midday +64(+0.7) eve -111(-2.1) wind_lvl -1(-0.3) solar_sh -32(-2.3) load_sh +20(+1.9) wind_sh +11(+1.5) zw -13(-1.5) us +199(+5.2) dev10 -18(-3.1) sh10 -12(-1.0) mom7 +2(+0.3) dad10 -1(-0.2)
+r3 Nov-Feb bahnaci.cz n= 98 R2 1.00 CV  1.00 | const +1(+2.7) night -2(-2.7) midday -3(-2.7) eve -0(-0.2) wind_lvl +0(+0.0) solar_sh +0(+2.3) load_sh -0(-2.0) wind_sh +0(+0.8) zw +0(+0.5) us +180(+352.8) dev10 -0(-1.2) sh10 +0(+1.0) mom7 -0(-0.3) dad10 +0(+1.2)
+r3 Nov-Feb Meow       n= 98 R2 0.57 CV  0.26 | const +35(+1.4) night +27(+0.6) midday +14(+0.2) eve -62(-1.9) wind_lvl -7(-3.5) solar_sh -12(-1.4) load_sh +18(+2.8) wind_sh +9(+2.1) zw +12(+2.3) us +62(+2.6) dev10 -16(-4.5) sh10 +5(+0.7) mom7 +7(+1.8) dad10 -2(-1.0)
+
+r3 Mar-Apr Els Quantr n= 61 R2 0.76 CV  0.33 | const -48(-0.9) night +19(+0.2) midday +70(+0.6) eve -52(-0.7) wind_lvl -3(-0.6) solar_sh -20(-1.8) load_sh +28(+2.0) wind_sh -3(-0.2) zw -30(-2.4) us +131(+0.9) dev10 -36(-5.5) sh10 -19(-0.9) mom7 +25(+2.7) dad10 -5(-1.0)
+r3 Mar-Apr bahnaci.cz n= 61 R2 0.99 CV  0.98 | const +4(+2.3) night -5(-1.5) midday -7(-1.7) eve -5(-2.2) wind_lvl -0(-0.4) solar_sh +0(+0.7) load_sh +0(+0.3) wind_sh +0(+0.4) zw -1(-2.5) us +174(+37.2) dev10 -0(-2.3) sh10 +0(+0.7) mom7 -1(-1.8) dad10 +0(+1.6)
+r3 Mar-Apr Meow       n= 61 R2 0.38 CV -0.62 | const +45(+1.2) night -136(-2.1) midday +74(+0.8) eve -127(-2.4) wind_lvl -1(-0.4) solar_sh -12(-1.6) load_sh -3(-0.3) wind_sh +13(+1.3) zw +7(+0.8) us +34(+0.3) dev10 -10(-2.1) sh10 +2(+0.1) mom7 +11(+1.8) dad10 -4(-1.3)
+
+r3 May-Jun Els Quantr n= 59 R2 0.68 CV  0.12 | const -71(-1.6) night +110(+1.2) midday +229(+2.9) eve -117(-1.6) wind_lvl -5(-0.7) solar_sh -22(-3.1) load_sh +40(+3.1) wind_sh -19(-1.6) zw -36(-1.4) us -20(-0.2) dev10 -12(-1.6) sh10 +8(+0.6) mom7 +1(+0.1) dad10 +1(+0.2)
+r3 May-Jun bahnaci.cz n= 59 R2 1.00 CV  1.00 | const -0(-0.7) night -0(-0.3) midday +0(+0.5) eve -0(-0.3) wind_lvl +0(+0.7) solar_sh -0(-0.6) load_sh +0(+0.6) wind_sh +0(+1.1) zw +0(+2.7) us +180(+77005934690.1) dev10 -0(-1.1) sh10 +0(+3.2) mom7 -0(-0.9) dad10 +0(+1.2)
+r3 May-Jun Meow       n= 59 R2 0.29 CV -0.91 | const -31(-0.6) night +133(+1.3) midday +76(+0.9) eve +73(+0.9) wind_lvl -6(-0.7) solar_sh -3(-0.4) load_sh +11(+0.8) wind_sh -8(-0.6) zw -15(-0.5) us +134(+1.3) dev10 -13(-1.5) sh10 -14(-0.8) mom7 +1(+0.2) dad10 +12(+1.8)
+
+EQF in-sample attribution, kEUR by month (full-r3 fit)
+         const  night  midday    eve  wind_lvl  solar_sh  load_sh  wind_sh     zw     us  dev10  sh10  mom7  dad10  resid   total
+2026-11   12.0  -14.0    22.0   57.0      12.0      22.0    -85.0      0.0  -35.0 -296.0  -88.0  -0.0  -7.0   -0.0   80.0  -320.0
+2026-12  -25.0  104.0    20.0  -69.0     -27.0     146.0   -283.0      4.0  -48.0  269.0   34.0  59.0  21.0    0.0  400.0   604.0
+2027-01   37.0  -53.0    57.0  101.0      39.0      81.0   -189.0      5.0 -276.0   32.0   27.0   8.0   4.0    0.0 -182.0  -308.0
+2027-02   20.0  -25.0    80.0  -95.0      24.0     273.0   -214.0     13.0 -292.0 -116.0   79.0  73.0  -8.0   -1.0  339.0   153.0
+2027-03  -36.0   31.0   -26.0 -223.0     -57.0      81.0     24.0     -4.0 -183.0   98.0  475.0   9.0  23.0   -0.0   55.0   267.0
+2027-04   -9.0   26.0    17.0 -124.0     -12.0     259.0    -31.0     -8.0 -109.0   55.0   38.0   6.0  -9.0    0.0  260.0   358.0
+2027-05  -47.0    4.0  -122.0 -148.0     -35.0    -570.0    629.0     -1.0  -80.0  163.0 -209.0  84.0  10.0    0.0  -32.0  -353.0
+2027-06   35.0  -72.0    -1.0  167.0      24.0    -139.0    166.0      6.0  -33.0   84.0  261.0 -10.0  -4.0    0.0  732.0  1215.0
