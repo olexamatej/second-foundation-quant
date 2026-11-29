@@ -578,3 +578,12 @@ do not deploy any of it.** Round-2 replay still pending VM; re-run only if a var
 
 ### HYPOTHESIS thermal-nuc-oct-writer — identify the VM-only selector behind the two receipt mismatches
 - The archived writer selector 2d0e631 and VM-derived day labels suggest lag was disabled starting October 9. Compare that one rollout with the pinned reference on identical reconstructed gates, check the staged writer data paths, and require exact accepted-book parity on each target day. See research/thermal_nuc_receipt/README.md. No thermal attribution from closer limits alone.
+
+### HYPOTHESIS wind-provider-envelope-later · hindsight bound in physical MW
+- On the pinned 71 later dates, calculate the sharp minimum total, daily-level and demeaned-shape error for arbitrary hourly convex weights on the four latest providers. Add diagnostics to a native replay with prediction parity required. A floor of at least half the DA blend MSE in both December and January rules out repairing most error through reweighting. Registered in research/wind_revision_daily/README.md before looking at provider-tail values on this cohort.
+
+### HOLD wind-revision-daily-later · daily-mean removal failed to replicate
+- Native 20261129T011107Z_dev_full_feed_native_wind_83fa81, off 20261129T011143Z_dev_mute_wind_revision_daily_mean_49f4c3 [IDENTICAL], muted 20261129T011140Z_dev_mute_wind_revision_daily_mean_b4894d. On 71 disjoint later days daily-level RMS rose 1931.50→1944.59 MW, GATE[dev] FAIL, t=-0.41 vs req=1.67 NOISE. Shape identical. Removal helped December but lost January and February. Core spread RMS on daily means 41.15→41.00 €/MWh despite the physical loss; no orders or execution scored.
+
+### HOLD wind-provider-envelope-later · sharp physical lower bound, upper errors dominate
+- Native diagnostic 20261129T011325Z_dev_full_feed_native_wind_f012ae exactly reproduced 20261129T011107Z_dev_full_feed_native_wind_83fa81. Any convex blend of four latest providers has total RMSE at least 1631.71 MW versus 2639.69 for the fixed DA blend on 71 matched later days. Actual above the maximum 717/1704 hours on 61 days contributed 78.6% of the floor's squared error. Its fraction of DA total MSE was 35.1% in Dec and 39.8% in Jan; reject the stronger half-inaccessible claim. No policy gain tested.

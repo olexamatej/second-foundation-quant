@@ -13,10 +13,10 @@ DAYS = 87
 GAME = "652d07ba-9d1d-4f63-80e6-b2dd3c6cd9de"
 
 
-def fixture(cache):
+def fixture(cache, start=START, day_count=DAYS):
     days = {}
-    for offset in range(DAYS):
-        day = START + timedelta(days=offset)
+    for offset in range(day_count):
+        day = start + timedelta(days=offset)
         feeds = [json.loads((cache / f"{kind}_{day}.json").read_bytes()) for kind in ("forecasts","notices")]
         forecasts, notices = feeds
         if any(f["game_id"] != GAME for f in feeds):
