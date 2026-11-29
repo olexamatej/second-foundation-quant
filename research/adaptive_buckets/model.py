@@ -6,6 +6,7 @@ Gate-legal: every estimate for day D uses settled deliveries d <= D-2 (calendar 
 (days x days) lag-weight matrix W[D, d] = lam^(D-d) * [d <= D-2], applied to per-day bucket sums.
 """
 from __future__ import annotations
+import os
 
 import itertools
 import warnings
@@ -19,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lib  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
+SFX = os.environ.get("AB_SUFFIX", "")  # e.g. _fresh
 LAG = 2
 B_WIN = 60
 BLOCKS = np.array([0] + [1] * 5 + [2] * 3 + [3] * 5 + [4] * 6 + [5] * 4)  # 00 | 01-05 | 06-08 | 09-13 | 14-19 | 20-23
@@ -182,7 +184,7 @@ def main():
             r[f"zB{kk}"], r[f"tierA{kk}"], r[f"tierB{kk}"] = zb, A, B
         rows.append(r)
     G = pd.DataFrame(rows)
-    G.to_csv(OUT / "out_grid.csv", index=False)
+    G.to_csv(OUT / f"out_grid{SFX}.csv", index=False)
 
     def block(name, d03):
         for k, d in d03.items():
@@ -276,9 +278,9 @@ def main():
     for f in ("target", "bucket", "hl", "c", "mode"):
         pr("  " + f + ": " + "  ".join(f"{v}: {x.zB.mean():+.2f}/{x.r3_t.mean():+.2f}/{x.hist_t.mean():+.2f}"
                                        for v, x in G.groupby(f)))
-    (OUT / "out_model.txt").write_text("\n".join(L) + "\n")
+    (OUT / f"out_model{SFX}.txt").write_text("\n".join(L) + "\n")
     pd.DataFrame({"era": era, "primary": prim[0.0195], "meta": meta[0.0195], "replace": rep,
-                  "shape_loo": shape_loo[0.0195], "meta_pick": [str(c) for c in pc]}).to_csv(OUT / "out_model_daily.csv")
+                  "shape_loo": shape_loo[0.0195], "meta_pick": [str(c) for c in pc]}).to_csv(OUT / f"out_model_daily{SFX}.csv")
     print("\n".join(L))
 
 

@@ -10,6 +10,7 @@ Panel columns: day, h, era, cap, y, da, n, S_pre, S_log, z, shape14, strategy, t
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-PANEL = ROOT / "data/adaptive_buckets/panel.parquet"
+PANEL = Path(os.environ.get("AB_PANEL", ROOT / "data/adaptive_buckets/panel.parquet"))  # AB_PANEL: fresh panel
 K_REAL = 0.0195
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))

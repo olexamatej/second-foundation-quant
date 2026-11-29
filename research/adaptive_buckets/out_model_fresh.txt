@@ -1,0 +1,97 @@
+adaptive_buckets model: 192-config grid + meta, increment over live base book (β .025, shape 2, jump 80/40)
+Gate: estimates for D use settled days <= D-2; b = walk-forward OLS slope (60 cal. days, <= D-2, all 24 h).
+
+=== PRIMARY res/HxT/HL28/c2/add ===
+primary  proxy k 0.0195:  zB +0.22  TierA fail  TierB fail
+  hist     +326 t+1.41 ex5    -15 worst  -41519 m+6/-8 n549
+  r1        +35 t+0.31 ex5    -89 worst  -10526 m+3/-3 n211
+  r2        +34 t+0.26 ex5   -121 worst  -25135 m+8/-9 n474
+  r3       -294 t-1.11 ex5   -537 worst  -43943 m+0/-9 n217
+primary  proxy k 0.03:  zB +0.13  TierA fail  TierB fail
+  hist     +304 t+1.32 ex5    -35 worst  -43111 m+6/-8 n549
+  r1        +34 t+0.31 ex5    -90 worst  -10487 m+3/-3 n211
+  r2        +24 t+0.18 ex5   -131 worst  -25380 m+8/-9 n474
+  r3       -296 t-1.14 ex5   -536 worst  -43087 m+0/-9 n217
+  r3 by month (k .0195):
+    2026-11       -3  t-1.00  n8
+    2026-12      -81  t-1.00  n31
+    2027-01     -341  t-1.10  n31
+    2027-02    -1142  t-0.58  n28
+    2027-03     -428  t-0.96  n31
+    2027-04      -46  t-1.20  n30
+    2027-05      -77  t-1.14  n26
+    2027-06      -61  t-1.18  n30
+    2027-07      -83  t +nan  n2
+  r3 halves: 1st -513 (t-0.97, 2026-11-23..2027-03-10)  2nd -77 (t-1.97, 2027-03-11..2027-07-02)
+
+=== META (trailing-56d best of 192, scored <= D-2, picked on k .0195 increments) ===
+meta  proxy k 0.0195:  zB +0.42  TierA fail  TierB fail
+  hist    +1739 t+1.44 ex5   +355 worst -101460 m+10/-8 n549
+  r1       +973 t+1.44 ex5   +233 worst  -45887 m+5/-2 n211
+  r2       -282 t-0.42 ex5   -915 worst  -70169 m+8/-9 n474
+  r3      -2245 t-0.85 ex5  -5212 worst -334091 m+1/-8 n217
+meta  proxy k 0.03:  zB +0.12  TierA fail  TierB fail
+  hist    +1366 t+1.14 ex5     +4 worst -101411 m+10/-8 n549
+  r1       +969 t+1.43 ex5   +228 worst  -46014 m+5/-2 n211
+  r2       -347 t-0.52 ex5   -979 worst  -70338 m+8/-9 n474
+  r3      -2526 t-0.96 ex5  -5459 worst -333922 m+1/-8 n217
+  hist picks: 41 distinct; top ('raw', 'BxT', 7, 4, 'add') 106/549 d
+  r1 picks: 17 distinct; top ('raw', 'BxT', 7, 4, 'replace') 45/211 d
+  r2 picks: 52 distinct; top ('res', 'BxT', 7, 4, 'replace') 53/474 d
+  r3 picks: 23 distinct; top ('raw', 'BxT', 7, 4, 'add') 47/217 d
+
+=== RE-CLEAR k 0.02 (curve days r2+r3: 691) increment over base ===
+  prim          r2     +29 t+0.22 ex5   -126 worst  -25335 m+8/-9 n474
+  prim          r3    -298 t-1.13 ex5   -538 worst  -43636 m+0/-9 n217
+  prim_replace  r2    -152 t-0.36 ex5   -511 worst  -44477 m+11/-6 n474
+  prim_replace  r3   -1536 t-1.52 ex5  -2628 worst  -63571 m+2/-7 n217
+  meta          r2    -319 t-0.48 ex5   -952 worst  -70282 m+8/-9 n474
+  meta          r3   -2411 t-0.92 ex5  -5360 worst -333256 m+1/-8 n217
+
+=== ADD vs REPLACE vs BASE (primary res/HxT/HL28/c2), proxy k .0195; shape14 LOO = base - base(shape 0) ===
+  hist  add   +326 t+1.41 | replace   -441 t-1.15 | shape14 LOO   +772 t+2.06
+  r1    add    +35 t+0.31 | replace    +40 t+0.10 | shape14 LOO   +144 t+0.37
+  r2    add    +34 t+0.26 | replace   -185 t-0.43 | shape14 LOO   +244 t+0.57
+  r3    add   -294 t-1.11 | replace  -1576 t-1.56 | shape14 LOO  +1315 t+1.31
+  all-mode share: configs with replace beating add (same other params), per era mean:
+    hist  0%  (mean add +364, replace -379)
+    r1    33%  (mean add +146, replace +114)
+    r2    6%  (mean add -63, replace -249)
+    r3    0%  (mean add -330, replace -1527)
+
+=== CORR primary tilt Δq vs shape14 (hourly) | daily increment vs shape14 LOO daily delta ===
+  hist  corr(Δq,shape14) all-h +0.16  day-h +0.17  | sd Δq 8.1 MW  sd 2*shape14 22.3 | corr(inc, shapeLOO) add +0.31 replace -0.78
+  r1    corr(Δq,shape14) all-h +0.13  day-h +0.19  | sd Δq 4.6 MW  sd 2*shape14 25.4 | corr(inc, shapeLOO) add +0.10 replace -0.94
+  r2    corr(Δq,shape14) all-h +0.24  day-h +0.23  | sd Δq 5.4 MW  sd 2*shape14 23.7 | corr(inc, shapeLOO) add +0.13 replace -0.94
+  r3    corr(Δq,shape14) all-h +0.15  day-h +0.17  | sd Δq 3.8 MW  sd 2*shape14 27.5 | corr(inc, shapeLOO) add +0.10 replace -0.97
+
+=== GRID (descriptive; proxy k .0195) ===
+top 10 by zB:
+target bucket  hl    c mode   zB  hist_mean  hist_t  r1_t  r2_t  r3_mean  r3_t   r3_ex5  zB_k03  tierA  tierB
+   raw      H   7 4.00  add 1.18     796.86    1.56  0.24 -1.24    73.40  0.11  -746.46    1.00  False  False
+   res      H   7 4.00  add 1.15     892.20    1.55  1.01 -1.16    49.28  0.07  -767.16    0.99  False  False
+   raw    BxT   7 0.50  add 1.13     333.72    1.53  1.42 -0.24    33.90  0.06  -640.10    0.99  False  False
+   raw      H   7 2.00  add 1.09     411.44    1.51  0.29 -0.82    10.69  0.03  -419.80    0.95  False  False
+   res      H   7 2.00  add 1.07     458.34    1.51  1.62 -0.78     1.87  0.00  -429.16    0.95  False  False
+   raw      H   7 1.00  add 1.07     215.55    1.48  0.25 -0.60     5.00  0.02  -218.39    0.95  False  False
+   res      H   7 1.00  add 1.06     239.10    1.49  1.81 -0.63     1.11  0.01  -222.99    0.96  False  False
+   raw      H   7 0.50  add 1.05     106.05    1.43  0.26 -0.63     5.40  0.05  -108.17    0.95  False  False
+   res      H   7 0.50  add 1.05     117.85    1.45  1.78 -0.67     3.55  0.03  -110.54    0.96  False  False
+   raw    BxT   7 1.00  add 1.01     638.34    1.47  1.37 -0.37   -46.56 -0.04 -1360.02    0.82  False  False
+bottom 5 by zB:
+target bucket  hl    c    mode    zB  hist_mean  hist_t  r1_t  r2_t  r3_mean  r3_t   r3_ex5  zB_k03  tierA  tierB
+   res    HxT  14 0.50 replace -2.36    -706.46   -1.97 -0.16 -0.60 -1347.13 -1.37 -2414.62   -2.11  False  False
+   res    HxT  56 0.50 replace -2.36    -724.29   -1.99 -0.31 -0.53 -1352.00 -1.35 -2471.78   -2.12  False  False
+   raw    HxT  14 0.50 replace -2.38    -728.70   -2.02 -0.42 -0.59 -1322.78 -1.34 -2388.76   -2.13  False  False
+   res    BxT  56 1.00 replace -2.38    -618.32   -1.66  0.14 -0.23 -1660.72 -1.71 -2672.19   -2.15  False  False
+   res    BxT  56 0.50 replace -2.42    -690.31   -1.92 -0.08 -0.39 -1485.37 -1.51 -2553.75   -2.17  False  False
+share r3_mean>0: 9%  hist_mean>0: 56%  both: 9%  r1>0 62%  r2>0 17%
+TierA passes: 0  TierB passes: 0 (k .03: A 0, B 0)
+t_r3 distribution: {0.0: -2.54, 0.1: -1.93, 0.25: -1.47, 0.5: -1.27, 0.75: -0.66, 0.9: -0.17, 1.0: 0.3}
+t_hist distribution: {0.0: -2.02, 0.1: -1.83, 0.25: -1.24, 0.5: 0.54, 0.75: 1.19, 0.9: 1.45, 1.0: 1.71}
+by factor (mean zB / mean t_r3 / mean t_hist):
+  target: raw: -0.69/-1.04/+0.07  res: -0.85/-1.19/-0.01
+  bucket: BxT: -0.64/-1.16/+0.26  H: -0.77/-1.14/+0.05  HxT: -0.89/-1.03/-0.23
+  hl: 7: -0.28/-0.52/+0.12  14: -0.66/-0.94/+0.01  28: -0.79/-1.22/+0.11  56: -1.35/-1.77/-0.14
+  c: 0.5: -1.01/-1.07/-0.35  1.0: -0.89/-1.09/-0.17  2.0: -0.69/-1.11/+0.14  4.0: -0.48/-1.17/+0.49
+  mode: add: +0.20/-0.85/+1.13  replace: -1.73/-1.37/-1.08

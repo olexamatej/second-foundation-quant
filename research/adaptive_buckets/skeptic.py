@@ -8,6 +8,7 @@
 3. POST-HOC (exploratory, NOT pre-registered) candidates C1..C6, fixed in this file before their PnL was seen.
 """
 from __future__ import annotations
+import os
 
 import itertools
 from pathlib import Path
@@ -17,6 +18,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
+SFX = os.environ.get("AB_SUFFIX", "")  # e.g. _fresh
 K = 0.0195
 BETA = 0.025
 BLK = np.array([0] + [1] * 5 + [2] * 3 + [3] * 5 + [4] * 6 + [5] * 4)
@@ -31,7 +33,7 @@ def pr(s=""):
 
 
 # ---------------- data ----------------
-P = pd.read_parquet(ROOT / "data/adaptive_buckets/panel.parquet").sort_values(["day", "h"]).reset_index(drop=True)
+P = pd.read_parquet(os.environ.get("AB_PANEL", ROOT / "data/adaptive_buckets/panel.parquet")).sort_values(["day", "h"]).reset_index(drop=True)
 days = P.day.unique()
 nd = len(days)
 assert len(P) == nd * 24 and (P.h.to_numpy().reshape(nd, 24) == np.arange(24)).all()
@@ -206,7 +208,7 @@ inc_prim03 = pnl(book(2.0, prim_t), 0.03) - BASE[0.03]
 pr()
 pr("=== 1. PRIMARY res/HxT/HL28/c2/add — independent ===")
 pr(row("primary (mine)", inc_prim, inc_prim03))
-md = pd.read_csv(OUT / "out_model_daily.csv", index_col=0)
+md = pd.read_csv(OUT / f"out_model_daily{SFX}.csv", index_col=0)
 theirs = md.primary.reindex(days).to_numpy()
 pr(f"  vs model.py daily primary: corr {np.corrcoef(theirs, inc_prim)[0, 1]:.6f}  max|diff| "
    f"{np.abs(theirs - inc_prim).max():.3f} EUR/day")
@@ -266,7 +268,7 @@ ib = int(np.nanargmax(real))
 pr()
 pr("=== 2. GRID max zB vs PLACEBO ===")
 pr(f"real grid: max zB {real.max():+.2f} at {CFG[ib]}; share zB>0 {np.mean(real > 0):.0%}")
-mz = pd.read_csv(OUT / "out_grid.csv")
+mz = pd.read_csv(OUT / f"out_grid{SFX}.csv")
 pr(f"  model.py grid max zB {mz.zB.max():+.2f}; corr of 192 zB mine vs theirs "
    f"{np.corrcoef(real, mz.zB.to_numpy())[0, 1]:.4f} (same config order)")
 
@@ -360,4 +362,4 @@ best = max(cz, key=cz.get)
 pr(f"candidate placebo (perm, max over 6, {NPERM} reps): p50 {np.median(pm_c):+.2f} p95 {np.quantile(pm_c, .95):+.2f}; "
    f"best real {best} {cz[best]:+.2f}; P(placebo >= real) {np.mean(pm_c >= cz[best]):.2f}")
 
-(OUT / "out_skeptic.txt").write_text("\n".join(L) + "\n")
+(OUT / f"out_skeptic{SFX}.txt").write_text("\n".join(L) + "\n")

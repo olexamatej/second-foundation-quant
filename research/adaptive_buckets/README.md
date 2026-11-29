@@ -171,3 +171,15 @@ At 180 MW the local effects come from crowd behaviour, which changes every 2–4
 - No change to `bot/`. Keep shape14 at 2 MW/EUR. `HOLIDAY_LOAD_ADJUSTMENT` can stay (neutral).
 - Worth a separate look, outside this scope: the trailing slope of spread on S_pre is −0.14 in r3, against +0.77 in hist. The field absorbs Ŝ, which ties in with `lead180_size`.
 - Do not hand-tune bucket rules, including 01–05 and 14–19.
+
+## Fresh-data rerun (r3 to 2027-07-02, 217 days; added 2026-11-29)
+Data: Lufy VM refresh (`research/FRESH_DATA.md`). `build_fresh.py` makes `data/adaptive_buckets/panel_fresh.parquet`: days ≤ 04-04 unchanged; later days from `/tmp/sf_r3x/fresh/h/base.parquet` (pre-tilt S). Run with `AB_PANEL=…/panel_fresh.parquet AB_SUFFIX=_fresh`; outputs are `out_*_fresh.*`. Grid and rules unchanged.
+- Bid curves: the residual bucket models do not need them (proxy PnL). The curves were fetched to 07-30 by another thread, so the re-clear now also covers all 217 r3 days.
+- Primary res/HxT/HL28/c2/add: r3 −294/day (t −1.11), ex-top-5 −537, 0 of 9 months positive, z_B 0.22. **KILL.** On the 84 new days alone: −67/day (t −2.19). Re-clear at k 0.02 gives −298 (t −1.13).
+- Meta-selection: r3 −2245 (t −0.85). Replace mode: −1576 (t −1.56).
+- Grid of 192: best z_B is 1.18 (raw/H/HL7/c4/add), below the placebo p95 of 1.54 (P = 0.36). Only 9% of configs are positive in r3. 0 configs pass Tier A or Tier B, at either k 0.0195 or k 0.03. Bootstrap r3 90% CI for the primary: −770..+75.
+- Post-hoc C1–C6: none passes. Best is C1 at z_B 1.03.
+- shape14 LOO (the existing live component) **weakened**: r3 +1315 (t 1.31), ex-top-5 +165, z_B 2.38. It still passes Tier B but no longer Tier A. On the new days it is +148/day (t 0.07), with months swinging between −3.3k and +4.4k. Keep it, and watch it.
+- Persistence: in r3 the best HL is about 3 days on the residual target and about 14 on the raw shape. Seasonal prior rejected: same-month r2→r3 correlation is −0.10. Block means flip sign within months, e.g. 09–13 went from −20 in Feb to +20 in May.
+- Holidays (`out_holiday_fresh.txt`): the "all holidays" shift is now r3 −192 (t −0.17, n 10), z_B 1.52, so it does not pass. Lufy's 5 rules: r3 +180 (t 0.13, n 4), neutral.
+- Verdict unchanged: KILL the adaptive bucket model. Make no change to `bot/`.
