@@ -1,4 +1,4 @@
-# 4a: náš živý DA impact + sizing 180 MW (stav 01:15 CET 29. 11.)
+# 4a: náš živý DA impact + sizing 180 MW (FINÁLE 02:05 CET 29. 11.)
 
 **Verdikt pro 180 MW: SHIP současného sizingu beze změny** (v2rs, ½ knihy +20, q = min(180, |Ŝ|/2·0,0195)).
 - **KILL:** ořez velikosti (cap 150/120 MW) a frac 0,75.
@@ -20,11 +20,11 @@ Self-check je PASS:
 | fáze | dny / h | Ø \|net\| MW | náš DA posun EUR/MWh | vlastní k EUR/MWh/MW | skutečnost / PROFILE | taker sklon 180 MW bez nás |
 |---|---|---|---|---|---|---|
 | 20 MW | 208 / 4 905 | 19,7 | 0,150 [0,135; 0,165] | 0,0076 [0,0068; 0,0084] | 0,89 | 0,0074 [0,0071; 0,0078] |
-| 60 MW | 84 / 2 016 | 49,4 | 0,417 [0,377; 0,456] | **0,0084 [0,0077; 0,0092]** | **0,98** | 0,0084 [0,0077; 0,0090] |
+| 60 MW | 146 / 3 420 | 50,3 | 0,379 [0,350; 0,410] | **0,0075 [0,0070; 0,0081]** | **0,88** | 0,0075 [0,0070; 0,0080] |
 
-**Model (k = 0,0086, `PROFILE`) sedí.** Při 60 MW je poměr skutečnost/model 0,98. Prvních 43 dnů dávalo 0,0093 a s přibývajícími dny se odhad vrátil k historii.
+**Model (k = 0,0086, `PROFILE`) sedí, nebo je mírně konzervativní.** Při 60 MW je poměr skutečnost/model 0,88. Odhad se s přibývajícími dny posouval: po 43 dnech 0,0093, po 84 dnech 0,0084, po 146 dnech 0,0075. Pozdější (zimní) křivky jsou plošší.
 
-Fill při 60 MW je 0,83 na buy a 0,79 na sell. Rozhoduje poloha limitu proti DA bez nás:
+Fill při 60 MW je 0,86 na buy a 0,80 na sell. Rozhoduje poloha limitu proti DA bez nás:
 
 | limit − DA_ex [EUR/MWh] | fill |
 |---|---|
@@ -36,10 +36,10 @@ Fill při 60 MW je 0,83 na buy a 0,79 na sell. Rozhoduje poloha limitu proti DA 
 Vlastní impact nás z fillu nevytlačuje.
 
 ## Projekce na 180 MW (stejný žebřík ×3 přečištěný na živých 60MW křivkách bez nás)
-- Posun **1,21 [1,11; 1,32] EUR/MWh**, model říká 1,56.
-- **k_eff 0,0083 [0,0076; 0,0090]**, Ø |net| 147 MW.
-- Hodiny s posunem > 5 EUR: 5,6 %. **Dny s průměrem > 5 EUR: 0 / 84** (×9 na 20MW dnech: 0,5 %).
-- DA náklad ≈ 4,3k EUR/den.
+- Posun **1,10 [1,02; 1,18] EUR/MWh**, model říká 1,56.
+- **k pro 180 MW: k_eff 0,0074 [0,0068; 0,0079]**, Ø |net| 150 MW.
+- Hodiny s posunem > 5 EUR: 5,1 %. **Dny s průměrem > 5 EUR: 0 / 146** (×9 na 20MW dnech: 0,5 %).
+- DA náklad ≈ 3,9k EUR/den.
 - Výhrada: ostatní týmy jsou v projekci na své 60MW velikosti a realised impact v ní není. Dav ×3 je pokrytý během sizingu s crowd = 1 a prací crowd agentů.
 
 ## Sizing 180 MW (550 d engine `research/sizing/evaluate.py` přes `sizing180.py`, párově proti živému v2rs)
@@ -59,7 +59,7 @@ Vlastní impact nás z fillu nevytlačuje.
 | cap 120 | −8 265 (−6,5) / −11 394 (−8,9) / −6 994 (−5,3) | |
 | v2rb (base) | +425 (0,7) / −176 (−0,3) / +1 456 (2,3) | −633 / −1 300 / −349 |
 
-Optimum je v k ∈ [0,0195; 0,027] ploché, rozdíly jsou ±0,1–0,4k EUR/den. Engine používá zero-team křivky s k 0,0086 a živé k vyšlo 0,0083–0,0084, takže engine je přesný až mírně konzervativní.
+Optimum je v k ∈ [0,0195; 0,027] ploché, rozdíly jsou ±0,1–0,4k EUR/den. Engine používá zero-team křivky s k 0,0086 a živé k vyšlo 0,0074–0,0075, takže engine DA impact spíš nadhodnocuje. Velikost to nemění, varianta k 0,0233 dává jen ±0,1k.
 
 ## Dopad na P(1.) (`p1_delta.py`, cesty a váhy z `research/crowd_sim/mc.py`, G0 = 0)
 | Δ EUR/den | −10k | −5k | −3,8k (cap150) | −2k | −1k | 0 | +0,4k | +1k |
@@ -67,4 +67,8 @@ Optimum je v k ∈ [0,0195; 0,027] ploché, rozdíly jsou ±0,1–0,4k EUR/den. 
 | E P(1.) režim L | 0,685 | 0,831 | 0,867 | 0,914 | 0,936 | **0,955** | 0,961 | 0,970 |
 | min P(1.) L | 0,01 | 0,12 | 0,22 | 0,38 | 0,50 | 0,60 | 0,64 | 0,72 |
 
-Každý 1k EUR/den změní P(1.) o ≈ 1,5–2 pb. Ořez na 150 MW by stál ≈ −9 pb. Naměřené k dává proti modelu ≈ 0 EUR/den, takže do P(1.) nepřidává žádnou korekci.
+Každý 1k EUR/den změní P(1.) o ≈ 1,5–2 pb. Ořez na 150 MW by stál ≈ −9 pb. Naměřené k je pod modelem, což dává ≈ +0,5k EUR/den (≈ +1 pb P(1.)) jako rezervu, ne riziko.
+
+## Provoz
+- VM byla od 01:05 přes WireGuard nedostupná. Naše ordery po 2025-10-22 proto pocházejí z `get_team_results` (round id = `source_round_id` křivek), viz `cache/pnl_api.jsonl`.
+- Fetch dostal dvakrát 429 (sdílený limit s botem). Teď posílá 1 request za 8 s, nejvýš 15 dní na běh, a při 429 se hned zastaví.
