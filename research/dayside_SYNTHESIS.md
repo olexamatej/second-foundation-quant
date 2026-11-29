@@ -5,7 +5,7 @@ Zdroje (commity): leaders `db8e918`, direction `444a2f3`, bias `ab72392`, commit
 
 ## Verdikt
 
-**Žádný kandidát neprošel Tierem A ani B. Všech 18 testovaných pravidel je KILL.** Nenavrhuji žádnou live změnu.
+**Žádný kandidát neprošel Tierem A ani B. Všech 20 reportovaných kandidátů (3+4+6+3+4) je KILL.** Nenavrhuji žádnou live změnu.
 
 ## Co vysvětluje edge top-3 na trend dnech
 
