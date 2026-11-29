@@ -278,3 +278,27 @@ Freeze one gate-causal correction for each of total thermal availability and dem
 ### KILL round3-held-wind-level · frozen fuel/no-solar parent
 
 - The frozen deployed-level comparator `20261129T033007Z_dev_wind_tail_deployed_wind_level_364f69` vs matched off `20261129T032349Z_dev_wind_tail_fuel_nosolar_4775a5` uses all 20 Round 3 receipt-verified auction days and passes causality. Δ is −€2,339.73 / −€2,483.26 / −€2,584.87 per day for K=0.0087 / 0.02 / 0.028. At K=0.02 the gate fails with NOISE, t −0.52 vs 1.73, ex-top-five −€12,828.09/day and one positive and one negative month. Both shortfall and non-shortfall day groups lost. Fixed-price `20261129T032432Z_dev_wind_tail_deployed_wind_level_76616e` was also negative at −€2,698.12/day. This rejects the old wind-level correction in the tested frozen parent and window.
+
+### HYPOTHESIS nova-v3-weak-signal-cut
+At the final fitted spread, skip products with |Ŝ| < 25 EUR/MWh. Expect positive paired daily PnL, with losses avoided in weak-signal products, strongest at the 180 MW cap. The Nova sample selected this threshold. Round 2 tests transfer, and Round 3 confirmation starts on Jan 22, 2027. See research/nova_v3/README.md.
+
+### HYPOTHESIS nova-v3-midday-buy
+Halve submitted BUY volume from 09 through 14 UTC without changing its limit prices. Expect positive paired daily PnL from reduced midday crowd exposure, strongest at the 180 MW cap. See research/nova_v3/README.md.
+
+### HYPOTHESIS nova-v3-f3-load
+Add the F3 load deviation from the auction load blend after controlling for hour and the incumbent signal, with calibration fitted on gate-available observations only. Expect positive paired daily PnL across the active hours when the F3 deviation has incremental information. See research/nova_v3/README.md.
+
+### HYPOTHESIS nova-v3-strong-sizing
+ Restore beta 0.10 only for |Ŝ| ≥ 25 EUR/MWh on the upstream beta 0.05 active policy. Keep the brief caps and native limit construction. Expect higher paired PnL from strong-signal fills, with the main effect at the 180 MW cap. See research/nova_v3/README.md.
+
+### KILL nova-v3-weak-signal-cut
+The 25 EUR/MWh cut lost €680.12/day in Round 2 (WORSE, t −2.41) and gained €1,085.35/day in fresh Round 3 (NOISE, t 1.04), with −€758.11/day after removing the top five delta days at K=0.02. This cut fails on the pinned 0.05 parent. Runs `20261129T034232Z_dev_nova_v3_e3ff0b` and `20261129T034113Z_dev_nova_v3_241f80`.
+
+### HOLD nova-v3-midday-buy
+Half-size BUY orders in 09–14 UTC gained €949.87/day at K=0.02 on the fresh Round 3 window. The standalone eval passed dev at t 2.26, below the live 2.5 threshold, and kept €58.28/day after removing the five best delta days. Round 2 was WORSE at −€548.77/day and t −3.14. Keep the hypothesis scoped to Round 3. Runs `20261129T034253Z_dev_nova_v3_4c0e2b` and `20261129T034314Z_dev_nova_v3_c15b5a`.
+
+### HOLD nova-v3-f3-load
+The F3 correction passed the Round 2 dev gate at +€217.80/day and t 1.70. The confirmation carries LIKELY WINNER'S CURSE. Round 3 lost €358.86/day at t −1.67. Both deltas are at K=0.02. Runs `20261129T034535Z_dev_nova_v3_e37686` and `20261129T034142Z_dev_nova_v3_05371f`.
+
+### KILL nova-v3-strong-sizing
+Restoring beta 0.10 at |Ŝ| ≥ 25 EUR/MWh gained €366.25/day in Round 2 (dev PASS, t 2.29) and lost €6,090.94/day in fresh Round 3 (WORSE, t −2.25) at K=0.02. The Round 3 loss held across all three impact settings and was concentrated in 15–23 UTC. Runs `20261129T034622Z_dev_nova_v3_239cd8` and `20261129T034158Z_dev_nova_v3_b7c98f`. The combined flags lost on both rounds. Full gates, coverage, impact sensitivity and month counts are in research/nova_v3/README.md.
