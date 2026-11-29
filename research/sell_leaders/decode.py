@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]; D = ROOT / "data/sell_leaders"
 h = pd.read_parquet(D / "hourly.parquet"); T = pd.read_parquet(D / "days.parquet")
 TEAMS = {"Els Quantre Fantàstics": "Els", "Meow": "Meow", "bahnaci.cz": "us"}
 T = T[T.team.isin(TEAMS)].assign(tm=lambda x: x.team.map(TEAMS))
-era = lambda d: np.select([d < "2025-07-31", d < "2026-11-23", d < "2027-05-01", d < "2027-07-01"],
-                          ["r1 20MW", "r2 60MW", "r3a Nov-Apr", "r3b May-Jun"], "r3c Jul-Sep15")
+era = lambda d: np.select([d < "2025-07-31", d < "2026-11-23", d < "2027-05-01", d < "2027-07-01", d < "2027-09-22"],
+                          ["r1 20MW", "r2 60MW", "r3a Nov-Apr", "r3b May-Jun", "r3c Jul-Sep21"], "r3d Sep22-Dec")
 T["era"] = era(T.day)
 P = T.pivot_table(index=["day", "era", "regime", "cap"], columns="tm", values=["pnl", "imp"]).reset_index()
 P.columns = ["_".join(c).strip("_") for c in P.columns]

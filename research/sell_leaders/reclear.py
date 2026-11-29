@@ -9,15 +9,16 @@ Candidates (cands.py), two implementations each:
 PnL/h = q*(rt - k*(q - q_own) - cp); cp re-cleared DA (own impact included).
 
   .venv/bin/python -I research/sell_leaders/reclear.py > research/sell_leaders/out_reclear.txt
-Inputs: /tmp/sfrefit/rd_*.json (frame), /tmp/sf_sell_leaders/h/base.parquet (prep.py rebuilt from the 04:39 r3.csv),
-runs/live/pnl.jsonl + /tmp/sf_sell_leaders/pnl_vm.jsonl (snapshot), data/{orders_decode,sf_shadow}/curves.
+Inputs: /tmp/sfrefit/rd_*.json (frame), /tmp/sf_sell_leaders2/h/base.parquet (unchanged prep.py over r2 CSVs + data/mirror/r3.csv;
+pre-tilt S_hat from the stale /tmp/sf_r3x/fresh/shat_all.jsonl, ends 2027-09-21), runs/live/pnl.jsonl +
+/tmp/sf_sell_leaders2/pnl_vm.jsonl (stale 04:41 copy of the own-book log, ends 2027-09-21), data/{orders_decode,sf_shadow}/curves.
 """
 import importlib.util, json, subprocess, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path("/home/dev/projects/personal/second-foundation-quant")
-TMP = Path("/tmp/sf_sell_leaders")
+TMP = Path("/tmp/sf_sell_leaders2")
 spec = importlib.util.spec_from_file_location("rc", ROOT / "research/rhat_mm_verify/reclear.py")
 rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
 src = subprocess.run(["git", "-C", str(ROOT), "show", "2a9c2b4:bot/strategy_rhat_mm.py"], capture_output=True, text=True, check=True).stdout
@@ -25,7 +26,7 @@ p = TMP / "dep_rmm.py"; p.write_text(src)
 sp = importlib.util.spec_from_file_location("dep_rmm", p); rmm = importlib.util.module_from_spec(sp); sp.loader.exec_module(rmm); rmm.ROOT = ROOT
 assert rmm.VERSION == "ew5-nel-8-44" and rmm.M_START == 8.0 and rmm.M_END == 44.0
 ALPHA = 0.60
-START, END = "2027-04-05", "2027-07-30"
+START, END = "2027-04-05", "2027-09-21"
 
 
 def ew_bias(df, tgt_col, pred_col, days=21, hl=5.0, prior=2.0):
@@ -73,7 +74,7 @@ df["jlz"] = df.day.map(jl)
 F = df.set_index("delivery_utc")
 
 Cd = pd.read_parquet(ROOT / "data/sell_leaders/cands_hourly.parquet").set_index("t")
-NAMES = ["U10", "S1", "S2", "S3", "S4", "PL_S1"]
+NAMES = ["U10", "S1", "S2", "S3", "S4", "PL_S1", "S4x2", "S4x4"]
 _b = pd.read_parquet(TMP / "h/base.parquet")
 Q = pd.DataFrame(dict(day=_b.day.astype(str), h=_b.h.astype(int), s=_b.S.fillna(0.0), sh=_b.sh.fillna(0.0),
                       jz=_b.jz.fillna(0.0), w=_b.jw.fillna(0.0))).drop_duplicates(["day", "h"], keep="last").set_index(["day", "h"])
@@ -166,8 +167,8 @@ def line(x):
             f"worst{x.min():+8,.0f}")
 
 
-W = [("04-05..07-30", "2027-04-05", "9999"), ("04-05..06-30", "2027-04-05", "2027-07-01"), ("May-Jun", "2027-05-01", "2027-07-01"),
-     ("OOS 07-01..07-30", "2027-07-01", "9999")]
+W = [("04-05..09-21", "2027-04-05", "9999"), ("04-05..06-30", "2027-04-05", "2027-07-01"), ("May-Jun", "2027-05-01", "2027-07-01"),
+     ("OOS 07-01..09-21", "2027-07-01", "9999"), ("fresh 07-31..09-21", "2027-07-31", "9999")]
 res = []
 for k in (0.02, 0.0087, 0.028):
     print(f"\n===== k={k}, 24 h, Δ vs CUR (master ew5-nel-8-44, alpha 0.60)")

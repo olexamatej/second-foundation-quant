@@ -26,7 +26,8 @@ d["y_l2"] = d.ybar.shift(2)                              # D-2 realised mean spr
 d["sell_l2"] = d.sell.shift(2)
 d["wind"] /= 1000; d["solar"] /= 1000; d["load"] /= 1000
 d["m7"] = d.ybar.shift(2).rolling(7, min_periods=4).mean()
-d["era2"] = np.where(d.index < "2027-05-01", d.era, np.where(d.index < "2027-07-01", "r3b MJ", "r3c JulSep"))
+d["era2"] = np.where(d.index < "2027-05-01", d.era, np.where(d.index < "2027-07-01", "r3b MJ",
+                     np.where(d.index < "2027-09-22", "r3c JulSep21", "r3d Sep22-Dec")))
 d.loc[d.era2 == "r3", "era2"] = "r3a"
 
 

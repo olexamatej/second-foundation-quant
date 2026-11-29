@@ -1,6 +1,6 @@
 """Linear proxy of the pre-registered candidates as increments on the realised book.
   paired increment per hour: (q + d)(y - K d) - q y   (q = our realised net; archive q = 0, no clipping to era caps)
-History = 2023-24 archive + r1 + r2; live proxy = r3 by window; OOS = 07-01..07-30 and 07-31..latest.
+History = 2023-24 archive + r1 + r2; live proxy = r3 by window; OOS = 07-01..latest (split 07-01..09-21 / 09-22..latest).
 
   .venv/bin/python -I research/sell_leaders/proxy.py > research/sell_leaders/out_proxy.txt
 """
@@ -27,15 +27,16 @@ def auc(x, lab):
     return (r[lab == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
 
 
-for a, b in (("2024-01-01", "2024-12-31"), ("2025-01-01", "2026-11-22"), ("2026-11-23", "2027-06-30"), ("2027-07-01", "2099")):
+for a, b in (("2024-01-01", "2024-12-31"), ("2025-01-01", "2026-11-22"), ("2026-11-23", "2027-06-30"), ("2027-07-01", "2027-09-21"),
+             ("2027-09-22", "2099"), ("2027-07-01", "2099")):
     m = ok & (d.index >= a) & (d.index <= b)
     print(f"  S4 OOS AUC {a}..{b}: {auc(p[m].values, d.sell[m].values):.3f} (n {m.sum()})")
 
 W = {"arch 2023-24": ("2023-01-01", "2024-12-31"), "r1 20MW": ("2025-01-01", "2025-07-30"), "r2 60MW": ("2025-07-31", "2026-11-22"),
      "HIST (arch+r1+r2)": ("2023-01-01", "2026-11-22"),
      "r3 11-23..04-04": ("2026-11-23", "2027-04-04"), "r3 04-05..06-30": ("2027-04-05", "2027-06-30"),
-     "r3 May-Jun": ("2027-05-01", "2027-06-30"), "OOS 07-01..07-30": ("2027-07-01", "2027-07-30"),
-     "OOS 07-31..latest": ("2027-07-31", "2099"), "r3 ALL": ("2026-11-23", "2099")}
+     "r3 May-Jun": ("2027-05-01", "2027-06-30"), "OOS 07-01..09-21": ("2027-07-01", "2027-09-21"),
+     "OOS 09-22..latest": ("2027-09-22", "2099"), "OOS 07-01..latest": ("2027-07-01", "2099"), "r3 ALL": ("2026-11-23", "2099")}
 sell = d.sell.copy(); sell.index = sell.index.strftime("%Y-%m-%d")
 
 

@@ -1,9 +1,11 @@
-settled hours 2023-01-01 00:00:00+00:00 .. 2027-09-15 23:00:00+00:00
-wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.float64(8.4), 'S1': np.float64(7.1), 'S2': np.float64(3.8), 'S3': np.float64(5.0), 'S4': np.float64(1.5), 'PL_S1': np.float64(7.1)}
+settled hours 2023-01-01 00:00:00+00:00 .. 2027-12-11 23:00:00+00:00
+wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.float64(8.5), 'S1': np.float64(7.1), 'S2': np.float64(3.8), 'S3': np.float64(5.1), 'S4': np.float64(1.5), 'S4x2': np.float64(3.0), 'S4x4': np.float64(6.1), 'PL_S1': np.float64(7.0)}
   S4 OOS AUC 2024-01-01..2024-12-31: 0.520 (n 359)
   S4 OOS AUC 2025-01-01..2026-11-22: 0.545 (n 691)
   S4 OOS AUC 2026-11-23..2027-06-30: 0.515 (n 220)
-  S4 OOS AUC 2027-07-01..2099: 0.626 (n 77)
+  S4 OOS AUC 2027-07-01..2027-09-21: 0.623 (n 83)
+  S4 OOS AUC 2027-09-22..2099: 0.584 (n 81)
+  S4 OOS AUC 2027-07-01..2099: 0.602 (n 164)
 
 ===== K 0.0195: paired increment EUR/day (t, ex-top-5)
 -- U10
@@ -14,10 +16,11 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04       +1,402 t+1.23 ex5   -178 n 133 | sell days     +193 (n26) other  +1,696
    r3 04-05..06-30         +310 t+0.26 ex5 -1,316 n  87 | sell days   +7,622 (n17) other  -1,466
    r3 May-Jun              +239 t+0.17 ex5 -1,861 n  61 | sell days   +7,122 (n13) other  -1,625
-   OOS 07-01..07-30        +310 t+0.25 ex5 -1,466 n  30 | sell days     +649 (n5) other    +242
-   OOS 07-31..latest       +435 t+0.27 ex5 -1,768 n  47 | sell days   +8,271 (n8) other  -1,173
-   r3 ALL                  +819 t+1.21 ex5    +22 n 297 | sell days   +3,643 (n56) other    +163
-   r3 by month: 2026-11:-4,395 2026-12:+342 2027-01:+204 2027-02:+981 2027-03:+5,729 2027-04:+402 2027-05:-2,668 2027-06:+3,244 2027-07:+512 2027-08:+153 2027-09:+608
+   OOS 07-01..09-21        +168 t+0.17 ex5 -1,060 n  83 | sell days   +4,407 (n14) other    -692
+   OOS 09-22..latest       +333 t+0.25 ex5 -1,689 n  81 | sell days   +2,691 (n14) other    -160
+   OOS 07-01..latest       +249 t+0.30 ex5   -893 n 164 | sell days   +3,549 (n28) other    -430
+   r3 ALL                  +662 t+1.12 ex5     +6 n 384 | sell days   +3,295 (n71) other     +65
+   r3 by month: 2026-11:-4,395 2026-12:+342 2027-01:+204 2027-02:+981 2027-03:+5,729 2027-04:+402 2027-05:-2,668 2027-06:+3,244 2027-07:+512 2027-08:+153 2027-09:-530 2027-10:+3,048 2027-11:-2,495 2027-12:+1,504
 -- S1
    arch 2023-24            +249 t+0.83 ex5    -11 n 731 | sell days   +7,156 (n151) other  -1,543
    r1 20MW               +1,382 t+2.27 ex5   +691 n 211 | sell days   +8,188 (n53) other    -901
@@ -26,10 +29,11 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         +522 t+0.56 ex5   -769 n 133 | sell days   +8,076 (n26) other  -1,314
    r3 04-05..06-30         -137 t-0.09 ex5 -2,342 n  87 | sell days  +12,484 (n17) other  -3,202
    r3 May-Jun              -419 t-0.24 ex5 -3,044 n  61 | sell days  +10,388 (n13) other  -3,346
-   OOS 07-01..07-30        -139 t-0.15 ex5 -1,400 n  30 | sell days   +2,423 (n5) other    -651
-   OOS 07-31..latest       +949 t+0.44 ex5 -2,269 n  47 | sell days  +17,492 (n8) other  -2,444
-   r3 ALL                  +330 t+0.47 ex5   -394 n 297 | sell days  +10,254 (n56) other  -1,976
-   r3 by month: 2026-11:+793 2026-12:-1,900 2027-01:+1,876 2027-02:+2,257 2027-03:+166 2027-04:+302 2027-05:-3,979 2027-06:+3,259 2027-07:-134 2027-08:-1,561 2027-09:+6,201
+   OOS 07-01..09-21        +537 t+0.43 ex5 -1,223 n  83 | sell days  +10,861 (n14) other  -1,558
+   OOS 09-22..latest     +1,049 t+1.07 ex5   -832 n  81 | sell days   +8,794 (n14) other    -570
+   OOS 07-01..latest       +790 t+0.99 ex5   -247 n 164 | sell days   +9,827 (n28) other  -1,071
+   r3 ALL                  +487 t+0.84 ex5    -90 n 384 | sell days   +9,822 (n71) other  -1,631
+   r3 by month: 2026-11:+793 2026-12:-1,900 2027-01:+1,876 2027-02:+2,257 2027-03:+166 2027-04:+302 2027-05:-3,979 2027-06:+3,259 2027-07:-134 2027-08:-1,561 2027-09:+2,935 2027-10:+982 2027-11:+936 2027-12:+3,226
 -- S2
    arch 2023-24            +530 t+2.80 ex5   +308 n 731 | sell days   +4,623 (n151) other    -535
    r1 20MW                 +932 t+2.38 ex5   +499 n 211 | sell days   +4,610 (n53) other    -302
@@ -38,10 +42,11 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04          +75 t+0.10 ex5   -903 n 133 | sell days   +4,730 (n26) other  -1,057
    r3 04-05..06-30         -171 t-0.16 ex5 -1,736 n  87 | sell days   +8,716 (n17) other  -2,329
    r3 May-Jun              -486 t-0.39 ex5 -2,174 n  61 | sell days   +7,434 (n13) other  -2,630
-   OOS 07-01..07-30        +380 t+0.52 ex5   -798 n  30 | sell days   +1,582 (n5) other    +139
-   OOS 07-31..latest       +467 t+0.32 ex5 -1,632 n  47 | sell days   +9,674 (n8) other  -1,421
-   r3 ALL                   +96 t+0.19 ex5   -556 n 297 | sell days   +6,365 (n56) other  -1,361
-   r3 by month: 2026-11:-281 2026-12:-291 2027-01:+694 2027-02:+384 2027-03:-362 2027-04:+496 2027-05:-3,574 2027-06:+2,706 2027-07:+368 2027-08:-549 2027-09:+2,598
+   OOS 07-01..09-21        +480 t+0.55 ex5   -654 n  83 | sell days   +6,093 (n14) other    -659
+   OOS 09-22..latest     +1,234 t+1.44 ex5   -365 n  81 | sell days   +8,198 (n14) other    -221
+   OOS 07-01..latest       +852 t+1.40 ex5   -178 n 164 | sell days   +7,146 (n28) other    -443
+   r3 ALL                  +351 t+0.80 ex5   -221 n 384 | sell days   +6,637 (n71) other  -1,075
+   r3 by month: 2026-11:-281 2026-12:-291 2027-01:+694 2027-02:+384 2027-03:-362 2027-04:+496 2027-05:-3,574 2027-06:+2,706 2027-07:+368 2027-08:-549 2027-09:+1,318 2027-10:+1,362 2027-11:+946 2027-12:+3,207
 -- S3
    arch 2023-24            +763 t+3.71 ex5   +542 n 731 | sell days   +6,486 (n151) other    -726
    r1 20MW               +1,192 t+2.85 ex5   +753 n 211 | sell days   +5,987 (n53) other    -417
@@ -50,10 +55,11 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         +173 t+0.22 ex5   -805 n 133 | sell days   +7,168 (n26) other  -1,526
    r3 04-05..06-30          -85 t-0.08 ex5 -1,658 n  87 | sell days  +10,402 (n17) other  -2,631
    r3 May-Jun              -392 t-0.30 ex5 -2,100 n  61 | sell days   +9,401 (n13) other  -3,045
-   OOS 07-01..07-30        +537 t+0.51 ex5 -1,234 n  30 | sell days   +6,309 (n5) other    -617
-   OOS 07-31..latest       +600 t+0.40 ex5 -1,492 n  47 | sell days  +10,772 (n8) other  -1,486
-   r3 ALL                  +202 t+0.37 ex5   -448 n 297 | sell days   +8,588 (n56) other  -1,746
-   r3 by month: 2026-11:-425 2026-12:-277 2027-01:+827 2027-02:+454 2027-03:+289 2027-04:+144 2027-05:-3,543 2027-06:+2,864 2027-07:+582 2027-08:-587 2027-09:+2,966
+   OOS 07-01..09-21        +565 t+0.61 ex5   -643 n  83 | sell days   +8,513 (n14) other  -1,048
+   OOS 09-22..latest     +1,346 t+1.42 ex5   -351 n  81 | sell days  +11,096 (n14) other    -691
+   OOS 07-01..latest       +951 t+1.44 ex5    -96 n 164 | sell days   +9,805 (n28) other    -872
+   r3 ALL                  +447 t+0.96 ex5   -124 n 384 | sell days   +8,982 (n71) other  -1,489
+   r3 by month: 2026-11:-425 2026-12:-277 2027-01:+827 2027-02:+454 2027-03:+289 2027-04:+144 2027-05:-3,543 2027-06:+2,864 2027-07:+582 2027-08:-587 2027-09:+1,729 2027-10:+1,390 2027-11:+800 2027-12:+3,374
 -- S4
    arch 2023-24             +91 t+1.76 ex5    +39 n 731 | sell days     +329 (n151) other     +29
    r1 20MW                 +686 t+4.20 ex5   +471 n 211 | sell days   +1,827 (n53) other    +303
@@ -62,10 +68,37 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         +203 t+1.24 ex5    +10 n 133 | sell days     +612 (n26) other    +104
    r3 04-05..06-30          +65 t+0.41 ex5   -170 n  87 | sell days     +959 (n17) other    -152
    r3 May-Jun              +104 t+0.46 ex5   -237 n  61 | sell days   +1,281 (n13) other    -215
-   OOS 07-01..07-30        +190 t+0.73 ex5   -270 n  30 | sell days   +1,005 (n5) other     +27
-   OOS 07-31..latest       +179 t+0.76 ex5   -193 n  47 | sell days   +1,730 (n8) other    -139
-   r3 ALL                  +158 t+1.61 ex5    +56 n 297 | sell days     +912 (n56) other     -18
-   r3 by month: 2026-11:-63 2026-12:+216 2027-01:+222 2027-02:+204 2027-03:+354 2027-04:-113 2027-05:-132 2027-06:+347 2027-07:+176 2027-08:+159 2027-09:+251
+   OOS 07-01..09-21        +206 t+1.24 ex5    -38 n  83 | sell days   +1,504 (n14) other     -57
+   OOS 09-22..latest       +243 t+1.29 ex5    -41 n  81 | sell days   +1,494 (n14) other     -18
+   OOS 07-01..latest       +224 t+1.80 ex5    +53 n 164 | sell days   +1,499 (n28) other     -38
+   r3 ALL                  +181 t+2.11 ex5    +92 n 384 | sell days   +1,045 (n71) other     -15
+   r3 by month: 2026-11:-63 2026-12:+216 2027-01:+222 2027-02:+204 2027-03:+354 2027-04:-113 2027-05:-132 2027-06:+347 2027-07:+176 2027-08:+159 2027-09:+331 2027-10:+353 2027-11:-133 2027-12:+869
+-- S4x2
+   arch 2023-24            +179 t+1.74 ex5    +77 n 731 | sell days     +656 (n151) other     +55
+   r1 20MW               +1,365 t+4.19 ex5   +935 n 211 | sell days   +3,645 (n53) other    +600
+   r2 60MW                 +157 t+0.86 ex5    -43 n 480 | sell days   +1,774 (n88) other    -206
+   HIST (arch+r1+r2)       +348 t+3.65 ex5   +260 n1422 | sell days   +1,535 (n292) other     +41
+   r3 11-23..04-04         +403 t+1.23 ex5    +16 n 133 | sell days   +1,222 (n26) other    +204
+   r3 04-05..06-30         +129 t+0.40 ex5   -341 n  87 | sell days   +1,916 (n17) other    -305
+   r3 May-Jun              +205 t+0.46 ex5   -477 n  61 | sell days   +2,561 (n13) other    -433
+   OOS 07-01..09-21        +410 t+1.23 ex5    -79 n  83 | sell days   +3,004 (n14) other    -116
+   OOS 09-22..latest       +483 t+1.28 ex5    -84 n  81 | sell days   +2,982 (n14) other     -39
+   OOS 07-01..latest       +446 t+1.79 ex5   +104 n 164 | sell days   +2,993 (n28) other     -78
+   r3 ALL                  +359 t+2.10 ex5   +182 n 384 | sell days   +2,087 (n71) other     -32
+   r3 by month: 2026-11:-127 2026-12:+429 2027-01:+441 2027-02:+403 2027-03:+706 2027-04:-226 2027-05:-264 2027-06:+690 2027-07:+349 2027-08:+316 2027-09:+658 2027-10:+705 2027-11:-269 2027-12:+1,728
+-- S4x4
+   arch 2023-24            +349 t+1.69 ex5   +145 n 731 | sell days   +1,303 (n151) other    +100
+   r1 20MW               +2,703 t+4.15 ex5 +1,846 n 211 | sell days   +7,255 (n53) other  +1,176
+   r2 60MW                 +296 t+0.81 ex5   -102 n 480 | sell days   +3,532 (n88) other    -430
+   HIST (arch+r1+r2)       +680 t+3.58 ex5   +505 n1422 | sell days   +3,055 (n292) other     +67
+   r3 11-23..04-04         +793 t+1.21 ex5    +20 n 133 | sell days   +2,433 (n26) other    +395
+   r3 04-05..06-30         +251 t+0.39 ex5   -688 n  87 | sell days   +3,827 (n17) other    -617
+   r3 May-Jun              +403 t+0.45 ex5   -959 n  61 | sell days   +5,114 (n13) other    -873
+   OOS 07-01..09-21        +811 t+1.22 ex5   -167 n  83 | sell days   +5,994 (n14) other    -241
+   OOS 09-22..latest       +954 t+1.27 ex5   -179 n  81 | sell days   +5,945 (n14) other     -89
+   OOS 07-01..latest       +881 t+1.77 ex5   +198 n 164 | sell days   +5,970 (n28) other    -166
+   r3 ALL                  +708 t+2.07 ex5   +355 n 384 | sell days   +4,161 (n71) other     -75
+   r3 by month: 2026-11:-257 2026-12:+850 2027-01:+865 2027-02:+788 2027-03:+1,400 2027-04:-458 2027-05:-533 2027-06:+1,369 2027-07:+690 2027-08:+625 2027-09:+1,303 2027-10:+1,403 2027-11:-549 2027-12:+3,421
 -- PL_S1
    arch 2023-24            +377 t+1.20 ex5    +80 n 731 | sell days   +7,147 (n151) other  -1,388
    r1 20MW               +1,034 t+1.61 ex5   +344 n 211 | sell days   +7,913 (n53) other  -1,274
@@ -74,10 +107,11 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         -580 t-0.56 ex5 -1,832 n 133 | sell days   +8,705 (n26) other  -2,837
    r3 04-05..06-30         +453 t+0.33 ex5 -1,510 n  87 | sell days  +14,177 (n17) other  -2,880
    r3 May-Jun              -147 t-0.09 ex5 -2,344 n  61 | sell days  +11,953 (n13) other  -3,424
-   OOS 07-01..07-30        +897 t+0.87 ex5   -879 n  30 | sell days   +3,882 (n5) other    +300
-   OOS 07-31..latest       -468 t-0.28 ex5 -3,139 n  47 | sell days  +12,948 (n8) other  -3,220
-   r3 ALL                  -111 t-0.16 ex5   -752 n 297 | sell days  +10,542 (n56) other  -2,586
-   r3 by month: 2026-11:+7,280 2026-12:-1,474 2027-01:+2,621 2027-02:-133 2027-03:-4,281 2027-04:+459 2027-05:-579 2027-06:+300 2027-07:+868 2027-08:-1,554 2027-09:+1,745
+   OOS 07-01..09-21         -54 t-0.05 ex5 -1,634 n  83 | sell days   +8,785 (n14) other  -1,848
+   OOS 09-22..latest       +921 t+0.85 ex5   -754 n  81 | sell days   +8,204 (n14) other    -601
+   OOS 07-01..latest       +427 t+0.57 ex5   -503 n 164 | sell days   +8,495 (n28) other  -1,234
+   r3 ALL                   +84 t+0.15 ex5   -407 n 384 | sell days   +9,932 (n71) other  -2,150
+   r3 by month: 2026-11:+7,280 2026-12:-1,474 2027-01:+2,621 2027-02:-133 2027-03:-4,281 2027-04:+459 2027-05:-579 2027-06:+300 2027-07:+868 2027-08:-1,554 2027-09:+1,847 2027-10:-2,279 2027-11:+2,098 2027-12:+3,966
 
 ===== K 0.03: paired increment EUR/day (t, ex-top-5)
 -- U10
@@ -88,9 +122,10 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04       +1,339 t+1.17 ex5   -239 n 133 | sell days     +132 (n26) other  +1,633
    r3 04-05..06-30         +271 t+0.23 ex5 -1,354 n  87 | sell days   +7,604 (n17) other  -1,509
    r3 May-Jun              +202 t+0.14 ex5 -1,902 n  61 | sell days   +7,110 (n13) other  -1,670
-   OOS 07-01..07-30        +257 t+0.21 ex5 -1,511 n  30 | sell days     +541 (n5) other    +200
-   OOS 07-31..latest       +453 t+0.29 ex5 -1,742 n  47 | sell days   +8,294 (n8) other  -1,155
-   r3 ALL                  +777 t+1.15 ex5    -19 n 297 | sell days   +3,603 (n56) other    +120
+   OOS 07-01..09-21        +148 t+0.15 ex5 -1,077 n  83 | sell days   +4,399 (n14) other    -715
+   OOS 09-22..latest       +237 t+0.18 ex5 -1,760 n  81 | sell days   +2,488 (n14) other    -234
+   OOS 07-01..latest       +192 t+0.23 ex5   -942 n 164 | sell days   +3,444 (n28) other    -478
+   r3 ALL                  +607 t+1.03 ex5    -48 n 384 | sell days   +3,227 (n71) other     +13
 -- S1
    arch 2023-24            +224 t+0.75 ex5    -36 n 731 | sell days   +7,128 (n151) other  -1,568
    r1 20MW               +1,351 t+2.22 ex5   +662 n 211 | sell days   +8,146 (n53) other    -928
@@ -99,9 +134,10 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         +493 t+0.53 ex5   -795 n 133 | sell days   +8,045 (n26) other  -1,342
    r3 04-05..06-30         -180 t-0.12 ex5 -2,386 n  87 | sell days  +12,468 (n17) other  -3,252
    r3 May-Jun              -458 t-0.26 ex5 -3,084 n  61 | sell days  +10,376 (n13) other  -3,393
-   OOS 07-01..07-30        -166 t-0.18 ex5 -1,419 n  30 | sell days   +2,356 (n5) other    -670
-   OOS 07-31..latest       +964 t+0.45 ex5 -2,247 n  47 | sell days  +17,464 (n8) other  -2,420
-   r3 ALL                  +304 t+0.44 ex5   -419 n 297 | sell days  +10,225 (n56) other  -2,002
+   OOS 07-01..09-21        +525 t+0.42 ex5 -1,233 n  83 | sell days  +10,821 (n14) other  -1,564
+   OOS 09-22..latest     +1,018 t+1.05 ex5   -845 n  81 | sell days   +8,694 (n14) other    -586
+   OOS 07-01..latest       +768 t+0.97 ex5   -263 n 164 | sell days   +9,758 (n28) other  -1,082
+   r3 ALL                  +458 t+0.80 ex5   -118 n 384 | sell days   +9,780 (n71) other  -1,656
 -- S2
    arch 2023-24            +520 t+2.75 ex5   +298 n 731 | sell days   +4,610 (n151) other    -544
    r1 20MW                 +915 t+2.34 ex5   +483 n 211 | sell days   +4,588 (n53) other    -318
@@ -110,9 +146,10 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04          +50 t+0.07 ex5   -925 n 133 | sell days   +4,710 (n26) other  -1,082
    r3 04-05..06-30         -196 t-0.18 ex5 -1,762 n  87 | sell days   +8,717 (n17) other  -2,361
    r3 May-Jun              -508 t-0.41 ex5 -2,200 n  61 | sell days   +7,441 (n13) other  -2,660
-   OOS 07-01..07-30        +362 t+0.50 ex5   -807 n  30 | sell days   +1,554 (n5) other    +124
-   OOS 07-31..latest       +475 t+0.33 ex5 -1,622 n  47 | sell days   +9,650 (n8) other  -1,407
-   r3 ALL                   +77 t+0.15 ex5   -574 n 297 | sell days   +6,350 (n56) other  -1,381
+   OOS 07-01..09-21        +468 t+0.54 ex5   -662 n  83 | sell days   +6,069 (n14) other    -669
+   OOS 09-22..latest     +1,201 t+1.41 ex5   -376 n  81 | sell days   +8,096 (n14) other    -240
+   OOS 07-01..latest       +830 t+1.37 ex5   -193 n 164 | sell days   +7,082 (n28) other    -457
+   r3 ALL                  +327 t+0.75 ex5   -244 n 384 | sell days   +6,605 (n71) other  -1,097
 -- S3
    arch 2023-24            +750 t+3.65 ex5   +530 n 731 | sell days   +6,470 (n151) other    -738
    r1 20MW               +1,170 t+2.81 ex5   +733 n 211 | sell days   +5,961 (n53) other    -437
@@ -121,9 +158,10 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         +144 t+0.18 ex5   -832 n 133 | sell days   +7,145 (n26) other  -1,557
    r3 04-05..06-30         -113 t-0.10 ex5 -1,688 n  87 | sell days  +10,396 (n17) other  -2,666
    r3 May-Jun              -419 t-0.32 ex5 -2,129 n  61 | sell days   +9,397 (n13) other  -3,077
-   OOS 07-01..07-30        +516 t+0.49 ex5 -1,238 n  30 | sell days   +6,247 (n5) other    -631
-   OOS 07-31..latest       +602 t+0.40 ex5 -1,488 n  47 | sell days  +10,756 (n8) other  -1,481
-   r3 ALL                  +179 t+0.33 ex5   -471 n 297 | sell days   +8,568 (n56) other  -1,771
+   OOS 07-01..09-21        +546 t+0.59 ex5   -659 n  83 | sell days   +8,480 (n14) other  -1,064
+   OOS 09-22..latest     +1,308 t+1.39 ex5   -368 n  81 | sell days  +10,981 (n14) other    -713
+   OOS 07-01..latest       +923 t+1.40 ex5   -115 n 164 | sell days   +9,731 (n28) other    -891
+   r3 ALL                  +418 t+0.90 ex5   -152 n 384 | sell days   +8,943 (n71) other  -1,516
 -- S4
    arch 2023-24             +90 t+1.75 ex5    +39 n 731 | sell days     +328 (n151) other     +28
    r1 20MW                 +680 t+4.18 ex5   +465 n 211 | sell days   +1,819 (n53) other    +298
@@ -132,9 +170,34 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         +196 t+1.20 ex5     +3 n 133 | sell days     +608 (n26) other     +96
    r3 04-05..06-30          +63 t+0.39 ex5   -172 n  87 | sell days     +959 (n17) other    -154
    r3 May-Jun              +101 t+0.45 ex5   -240 n  61 | sell days   +1,281 (n13) other    -219
-   OOS 07-01..07-30        +178 t+0.69 ex5   -278 n  30 | sell days     +961 (n5) other     +22
-   OOS 07-31..latest       +168 t+0.70 ex5   -206 n  47 | sell days   +1,729 (n8) other    -152
-   r3 ALL                  +151 t+1.54 ex5    +50 n 297 | sell days     +906 (n56) other     -25
+   OOS 07-01..09-21        +192 t+1.16 ex5    -52 n  83 | sell days   +1,484 (n14) other     -70
+   OOS 09-22..latest       +235 t+1.26 ex5    -45 n  81 | sell days   +1,469 (n14) other     -22
+   OOS 07-01..latest       +213 t+1.71 ex5    +43 n 164 | sell days   +1,476 (n28) other     -47
+   r3 ALL                  +173 t+2.03 ex5    +85 n 384 | sell days   +1,035 (n71) other     -22
+-- S4x2
+   arch 2023-24            +177 t+1.71 ex5    +74 n 731 | sell days     +654 (n151) other     +52
+   r1 20MW               +1,349 t+4.15 ex5   +921 n 211 | sell days   +3,624 (n53) other    +586
+   r2 60MW                 +134 t+0.73 ex5    -65 n 480 | sell days   +1,752 (n88) other    -230
+   HIST (arch+r1+r2)       +336 t+3.54 ex5   +249 n1422 | sell days   +1,524 (n292) other     +29
+   r3 11-23..04-04         +387 t+1.18 ex5     +0 n 133 | sell days   +1,213 (n26) other    +186
+   r3 04-05..06-30         +124 t+0.39 ex5   -346 n  87 | sell days   +1,915 (n17) other    -311
+   r3 May-Jun              +199 t+0.44 ex5   -483 n  61 | sell days   +2,559 (n13) other    -440
+   OOS 07-01..09-21        +381 t+1.15 ex5   -108 n  83 | sell days   +2,963 (n14) other    -143
+   OOS 09-22..latest       +466 t+1.25 ex5    -95 n  81 | sell days   +2,930 (n14) other     -49
+   OOS 07-01..latest       +423 t+1.70 ex5    +83 n 164 | sell days   +2,946 (n28) other     -97
+   r3 ALL                  +343 t+2.00 ex5   +167 n 384 | sell days   +2,065 (n71) other     -48
+-- S4x4
+   arch 2023-24            +338 t+1.64 ex5   +135 n 731 | sell days   +1,294 (n151) other     +90
+   r1 20MW               +2,657 t+4.10 ex5 +1,806 n 211 | sell days   +7,194 (n53) other  +1,135
+   r2 60MW                 +240 t+0.66 ex5   -155 n 480 | sell days   +3,481 (n88) other    -488
+   HIST (arch+r1+r2)       +649 t+3.42 ex5   +475 n1422 | sell days   +3,024 (n292) other     +35
+   r3 11-23..04-04         +753 t+1.15 ex5    -19 n 133 | sell days   +2,409 (n26) other    +351
+   r3 04-05..06-30         +238 t+0.37 ex5   -701 n  87 | sell days   +3,820 (n17) other    -632
+   r3 May-Jun              +387 t+0.43 ex5   -975 n  61 | sell days   +5,108 (n13) other    -892
+   OOS 07-01..09-21        +746 t+1.13 ex5   -228 n  83 | sell days   +5,905 (n14) other    -300
+   OOS 09-22..latest       +913 t+1.22 ex5   -205 n  81 | sell days   +5,829 (n14) other    -114
+   OOS 07-01..latest       +829 t+1.67 ex5   +151 n 164 | sell days   +5,867 (n28) other    -209
+   r3 ALL                  +669 t+1.96 ex5   +319 n 384 | sell days   +4,111 (n71) other    -112
 -- PL_S1
    arch 2023-24            +352 t+1.13 ex5    +55 n 731 | sell days   +7,122 (n151) other  -1,412
    r1 20MW               +1,003 t+1.56 ex5   +314 n 211 | sell days   +7,875 (n53) other  -1,302
@@ -143,6 +206,7 @@ wf sell-prob: first day 2024-01-07, mean |MW| of candidates 06-23: {'U10': np.fl
    r3 11-23..04-04         -597 t-0.58 ex5 -1,850 n 133 | sell days   +8,694 (n26) other  -2,855
    r3 04-05..06-30         +415 t+0.30 ex5 -1,547 n  87 | sell days  +14,127 (n17) other  -2,915
    r3 May-Jun              -181 t-0.11 ex5 -2,373 n  61 | sell days  +11,904 (n13) other  -3,454
-   OOS 07-01..07-30        +902 t+0.86 ex5   -887 n  30 | sell days   +3,960 (n5) other    +291
-   OOS 07-31..latest       -515 t-0.31 ex5 -3,176 n  47 | sell days  +12,865 (n8) other  -3,259
-   r3 ALL                  -136 t-0.20 ex5   -778 n 297 | sell days  +10,517 (n56) other  -2,611
+   OOS 07-01..09-21         -85 t-0.08 ex5 -1,664 n  83 | sell days   +8,765 (n14) other  -1,881
+   OOS 09-22..latest       +912 t+0.85 ex5   -750 n  81 | sell days   +8,064 (n14) other    -583
+   OOS 07-01..latest       +407 t+0.55 ex5   -519 n 164 | sell days   +8,415 (n28) other  -1,242
+   r3 ALL                   +61 t+0.11 ex5   -431 n 384 | sell days   +9,885 (n71) other  -2,167

@@ -2,7 +2,8 @@
 
 fd_h = sum_tech c_tech * (equal-weight provider mean - DA-blend view), EUR/MWh. This is exactly -diagnostic_nowcast
 (checked: corr -1.000, slope -1.000 on r3), i.e. Els' "dev nowcast fade" and Meow's "fd" are the same signal.
-Forecasts are the gate (D-1 12:00) provider runs: archive outlook (gate_utc column), rd frame outlook, CSV forecasters_mw.
+Forecasts are the gate (D-1 12:00) provider runs: archive outlook (gate_utc column), rd frame outlook, CSV forecasters_mw
+(r2 CSVs static from /tmp/sf_r3x/data; r3 from data/mirror/r3.csv = krejzac mirror CSV, delivery to 2027-12-11).
 y and our realised net q_us: archive (q=0, no teams), krejzac hours 2025-01-01.. (our_net_mwh), CSV team.net_energy_mwh.
 
   .venv/bin/python -I research/sell_leaders/build.py
@@ -53,7 +54,7 @@ rd = pd.concat([O[["t"]].reset_index(drop=True), feats(O).reset_index(drop=True)
 # 3. CSVs r2 + r3 (gate forecasts incl. unsettled future days)
 cols = ["delivery_utc"] + [f"forecasts.{t}.forecasters_mw" for t in TECH]
 C = pd.concat([pd.read_csv(f, low_memory=False, usecols=cols) for f in
-               sorted(glob.glob("/tmp/sf_r3x/data/r2_*.csv")) + ["/tmp/sf_r3x/data/r3.csv"]])
+               sorted(glob.glob("/tmp/sf_r3x/data/r2_*.csv")) + [str(ROOT / "data/mirror/r3.csv")]])
 for t in TECH:
     P = np.array([json.loads(v) if isinstance(v, str) else [np.nan] * 4 for v in C[f"forecasts.{t}.forecasters_mw"]])
     for i, p in enumerate(PROVIDERS):

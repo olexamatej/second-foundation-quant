@@ -64,6 +64,9 @@ def build(h):
     C["S2"] = np.where(flag, np.nan_to_num(10 * fd / 10), 0.0)               # fd follow only on fd-flagged days
     C["S3"] = np.nan_to_num(10 * np.minimum(fd, 0) / 10)                     # short-side-only fd follow
     C["S4"] = np.where(day, np.clip(np.nan_to_num(-40 * pr), -20, 20), 0.0)  # wf sell-risk tilt (symmetric)
+    # POST-HOC size sensitivity (added in round 2, 2026-11-29, after seeing S4 results; not pre-registered)
+    C["S4x2"] = np.where(day, np.clip(np.nan_to_num(-80 * pr), -40, 40), 0.0)
+    C["S4x4"] = np.where(day, np.clip(np.nan_to_num(-160 * pr), -80, 80), 0.0)
     fl7 = d.fd.shift(7).reindex(key).to_numpy() <= FD_THR
     C["PL_S1"] = np.where(fl7 & day, -20.0, 0.0)                              # placebo: S1 flag of D-7
     return C.clip(-180, 180), p, pbar
