@@ -1,0 +1,21 @@
+UNI.55 @180-all to 04-04 (his window ~)  n603 UNI +13033 CUR +9885 Δ +3147 t +2.53 ex5 +2076
+UNI.55 @180-all to 06-12 (654d-like)     n672 UNI +12219 CUR +9360 Δ +2859 t +2.33 ex5 +1842
+UNI.55 @180-all all 720                  n720 UNI +12273 CUR +9477 Δ +2796 t +2.29 ex5 +1822
+UNI.75 @180-all to 04-04 (his window ~)  n603 UNI +14990 CUR +9885 Δ +5105 t +3.85 ex5 +3929
+UNI.75 @180-all to 06-12 (654d-like)     n672 UNI +14035 CUR +9360 Δ +4675 t +3.58 ex5 +3550
+UNI.75 @180-all all 720                  n720 UNI +14234 CUR +9477 Δ +4757 t +3.70 ex5 +3695
+UNI1.0 @180-all to 04-04 (his window ~)  n603 UNI +16344 CUR +9885 Δ +6459 t +4.21 ex5 +5100
+UNI1.0 @180-all to 06-12 (654d-like)     n672 UNI +15178 CUR +9360 Δ +5818 t +3.90 ex5 +4529
+UNI1.0 @180-all all 720                  n720 UNI +15504 CUR +9477 Δ +6027 t +4.13 ex5 +4827
+CUR     R3a mean +17113 Sharpe(d) 6.21 maxDD -135k worst -120k
+CUR     R3b mean +7372 Sharpe(d) 3.78 maxDD -240k worst -99k
+UNI.55  R3a mean +21952 Sharpe(d) 6.16 maxDD -270k worst -183k
+UNI.55  R3b mean +8360 Sharpe(d) 2.83 maxDD -300k worst -230k
+UNI1.0  R3a mean +27416 Sharpe(d) 5.89 maxDD -283k worst -229k
+UNI1.0  R3b mean +11175 Sharpe(d) 2.95 maxDD -490k worst -223k
+2027-06-13 9 UNI.55 48 1919 0.3 -7835
+2027-06-13 9 UNI.75 48 5910 0.95 -3914
+2027-06-13 9 UNI1.0 48 8960 1.34 -1459
+2027-04-05 2027-06-13 UNI.55 69 340 0.07 -5879
+2027-04-05 2027-06-13 UNI.75 69 917 0.18 -5891
+2027-04-05 2027-06-13 UNI1.0 69 215 0.04 -6953

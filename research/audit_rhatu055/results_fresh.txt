@@ -1,0 +1,200 @@
+=== VALIDATION
+OWN re-clear vs actual [all] n720 corr(csv) 1.0000 corr(pnl.jsonl) 1.0000 mean re-clear +2360 csv +2358 log +2358
+OWN re-clear vs actual [R3 to 04-04] n133 corr(csv) 1.0000 corr(pnl.jsonl) 1.0000 mean re-clear -124 csv -125 log -125
+OWN re-clear vs actual [04-05..06-30] n87 corr(csv) 1.0000 corr(pnl.jsonl) 1.0000 mean re-clear +3685 csv +3682 log +3682
+OWN re-clear vs actual [rhatu live 07-01..] n30 corr(csv) 1.0000 corr(pnl.jsonl) 1.0000 mean re-clear +9913 csv +9926 log +9926
+8f4436b live days 06-18..06-30: q_live formula vs logged book net MW corr 0.9999 mean|diff| 0.38 MW (mean|q| 29.6)
+rhatu live days 07-01..: sim UNI.55 vs logged ladder: buy MW corr 1.0000, sell MW corr 1.0000, top buy px corr 0.9831 mean diff -0.79; re-cleared q corr 0.9570
+   daily PnL sim UNI.55 − OWN re-clear on those days: mean -375 sd 10965
+
+=== k=0.0087  Δ/day vs CUR (8f4436b book), real cap (60 pre-R3, 180 R3)
+CUR level    R2a:  +5926 | R2b:  +6486 | R3a ..04-04: +18012 | R3b 04-05..07-30 OOS:  +7566 | R3b 04-05..06-30:  +6930 | R3 07-01.. live:  +9411 | R3all: +13123 | ALL:  +8606
+UNI.35
+    R2a                    n238   -4000 t-2.52 ex5  -5348 min -135k max  +98k
+    R2b                    n232   -3964 t-2.28 ex5  -5426 min -111k max  +80k
+    R3a ..04-04            n133    -180 t-0.05 ex5  -4749 min -123k max +135k
+    R3b 04-05..07-30 OOS   n117     -48 t-0.01 ex5  -4722 min -160k max +151k
+    R3b 04-05..06-30       n 87   +1174 t+0.24 ex5  -5066 min -160k max +151k
+    R3 07-01.. live        n 30   -3592 t-0.44 ex5 -15268 min -119k max  +75k
+    R3all                  n250    -118 t-0.04 ex5  -2830 min -160k max +151k
+    ALL                    n720   -2641 t-2.13 ex5  -3588 min -160k max +151k
+UNI.55
+    R2a                    n238   -3111 t-2.18 ex5  -4363 min -123k max  +94k
+    R2b                    n232   -3114 t-1.95 ex5  -4479 min -108k max  +77k
+    R3a ..04-04            n133   +5689 t+1.61 ex5  +1392 min  -92k max +158k
+    R3b 04-05..07-30 OOS   n117   +1629 t+0.41 ex5  -3042 min -160k max +147k
+    R3b 04-05..06-30       n 87   +2143 t+0.45 ex5  -4067 min -160k max +147k
+    R3 07-01.. live        n 30    +137 t+0.02 ex5 -11736 min -116k max  +79k
+    R3all                  n250   +3789 t+1.43 ex5  +1093 min -160k max +158k
+    ALL                    n720    -716 t-0.62 ex5  -1672 min -160k max +158k
+UNI.75
+    R2a                    n238   -2119 t-1.75 ex5  -3252 min -103k max  +84k
+    R2b                    n232   -2052 t-1.47 ex5  -3305 min -102k max  +73k
+    R3a ..04-04            n133   +9037 t+2.38 ex5  +4189 min  -98k max +163k
+    R3b 04-05..07-30 OOS   n117   +3976 t+0.99 ex5   -893 min -153k max +167k
+    R3b 04-05..06-30       n 87   +3720 t+0.78 ex5  -2511 min -153k max +167k
+    R3 07-01.. live        n 30   +4718 t+0.64 ex5  -7569 min -114k max +108k
+    R3all                  n250   +6669 t+2.42 ex5  +3786 min -153k max +167k
+    ALL                    n720    +954 t+0.84 ex5    -74 min -153k max +167k
+UNI1.0
+    R2a                    n238    -932 t-1.04 ex5  -1859 min  -67k max  +62k
+    R2b                    n232    -973 t-0.88 ex5  -2053 min  -85k max  +67k
+    R3a ..04-04            n133  +12501 t+3.00 ex5  +7197 min -106k max +184k
+    R3b 04-05..07-30 OOS   n117   +5305 t+1.23 ex5   +154 min -137k max +178k
+    R3b 04-05..06-30       n 87   +4646 t+0.92 ex5  -1723 min -137k max +178k
+    R3 07-01.. live        n 30   +7215 t+0.86 ex5  -7824 min -112k max +135k
+    R3all                  n250   +9133 t+3.05 ex5  +6038 min -137k max +184k
+    ALL                    n720   +2550 t+2.21 ex5  +1443 min -137k max +184k
+MM0
+    R2a                    n238   -4956 t-2.75 ex5  -6493 min -145k max +107k
+    R2b                    n232   -5209 t-2.67 ex5  -6825 min -123k max  +85k
+    R3a ..04-04            n133  -12001 t-2.33 ex5 -17171 min -212k max +174k
+    R3b 04-05..07-30 OOS   n117   -3945 t-0.83 ex5  -8705 min -171k max +165k
+    R3b 04-05..06-30       n 87   -1961 t-0.36 ex5  -8214 min -171k max +165k
+    R3 07-01.. live        n 30   -9699 t-0.98 ex5 -22625 min -168k max  +75k
+    R3all                  n250   -8231 t-2.33 ex5 -11287 min -212k max +174k
+    ALL                    n720   -6175 t-4.12 ex5  -7211 min -212k max +174k
+
+=== k=0.02  Δ/day vs CUR (8f4436b book), real cap (60 pre-R3, 180 R3)
+CUR level    R2a:  +5582 | R2b:  +6131 | R3a ..04-04: +17113 | R3b 04-05..07-30 OOS:  +7372 | R3b 04-05..06-30:  +6675 | R3 07-01.. live:  +9395 | R3all: +12555 | ALL:  +8180
+UNI.35
+    R2a                    n238   -3655 t-2.31 ex5  -5013 min -134k max  +99k
+    R2b                    n232   -3609 t-2.07 ex5  -5077 min -110k max  +80k
+    R3a ..04-04            n133    -431 t-0.12 ex5  -5008 min -121k max +134k
+    R3b 04-05..07-30 OOS   n117    -397 t-0.09 ex5  -5016 min -161k max +149k
+    R3b 04-05..06-30       n 87    +655 t+0.13 ex5  -5500 min -161k max +149k
+    R3 07-01.. live        n 30   -3445 t-0.43 ex5 -15094 min -120k max  +75k
+    R3all                  n250    -415 t-0.15 ex5  -3105 min -161k max +149k
+    ALL                    n720   -2515 t-2.04 ex5  -3451 min -161k max +149k
+UNI.55
+    R2a                    n238   -2789 t-1.96 ex5  -4051 min -121k max  +95k
+    R2b                    n232   -2784 t-1.75 ex5  -4154 min -107k max  +78k
+    R3a ..04-04            n133   +4839 t+1.38 ex5   +562 min  -91k max +156k
+    R3b 04-05..07-30 OOS   n117    +988 t+0.25 ex5  -3644 min -161k max +145k
+    R3b 04-05..06-30       n 87   +1279 t+0.27 ex5  -4858 min -161k max +145k
+    R3 07-01.. live        n 30    +143 t+0.02 ex5 -11692 min -116k max  +78k
+    R3all                  n250   +3036 t+1.15 ex5   +355 min -161k max +156k
+    ALL                    n720    -765 t-0.66 ex5  -1710 min -161k max +156k
+UNI.75
+    R2a                    n238   -1841 t-1.53 ex5  -2985 min -102k max  +85k
+    R2b                    n232   -1765 t-1.27 ex5  -3028 min -101k max  +74k
+    R3a ..04-04            n133   +7577 t+2.01 ex5  +2775 min -101k max +161k
+    R3b 04-05..07-30 OOS   n117   +2965 t+0.74 ex5  -1858 min -153k max +164k
+    R3b 04-05..06-30       n 87   +2470 t+0.52 ex5  -3706 min -153k max +164k
+    R3 07-01.. live        n 30   +4401 t+0.60 ex5  -7884 min -114k max +107k
+    R3all                  n250   +5419 t+1.98 ex5  +2562 min -153k max +164k
+    ALL                    n720    +704 t+0.62 ex5   -308 min -153k max +164k
+UNI1.0
+    R2a                    n238    -730 t-0.81 ex5  -1666 min  -67k max  +62k
+    R2b                    n232    -761 t-0.69 ex5  -1850 min  -85k max  +68k
+    R3a ..04-04            n133  +10302 t+2.49 ex5  +5037 min -109k max +179k
+    R3b 04-05..07-30 OOS   n117   +3802 t+0.89 ex5  -1303 min -140k max +175k
+    R3b 04-05..06-30       n 87   +2904 t+0.58 ex5  -3409 min -140k max +175k
+    R3 07-01.. live        n 30   +6407 t+0.76 ex5  -8638 min -112k max +133k
+    R3all                  n250   +7260 t+2.44 ex5  +4187 min -140k max +179k
+    ALL                    n720   +2034 t+1.78 ex5   +945 min -140k max +179k
+MM0
+    R2a                    n238   -4597 t-2.55 ex5  -6146 min -144k max +108k
+    R2b                    n232   -4841 t-2.48 ex5  -6465 min -123k max  +86k
+    R3a ..04-04            n133  -11604 t-2.27 ex5 -16771 min -211k max +173k
+    R3b 04-05..07-30 OOS   n117   -4107 t-0.87 ex5  -8818 min -171k max +163k
+    R3b 04-05..06-30       n 87   -2170 t-0.40 ex5  -8350 min -171k max +163k
+    R3 07-01.. live        n 30   -9726 t-0.99 ex5 -22676 min -167k max  +75k
+    R3all                  n250   -8096 t-2.31 ex5 -11128 min -211k max +173k
+    ALL                    n720   -5890 t-3.94 ex5  -6924 min -211k max +173k
+
+  -- pre-R3 days re-cleared at cap 180 (Matyáš-style)
+    UNI.35  R2a n238    -610 t-0.32 ex5  -2561 min -127k max +125k | R2b n232    +212 t+0.10 ex5  -1956 min -135k max +141k
+    UNI.55  R2a n238   +2115 t+1.28 ex5   +119 min  -78k max +139k | R2b n232   +3237 t+1.72 ex5  +1334 min -114k max +130k
+    UNI.75  R2a n238   +4153 t+2.23 ex5  +1884 min  -78k max +177k | R2b n232   +4664 t+2.46 ex5  +2815 min  -66k max +107k
+    UNI1.0  R2a n238   +5285 t+2.34 ex5  +2768 min  -90k max +207k | R2b n232   +5461 t+2.47 ex5  +3251 min  -95k max +157k
+    MM0     R2a n238   -4552 t-1.60 ex5  -7337 min -197k max +205k | R2b n232   -4991 t-1.62 ex5  -7691 min -206k max +156k
+    CUR@180 level R2a +7179 R2b +8518 UNI.55@180 level R2a +9293 R2b +11755
+
+=== k=0.028  Δ/day vs CUR (8f4436b book), real cap (60 pre-R3, 180 R3)
+CUR level    R2a:  +5339 | R2b:  +5880 | R3a ..04-04: +16478 | R3b 04-05..07-30 OOS:  +7235 | R3b 04-05..06-30:  +6494 | R3 07-01.. live:  +9384 | R3all: +12152 | ALL:  +7879
+UNI.35
+    R2a                    n238   -3410 t-2.16 ex5  -4775 min -133k max +100k
+    R2b                    n232   -3357 t-1.93 ex5  -4830 min -110k max  +81k
+    R3a ..04-04            n133    -609 t-0.16 ex5  -5191 min -120k max +133k
+    R3b 04-05..07-30 OOS   n117    -643 t-0.15 ex5  -5225 min -161k max +147k
+    R3b 04-05..06-30       n 87    +287 t+0.06 ex5  -5807 min -161k max +147k
+    R3 07-01.. live        n 30   -3342 t-0.42 ex5 -14970 min -120k max  +76k
+    R3all                  n250    -625 t-0.23 ex5  -3300 min -161k max +147k
+    ALL                    n720   -2426 t-1.97 ex5  -3355 min -161k max +147k
+UNI.55
+    R2a                    n238   -2562 t-1.80 ex5  -3830 min -121k max  +95k
+    R2b                    n232   -2550 t-1.60 ex5  -3925 min -107k max  +79k
+    R3a ..04-04            n133   +4236 t+1.21 ex5    -26 min  -91k max +154k
+    R3b 04-05..07-30 OOS   n117    +534 t+0.14 ex5  -4071 min -162k max +143k
+    R3b 04-05..06-30       n 87    +668 t+0.14 ex5  -5418 min -162k max +143k
+    R3 07-01.. live        n 30    +147 t+0.02 ex5 -11661 min -117k max  +77k
+    R3all                  n250   +2504 t+0.96 ex5   -167 min -162k max +154k
+    ALL                    n720    -799 t-0.70 ex5  -1737 min -162k max +154k
+UNI.75
+    R2a                    n238   -1644 t-1.36 ex5  -2795 min -101k max  +85k
+    R2b                    n232   -1563 t-1.12 ex5  -2832 min -101k max  +74k
+    R3a ..04-04            n133   +6543 t+1.74 ex5  +1752 min -103k max +159k
+    R3b 04-05..07-30 OOS   n117   +2249 t+0.56 ex5  -2541 min -154k max +162k
+    R3b 04-05..06-30       n 87   +1585 t+0.33 ex5  -4552 min -154k max +162k
+    R3 07-01.. live        n 30   +4177 t+0.57 ex5  -8108 min -115k max +106k
+    R3all                  n250   +4534 t+1.66 ex5  +1696 min -154k max +162k
+    ALL                    n720    +527 t+0.47 ex5   -473 min -154k max +162k
+UNI1.0
+    R2a                    n238    -587 t-0.66 ex5  -1530 min  -66k max  +63k
+    R2b                    n232    -611 t-0.56 ex5  -1706 min  -84k max  +68k
+    R3a ..04-04            n133   +8746 t+2.12 ex5  +3508 min -112k max +176k
+    R3b 04-05..07-30 OOS   n117   +2739 t+0.64 ex5  -2338 min -142k max +173k
+    R3b 04-05..06-30       n 87   +1671 t+0.33 ex5  -4603 min -142k max +173k
+    R3 07-01.. live        n 30   +5836 t+0.69 ex5  -9215 min -113k max +132k
+    R3all                  n250   +5934 t+2.00 ex5  +2876 min -142k max +176k
+    ALL                    n720   +1670 t+1.47 ex5   +592 min -142k max +176k
+MM0
+    R2a                    n238   -4342 t-2.42 ex5  -5900 min -143k max +108k
+    R2b                    n232   -4581 t-2.35 ex5  -6210 min -122k max  +86k
+    R3a ..04-04            n133  -11323 t-2.23 ex5 -16490 min -210k max +173k
+    R3b 04-05..07-30 OOS   n117   -4222 t-0.89 ex5  -8899 min -171k max +161k
+    R3b 04-05..06-30       n 87   -2318 t-0.43 ex5  -8446 min -171k max +161k
+    R3 07-01.. live        n 30   -9744 t-0.99 ex5 -22711 min -166k max  +76k
+    R3all                  n250   -8000 t-2.29 ex5 -11016 min -210k max +173k
+    ALL                    n720   -5689 t-3.82 ex5  -6720 min -210k max +173k
+
+=== hour blocks, k=0.02, mean Δ/day UNI.55 − CUR
+R3a ..04-04            {'00-05': 307, '06-11': 3277, '12-17': 1585, '18-23': -330}
+R3b 04-05..07-30 OOS   {'00-05': -377, '06-11': 367, '12-17': 669, '18-23': 328}
+R3b 04-05..06-30       {'00-05': -391, '06-11': 812, '12-17': 648, '18-23': 211}
+
+=== R3 top 8 / worst 8 days Δ UNI.55 − CUR (k 0.02)
+day
+2026-12-21     80362.0
+2027-06-18     86056.0
+2027-03-16    104474.0
+2027-03-10    108394.0
+2026-12-12    122703.0
+2027-06-20    140462.0
+2027-05-25    144786.0
+2026-12-11    155734.0
+day
+2027-04-15   -161265.0
+2027-06-01   -146404.0
+2027-07-07   -116278.0
+2026-11-25    -91063.0
+2027-01-19    -89753.0
+2026-12-25    -88884.0
+2027-06-23    -80862.0
+2027-06-27    -80276.0
+
+=== monthly Δ UNI.55 − CUR, R3
+             mean  count  <lambda_0>
+day                                 
+2026-11 -21295.20      8       -1.57
+2026-12  10348.64     31        1.15
+2027-01  10371.47     31        1.47
+2027-02   5015.29     28        0.87
+2027-03   2204.16     31        0.30
+2027-04  -3219.24     30       -0.44
+2027-05   4346.51     31        0.67
+2027-06   1198.28     30        0.12
+2027-07    142.63     30        0.02
+
+mean |q| R3: {'CUR': np.float64(40.9), 'UNI.55': np.float64(49.9), 'OWN': np.float64(23.6)}
