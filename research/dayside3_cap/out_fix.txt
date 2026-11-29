@@ -1,0 +1,60 @@
+φ (20 MW, n 1368 h): crowd/cap = -6.913 + +0.2868·Ŝ, clip [-19.85, +10.00]
+hours 7002, days 395; eras {'60a': 6200, '60f': 802}
+Î (F1) €/MWh: mean -11.26 sd 10.21  p5/p95 -27.94/+6.40  mean sign(Ŝ)·Î +7.88
+
+=== book cap 180: baseline (current bot β 0.10) by era
+  base 60a: n 349 mean +5169 €/d t +2.59  mean|net| 38.3 MW
+  base 60f: n 46 mean +5238 €/d t +1.52  mean|net| 35.9 MW
+  F1  
+     60a   n 349  Δ    -282 €/d  t -0.76  ex5  -235.2k  pos 0.43  halves t -0.18/-0.75  months +6/−8
+     60f   n  46  Δ     -63 €/d  t -0.10  ex5   -37.6k  pos 0.57  halves t -0.82/+0.72  months +1/−2
+     all60 n 395  Δ    -256 €/d  t -0.76  ex5  -238.1k  pos 0.44  halves t -0.04/-0.87  months +7/−9
+     mean|net| 33.4 vs 38.0 MW; fill change on Ŝ>0 +0.66 MW, Ŝ<0 +10.22 MW
+  F2  
+     60a   n 349  Δ     -76 €/d  t -0.23  ex5  -160.6k  pos 0.44  halves t -0.10/-0.20  months +10/−4
+     60f   n  46  Δ    +317 €/d  t +0.63  ex5   -28.3k  pos 0.48  halves t -0.86/+1.40  months +2/−1
+     all60 n 395  Δ     -30 €/d  t -0.10  ex5  -146.1k  pos 0.45  halves t -0.01/-0.11  months +11/−5
+     mean|net| 34.6 vs 38.0 MW; fill change on Ŝ>0 +1.36 MW, Ŝ<0 +8.36 MW
+  F3  
+     60a   n 349  Δ     -74 €/d  t -0.44  ex5   -86.2k  pos 0.44  halves t +0.37/-0.71  months +8/−6
+     60f   n  46  Δ    -103 €/d  t -0.50  ex5   -16.2k  pos 0.39  halves t -1.46/+0.55  months +1/−2
+     all60 n 395  Δ     -77 €/d  t -0.52  ex5   -90.9k  pos 0.44  halves t +0.68/-1.05  months +9/−7
+     mean|net| 36.1 vs 38.0 MW; fill change on Ŝ>0 +0.49 MW, Ŝ<0 +4.33 MW
+  F4  
+     60a   n 349  Δ    -143 €/d  t -0.64  ex5  -144.3k  pos 0.46  halves t +0.28/-1.07  months +7/−7
+     60f   n  46  Δ    -354 €/d  t -1.31  ex5   -28.5k  pos 0.35  halves t -1.41/-0.45  months +0/−3
+     all60 n 395  Δ    -167 €/d  t -0.84  ex5  -160.6k  pos 0.45  halves t +0.35/-1.43  months +7/−9
+     mean|net| 34.1 vs 38.0 MW; fill change on Ŝ>0 -3.87 MW, Ŝ<0 +3.88 MW
+  F1d 
+     60a   n 349  Δ    -464 €/d  t -0.84  ex5  -385.7k  pos 0.42  halves t -0.01/-0.94  months +5/−9
+     60f   n  46  Δ    +918 €/d  t +0.87  ex5   -28.5k  pos 0.54  halves t -0.22/+1.26  months +1/−2
+     all60 n 395  Δ    -303 €/d  t -0.60  ex5  -349.0k  pos 0.44  halves t -0.05/-0.67  months +6/−10
+     mean|net| 30.8 vs 38.0 MW; fill change on Ŝ>0 +0.60 MW, Ŝ<0 +15.33 MW
+
+=== book cap 60: baseline (current bot β 0.10) by era
+  base 60a: n 349 mean +3255 €/d t +2.47  mean|net| 30.8 MW
+  base 60f: n 46 mean +3384 €/d t +1.24  mean|net| 30.4 MW
+  F1  
+     60a   n 349  Δ    -190 €/d  t -0.61  ex5  -180.1k  pos 0.44  halves t -0.19/-0.59  months +6/−8
+     60f   n  46  Δ     -75 €/d  t -0.12  ex5   -36.5k  pos 0.57  halves t -0.87/+0.74  months +1/−2
+     all60 n 395  Δ    -176 €/d  t -0.62  ex5  -183.6k  pos 0.45  halves t -0.02/-0.75  months +7/−9
+     mean|net| 26.7 vs 30.8 MW; fill change on Ŝ>0 +0.86 MW, Ŝ<0 +9.18 MW
+  F2  
+     60a   n 349  Δ     -74 €/d  t -0.26  ex5  -136.9k  pos 0.44  halves t -0.11/-0.23  months +8/−6
+     60f   n  46  Δ    +209 €/d  t +0.45  ex5   -28.5k  pos 0.48  halves t -0.98/+1.31  months +2/−1
+     all60 n 395  Δ     -41 €/d  t -0.16  ex5  -129.0k  pos 0.45  halves t -0.00/-0.19  months +9/−7
+     mean|net| 27.8 vs 30.8 MW; fill change on Ŝ>0 +1.35 MW, Ŝ<0 +7.62 MW
+  F3  
+     60a   n 349  Δ     -56 €/d  t -0.39  ex5   -71.9k  pos 0.43  halves t +0.25/-0.61  months +8/−6
+     60f   n  46  Δ    -119 €/d  t -0.60  ex5   -16.0k  pos 0.39  halves t -1.48/+0.49  months +1/−2
+     all60 n 395  Δ     -64 €/d  t -0.49  ex5   -77.4k  pos 0.43  halves t +0.54/-0.99  months +9/−7
+     mean|net| 29.1 vs 30.8 MW; fill change on Ŝ>0 +0.53 MW, Ŝ<0 +3.99 MW
+  F4  
+     60a   n 349  Δ     -91 €/d  t -0.54  ex5  -100.6k  pos 0.45  halves t +0.03/-0.72  months +8/−6
+     60f   n  46  Δ    -311 €/d  t -1.41  ex5   -25.4k  pos 0.33  halves t -1.48/-0.60  months +0/−3
+     all60 n 395  Δ    -117 €/d  t -0.78  ex5  -114.9k  pos 0.44  halves t +0.24/-1.25  months +8/−8
+     mean|net| 27.5 vs 30.8 MW; fill change on Ŝ>0 -3.07 MW, Ŝ<0 +3.44 MW
+  F1d 
+     60a   n 349  Δ    -290 €/d  t -0.65  ex5  -281.5k  pos 0.42  halves t +0.03/-0.78  months +5/−9
+     60f   n  46  Δ    +764 €/d  t +0.78  ex5   -32.0k  pos 0.54  halves t -0.22/+1.18  months +1/−2
+     all60 n 395  Δ    -167 €/d  t -0.41  ex5  -254.9k  pos 0.44  halves t +0.07/-0.55  months +6/−10

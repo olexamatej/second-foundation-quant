@@ -68,3 +68,40 @@ holds whatever D̂ bias / HB14 was live). Primary book cap 180, secondary 60.
 
 ## RESULTS
 (appended below after running)
+
+Data: hist 13188 h, 20 MW 5064 h, 60 MW 10752 h (to 2026-10-21); decoded field 2025-05-16..2026-10-11. No settled
+180 MW day exists (krejzac to 2026-10-22, logged sim days to 2026-11-17, all cap 60). Full numbers: out_causal.txt, out_fix.txt.
+
+**P1 HOLDS.** Daily slope R_res|shm: hist +0.079 (n 549), 20 MW −0.131 (211), 60a −0.628 (386), 60f −0.638 (56).
+κ̂ = 0.0105 /MW [0.0065, 0.0145]. Predicted b_60 = −0.550 [−0.764, −0.335]: 60a and 60f both inside (z −0.67/−0.61).
+Sensitivity: without July 2025 κ̂ 0.0099, b̂_60 −0.517 (inside); anchor b0 = 0 gives b̂_60 −0.39 (worse fit).
+Day slope y|shm: hist 0.850, 20 0.647, 60a 0.328, 60f 0.136; fundamentals part (y − R)|shm stays 0.77–0.96 in all eras,
+so the whole decay is in R_res.
+**180 MW prediction:** b̂_180 = −1.81 [−2.49, −1.12] if the field scales with the cap → y|shm ≈ 0.78 − 1.81 ≈ −1.0
+(the sign-following day book would lose at the day level). If the field stays at its 60 MW size: −0.63.
+Frozen checker: check180.py (verdict once ≥ 10 settled 180 MW days with Ŝ exist).
+
+**P2 (hourly).** Pooled: 20 MW −0.134 → b̂_60 −0.496 [−0.674, −0.336]; observed 60a −0.618, 60f −0.671, inside.
+Within-day: b̂_60 −0.403 [−0.579, −0.206]; observed −0.595 / −0.724, outside (stronger than predicted).
+
+**P3 (where it sits).** δ by |shm| tercile (low/mid/high): 20 MW −0.18/−3.23/−6.86; 60a +0.07/−9.27/−19.27;
+60f −1.49/−10.05/−18.19. Monotone in |shm|, 60/20 ratio ≈ 3. Consensus: high-consensus δ 20 −5.63, 60a −15.85,
+60f −16.54 vs low-consensus −0.68/−2.50/−1.64; hist placebo coefficient −1.2 (t −0.5). Hourly sign(Ŝ_h)·R:
+agree/disagree 20 −3.64/−2.01, 60a −12.29/−7.21, 60f −12.33/−9.01, hist +0.55/+0.23. Pattern as predicted.
+
+**P4 (field volume).** Field net sd 154 → 465 → 466 MW; crowd|Ŝ 5.7 → 15.9 → 15.1 MW/€ (corr 0.68/0.73/0.62).
+Hourly K̂ 20 MW 28.3/GW [18.2, 36.4]; 60a 33.1, 60f 34.4 (stable, inside). The daily prediction from the hourly K̂
+under-predicts (60a −0.383 vs −0.620, outside), so P4 as written fails on the day level; day-level K̂ 42.8/36.8/40.8.
+Mediation R_D ~ shm + crowd_D: b_shm −0.033 (20), −0.047 (60a), −0.124 (60f); K 39.7 (t 4.5), 35.1 (t 19),
+37.2 (t 14.8)/GW: the field position absorbs almost all of the shm effect. Within 60 MW dose-response: days with a
+low field response slope −0.30, high field response −0.96.
+**Decision: the cap/field-impact prediction HOLDS (P1 on both 60a and 60f, K̂ stable).**
+
+**P5 (fix, current bot β 0.10, re-cleared, 395 days / 7002 h, all 60 MW — logs hold no 10-order books before).**
+Baseline cap 180: 60a +5169 €/d (t 2.59), 60f +5238 (t 1.52). Paired Δ vs baseline, cap 180, all 60 MW days:
+F1 −256 (t −0.76, 60f −63); F2 −30 (t −0.10, 60f +317 t 0.63); F3 −77 (t −0.52); F4 −167 (t −0.84, 60f −354 t −1.31);
+F1d −303 (t −0.60; 60a −464, 60f +918 t 0.87). Cap 60: same signs. **All KILL.** A price-level shift does not help:
+the impact is already priced into where the field clears, and moving our limits only trades fill size against price.
+Honest gate: Tier A/B are unattainable for a regime term (no teams in history → t_hist undefined). Proposed gate:
+pass on 60a AND 60f (same sign, pooled t ≥ 2, ex-top-5 > 0 both) plus the frozen 180 MW check above before any live
+use. Nothing here meets it. No live change proposed; if check180 says SCALES, escalate to the user with the numbers.
