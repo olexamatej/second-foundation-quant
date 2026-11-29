@@ -9,3 +9,6 @@ Result: KILL as a live-validated edge (FINDINGS.md `thermal-nuc-live-feeds`). On
 3. `submit.py {full,sept} {on,off}` sends dev jobs with a job-scoped registry (`thermal_live_full`, `thermal_live_sept`); the shared registry is untouched.
 
 Runs: full on `20261129T005357Z_dev_thermal_nuc_attrib_dbf66a`, off `..._d52bd6`; Sept on `..._d07293`, off `20261129T005401Z_dev_thermal_nuc_attrib_229f66`. The full run's Sept slice equals the Sept run exactly.
+
+## Extension to 2026-04-24 and vintage audit
+`vintage_audit.py` compares the pulled forecast runs with the gate-time `outlook` captured in each round brief (public failover API): the latest pre-gate run (lead 1 h) matches the capture exactly (mean abs diff 0.000 MW, 100% of cells within 0.1 MW) on 150 audited days (74 new, 76 old); leads 9 and 17 are earlier runs and cannot be verified from the capture. Matrix arms are submitted with `submit.py ARM,ARM,...` from one bundle (`code_sha256` equal).

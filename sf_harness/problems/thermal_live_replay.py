@@ -26,7 +26,7 @@ from sf_harness.core import DatasetSplit, harness_home
 from sf_harness.problems import wind_tail_replay as wtr
 from sf_harness.problems.live_market import Gate, load_replay
 
-STOP = date(2026, 2, 10)  # exclusive; last captured settled day is 2026-02-09
+STOP = date(2026, 4, 25)  # exclusive; last captured settled day with pulled feeds is 2026-04-24
 
 
 def _feeds():
