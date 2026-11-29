@@ -1,0 +1,35 @@
+settled 2025-07-31 00:00:00+00:00 .. 2027-08-05 11:00:00+00:00
+
+== G 10 MW/GW, clip 40, K 0.0195
+  r2 60MW 07-31..11-22               standalone  +1,626 t+4.30 ex5 +1,267 worst -29,835 n480 | paired  +1,531 t+4.08 ex5 +1,175 worst -29,361 n480
+  r3 11-23..04-04                    standalone    +530 t+0.83 ex5   -265 worst -33,549 n133 | paired    +491 t+0.77 ex5   -306 worst -33,527 n133
+  r3 04-05..06-30                    standalone  +3,084 t+2.81 ex5 +1,646 worst -27,419 n87 | paired  +3,064 t+2.80 ex5 +1,628 worst -27,435 n87
+  r3 OOS 07-01..                     standalone  -2,297 t-1.29 ex5 -4,655 worst -45,097 n36 | paired  -2,634 t-1.50 ex5 -4,976 worst -45,350 n36
+  r3 04-05..07-30 (re-clear window)  standalone  +1,951 t+2.12 ex5   +847 worst -27,419 n117 | paired  +1,855 t+2.02 ex5   +750 worst -27,435 n117
+  r3 all                             standalone  +1,001 t+1.77 ex5   +442 worst -45,097 n256 | paired    +926 t+1.64 ex5   +368 worst -45,350 n256
+  r3 by month (paired): 2026-11:-236 2026-12:-36 2027-01:-226 2027-02:+2,708 2027-03:-232 2027-04:+4,085 2027-05:+920 2027-06:+4,073 2027-07:-1,584 2027-08:-9,149
+
+== G 10 MW/GW, clip 40, K 0.03
+  r2 60MW 07-31..11-22               standalone  +1,629 t+4.30 ex5 +1,269 worst -30,031 n480 | paired  +1,482 t+3.96 ex5 +1,128 worst -29,302 n480
+  r3 11-23..04-04                    standalone    +526 t+0.82 ex5   -268 worst -33,588 n133 | paired    +465 t+0.73 ex5   -332 worst -33,554 n133
+  r3 04-05..06-30                    standalone  +3,050 t+2.78 ex5 +1,614 worst -27,482 n87 | paired  +3,019 t+2.76 ex5 +1,587 worst -27,507 n87
+  r3 OOS 07-01..                     standalone  -2,255 t-1.26 ex5 -4,612 worst -45,126 n36 | paired  -2,773 t-1.58 ex5 -5,105 worst -45,516 n36
+  r3 04-05..07-30 (re-clear window)  standalone  +1,934 t+2.10 ex5   +833 worst -27,482 n117 | paired  +1,786 t+1.95 ex5   +683 worst -27,507 n117
+  r3 all                             standalone    +993 t+1.75 ex5   +434 worst -45,126 n256 | paired    +878 t+1.55 ex5   +322 worst -45,516 n256
+
+== G 5 MW/GW, clip 40, K 0.0195
+  r2 60MW 07-31..11-22               standalone    +854 t+4.40 ex5   +658 worst -14,886 n480 | paired    +805 t+4.18 ex5   +611 worst -14,649 n480
+  r3 11-23..04-04                    standalone    +267 t+0.83 ex5   -132 worst -16,759 n133 | paired    +247 t+0.77 ex5   -153 worst -16,748 n133
+  r3 04-05..06-30                    standalone  +1,737 t+2.87 ex5   +884 worst -13,678 n87 | paired  +1,724 t+2.86 ex5   +876 worst -13,686 n87
+  r3 OOS 07-01..                     standalone  -1,097 t-1.19 ex5 -2,346 worst -22,811 n36 | paired  -1,273 t-1.40 ex5 -2,510 worst -22,938 n36
+  r3 04-05..07-30 (re-clear window)  standalone  +1,138 t+2.26 ex5   +486 worst -13,678 n117 | paired  +1,086 t+2.17 ex5   +436 worst -13,686 n117
+  r3 all                             standalone    +575 t+1.92 ex5   +252 worst -22,811 n256 | paired    +535 t+1.79 ex5   +214 worst -22,938 n256
+  r3 by month (paired): 2026-11:-113 2026-12:-16 2027-01:-108 2027-02:+1,357 2027-03:-122 2027-04:+2,227 2027-05:+480 2027-06:+2,388 2027-07:-734 2027-08:-4,617
+
+== G 5 MW/GW, clip 40, K 0.03
+  r2 60MW 07-31..11-22               standalone    +861 t+4.43 ex5   +665 worst -14,966 n480 | paired    +785 t+4.09 ex5   +593 worst -14,648 n480
+  r3 11-23..04-04                    standalone    +268 t+0.84 ex5   -130 worst -16,770 n133 | paired    +238 t+0.74 ex5   -162 worst -16,753 n133
+  r3 04-05..06-30                    standalone  +1,729 t+2.85 ex5   +876 worst -13,693 n87 | paired  +1,709 t+2.85 ex5   +864 worst -13,705 n87
+  r3 OOS 07-01..                     standalone  -1,062 t-1.15 ex5 -2,317 worst -22,802 n36 | paired  -1,334 t-1.48 ex5 -2,566 worst -22,998 n36
+  r3 04-05..07-30 (re-clear window)  standalone  +1,140 t+2.26 ex5   +486 worst -13,693 n117 | paired  +1,059 t+2.12 ex5   +411 worst -13,705 n117
+  r3 all                             standalone    +578 t+1.93 ex5   +255 worst -22,802 n256 | paired    +517 t+1.73 ex5   +197 worst -22,998 n256
