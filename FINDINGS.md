@@ -865,3 +865,10 @@ Kill the preregistered ridge, action grid and sizing recipe against the active i
 - Pre-registered in research/sf_r8_dd/README.md before results. Gate-legal day-direction model (ridge on m010, r7, DA(D−1) level/change, mean Ŝ, D̂ gap, weekend) for the day-level residual, tilt Ŝ' = Ŝ + w·r̂.
 - Signal: history walk-forward OOS corr 0.067 (t 1.38); live 60 MW frozen 0.073 (t 1.27). Live day-mean spread lag-1 autocorr 0.09 vs 0.34 on history; corr(m010, day spread) live 0.02 vs hist 0.25. On one-sided live days no feature beats a coin (0.45–0.55).
 - Overlay w 1.0, cap 60, K 0.02: history +203 €/day t 0.43 ex5 −70k; live re-clear 173 d +263 t 0.25 ex5 −103k; proxy 306 d −827 t −0.69. Combined z 0.48. Fails Tier A/B. Follow-up S1 (shrink Ŝ day level, β 0.24 from first live half): OOS re-clear −667 €/day t −0.36, history −2740 t −3.27. KILL.
+
+### HYPOTHESIS sf-r8-short-bias (2026-11-29 02:20 UTC, research/sf_r8_sb, read-only)
+- Recent 60 MW short bias (net share −0.10 last 100 d, −0.16 last 30 d): is it Ŝ sign (s_v2r / drift / thermal), fills, or the night cut, and is it a model fault? Pre-registered rule in research/sf_r8_sb/README.md. The fix is tested only for a component flagged faulty, and it must have a non-negative history Δ.
+
+### KILL sf-r8-short-bias-nodrift (research/sf_r8_sb)
+- **The short is the market, not a fault.** Last 100 d, 06–23 UTC: spread −6.02, s_v2r −6.42, drift +1.52, thermal +1.51, Ŝ_final −3.38; hit 0.550 (all 60 MW 0.533). Last 30 d: spread −9.46, Ŝ −4.42, hit 0.580. Fills reduce the short (ordered −0.153 → filled −0.136). The night cut is neutral.
+- Drift pulls against the spread (corr −0.10 all / −0.16 last 100). NODRIFT live re-clear, 313 d: +493/d t 1.73 (K 0.02; 0.0087/0.028: +503/+485), ex5 +67k, months 8/4, but last 30 d −245/d. History (decide_drift part1, B(K=0)−A, 550 d, 60 MW): −508/d. → KILL. Do not switch drift off on a recent window.
