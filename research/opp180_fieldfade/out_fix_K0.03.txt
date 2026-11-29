@@ -1,0 +1,9 @@
+== POST-HOC fixes, K=0.03
+   SAME_DAY r1 corr(imp_D, ybar_D) +0.23   (positive = field right on the day; impact would make it negative)
+   SAME_DAY r2 corr(imp_D, ybar_D) +0.11   (positive = field right on the day; impact would make it negative)
+   SAME_DAY r3 corr(imp_D, ybar_D) -0.09   (positive = field right on the day; impact would make it negative)
+   FOLLOW_BETA hist   -24.4 (-0.09) | r3 -1356.2 (-0.85) ex-top5 -629k | May-Jun -18 (-0.01) | z -0.67 | KILL
+   EXT_BETA    hist  -226.3 (-1.08) | r3  +381.0 (+0.58) ex-top5 -99k | May-Jun +235 (+0.19) | z -0.35 | KILL
+   CROWDED     hist  -801.9 (-2.54) | r3   +95.4 (+0.28) ex-top5 -81k | May-Jun +47 (+0.17) | z -1.60 | KILL
+   LEAD_FOLLOW hist    +9.4 (+0.04) | r3 -1837.6 (-1.18) ex-top5 -683k | May-Jun -4354 (-1.55) | z -0.81 | KILL
+   LEAD_FADE   hist  -374.6 (-1.41) | r3  -958.0 (-0.59) ex-top5 -484k | May-Jun -3579 (-1.25) | z -1.42 | KILL

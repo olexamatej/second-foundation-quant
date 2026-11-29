@@ -1,0 +1,22 @@
+== K=0.0195  data 2025-01-01..2027-06-28  (909 days; r3 218)
+1) Persistence and validation (corr, day level)
+   decoded crowd (r1/r2): corr(imp_D, crowd_D) 0.56  ac2(crowd) 0.28
+   IMP2   corr w/ decoded crowd_D 0.20 | corr w/ imp_D (all) 0.19, r3 0.25
+   IMPE   corr w/ decoded crowd_D 0.22 | corr w/ imp_D (all) 0.21, r3 0.31
+   BETA   corr w/ decoded crowd_D 0.30 | corr w/ imp_D (all) 0.26, r3 0.28
+   BETAX  corr w/ decoded crowd_D 0.18 | corr w/ imp_D (all) 0.23, r3 0.32
+2) Does predicted field direction move the spread against them? corr(z_D, mean y_D 06-23), and quintile mean y (EUR/MWh)
+   IMP2   r1 c-0.00 Q1 -5.9 Q5 -13.9 | r2 c+0.02 Q1 -1.6 Q5 +5.7 | r3 c-0.03 Q1 -6.8 Q5 -1.1
+   IMPE   r1 c+0.05 Q1 -14.9 Q5 -3.2 | r2 c+0.01 Q1 +5.9 Q5 +1.0 | r3 c-0.06 Q1 +0.6 Q5 -4.5
+   BETA   r1 c+0.00 Q1 -17.5 Q5 -14.1 | r2 c+0.06 Q1 +1.3 Q5 +7.0 | r3 c-0.04 Q1 -0.4 Q5 -6.3
+   BETAX  r1 c+0.05 Q1 -18.1 Q5 +7.0 | r2 c+0.03 Q1 -0.0 Q5 +6.1 | r3 c-0.01 Q1 -8.4 Q5 -13.6
+   BLOCK 00-06 r1 c-0.09 | r2 c+0.03 | r3 c+0.12
+   BLOCK 06-12 r1 c+0.01 | r2 c+0.01 | r3 c-0.13
+   BLOCK 12-18 r1 c+0.02 | r2 c+0.13 | r3 c+0.06
+   BLOCK 18-24 r1 c+0.14 | r2 c+0.04 | r3 c+0.06
+3) Increment over the logged book, EUR/day (t). hist = r1+r2 scaled by cap; Tier A: hist t>=2, r3 not worse, r3 ex-top5>0; Tier B: z>=2
+   IMP2   hist  -249.3 (-1.17, n649) r1 -188.7 (-1.70) r2 -270.8 (-0.94) | r3  +245.8 (+0.24, n218) ex-top5 -229k | z -0.66 | r3 months +6.2 +1.4 -3.4 +1.9 -1.9 -0.6 +3.9 -1.2 | KILL
+   IMPE   hist  -274.2 (-1.25, n649) r1 -337.8 (-2.65) r2 -251.6 (-0.86) | r3  +730.8 (+0.55, n218) ex-top5 -162k | z -0.49 | r3 months +8.8 -0.3 -5.3 -1.3 +2.8 -2.2 +5.3 +4.0 | KILL
+   BETA   hist  -449.0 (-1.62, n607) r1 -347.1 (-2.03) r2 -476.3 (-1.36) | r3  +748.2 (+0.47, n218) ex-top5 -188k | z -0.81 | r3 months +8.8 -1.7 +0.9 -4.7 +5.0 +3.9 +4.0 -5.1 | KILL
+   BETAX  hist  -349.7 (-1.13, n501) r1 +33.7 (+0.07) r2 -367.3 (-1.14) | r3  -180.5 (-0.11, n218) ex-top5 -385k | z -0.88 | r3 months +10.0 +4.6 -6.8 -4.3 +7.2 -0.0 -5.5 +0.6 | KILL
+   BLOCK  hist  -540.3 (-2.30, n607) r1 -376.4 (-2.78) r2 -584.0 (-1.98) | r3  -245.9 (-0.23, n218) ex-top5 -303k | z -1.79 | r3 months -0.5 +1.6 -1.8 -2.5 +4.5 +1.5 -3.0 -2.4 | KILL
