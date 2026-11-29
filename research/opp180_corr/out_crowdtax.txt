@@ -1,0 +1,65 @@
+== r3 block x month: mean spread EUR/MWh | field net MW (blocks+mom7 month OLS) | field attributed k EUR/day
+month                     night                   morn                  solar                    eve                   late
+2026-11      -6.8   -311  +12.6     -4.7   +679  -12.9    -23.5  +2429 -342.2    -16.6  +2095 -173.3     -3.9  -5444  +63.6
+2026-12     +13.1   -484  -38.0    +19.6  +1328 +104.1     -5.3  +1232  -39.2     +5.2  +1404  +36.5     +4.6  -1641  -22.8
+2027-01      -6.7    -63   +2.5    -14.2   +691  -39.2    -15.5   -243  +22.6     -7.6   -345  +13.0     -4.5   -435   +5.8
+2027-02      -3.4    +74   -1.5     -9.0   +743  -26.8    -24.0   -263  +37.9     +7.9   -841  -33.2     +6.3   +664  +12.6
+2027-03      +3.9  -1173  -27.8    +11.3   +993  +44.9     +6.9   -874  -36.4    +16.8   +332  +27.8    +13.2   -850  -33.6
+2027-04      +3.3    -29   -0.6     -2.7    +46   -0.5     -4.8   -370  +10.6     +9.7   +300  +14.5    +10.3   +574  +17.6
+2027-05      +0.5   -718   -2.0    +14.0   -215  -12.0    +33.0   -997 -197.6    +11.1   -658  -36.6     -1.6   -383   +1.8
+2027-06     -10.0   -960  +57.7    -18.7   -844  +63.0     +0.3   +746   +1.6    -13.9   -988  +68.8    -15.3  +1045  -48.1
+
+60 MW era by quarter (same columns)
+2025Q3       +0.1   -514   -0.2     +5.9   +615  +14.5    +17.5    +62   +6.6     +6.9   +306  +10.6     +2.5   -552   -4.1
+2025Q4       +3.9   +215   +5.0     +4.6   +192   +3.5     +1.1   +346   +2.4     +5.1   +330   +8.4     +6.9   -299   -6.2
+2026Q1       -4.6    +20   -0.5     -4.8     -5   +0.1     +4.6   -454  -12.4     -2.8   +616   -8.6     -2.1   -757   +4.7
+2026Q2       -2.4   -313   +4.6     -9.3   -194   +7.2     +2.9   -517   -9.1     -7.8   -334  +13.1    -10.2   -796  +24.3
+2026Q3       -6.1   -476  +17.6     -0.0    +73   -0.0     +3.3   +120   +2.4     -1.9   -297   +2.8     -3.8   -311   +3.5
+2026Q4       +3.5    +48   +1.0     +8.9   +530  +18.8    +16.3   +537  +52.7     +4.4   +332   +7.3    +11.3   -442  -15.0
+
+field implied level (sum implied_avg_mw ex us) mean by month r3: 26-11 +373 26-12 +338 27-01 -19 27-02 -137 27-03 -91 27-04 -15 27-05 -87 27-06 -82
+corr(field implied level_d, day mean spread_d) r3 -0.09; corr(level_{d-2}, spread_d) r3 -0.03, 60MW 0.04
+
+== candidates: increments over our actual book (EUR/day, t, ex-top-5 sum)
+
+-- fade field block net (OLS W28 ending D-2) a=0.02 MW/MW
+   K 0.0195: hist60     -2/d t -0.01 ex5 +37k n395 | r3  +1232/d t +1.70 ex5 +126k n189 | r3MJ   -451/d t -0.41 ex5 -6k n59 | zB +1.20
+   K 0.03: hist60   +195/d t +0.67 ex5 +113k n395 | r3  +1176/d t +1.63 ex5 +116k n189 | r3MJ   -494/d t -0.45 ex5 -9k n59 | zB +1.63
+
+-- fade field block net (OLS W28 ending D-2) a=0.05 MW/MW
+   K 0.0195: hist60   -187/d t -0.26 ex5 +23k n395 | r3  +2628/d t +1.46 ex5 +234k n189 | r3MJ  -1478/d t -0.54 ex5 -35k n59 | zB +0.85
+   K 0.03: hist60   +204/d t +0.28 ex5 +258k n395 | r3  +2252/d t +1.25 ex5 +165k n189 | r3MJ  -1738/d t -0.63 ex5 -48k n59 | zB +1.08
+
+-- fade field block net (OLS W56 ending D-2) a=0.02 MW/MW
+   K 0.0195: hist60   -112/d t -0.46 ex5 -53k n367 | r3   +434/d t +0.83 ex5 +49k n161 | r3MJ    +52/d t +0.07 ex5 +15k n59 | zB +0.27
+   K 0.03: hist60    +50/d t +0.20 ex5 +5k n367 | r3   +412/d t +0.79 ex5 +46k n161 | r3MJ    +34/d t +0.04 ex5 +14k n59 | zB +0.70
+
+-- fade field block net (OLS W56 ending D-2) a=0.05 MW/MW
+   K 0.0195: hist60   -394/d t -0.64 ex5 -175k n367 | r3   +908/d t +0.70 ex5 +97k n161 | r3MJ    +24/d t +0.01 ex5 +31k n59 | zB +0.04
+   K 0.03: hist60    -53/d t -0.09 ex5 -52k n367 | r3   +761/d t +0.58 ex5 +75k n161 | r3MJ    -77/d t -0.04 ex5 +26k n59 | zB +0.35
+
+-- fade field implied level lag2 a=0.02
+   K 0.0195: hist60     +3/d t +0.02 ex5 -104k n452 | r3   +228/d t +0.42 ex5 +23k n218 | r3MJ   +197/d t +0.19 ex5 +52k n59 | zB +0.31
+   K 0.03: hist60    +69/d t +0.36 ex5 -77k n452 | r3   +219/d t +0.40 ex5 +22k n218 | r3MJ   +185/d t +0.18 ex5 +52k n59 | zB +0.54
+
+-- fade field implied level lag2 a=0.05
+   K 0.0195: hist60    -28/d t -0.06 ex5 -275k n452 | r3   +449/d t +0.33 ex5 +36k n218 | r3MJ   +421/d t +0.16 ex5 +129k n59 | zB +0.19
+   K 0.03: hist60   +116/d t +0.25 ex5 -216k n452 | r3   +361/d t +0.27 ex5 +19k n218 | r3MJ   +352/d t +0.13 ex5 +127k n59 | zB +0.36
+
+-- fade field SOLAR-block net only (W28, D-2) a=0.05
+   K 0.0195: hist60   -364/d t -0.98 ex5 -313k n395 | r3  +2007/d t +1.47 ex5 +318k n189 | r3MJ   -541/d t -0.25 ex5 +101k n59 | zB +0.35
+   K 0.03: hist60   -239/d t -0.64 ex5 -265k n395 | r3  +1913/d t +1.40 ex5 +301k n189 | r3MJ   -599/d t -0.28 ex5 +98k n59 | zB +0.54
+
+-- fade field SOLAR-block net only (W28, D-2) a=0.1
+   K 0.0195: hist60   -789/d t -1.06 ex5 -647k n395 | r3  +3667/d t +1.36 ex5 +575k n189 | r3MJ  -1159/d t -0.28 ex5 +183k n59 | zB +0.21
+   K 0.03: hist60   -581/d t -0.78 ex5 -567k n395 | r3  +3287/d t +1.22 ex5 +508k n189 | r3MJ  -1350/d t -0.32 ex5 +175k n59 | zB +0.31
+
+residual component coverage: cap60 1.00, cap180 1.00
+
+-- trailing 14d residual level tilt (D-2) 1.0 MW/EUR all-day
+   K 0.0195: hist60    -27/d t -0.09 ex5 +19k n452 | r3  +1465/d t +1.85 ex5 +141k n218 | r3MJ  +2255/d t +1.76 ex5 +10k n59 | zB +1.24
+   K 0.03: hist60   +114/d t +0.39 ex5 +80k n452 | r3  +1445/d t +1.83 ex5 +137k n218 | r3MJ  +2228/d t +1.74 ex5 +9k n59 | zB +1.57
+
+-- trailing 14d residual level tilt (D-2) 2.0 MW/EUR all-day
+   K 0.0195: hist60   -106/d t -0.18 ex5 +16k n452 | r3  +2817/d t +1.78 ex5 +258k n218 | r3MJ  +4417/d t +1.73 ex5 +16k n59 | zB +1.13
+   K 0.03: hist60   +150/d t +0.26 ex5 +127k n452 | r3  +2717/d t +1.72 ex5 +238k n218 | r3MJ  +4313/d t +1.69 ex5 +11k n59 | zB +1.40

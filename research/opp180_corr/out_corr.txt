@@ -1,0 +1,108 @@
+data: krejzac days 2026-11-23..2027-06-28 (n 218, cap 180, all complete)
+
+== k EUR/day by month (r3), sorted by r3 total
+team          26-11  26-12  27-01  27-02  27-03  27-04  27-05  27-06   r3tot  MJ/day  t_MJ
+Meow          -18.2   11.8    4.4    1.8   11.7   11.0   -6.4   28.4    1701    10.1    1.5
+Els Quantr    -40.0   19.5   -9.9    5.4    8.6   11.9  -11.4   43.4    1616    14.6    1.6
+Mixstars      -10.8   13.2    7.2    7.3    9.0    0.6  -15.2   16.5    1040    -0.1   -0.0
+Shift Happ    -13.8   13.5    6.1   -2.7    2.5    7.8    5.0   -7.0     690    -0.7   -0.1
+Pastikari     -21.1  -21.2   38.5   -9.1    8.3    6.0   -5.1    0.4     403    -2.5   -0.7
+bahnaci.cz    -42.0   10.1    1.2   -4.7    3.5    1.8    6.0    3.4     322     4.8    1.2
+aLLMighty     -37.7    8.6  -10.6    9.9   -8.4    3.8  -10.3   20.8      28     4.4    0.6
+fritezovan    -34.3    3.6   -2.0    9.5   -5.9   -0.7   -0.3    6.3       3     2.8    1.2
+Lambda Mač     -7.3   18.5   10.0  -22.4   16.1  -16.6  -33.0   24.1    -146    -5.9   -0.5
+Gaians        -36.8    6.8   -4.0   -7.2    4.3    3.7  -11.2   11.8    -180    -0.2   -0.1
+Lož nemá n    -18.6   -3.0   10.0  -13.0   -3.6   -2.2   -4.7    0.0    -618    -2.5   -1.7
+2Good2BeTr    -45.3   -6.5   -2.8    0.6   -7.0   -0.6    0.0    8.6    -632     4.1    1.3
+qs595          -2.3    2.1    2.9    5.4  -16.3  -18.1  -16.0   11.3    -938    -3.0   -0.5
+Haminka mn      1.8  -14.7  -12.2    1.4   -5.9    2.1   -0.6   -1.9    -972    -1.2   -1.3
+Margin Cal    -78.8   37.7  -44.6   -5.4    0.0    0.0    0.0    0.0    -998     0.0    nan
+U235          -39.9    9.2  -29.6    0.5    1.2    0.7   -1.8   -2.8   -1012    -2.3   -0.8
+Optimize t    -42.9    7.5    1.0    2.8  -13.9  -30.3  -64.2   80.7   -1072     4.6    0.2
+gex            -5.2   -4.1   -1.9  -20.6   13.9    1.2   -5.3  -29.5   -1325   -16.8   -1.6
+Watt Stree    -58.5   26.6  -20.9    0.9    4.0  -11.8  -21.3   -8.7   -1402   -15.3   -1.6
+Bazar         -11.2   -7.0  -30.8   25.6  -45.2    6.5  -21.1   10.1   -2122    -6.3   -1.1
+nahé op(i)    -23.6  -29.2   -3.2  -37.4   -1.3   -2.1    1.1   -1.8   -2356    -0.3   -0.1
+FIELD(ex us) -544.5   92.8  -92.5  -46.6  -27.7  -27.2 -221.7  211.0   -8292
+median team   -32.2    8.4   -0.9   -2.7    1.6    2.2   -5.4    2.8
+
+== r3 all 2026-11-23..2027-06-28 n 218: clusters at avg-link corr>=0.5
+  [4 mean r +0.57] fritezovane opice, aLLMighty aLLMonds, Gaians, Els Quantre Fantàstics
+  [2 mean r +0.52] Lambda Mačka, Mixstars
+  [2 mean r +0.56] Shift Happens, bahnaci.cz
+  singletons: gex, Lož nemá nohy, Haminka mnaminka, Watt Street, U235, Optimize to Monetize, qs595, Pastikari, 2Good2BeTrue, Bazar, Meow, Margin Call Me, nahé op(i)ce
+  corr with us: Shift Happ +0.56, U235 +0.43, Gaians +0.41, Meow +0.40, Margin Cal +0.40, aLLMighty  +0.39, Els Quantr +0.37, Lambda Mač +0.36
+  corr with field(ex self): Meow +0.48, Els Quantr +0.59, Mixstars +0.58, Shift Happ +0.51, Pastikari +0.53, bahnaci.cz +0.58, aLLMighty  +0.64, fritezovan +0.45, Lambda Mač +0.51, Gaians +0.64
+
+== Dec-Feb 2026-11-23..2027-02-28 n 98: clusters at avg-link corr>=0.5
+  [6 mean r +0.59] fritezovane opice, aLLMighty aLLMonds, Shift Happens, bahnaci.cz, Gaians, Els Quantre Fantàstics
+  [3 mean r +0.61] U235, Optimize to Monetize, 2Good2BeTrue
+  [2 mean r +0.56] Lambda Mačka, Mixstars
+  singletons: gex, Lož nemá nohy, Haminka mnaminka, Watt Street, qs595, Pastikari, Bazar, Meow, Margin Call Me, nahé op(i)ce
+  corr with us: Gaians +0.76, Shift Happ +0.68, Optimize t +0.67, Els Quantr +0.64, aLLMighty  +0.63, Watt Stree +0.57, Lambda Mač +0.57, Mixstars +0.53
+  corr with field(ex self): Meow +0.53, Els Quantr +0.60, Mixstars +0.61, Shift Happ +0.62, Pastikari +0.52, bahnaci.cz +0.80, aLLMighty  +0.71, fritezovan +0.63, Lambda Mač +0.58, Gaians +0.74
+
+== Mar-Apr 2027-03-01..2027-04-30 n 61: clusters at avg-link corr>=0.5
+  [4 mean r +0.64] fritezovane opice, aLLMighty aLLMonds, Gaians, Els Quantre Fantàstics
+  [3 mean r +0.56] Lambda Mačka, Optimize to Monetize, qs595
+  [3 mean r +0.65] Pastikari, Mixstars, bahnaci.cz
+  [2 mean r +0.52] gex, Meow
+  singletons: Lož nemá nohy, Haminka mnaminka, Watt Street, U235, Shift Happens, 2Good2BeTrue, Bazar, Margin Call Me, nahé op(i)ce
+  corr with us: Mixstars +0.71, Pastikari +0.58, Els Quantr +0.50, Lambda Mač +0.50, gex +0.44, aLLMighty  +0.41, Shift Happ +0.39, nahé op(i) +0.39
+  corr with field(ex self): Meow +0.56, Els Quantr +0.64, Mixstars +0.66, Shift Happ +0.40, Pastikari +0.61, bahnaci.cz +0.67, aLLMighty  +0.50, fritezovan +0.09, Lambda Mač +0.34, Gaians +0.33
+
+== May-Jun 2027-05-01..2027-06-28 n 59: clusters at avg-link corr>=0.5
+  [4 mean r +0.65] Lambda Mačka, Optimize to Monetize, Mixstars, Gaians
+  [2 mean r +0.63] fritezovane opice, aLLMighty aLLMonds
+  [2 mean r +0.54] gex, U235
+  [2 mean r +0.50] Lož nemá nohy, Watt Street
+  [2 mean r +0.67] Pastikari, Els Quantre Fantàstics
+  singletons: Haminka mnaminka, qs595, Shift Happens, 2Good2BeTrue, Bazar, bahnaci.cz, Meow, Margin Call Me, nahé op(i)ce
+  corr with us: gex +0.44, U235 +0.43, Shift Happ +0.41, nahé op(i) +0.33, Meow +0.31, Haminka mn +0.13, qs595 +0.13, fritezovan +0.08
+  corr with field(ex self): Meow +0.40, Els Quantr +0.67, Mixstars +0.56, Shift Happ +0.30, Pastikari +0.69, bahnaci.cz -0.03, aLLMighty  +0.68, fritezovan +0.40, Lambda Mač +0.60, Gaians +0.77
+
+== corr matrix r3 all (top 12 by r3 pnl)
+            Meow Els Q Mixst Shift Pasti bahna aLLMi frite Lambd Gaian Lož n 2Good
+Meow       +1.00 +0.44 +0.34 +0.33 +0.30 +0.40 +0.35 +0.31 +0.27 +0.35 -0.12 +0.28
+Els Quantr +0.44 +1.00 +0.56 +0.48 +0.31 +0.37 +0.62 +0.46 +0.25 +0.64 -0.13 +0.24
+Mixstars   +0.34 +0.56 +1.00 +0.32 +0.48 +0.24 +0.41 +0.27 +0.52 +0.45 -0.06 +0.11
+Shift Happ +0.33 +0.48 +0.32 +1.00 +0.37 +0.56 +0.50 +0.40 +0.23 +0.40 -0.01 +0.26
+Pastikari  +0.30 +0.31 +0.48 +0.37 +1.00 +0.29 +0.35 +0.42 +0.38 +0.40 +0.07 +0.39
+bahnaci.cz +0.40 +0.37 +0.24 +0.56 +0.29 +1.00 +0.39 +0.33 +0.36 +0.41 +0.01 +0.34
+aLLMighty  +0.35 +0.62 +0.41 +0.50 +0.35 +0.39 +1.00 +0.54 +0.26 +0.57 -0.01 +0.37
+fritezovan +0.31 +0.46 +0.27 +0.40 +0.42 +0.33 +0.54 +1.00 +0.02 +0.57 -0.25 +0.49
+Lambda Mač +0.27 +0.25 +0.52 +0.23 +0.38 +0.36 +0.26 +0.02 +1.00 +0.27 +0.05 +0.15
+Gaians     +0.35 +0.64 +0.45 +0.40 +0.40 +0.41 +0.57 +0.57 +0.27 +1.00 -0.11 +0.43
+Lož nemá n -0.12 -0.13 -0.06 -0.01 +0.07 +0.01 -0.01 -0.25 +0.05 -0.11 +1.00 +0.09
+2Good2BeTr +0.28 +0.24 +0.11 +0.26 +0.39 +0.34 +0.37 +0.49 +0.15 +0.43 +0.09 +1.00
+
+== corr matrix May-Jun (top 12 by r3 pnl)
+            Meow Els Q Mixst Shift Pasti bahna aLLMi frite Lambd Gaian Lož n 2Good
+Meow       +1.00 +0.24 +0.01 +0.45 +0.21 +0.31 +0.39 +0.25 +0.13 +0.29 +0.25 +0.07
+Els Quantr +0.24 +1.00 +0.51 +0.32 +0.67 -0.09 +0.56 +0.48 +0.35 +0.54 +0.32 +0.10
+Mixstars   +0.01 +0.51 +1.00 +0.03 +0.51 -0.37 +0.40 +0.14 +0.62 +0.69 +0.17 +0.17
+Shift Happ +0.45 +0.32 +0.03 +1.00 +0.41 +0.41 +0.43 +0.43 +0.10 +0.10 +0.29 +0.05
+Pastikari  +0.21 +0.67 +0.51 +0.41 +1.00 +0.04 +0.51 +0.35 +0.41 +0.54 +0.03 +0.19
+bahnaci.cz +0.31 -0.09 -0.37 +0.41 +0.04 +1.00 +0.03 +0.08 -0.13 -0.22 +0.01 -0.08
+aLLMighty  +0.39 +0.56 +0.40 +0.43 +0.51 +0.03 +1.00 +0.63 +0.51 +0.61 +0.23 +0.16
+fritezovan +0.25 +0.48 +0.14 +0.43 +0.35 +0.08 +0.63 +1.00 +0.20 +0.18 +0.05 +0.12
+Lambda Mač +0.13 +0.35 +0.62 +0.10 +0.41 -0.13 +0.51 +0.20 +1.00 +0.65 +0.22 +0.25
+Gaians     +0.29 +0.54 +0.69 +0.10 +0.54 -0.22 +0.61 +0.18 +0.65 +1.00 +0.35 +0.30
+Lož nemá n +0.25 +0.32 +0.17 +0.29 +0.03 +0.01 +0.23 +0.05 +0.22 +0.35 +1.00 +0.04
+2Good2BeTr +0.07 +0.10 +0.17 +0.05 +0.19 -0.08 +0.16 +0.12 +0.25 +0.30 +0.04 +1.00
+
+== lead-lag (r3): corr(A_d, B_{d+1}) and (A_d, B_{d+2}); top |diff| pairs (A leads B)
+  Mixstars   -> aLLMighty  same +0.41 lag1 +0.24 lag2 +0.09
+  Mixstars   -> Shift Happ same +0.32 lag1 +0.20 lag2 +0.07
+  Mixstars   -> Els Quantr same +0.56 lag1 +0.19 lag2 +0.03
+  2Good2BeTr -> Mixstars   same +0.11 lag1 +0.18 lag2 -0.07
+  Mixstars   -> Pastikari  same +0.48 lag1 +0.15 lag2 +0.06
+  Pastikari  -> Shift Happ same +0.37 lag1 +0.15 lag2 -0.02
+  aLLMighty  -> bahnaci.cz same +0.39 lag1 +0.15 lag2 +0.09
+  Mixstars   -> Lambda Mač same +0.52 lag1 +0.14 lag2 +0.12
+  aLLMighty  -> Shift Happ same +0.50 lag1 +0.14 lag2 +0.06
+  Pastikari  -> Lambda Mač same +0.38 lag1 +0.14 lag2 +0.14
+  (null sd of lag corr ~ 0.07)
+
+== exact-PnL twin days (|diff|<1 EUR, |pnl|>100), r3 by period
+  Pastikari              nahé op(i)ce           tot   3  DJF   3 MA   0 MJ   0

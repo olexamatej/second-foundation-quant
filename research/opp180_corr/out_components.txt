@@ -1,0 +1,53 @@
+== block x month: spread = wind+solar+load+thermal+residual (EUR/MWh), with field net MW (month OLS)
+
+night
+  2026-11 spread   -6.8 | wind  -14.5 solar   +0.0 load   +9.0 therm  +8.8 resid  -10.1 | field net   -311 MW
+  2026-12 spread  +13.1 | wind   +8.7 solar   +0.0 load  +11.2 therm  +6.6 resid  -13.4 | field net   -484 MW
+  2027-01 spread   -6.7 | wind  -19.5 solar   +0.0 load   -1.3 therm  +8.0 resid   +6.2 | field net    -63 MW
+  2027-02 spread   -3.4 | wind  -14.9 solar   +0.0 load   -2.2 therm  +7.4 resid   +6.2 | field net    +74 MW
+  2027-03 spread   +3.9 | wind   -6.3 solar   -0.0 load   -2.6 therm  +9.6 resid   +3.3 | field net  -1173 MW
+  2027-04 spread   +3.3 | wind   +3.3 solar   -0.3 load   -8.9 therm  +6.7 resid   +2.5 | field net    -29 MW
+  2027-05 spread   +0.5 | wind   -5.3 solar   -0.1 load   -9.9 therm  +8.2 resid   +7.5 | field net   -718 MW
+  2027-06 spread  -10.0 | wind  -21.1 solar   -0.5 load   -0.2 therm  +6.4 resid   +5.3 | field net   -960 MW
+
+morn
+  2026-11 spread   -4.7 | wind  -26.2 solar   +2.6 load  +24.3 therm  +9.7 resid  -15.1 | field net   +679 MW
+  2026-12 spread  +19.6 | wind   +4.4 solar   +1.5 load  +21.9 therm  +8.3 resid  -16.5 | field net  +1328 MW
+  2027-01 spread  -14.2 | wind  -21.4 solar   +3.2 load   +1.3 therm  +9.4 resid   -6.7 | field net   +691 MW
+  2027-02 spread   -9.0 | wind  -15.4 solar   -8.0 load   -2.6 therm  +7.4 resid   +9.6 | field net   +743 MW
+  2027-03 spread  +11.3 | wind   -6.3 solar   -2.6 load   +1.2 therm +10.4 resid   +8.6 | field net   +993 MW
+  2027-04 spread   -2.7 | wind  +10.0 solar  -20.1 load   -9.0 therm  +7.7 resid   +8.7 | field net    +46 MW
+  2027-05 spread  +14.0 | wind   -0.7 solar   +8.0 load  -10.5 therm  +9.5 resid   +7.7 | field net   -215 MW
+  2027-06 spread  -18.7 | wind  -23.6 solar   -5.0 load   +0.7 therm  +6.4 resid   +2.9 | field net   -844 MW
+
+solar
+  2026-11 spread  -23.5 | wind  -24.8 solar   +2.8 load  +18.5 therm  +9.2 resid  -29.2 | field net  +2429 MW
+  2026-12 spread   -5.3 | wind   -2.4 solar   +4.4 load  +10.8 therm  +6.9 resid  -25.0 | field net  +1232 MW
+  2027-01 spread  -15.5 | wind  -23.7 solar   +9.0 load   -0.5 therm  +7.5 resid   -7.8 | field net   -243 MW
+  2027-02 spread  -24.0 | wind  -18.2 solar  -22.0 load   -8.1 therm  +7.8 resid  +16.5 | field net   -263 MW
+  2027-03 spread   +6.9 | wind   -0.5 solar   -8.5 load   -7.6 therm +12.5 resid  +11.0 | field net   -874 MW
+  2027-04 spread   -4.8 | wind   +8.6 solar  -29.0 load   -7.7 therm +11.0 resid  +12.4 | field net   -370 MW
+  2027-05 spread  +33.0 | wind   -3.8 solar  +21.3 load   -6.4 therm +11.7 resid  +10.2 | field net   -997 MW
+  2027-06 spread   +0.3 | wind  -19.5 solar   -1.0 load   +3.1 therm  +7.1 resid  +10.7 | field net   +746 MW
+
+eve
+  2026-11 spread  -16.6 | wind  -28.0 solar   -0.0 load  +14.7 therm  +8.4 resid  -11.7 | field net  +2095 MW
+  2026-12 spread   +5.2 | wind   -4.0 solar   +0.0 load  +12.1 therm  +6.3 resid   -9.2 | field net  +1404 MW
+  2027-01 spread   -7.6 | wind  -28.6 solar   +0.1 load   +7.4 therm  +8.0 resid   +5.6 | field net   -345 MW
+  2027-02 spread   +7.9 | wind   -6.3 solar   -1.9 load   -7.3 therm +11.0 resid  +12.3 | field net   -841 MW
+  2027-03 spread  +16.8 | wind   +3.5 solar   -1.9 load   -6.0 therm +14.1 resid   +7.0 | field net   +332 MW
+  2027-04 spread   +9.7 | wind   -1.0 solar   -7.0 load  -13.1 therm +14.6 resid  +16.2 | field net   +300 MW
+  2027-05 spread  +11.1 | wind  -12.0 solar   +3.7 load   -3.4 therm +15.7 resid   +7.2 | field net   -658 MW
+  2027-06 spread  -13.9 | wind  -29.2 solar   -3.4 load   +0.4 therm +12.4 resid   +5.8 | field net   -988 MW
+
+late
+  2026-11 spread   -3.9 | wind  -16.3 solar   +0.0 load   +3.7 therm  +5.5 resid   +3.2 | field net  -5444 MW
+  2026-12 spread   +4.6 | wind   +2.3 solar   +0.0 load   +7.1 therm  +4.3 resid   -9.1 | field net  -1641 MW
+  2027-01 spread   -4.5 | wind  -26.7 solar   +0.0 load   +1.2 therm  +5.1 resid  +16.0 | field net   -435 MW
+  2027-02 spread   +6.3 | wind   +1.4 solar   +0.0 load   -5.7 therm  +4.6 resid   +6.1 | field net   +664 MW
+  2027-03 spread  +13.2 | wind   +4.8 solar   +0.0 load   -4.4 therm  +9.0 resid   +3.7 | field net   -850 MW
+  2027-04 spread  +10.3 | wind   +5.6 solar   +0.0 load  -12.1 therm  +8.0 resid   +8.7 | field net   +574 MW
+  2027-05 spread   -1.6 | wind  -11.2 solar   +0.0 load  -11.8 therm  +9.6 resid  +11.8 | field net   -383 MW
+  2027-06 spread  -15.3 | wind  -30.2 solar   +0.0 load   -1.0 therm  +5.2 resid  +10.7 | field net  +1045 MW
+
+across 40 block-months: corr(field net, residual) -0.35, slope -0.31 EUR/MWh per 100 MW; corr(field net, spread) -0.13; corr(net, forecast-error part) +0.15

@@ -1,0 +1,66 @@
+== pure style feature returns, EUR/day per 1 MW-per-unit (mean X_dk by month; shape14/mom7/fcdev per 10 EUR, wind per GW)
+month     lk_night  blk_morn  lk_solar   blk_eve  blk_late   shape14      mom7     fcdev  wind_lvl
+2026-11        -41       -19      -141       -83       -12        -2      -125      -423      -556
+2026-12        +78       +78       -32       +26       +14      +162      +637       +42      +196
+2027-01        -40       -57       -93       -38       -13       +23      +205       +34      -241
+2027-02        -21       -36      -144       +39       +19      +220       -50      +108      -214
+2027-03        +24       +45       +42       +84       +40       +25      +572      +587     +1182
+2027-04        +20       -11       -29       +48       +31       +16      -163       +48      +174
+2027-05         +3       +56      +198       +56        -5      +230      +376      -258      -238
+2027-06        -60       -75        +2       -70       -46       -31       -78      +357      +298
+
+== attribution k EUR/day: betas fitted on Mar-Jun jointly per team (stable style), applied per period
+
+Gaians (R2 0.53) betas: _night -24(-1.6) k_morn -10(-0.6) _solar -18(-2.2) lk_eve -9(-0.6) k_late -18(-0.8) hape14 -1(-0.2) mom7 -2(-1.7) fcdev +14(+6.1) nd_lvl -5(-3.6)
+   MA   actual   +4.0 fit   -1.4 | _night  -0.5 k_morn  -0.2 _solar  -0.1 lk_eve  -0.6 k_late  -0.6 hape14  -0.0 mom7  -0.4 fcdev  +4.4 nd_lvl  -3.4
+   May  actual  -11.2 fit   -7.8 | _night  -0.1 k_morn  -0.5 _solar  -3.5 lk_eve  -0.5 k_late  +0.1 hape14  -0.1 mom7  -0.7 fcdev  -3.5 nd_lvl  +1.2
+   Jun  actual  +11.8 fit   +7.2 | _night  +1.5 k_morn  +0.7 _solar  -0.0 lk_eve  +0.6 k_late  +0.8 hape14  +0.0 mom7  +0.2 fcdev  +4.9 nd_lvl  -1.5
+   drift MA->MJ: _night -28->-31 k_morn +18->-33 _solar -34->-17 lk_eve +21->-30 k_late -15->-25 hape14 -9->+0 mom7 -3->-1 fcdev +13->+12 nd_lvl -6->-10
+
+Shift Happens (R2 0.19) betas: _night +7(+0.2) k_morn +3(+0.1) _solar +6(+0.3) lk_eve +27(+0.9) k_late +3(+0.1) hape14 +21(+2.8) mom7 +3(+1.0) fcdev +6(+1.3) nd_lvl -5(-1.8)
+   MA   actual   +5.1 fit   +1.5 | _night  +0.1 k_morn  +0.1 _solar  +0.0 lk_eve  +1.8 k_late  +0.1 hape14  +0.4 mom7  +0.6 fcdev  +2.0 nd_lvl  -3.7
+   May  actual   +5.0 fit   +8.3 | _night  +0.0 k_morn  +0.2 _solar  +1.2 lk_eve  +1.5 k_late  -0.0 hape14  +4.8 mom7  +1.0 fcdev  -1.6 nd_lvl  +1.3
+   Jun  actual   -7.0 fit   -2.9 | _night  -0.4 k_morn  -0.2 _solar  +0.0 lk_eve  -1.9 k_late  -0.2 hape14  -0.6 mom7  -0.2 fcdev  +2.3 nd_lvl  -1.6
+   drift MA->MJ: _night -42->+28 k_morn +32->-21 _solar -13->-6 lk_eve +47->+41 k_late +36->-67 hape14 -10->+19 mom7 +2->+10 fcdev +12->+3 nd_lvl -6->-22
+
+Pastikari (R2 0.46) betas: _night -33(-1.8) k_morn +29(+1.4) _solar +5(+0.5) lk_eve +2(+0.1) k_late -28(-1.0) hape14 +6(+1.4) mom7 +1(+0.8) fcdev +21(+8.0) nd_lvl -3(-2.1)
+   MA   actual   +7.2 fit   +3.8 | _night  -0.7 k_morn  +0.5 _solar  +0.0 lk_eve  +0.1 k_late  -1.0 hape14  +0.1 mom7  +0.2 fcdev  +6.9 nd_lvl  -2.4
+   May  actual   -5.1 fit   -0.3 | _night  -0.1 k_morn  +1.6 _solar  +1.0 lk_eve  +0.1 k_late  +0.1 hape14  +1.3 mom7  +0.4 fcdev  -5.5 nd_lvl  +0.8
+   Jun  actual   +0.4 fit   +7.3 | _night  +2.0 k_morn  -2.2 _solar  +0.0 lk_eve  -0.1 k_late  +1.3 hape14  -0.2 mom7  -0.1 fcdev  +7.6 nd_lvl  -1.0
+   drift MA->MJ: _night -39->-36 k_morn +31->+23 _solar +25->-14 lk_eve +6->-27 k_late -32->-25 hape14 +15->+7 mom7 -2->+1 fcdev +28->+9 nd_lvl -6->-10
+
+gex (R2 0.27) betas: _night -15(-0.4) k_morn +101(+2.4) _solar -34(-1.7) lk_eve -18(-0.5) k_late +49(+0.9) hape14 +40(+4.7) mom7 -3(-1.0) fcdev +11(+2.0) nd_lvl -2(-0.6)
+   MA   actual   +7.7 fit   +4.1 | _night  -0.3 k_morn  +1.8 _solar  -0.2 lk_eve  -1.2 k_late  +1.7 hape14  +0.8 mom7  -0.6 fcdev  +3.5 nd_lvl  -1.3
+   May  actual   -5.3 fit   +3.5 | _night  -0.0 k_morn  +5.6 _solar  -6.7 lk_eve  -1.0 k_late  -0.2 hape14  +9.2 mom7  -1.1 fcdev  -2.8 nd_lvl  +0.5
+   Jun  actual  -29.5 fit   -5.4 | _night  +0.9 k_morn  -7.5 _solar  -0.1 lk_eve  +1.2 k_late  -2.3 hape14  -1.2 mom7  +0.2 fcdev  +3.8 nd_lvl  -0.6
+   drift MA->MJ: _night -39->-19 k_morn +52->+121 _solar -25->-101 lk_eve +6->-53 k_late -62->+133 hape14 +7->+47 mom7 +2->+1 fcdev +14->+2 nd_lvl +3->-31
+
+Els Quantre Fantàstics (R2 0.49) betas: _night -105(-2.7) k_morn +50(+1.2) _solar -22(-1.1) lk_eve -8(-0.2) k_late -137(-2.4) hape14 +26(+3.0) mom7 -0(-0.1) fcdev +36(+6.4) nd_lvl -9(-2.6)
+   MA   actual  +10.3 fit   -0.9 | _night  -2.3 k_morn  +0.9 _solar  -0.2 lk_eve  -0.5 k_late  -4.8 hape14  +0.5 mom7  -0.0 fcdev +11.5 nd_lvl  -5.9
+   May  actual  -11.4 fit   -3.0 | _night  -0.3 k_morn  +2.8 _solar  -4.3 lk_eve  -0.5 k_late  +0.6 hape14  +5.9 mom7  -0.1 fcdev  -9.2 nd_lvl  +2.1
+   Jun  actual  +43.4 fit  +18.8 | _night  +6.3 k_morn  -3.7 _solar  -0.0 lk_eve  +0.6 k_late  +6.3 hape14  -0.8 mom7  +0.0 fcdev +12.8 nd_lvl  -2.6
+   drift MA->MJ: _night -145->-104 k_morn +118->-52 _solar -95->+58 lk_eve +80->-113 k_late -168->-36 hape14 -5->+6 mom7 +2->+5 fcdev +41->+19 nd_lvl -10->-12
+
+Meow (R2 0.14) betas: _night -9(-0.3) k_morn +23(+0.7) _solar +2(+0.1) lk_eve +8(+0.3) k_late +9(+0.2) hape14 +11(+1.7) mom7 -3(-1.3) fcdev +14(+3.5) nd_lvl -3(-1.1)
+   MA   actual  +11.4 fit   +3.3 | _night  -0.2 k_morn  +0.4 _solar  +0.0 lk_eve  +0.5 k_late  +0.3 hape14  +0.2 mom7  -0.6 fcdev  +4.6 nd_lvl  -1.9
+   May  actual   -6.4 fit   +0.5 | _night  -0.0 k_morn  +1.3 _solar  +0.4 lk_eve  +0.4 k_late  -0.0 hape14  +2.4 mom7  -1.0 fcdev  -3.7 nd_lvl  +0.7
+   Jun  actual  +28.4 fit   +1.9 | _night  +0.5 k_morn  -1.7 _solar  +0.0 lk_eve  -0.5 k_late  -0.4 hape14  -0.3 mom7  +0.2 fcdev  +5.1 nd_lvl  -0.8
+   drift MA->MJ: _night -73->+46 k_morn +96->-55 _solar -37->+14 lk_eve -7->+31 k_late +29->-74 hape14 -4->+11 mom7 +3->-7 fcdev +12->+14 nd_lvl -1->-9
+
+Mixstars (R2 0.83) betas: _night -18(-1.3) k_morn -34(-2.3) _solar -18(-2.6) lk_eve -6(-0.5) k_late -15(-0.8) hape14 -6(-1.9) mom7 +12(+11.6) fcdev +26(+13.5) nd_lvl -4(-3.8)
+   MA   actual   +4.8 fit   +5.6 | _night  -0.4 k_morn  -0.6 _solar  -0.1 lk_eve  -0.4 k_late  -0.5 hape14  -0.1 mom7  +2.4 fcdev  +8.4 nd_lvl  -3.0
+   May  actual  -15.2 fit   -8.5 | _night  -0.0 k_morn  -1.9 _solar  -3.6 lk_eve  -0.4 k_late  +0.1 hape14  -1.3 mom7  +4.4 fcdev  -6.7 nd_lvl  +1.1
+   Jun  actual  +16.5 fit  +12.0 | _night  +1.1 k_morn  +2.6 _solar  -0.0 lk_eve  +0.4 k_late  +0.7 hape14  +0.2 mom7  -0.9 fcdev  +9.3 nd_lvl  -1.3
+   drift MA->MJ: _night -15->-22 k_morn -13->-36 _solar -2->-32 lk_eve -1->-16 k_late -2->-40 hape14 +9->-2 mom7 +6->+11 fcdev +28->+23 nd_lvl -7->-6
+
+Optimize to Monetize (R2 0.35) betas: _night -115(-1.8) k_morn -63(-0.9) _solar -5(-0.2) lk_eve -49(-0.9) k_late +47(+0.5) hape14 -70(-4.9) mom7 +12(+2.6) fcdev +31(+3.4) nd_lvl -16(-2.8)
+   MA   actual  -21.9 fit   -5.0 | _night  -2.5 k_morn  -1.1 _solar  -0.0 lk_eve  -3.3 k_late  +1.6 hape14  -1.4 mom7  +2.6 fcdev  +9.9 nd_lvl -10.8
+   May  actual  -64.2 fit  -23.5 | _night  -0.3 k_morn  -3.5 _solar  -1.1 lk_eve  -2.8 k_late  -0.2 hape14 -16.1 mom7  +4.6 fcdev  -8.0 nd_lvl  +3.8
+   Jun  actual  +80.7 fit  +20.5 | _night  +6.9 k_morn  +4.7 _solar  -0.0 lk_eve  +3.4 k_late  -2.1 hape14  +2.2 mom7  -1.0 fcdev +11.0 nd_lvl  -4.7
+   drift MA->MJ: _night -82->-123 k_morn +143->-188 _solar -12->-63 lk_eve +50->-182 k_late +51->-53 hape14 +2->-28 mom7 -1->-18 fcdev +14->+29 nd_lvl -20->-15
+
+bahnaci.cz (R2 0.55) betas: _night +13(+1.3) k_morn +1(+0.1) _solar +5(+1.0) lk_eve +13(+1.4) k_late -12(-0.8) hape14 +21(+9.3) mom7 -1(-1.0) fcdev +3(+1.9) nd_lvl -1(-0.6)
+   MA   actual   +2.6 fit   +1.5 | _night  +0.3 k_morn  +0.0 _solar  +0.0 lk_eve  +0.8 k_late  -0.4 hape14  +0.4 mom7  -0.2 fcdev  +0.9 nd_lvl  -0.4
+   May  actual   +6.0 fit   +5.9 | _night  +0.0 k_morn  +0.1 _solar  +1.1 lk_eve  +0.7 k_late  +0.1 hape14  +4.9 mom7  -0.3 fcdev  -0.7 nd_lvl  +0.1
+   Jun  actual   +3.4 fit   -0.9 | _night  -0.8 k_morn  -0.1 _solar  +0.0 lk_eve  -0.9 k_late  +0.6 hape14  -0.7 mom7  +0.1 fcdev  +1.0 nd_lvl  -0.2
+   drift MA->MJ: _night -8->+29 k_morn +8->-20 _solar -12->+12 lk_eve +14->+14 k_late -3->-22 hape14 +6->+22 mom7 +3->-2 fcdev +4->+0 nd_lvl -0->-0
