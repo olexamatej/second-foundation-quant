@@ -416,17 +416,6 @@ def decide(
         s_vals = pred["s_hat"].to_numpy(float)
         v2_raw = d_vals + s_vals
 
-        # Keep existing live v2rd/v2rb caches fresh for zero-friction rollback
-        try:
-            v2rd.remember(pred["delivery_utc"], pred["d_hat"], gate)
-            core_b.record(pred["delivery_utc"], pred["s_hat"])
-        except Exception:
-            for t, dv, sv in zip(times, d_vals, s_vals):
-                if np.isfinite(dv):
-                    v2rd._DHAT[t] = float(dv)
-                if np.isfinite(sv):
-                    core_b._live[t] = float(sv)
-
         arch_raw: np.ndarray | None = None
         if USE_ARCH_BLEND:
             model = _arch_model()
