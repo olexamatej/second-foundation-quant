@@ -1,0 +1,22 @@
+live-all (r1+r2+r3) and hist, M=cap/6, K=0.0195
+da_dev_lin     hist t  4.82  live-all mean     437 t  1.25 ex5 t  0.31  r2+r3 t  1.54  z(hist,r3) 4.26
+da_dev_sign    hist t  3.51  live-all mean     330 t  0.72 ex5 t -0.15  r2+r3 t  0.90  z(hist,r3) 3.12
+da_chg_lin     hist t  1.56  live-all mean     665 t  1.99 ex5 t  1.08  r2+r3 t  2.44  z(hist,r3) 2.77
+da_chg_sign    hist t  0.87  live-all mean     553 t  1.19 ex5 t  0.37  r2+r3 t  1.47  z(hist,r3) 1.42
+mom7_lin       hist t  3.07  live-all mean     240 t  0.67 ex5 t -0.41  r2+r3 t  0.97  z(hist,r3) 3.19
+mom30_sign     hist t  0.99  live-all mean    -230 t -0.50 ex5 t -1.45  r2+r3 t -0.29  z(hist,r3) 1.15
+static_short   hist t  0.84  live-all mean     -15 t -0.03 ex5 t -0.97  r2+r3 t  0.24  z(hist,r3) 1.13
+seas_mon_lin   hist t  5.39  live-all mean    -124 t -0.33 ex5 t -1.23  r2+r3 t -0.25  z(hist,r3) 3.26
+
+leader PnL explained by templates (pnl = a + b*template), r3/180; part = b*sum(template) k
+                         pnl_k  short_b  short_t  short_part_k  sign_fb(oracle dir)_b  sign_fb(oracle dir)_t  sign_fb(oracle dir)_part_k  mom7_b  mom7_t  mom7_part_k  mom30_b  mom30_t  mom30_part_k  da_dev_b  da_dev_t  da_dev_part_k
+team                                                                                                                                                                                                                                    
+Mixstars                665.61     0.07     2.61        112.41                   0.00                   0.05                       34.37    0.17    8.45       198.09     0.12     5.11        188.15     -0.04     -1.32         -69.09
+Shift Happens           385.92    -0.04    -0.99        -69.09                   0.02                   0.22                      251.19    0.12    3.07       142.16     0.14     3.51        215.87      0.02      0.37          30.90
+Meow                    378.04     0.03     1.43         56.50                   0.06                   1.37                      893.47    0.09    3.96       101.20     0.12     5.96        189.33      0.01      0.38          17.68
+qs595                   345.28     0.09     4.46        153.28                   0.01                   0.19                      117.07    0.10    5.12       118.49     0.05     2.03         69.85     -0.00     -0.02          -1.11
+Pastikari                87.19    -0.02    -0.27        -25.48                  -0.06                  -0.60                     -950.91    0.22    4.08       248.49     0.28     5.62        433.17     -0.05     -0.95        -106.74
+Els Quantre Fantàstics  143.29     0.03     0.64         43.06                   0.05                   0.63                      706.67    0.11    2.77       125.19     0.16     4.37        252.19      0.05      1.18          94.01
+fritezovane opice        61.38     0.00     0.04          2.64                  -0.01                  -0.14                     -140.18    0.07    1.92        77.42     0.28    12.49        429.09      0.05      1.42          98.92
+Gaians                 -412.46    -0.03    -1.54        -57.78                  -0.05                  -1.14                     -711.51    0.06    2.60        65.92     0.09     4.36        140.75     -0.01     -0.23         -10.13
+bahnaci.cz             -127.02    -0.03    -1.87        -51.89                  -0.03                  -0.97                     -452.05    0.06    3.78        69.19     0.07     4.37        105.13      0.02      1.03          34.13
