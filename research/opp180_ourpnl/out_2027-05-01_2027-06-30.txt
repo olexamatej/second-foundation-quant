@@ -1,0 +1,85 @@
+window 2027-05-01..2027-06-30: 61 days, settled to 2027-06-30 23:00:00+00:00, realised 4,187 EUR/day
+
+BY HOUR (EUR/day, mean q MW, mean |q|, mean spread)
+     pnl_d     q    aq     y
+h                           
+0    237.0   1.5  18.0  -3.2
+1    284.1   2.0  18.1  -5.7
+2    230.4   1.6  17.5  -4.0
+3    113.6   0.8  18.1  -2.8
+4    105.9   1.5  17.7  -2.6
+5    141.2   2.2  17.7  -3.6
+6    258.6  -4.6  36.7  -7.0
+7    152.4 -14.8  35.4  -7.7
+8   -221.5  -5.0  36.8   0.8
+9     -6.6  15.3  42.7  10.3
+10  -356.4   8.7  47.9   7.1
+11  -322.8  21.8  51.1   5.2
+12  -502.7  20.6  43.8   4.3
+13   325.6  16.9  45.0  14.2
+14  1216.2  27.4  50.4  19.5
+15   495.4  16.6  38.1  13.7
+16   195.3   7.9  27.7   6.4
+17   567.0   4.4  32.0   2.8
+18   352.2   6.1  34.5   4.1
+19   228.9  -7.5  25.3  -5.0
+20   166.2 -13.2  19.5  -5.6
+21   123.3  -7.9  18.6  -3.1
+22   158.8 -15.0  21.9  -8.4
+23   244.7 -15.5  20.9  -8.0
+
+FILL: night q/intended jump = 0.99 (n 336); day within-day slope shape 1.04, jump 0.91; day-mean slope jump 0.89; mean |q| day 32.6 MW vs intended |shape+jump| 32.4
+
+COMPONENTS (EUR/day, t over days; q-weighted share of realised q*y)
+  c_sday          522  t  0.43  mean|MW|   5.6
+  c_sintra        501  t  1.16  mean|MW|   4.2
+  c_shape        -191  t -0.08  mean|MW|  15.9
+  c_jump        1,753  t  0.69  mean|MW|  10.7
+  c_night         717  t  1.54  mean|MW|   4.2
+  c_rhat          883  t  1.36  mean|MW|   3.7
+  total         4,187  t  1.09  mean|MW|  29.9
+  intended shape_full      -184  t -0.08
+  intended jump_full      1,936  t  0.69
+  intended njump_full       692  t  1.48
+
+krejzac vs VM our pnl check: mean |diff| 0.0 EUR/day
+
+BY DAY TYPE (EUR/day): us, Els, Meow, gap vs Els, gap vs Meow, n; our components
+-- regime
+                 n       us      els     meow  gap_els  gap_meow    sday  sintra    shape     jump   night  mw_us  mw_els  mw_meow  gap_els_share
+regime                                                                                                                                           
+mixed           33   2171.0   8993.0   4310.0  -6822.0   -2139.0  1609.0   484.0  -1095.0   -726.0   845.0    NaN     NaN      NaN        -3691.0
+one_sided_buy   13  28556.0  -8801.0  36292.0  37357.0   -7735.0 -1080.0   866.0  10889.0  14316.0  2093.0   23.0    -7.0     31.0         7961.0
+one_sided_sell  13 -12501.0  52272.0  -1245.0 -64773.0  -11256.0  -648.0   -82.0  -6402.0  -4212.0 -1157.0    7.0   -46.0     -1.0       -13804.0
+-- drv
+        n      us      els     meow  gap_els  gap_meow    sday  sintra   shape    jump   night  mw_us  mw_els  mw_meow  gap_els_share
+drv                                                                                                                                  
+other  17  3968.0  -8229.0   -657.0  14390.0    6817.0  1043.0   573.0 -1992.0  2110.0   392.0    6.0   -30.0     18.0         4010.0
+solar  23  4499.0  24738.0  22256.0 -20239.0  -17757.0 -3618.0  1091.0  -671.0  5177.0  1540.0   29.0    22.0     44.0        -7631.0
+wind   21  4023.0  19826.0   4562.0 -15803.0    -540.0  4636.0  -203.0  1795.0 -2285.0    80.0    4.0   -78.0    -18.0        -5441.0
+-- trend
+            n      us      els     meow  gap_els  gap_meow    sday  sintra   shape    jump  night  mw_us  mw_els  mw_meow  gap_els_share
+trend                                                                                                                                   
+mixed      35  1334.0   8993.0   4310.0  -6822.0   -2139.0  1552.0   582.0 -1998.0  -697.0  903.0    NaN     NaN      NaN        -3914.0
+one_sided  26  8027.0  21736.0  17523.0 -13708.0   -9496.0  -864.0   392.0  2243.0  5052.0  468.0   15.0   -27.0     15.0        -5843.0
+-- jumpday
+             n      us      els     meow  gap_els  gap_meow   sday  sintra   shape    jump   night  mw_us  mw_els  mw_meow  gap_els_share
+jumpday                                                                                                                                  
+big_jump    32  7245.0   2828.0  13695.0   4851.0   -6016.0  452.0   555.0  2259.0  2818.0  1157.0   22.0   -42.0      7.0         2545.0
+small_jump  29   812.0  27651.0   6189.0 -26140.0   -4678.0  599.0   441.0 -2893.0   578.0   232.0    9.0   -13.0     22.0       -12427.0
+one-sided days: us implied MW signed toward the day (26 d): 8.1 MW, right side 54%
+one-sided days: els implied MW signed toward the day (26 d): 19.4 MW, right side 62%
+one-sided days: meow implied MW signed toward the day (26 d): 15.9 MW, right side 65%
+corr(our day-mean q 06-23, day-mean spread) +0.14; corr(Els implied MW, day spread) +0.23; Meow +0.27
+
+WORST 8 DAYS vs Els
+              total       els     meow          regime    drv  absz   c_sday  c_sintra  c_shape   c_jump  c_night  mw_us  mw_els
+day                                                                                                                             
+2027-06-20  -1151.5  202463.0  -5835.5  one_sided_sell   wind   0.5  28470.6    -367.8  10538.2 -33334.0  -6458.5    0.6  -101.1
+2027-06-08 -74548.8  109188.1   2729.3  one_sided_sell  solar   1.7  -3499.4    1857.9  -9151.4 -60732.0  -3023.8   53.1   -77.7
+2027-06-11 -26299.3  121800.9  95060.0   one_sided_buy  solar   0.1  -8930.2     -86.0 -10554.2  -6699.0    -29.9  -21.3    98.5
+2027-06-14 -13489.6   91197.1  91991.5           mixed  solar   0.5  -1254.0    1215.6  -8079.2  -8660.9   3289.0    NaN     NaN
+2027-06-04  -3372.1   99157.2  23432.4  one_sided_sell   wind   0.7   3998.2     223.8   6478.6  -5798.2  -8274.6    3.8  -110.8
+2027-06-09  -2634.3   96434.4  36699.4           mixed  solar   0.4   7027.6    5525.6  -5248.6  -7507.6  -2431.3    NaN     NaN
+2027-05-01 -20486.1   72347.3   9644.2           mixed  other   1.1   4592.0   -1812.5 -18828.4  -5723.8   1286.6    NaN     NaN
+2027-06-10 -39257.6   52248.3  44288.1   one_sided_buy  solar   0.4 -14835.6      35.4 -11747.3 -11637.8  -1072.3  -39.4    52.5

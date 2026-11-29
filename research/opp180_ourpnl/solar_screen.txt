@@ -1,0 +1,5 @@
+y_l2      r2 corr -0.00 (n 478, t -0.1) | r3 hist corr +0.03 (n 159, t +0.3) | May-Jun corr +0.18 (n 61, t +1.4)
+serr_l2   r2 corr -0.04 (n 478, t -0.9) | r3 hist corr -0.01 (n 159, t -0.1) | May-Jun corr -0.34 (n 61, t -2.8)
+werr_l2   r2 corr +0.04 (n 478, t +0.8) | r3 hist corr -0.06 (n 159, t -0.7) | May-Jun corr +0.17 (n 61, t +1.4)
+sfc_dev   r2 corr -0.15 (n 472, t -3.2) | r3 hist corr -0.06 (n 159, t -0.8) | May-Jun corr -0.19 (n 61, t -1.5)
+wfc_dev   r2 corr -0.02 (n 472, t -0.4) | r3 hist corr +0.03 (n 159, t +0.3) | May-Jun corr +0.07 (n 61, t +0.5)

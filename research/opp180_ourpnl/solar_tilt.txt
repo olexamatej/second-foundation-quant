@@ -1,0 +1,41 @@
+G 10 MW/GW clip 40 K 0.0195: r2 (60MW)   1,626 (t +4.30, ex5  1,267, |MW| 4.9) | r3 hist   1,176 (t +1.85, ex5    449, |MW| 4.3) | May-Jun   2,491 (t +1.89, ex5    397, |MW| 7.0)
+G 10 MW/GW clip 40 K 0.03: r2 (60MW)   1,629 (t +4.30, ex5  1,269, |MW| 4.9) | r3 hist   1,166 (t +1.84, ex5    443, |MW| 4.3) | May-Jun   2,458 (t +1.86, ex5    365, |MW| 7.0)
+G 20 MW/GW clip 60 K 0.0195: r2 (60MW)   3,005 (t +4.18, ex5  2,359, |MW| 9.6) | r3 hist   2,086 (t +1.70, ex5    783, |MW| 8.3) | May-Jun   4,260 (t +1.76, ex5    575, |MW| 13.2)
+G 20 MW/GW clip 60 K 0.03: r2 (60MW)   2,972 (t +4.13, ex5  2,326, |MW| 9.6) | r3 hist   2,035 (t +1.66, ex5    738, |MW| 8.3) | May-Jun   4,142 (t +1.71, ex5    453, |MW| 13.2)
+G 5 MW/GW clip 20 K 0.0195: r2 (60MW)     824 (t +4.35, ex5    644, |MW| 2.5) | r3 hist     597 (t +1.88, ex5    232, |MW| 2.1) | May-Jun   1,264 (t +1.92, ex5    214, |MW| 3.5)
+G 5 MW/GW clip 20 K 0.03: r2 (60MW)     831 (t +4.39, ex5    651, |MW| 2.5) | r3 hist     597 (t +1.88, ex5    234, |MW| 2.1) | May-Jun   1,257 (t +1.90, ex5    207, |MW| 3.5)
+
+r2 (60MW): months + 15/17, halves 954 / 2,298
+r3 hist: months + 2/6, halves 421 / 1,921
+May-Jun: months + 2/2, halves 1,073 / 3,864
+placebo dev(D-7) r2 (60MW): -213 (t -0.56)
+placebo dev(D-7) r3 hist: -14 (t -0.02)
+placebo dev(D-7) May-Jun: -1,076 (t -0.81)
+delta on realised book May-Jun K 0.0195: 2,471/day (t +1.89, ex-top5 393)
+delta on realised book r3 Jan-Apr K 0.0195: 1,505/day (t +1.83)
+delta on realised book May-Jun K 0.03: 2,426/day (t +1.86, ex-top5 358)
+delta on realised book r3 Jan-Apr K 0.03: 1,474/day (t +1.79)
+
+r3 month table (G10, K 0.0195):
+           mean  size
+day                  
+2026-11   -63.0     8
+2026-12    -6.0    31
+2027-01  -193.0    31
+2027-02  2746.0    28
+2027-03  -202.0    31
+2027-04  4099.0    30
+2027-05   964.0    31
+2027-06  4069.0    30
+
+May-Jun solar tilt by day type (EUR/day):
+         mean  size
+drv                
+other -4205.0    17
+solar  5315.0    23
+wind   4819.0    21
+                  mean  size
+regime                      
+mixed           1356.0    33
+one_sided_buy   3488.0    13
+one_sided_sell  4650.0    13
