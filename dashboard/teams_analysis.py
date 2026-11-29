@@ -1161,7 +1161,7 @@ def teams_day_detail(market_db: Path, day: str | None = None) -> dict[str, Any]:
         if best_row["matches_benchmark"] == "full_sell":
             diagnosis.append(
                 {
-                    "title": f"Vítězové ({best_row['team_name']}{f' a dalších {best_row['cluster_size'] - 1}' if best_row['cluster_size'] > 1 else ''}) drželi plný prodej",
+                    "title": f"Vítězové ({best_row['team_name']}" + (f" a dalších {best_row['cluster_size'] - 1}" if best_row['cluster_size'] > 1 else "") + ") drželi plný prodej",
                     "detail": (
                         f"Plný prodej {bench['cap_sell_mw']:.0f} MW ve všech {bench['settled_hours']} vypořádaných hodinách dal "
                         f"{_fmt_num(bench['full_sell_eur'], signed=True)} EUR. Naše čistá pozice byla {_fmt_num(bench['our_net_mwh'], signed=True)} MWh "
@@ -1176,7 +1176,7 @@ def teams_day_detail(market_db: Path, day: str | None = None) -> dict[str, Any]:
         elif best_row["matches_benchmark"] == "full_buy":
             diagnosis.append(
                 {
-                    "title": f"Vítězové ({best_row['team_name']}{f' a dalších {best_row['cluster_size'] - 1}' if best_row['cluster_size'] > 1 else ''}) drželi plný nákup",
+                    "title": f"Vítězové ({best_row['team_name']}" + (f" a dalších {best_row['cluster_size'] - 1}" if best_row['cluster_size'] > 1 else "") + ") drželi plný nákup",
                     "detail": (
                         f"Plný nákup {bench['cap_buy_mw']:.0f} MW ve všech {bench['settled_hours']} hodinách dal "
                         f"{_fmt_num(bench['full_buy_eur'], signed=True)} EUR. My měli čistou pozici {_fmt_num(bench['our_net_mwh'], signed=True)} MWh."

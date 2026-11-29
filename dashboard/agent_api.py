@@ -32,6 +32,36 @@ def catalog() -> dict:
             "replays": "Saved dev harness simulations on captured live briefs, with a fixed-price fill model.",
         },
         "endpoints": {
+            "schema": {
+                "path": "api/agent/v1/schema",
+                "description": "Machine-readable round datasets, UTC bounds, field units, gate-vs-ex-post availability and join keys.",
+            },
+            "round_analysis": {
+                "path": "api/agent/v1/rounds/r2/analysis",
+                "alternatives": ["api/agent/v1/rounds/r3/analysis (2025-10-01 through 2025-11-29; per-day capacities)"],
+                "query": {"start": "optional YYYY-MM-DD", "end": "optional inclusive YYYY-MM-DD", "stop": "optional exclusive YYYY-MM-DD", "fields": "optional comma-separated dotted row keys", "format": "json or csv"},
+                "description": "Joined hourly market, known-at-gate forecasts, ex-post fundamentals, own results, impact-aware Oracle and simple diagnostic nowcast. No local joining needed. R2 defaults to 2025-07-31..2025-09-30; r3 defaults to 2025-10-01..2025-11-29.",
+            },
+            "round_diagnosis": {
+                "path": "api/agent/v1/rounds/r2/diagnosis",
+                "query": {"start": "optional YYYY-MM-DD", "end": "optional inclusive YYYY-MM-DD", "group_by": "comma-separated hour,weekday,driver,regime,day,strategy,phase,fill_status"},
+                "description": "Daily and ranked UTC-hour, weekday, driver, regime and execution gaps; top gap hours/days with coverage. Ex-post overlapping diagnostics, not causal ablations.",
+            },
+            "round_explain": {
+                "path": "api/agent/v1/rounds/r2/hours/2025-07-31T00:00:00Z/explain",
+                "path_parameters": {"timestamp": "ISO datetime including Z or UTC offset"},
+                "description": "One-hour availability timeline, forecasts/errors, own position, Oracle, gate brief, actual submission and settlement. Internal bot signals are null when not persisted; the labelled nowcast is diagnostic, not the deployed signal.",
+            },
+            "round_competitors": {
+                "path": "api/agent/v1/rounds/r2/competitors",
+                "query": {"start": "optional YYYY-MM-DD", "end": "optional inclusive YYYY-MM-DD"},
+                "description": "All teams' observed daily PnL and ranks, leaders and clusters. Styles are inferred; rivals' hourly positions and strategies are not published.",
+            },
+            "run_compare": {
+                "path": "api/agent/v1/runs/compare",
+                "query": {"candidate": "required dev run ID", "baseline": "required dev run ID", "metric": "period_score or total_PnL; latter scales daily_PnL_per_MW by 60 MW only"},
+                "description": "Descriptive paired saved-period deltas, months and drop-top-five sensitivity. Reads dev only, never holdout, does not run a gate or replace sf-harness eval.",
+            },
             "rounds": {
                 "path": "api/agent/v1/rounds",
                 "query": {"day": "required YYYY-MM-DD"},
@@ -73,7 +103,7 @@ def catalog() -> dict:
             },
             "market_range": {
                 "path": "api/market/range",
-                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..1500"},
+                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..1500; or use explicit start/end(/stop)/round=r1|r2|r3"},
                 "description": "Hourly market prices, volume, spread, team results, impact-aware Oracle and pre-evaluated bots.",
             },
             "market_day": {
@@ -88,12 +118,13 @@ def catalog() -> dict:
             },
             "weather": {
                 "path": "api/weather",
-                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..60"},
+                "query": {"source": ["live", "archive"], "end": "YYYY-MM-DD", "days": "1..60 legacy; or start/end(/stop)/round, maximum 366 days"},
                 "description": "Hourly provider forecasts, realised fundamentals, error metrics and live next-day estimate.",
             },
             "runs": {
                 "path": "api/runs",
-                "description": "Dev/select run summaries, fingerprints, parameters, metrics, gate/baseline and failed attempts.",
+                "query": {"filters": "problem,zone,strategy,sort=timestamp|score|run_id,limit=1..500,offset,baseline_run_id,gate_passed,reference,git_sha,q", "holdout": "excluded"},
+                "description": "Dev/select run summaries, fingerprints, parameters, metrics, gate/baseline and failed attempts, with optional filtering.",
             },
             "run_detail": {
                 "path": "api/runs/{run_id}",

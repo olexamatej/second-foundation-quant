@@ -32,6 +32,7 @@ if __package__:
     from .market import delivery_date, find_history, indexed_market, market_days, market_range
     from .oracle_parts import oracle_parts_payload
     from .replay import ReplayJobs
+    from .round_analysis import analysis, competitors, diagnosis, explain, resolve_bounds, schema, _csv
     from .rounds import round_context, round_execution, rounds_for_day
     from .weather import weather_range
     from .teams_analysis import teams_day_detail, teams_overview
@@ -43,6 +44,7 @@ else:
     from market import delivery_date, find_history, indexed_market, market_days, market_range
     from oracle_parts import oracle_parts_payload
     from replay import ReplayJobs
+    from round_analysis import analysis, competitors, diagnosis, explain, resolve_bounds, schema, _csv
     from rounds import round_context, round_execution, rounds_for_day
     from weather import weather_range
     from teams_analysis import teams_day_detail, teams_overview
@@ -85,8 +87,8 @@ def summary_row(summary: dict) -> dict:
     return {k: v for k, v in summary.items() if k not in PERIOD_FIELDS}
 
 
-def list_runs(runs_dir: Path) -> list[dict]:
-    """Saved runs (summary) plus failed attempts from the ledger, holdout excluded."""
+def list_runs(runs_dir: Path, query: str = "") -> dict:
+    """Saved runs (summary) plus failed attempts, holdout excluded, with optional filtering."""
     rows: list[dict] = []
     seen: set[str] = set()
     for path in sorted((runs_dir / "summary").glob("*.json")):
@@ -106,7 +108,164 @@ def list_runs(runs_dir: Path) -> list[dict]:
                 continue
             rows.append(summary_row(rec))
             seen.add(rec.get("run_id", ""))
-    return rows
+    params = parse_qs(query, keep_blank_values=True, max_num_fields=16)
+    allowed = {"problem", "zone", "strategy", "sort", "limit", "offset", "baseline_run_id", "gate_passed", "reference", "git_sha", "q"}
+    if params.keys() - allowed or any(len(values) != 1 for values in params.values()):
+        raise ValueError(f"Allowed run filters: {', '.join(sorted(allowed))}")
+    if "holdout" in params.get("zone", []):
+        return {"runs": [], "total": 0, "limit": 0, "offset": 0, "holdout": "excluded"}
+    for key in ("problem", "zone", "strategy", "baseline_run_id", "git_sha"):
+        value = params.get(key, [None])[0]
+        if value is not None:
+            if key == "strategy":
+                rows = [row for row in rows if value in {row.get("strategy"), row.get("strategy_spec")}]
+            elif key == "baseline_run_id":
+                rows = [row for row in rows if (row.get("gate") or {}).get("baseline_run_id") == value]
+            else:
+                rows = [row for row in rows if row.get(key) == value]
+    for key in ("gate_passed", "reference"):
+        value = params.get(key, [None])[0]
+        if value is not None:
+            if value not in ("true", "false"):
+                raise ValueError(f"{key} must be true or false")
+            wanted = value == "true"
+            rows = [row for row in rows if bool((row.get("gate") or {}).get("passed")) == wanted] if key == "gate_passed" else [row for row in rows if bool(row.get(key)) == wanted]
+    search = params.get("q", [""])[0].lower()
+    if search:
+        rows = [row for row in rows if search in json.dumps(summary_row(row), sort_keys=True).lower()]
+    sort = params.get("sort", ["timestamp"])[0]
+    sort_keys = {"timestamp": "timestamp_utc", "score": "mean_score", "run_id": "run_id"}
+    if sort not in sort_keys:
+        raise ValueError("sort must be timestamp, score, or run_id")
+    rows.sort(key=lambda row: (row.get(sort_keys[sort]) is not None, row.get(sort_keys[sort])), reverse=sort != "run_id")
+    try:
+        limit = int(params.get("limit", ["100"])[0])
+        offset = int(params.get("offset", ["0"])[0])
+        if not 1 <= limit <= 500 or offset < 0:
+            raise ValueError
+    except ValueError as error:
+        raise ValueError("limit must be 1..500 and offset a non-negative integer") from error
+    return {"runs": rows[offset:offset + limit], "total": len(rows), "limit": limit, "offset": offset, "holdout": "excluded"}
+
+
+def _dev_run_periods(runs_dir: Path, run_id: str) -> tuple[dict, list[str], list[float]]:
+    if not run_id or "/" in run_id or ".." in run_id:
+        raise ValueError("Invalid run id")
+    summary = read_json(runs_dir / "summary" / f"{run_id}.json")
+    if summary is None or summary.get("zone") not in VISIBLE_ZONES:
+        raise KeyError("Unknown run")
+    if summary.get("zone") != "dev":
+        raise PermissionError("Paired period comparison is available for dev runs only")
+    artifact = read_json(runs_dir / "artifacts" / f"{run_id}.json") or {}
+    ids = summary.get("period_ids") or artifact.get("period_ids") or []
+    scores = summary.get("period_scores") or artifact.get("period_scores") or []
+    if len(ids) != len(scores) or not ids or len(set(ids)) != len(ids) or any(not isinstance(value, (int, float)) or not math.isfinite(value) for value in scores):
+        raise ValueError("Run has no complete paired period data")
+    return summary, ids, scores
+
+
+def compare_runs(runs_dir: Path, query: str) -> dict:
+    """Descriptive paired deltas from saved dev periods; never a fresh gate or eval."""
+    params = parse_qs(query, keep_blank_values=True, max_num_fields=3)
+    if params.keys() - {"candidate", "baseline", "metric"} or any(len(values) != 1 for values in params.values()):
+        raise ValueError("Expected candidate=<run_id>, baseline=<run_id>, and optional metric=period_score|total_PnL")
+    try:
+        candidate, baseline = params["candidate"][0], params["baseline"][0]
+        left, left_ids, left_values = _dev_run_periods(runs_dir, candidate)
+        right, right_ids, right_values = _dev_run_periods(runs_dir, baseline)
+    except KeyError as error:
+        raise LookupError(str(error)) from error
+    except PermissionError as error:
+        raise PermissionError(str(error)) from error
+    common = sorted(set(left_ids) & set(right_ids))
+    if not common:
+        raise ValueError("Runs have no common scored periods")
+    left_map, right_map = dict(zip(left_ids, left_values, strict=True)), dict(zip(right_ids, right_values, strict=True))
+    paired = [(day, left_map[day] - right_map[day]) for day in common]
+    differences = [delta for _, delta in paired]
+    n = len(differences)
+    mean = math.fsum(differences) / n
+    se = math.sqrt(math.fsum((value - mean) ** 2 for value in differences) / (n - 1) / n) if n > 1 else None
+    sorted_positive = sorted(differences, reverse=True)
+    dropped = sorted_positive[5:] if n > 5 else []
+    metric = params.get("metric", ["period_score"])[0]
+    if metric not in ("period_score", "total_PnL"):
+        raise ValueError("metric must be period_score or total_PnL")
+    scale = 1.0
+    if metric == "total_PnL" and left.get("metric_name") == "daily_PnL_per_MW" and right.get("metric_name") == "daily_PnL_per_MW":
+        scale = 60.0
+    if metric == "total_PnL" and (left.get("metric_name") != right.get("metric_name") or left.get("metric_name") not in ("daily_PnL_EUR", "daily_PnL_per_MW")):
+        raise ValueError("total_PnL requires matching daily_PnL_EUR or daily_PnL_per_MW scores")
+    return {
+        "candidate": summary_row(left), "baseline": summary_row(right),
+        "metric": metric, "period_score_unit": left.get("metric_name"), "total_pnl_scale_mw": scale,
+        "comparability": {"same_problem": left.get("problem") == right.get("problem"), "same_data_fingerprint": left.get("data_fingerprint") == right.get("data_fingerprint"),
+                          "same_metric": left.get("metric_name") == right.get("metric_name"), "common_periods": n,
+                          "candidate_only_periods": sorted(set(left_ids) - set(right_ids)), "baseline_only_periods": sorted(set(right_ids) - set(left_ids))},
+        "paired": {"n": n, "mean_delta": mean * scale, "total_delta": math.fsum(differences) * scale,
+                   "standard_error": se * scale if se is not None else None,
+                   "normal_95pct_interval": [(mean - 1.96 * se) * scale, (mean + 1.96 * se) * scale] if se is not None else None,
+                   "positive_periods": sum(delta > 0 for delta in differences), "negative_periods": sum(delta < 0 for delta in differences),
+                   "zero_periods": sum(delta == 0 for delta in differences), "median_delta": sorted(differences)[n // 2] * scale if n % 2 else (sorted(differences)[n // 2 - 1] + sorted(differences)[n // 2]) * scale / 2,
+                   "drop_top5_delta_days": {"n": len(dropped), "mean_delta": math.fsum(dropped) / len(dropped) * scale if dropped else None, "total_delta": math.fsum(dropped) * scale},
+                   "months": _compare_months(paired, scale), "largest_deltas": [{"period_id": day, "delta": delta * scale} for day, delta in sorted(paired, key=lambda item: abs(item[1]), reverse=True)[:10]]},
+        "metric_definition": {"candidate": left.get("metric_name"), "baseline": right.get("metric_name"), "scale_mw": scale},
+        "statistical_note": "Ordinary paired normal interval is descriptive, not autocorrelation-robust or a gate. Use the stored candidate gate and a fresh sf-harness eval for decisions. total_PnL uses 60 MW only when both scores are daily_PnL_per_MW; it is not a mixed-capacity live aggregate.",
+    }
+
+
+def _compare_months(paired: list[tuple[str, float]], scale: float) -> list[dict]:
+    months: dict[str, list[float]] = {}
+    for day, delta in paired:
+        months.setdefault(day[:7], []).append(delta)
+    result = [{"month": month, "periods": len(values), "mean_delta": math.fsum(values) / len(values) * scale, "total_delta": math.fsum(values) * scale,
+               "positive_periods": sum(value > 0 for value in values), "negative_periods": sum(value < 0 for value in values)} for month, values in sorted(months.items())]
+    return result
+
+
+def _market_window(query: str, *, weather: bool) -> tuple[str, date, date]:
+    """Keep legacy end/days, plus explicit start/end(/stop)/round date bounds."""
+    params = parse_qs(query, keep_blank_values=True, max_num_fields=8)
+    allowed = {"source", "end", "days", "start", "stop", "round"}
+    if params.keys() - allowed or any(len(values) != 1 for values in params.values()):
+        raise ValueError("Invalid or repeated market window parameters")
+    source = params.get("source", [None])[0]
+    if source not in ("live", "archive"):
+        raise ValueError("source must be live or archive")
+    if "days" in params or not ({"start", "stop", "round"} & params.keys()):
+        if {"start", "stop", "round"} & params.keys():
+            raise ValueError("Use either days or start/stop/round, not both")
+        raw = params.get("days", [None])[0]
+        end_raw = params.get("end", [None])[0]
+        if raw is None or end_raw is None or not raw.isascii() or not raw.isdecimal():
+            raise ValueError("Expected source=live|archive, end=YYYY-MM-DD and days, or start/end")
+        count = int(raw)
+        maximum = 60 if weather else MAX_MARKET_RANGE_DAYS
+        if not 1 <= count <= maximum:
+            raise ValueError(f"days must be 1..{maximum} with the legacy end/days form")
+        end = delivery_date(end_raw)
+        return source, end - timedelta(days=count - 1), end + timedelta(days=1)
+    bound_params = {key: value for key, value in params.items() if key in {"round", "start", "end", "stop"}}
+    if "round" not in bound_params:
+        start = bound_params.get("start", ["2025-07-31"])[0]
+        end = bound_params.get("stop", bound_params.get("end", ["2025-09-30"]))[0]
+        if "stop" in bound_params:
+            from datetime import date as date_type
+            try:
+                end = (date_type.fromisoformat(end) - timedelta(days=1)).isoformat()
+            except ValueError:
+                end = "invalid"
+        try:
+            if min(start, end) >= "2025-10-01":
+                bound_params["round"] = ["r3"]
+            elif max(start, end) <= "2025-07-30":
+                bound_params["round"] = ["r1"]
+        except TypeError:
+            pass
+    start, stop, bounds = resolve_bounds(bound_params, allow_round=True)
+    if bounds["days"] > (366 if weather else MAX_MARKET_RANGE_DAYS):
+        raise ValueError("Explicit weather windows are limited to 366 days")
+    return source, start, stop
 
 
 def market_bots_dir(runs_dir: Path) -> Path:
@@ -206,6 +365,15 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def send_csv(self, body: str):
+        encoded = body.encode("utf-8")
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "text/csv; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Content-Length", str(len(encoded)))
+        self.end_headers()
+        self.wfile.write(encoded)
 
     def send_static(self, path: str):
         relative = unquote(path).lstrip("/") or "index.html"
@@ -309,10 +477,24 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(catalog())
             if parts == ["api", "agent", "v1", "oracle-gap"]:
                 return self.send_oracle_gap(url.query)
+            if parts == ["api", "agent", "v1", "schema"]:
+                return self.send_json(schema())
+            if parts == ["api", "agent", "v1", "runs", "compare"]:
+                try:
+                    return self.send_json(compare_runs(self.runs_dir, url.query))
+                except LookupError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
+                except PermissionError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.FORBIDDEN)
+                except ValueError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
             if parts[:4] == ["api", "agent", "v1", "rounds"]:
                 return self.send_rounds(parts[4:], url.query)
             if parts == ["api", "runs"]:
-                return self.send_json({"runs": list_runs(self.runs_dir)})
+                try:
+                    return self.send_json(list_runs(self.runs_dir, url.query))
+                except ValueError as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
             if parts == ["api", "eval-jobs"]:
                 try:
                     params = parse_qs(url.query, keep_blank_values=True, max_num_fields=1)
@@ -411,42 +593,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(analysis)
             if parts == ["api", "market", "range"]:
                 try:
-                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
-                    [source], [end], [days] = (params[key] for key in ("source", "end", "days"))
-                    if source not in ("live", "archive") or not days.isascii() or not days.isdecimal() or len(days) > 4:
-                        raise ValueError
-                    count = int(days)
-                    # Large enough for the whole archive, so the page can show every day at once.
-                    if not 1 <= count <= MAX_MARKET_RANGE_DAYS:
-                        raise ValueError
-                    end_date = delivery_date(end)
-                    start = end_date - timedelta(days=count - 1)
-                    stop = end_date + timedelta(days=1)
-                except (KeyError, ValueError, OverflowError):
-                    return self.send_json(
-                        {"error": f"Expected source=live|archive, end=YYYY-MM-DD and days=1..{MAX_MARKET_RANGE_DAYS}"},
-                        HTTPStatus.BAD_REQUEST,
-                    )
+                    source, start, stop = _market_window(url.query, weather=False)
+                except (KeyError, ValueError, OverflowError) as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
                 payload = market_range(self.market_db, self.history_dirs, source, start, stop)
                 payload["eval_bots"] = read_market_bot_range(self.runs_dir, start.isoformat(), stop.isoformat())
                 return self.send_json(payload)
             if parts == ["api", "weather"]:
                 try:
-                    params = parse_qs(url.query, keep_blank_values=True, max_num_fields=3)
-                    [source], [end], [days] = (params[key] for key in ("source", "end", "days"))
-                    if source not in ("live", "archive") or not days.isascii() or not days.isdecimal() or len(days) > 2:
-                        raise ValueError
-                    count = int(days)
-                    if not 1 <= count <= 60:
-                        raise ValueError
-                    end_date = delivery_date(end)
-                    start = end_date - timedelta(days=count - 1)
-                    stop = end_date + timedelta(days=1)
-                except (KeyError, ValueError, OverflowError):
-                    return self.send_json(
-                        {"error": "Expected source=live|archive, end=YYYY-MM-DD and days=1..60"},
-                        HTTPStatus.BAD_REQUEST,
-                    )
+                    source, start, stop = _market_window(url.query, weather=True)
+                except (KeyError, ValueError, OverflowError) as error:
+                    return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
                 return self.send_json(weather_range(self.market_db, self.history_dirs, source, start, stop))
             if len(parts) == 4 and parts[:3] == ["api", "market", "days"]:
                 day = parts[3]
@@ -471,6 +628,56 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"error": str(error)}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def send_rounds(self, tail: list[str], query: str):
+        if len(tail) == 2 and tail[1] in ("analysis", "diagnosis", "competitors"):
+            try:
+                params = parse_qs(query, keep_blank_values=True, max_num_fields=16)
+                allowed = {"start", "end", "stop"}
+                if tail[1] == "analysis":
+                    allowed.update(("fields", "format"))
+                if tail[1] == "diagnosis":
+                    allowed.add("group_by")
+                if params.keys() - allowed or any(len(values) != 1 for values in params.values()):
+                    raise ValueError(f"Allowed query fields: {', '.join(sorted(allowed))}")
+                params["round"] = [tail[0]]
+                bound_params = {key: value for key, value in params.items() if key in {"round", "start", "end", "stop"}}
+                start, stop, bounds = resolve_bounds(bound_params)
+                if tail[1] == "analysis":
+                    payload = analysis(self.market_db, bounds, start, stop, params)
+                    fields = params.get("fields", [None])[0]
+                    if fields:
+                        selected = [field.strip() for field in fields.split(",") if field.strip()]
+                        if not selected or any(not field.replace("_", "").replace(".", "").isalnum() for field in selected):
+                            raise ValueError("fields must be comma-separated row keys")
+                        def flatten(row, prefix=""):
+                            result = {}
+                            for key, value in row.items():
+                                name = f"{prefix}{key}"
+                                if isinstance(value, dict):
+                                    result.update(flatten(value, f"{name}."))
+                                else:
+                                    result[name] = value
+                            return result
+                        payload["rows"] = [{key: value for key, value in flatten(row).items() if key in selected or key in ("delivery_utc", "round_id")} for row in payload["rows"]]
+                    format_name = params.get("format", ["json"])[0]
+                    if format_name not in ("json", "csv"):
+                        raise ValueError("format must be json or csv")
+                    if format_name == "csv":
+                        return self.send_csv(_csv(payload["rows"]))
+                elif tail[1] == "diagnosis":
+                    payload = diagnosis(self.market_db, bounds, start, stop, params)
+                else:
+                    payload = competitors(self.market_db, bounds, start, stop)
+                return self.send_json(payload)
+            except (ValueError, RuntimeError) as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+        if len(tail) == 4 and tail[1] == "hours" and tail[3] == "explain":
+            try:
+                payload = explain(self.market_db, self.runs_dir / "live", tail[2])
+            except ValueError as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            if payload is None:
+                return self.send_json({"error": "Unknown indexed delivery hour"}, HTTPStatus.NOT_FOUND)
+            return self.send_json(payload)
         if not tail:
             try:
                 [raw_day] = parse_qs(query, keep_blank_values=True, max_num_fields=1)["day"]
