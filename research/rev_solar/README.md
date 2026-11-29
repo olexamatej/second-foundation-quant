@@ -41,6 +41,14 @@ Unlike wind/load, a solar revision has no midnight proxy (solar is 0 at 23:00 an
 trick the live jumps use does not transfer. The scoreable window is therefore R2 (2025-07-31..2026-10-17) plus the
 archive IC; R3 and FRESH are reported as "n/a".
 
+**Amendment 1 (after the book-free archive IC in `out_ic.txt`, before any re-clear result was computed).**
+The pre-registered sign `+` was an analogy guess. The archive 2023-24, which is outside every scored window, gives the
+opposite sign: realised spread on w·z_mean is −7.8 EUR/z (t −2.75) in 2023 and −9.5 (t −3.08) in 2024. An upward solar
+revision means a lower RT−DA spread, so the market under-reacts to the newest run, and the trade is to SELL. The same
+grid is therefore run with the sign flipped: `n5/n10/n20` (mean) and `nb5/nb10/nb20` (best), with the fixes `nF1da`
+and `nF2l17` at −10. The `+` cells are still reported. The verdict uses the `−` grid, because its sign was fixed on
+data outside the scored window. Size is not picked: all three sizes are reported.
+
 ## Results
 
 (filled in below after the run)
