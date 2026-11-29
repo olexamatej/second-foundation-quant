@@ -63,3 +63,14 @@ The sign and ranking are the same at k = 0.0087 and 0.028. See results.txt.
   - In the out-of-sample window 04-05..07-03 it gives +4.5k (t 2.3).
   - In the last 27 days, 07-04..07-30, it is flat (−0.1k).
 - **About 60 % of BL's gain comes from the bigger jump alone (BOOK120).** The MM half on top adds +2.0k (t 1.8), and that part fades in H2.
+
+## Drawdown 07-01..09-10 (live = rhatu0.55): UNI or market? — `crash.py`
+
+Curves fetched through 2027-09-21 with `fetch_curves_from.py` (54 GETs, 2.1 s apart, hard stop on 429; none hit).
+`duel.py` rerun through 09-21 (adds MM0 = ladder at alpha 0). `crash.py [k]` → `crash.txt` (k=0.02), `crash_k.txt` (k 0.0087/0.028; k barely matters).
+
+- UNI re-clear reproduces live: daily corr 0.985, MAE 7.3k (mean |day| 40k); hourly q corr 0.974, MAE 8.5 MW.
+- 72 days cum / maxDD: ACTUAL +155k / −629k; UNI +126k / −664k; BOOK −96k / −465k; BL −258k / −664k; MM0 −14k / −363k.
+- maxDD span 08-31..09-07: ACTUAL −629k, BOOK −308k (lost 6/8 days), UNI−BOOK −356k, MM0 −363k. Losses in 06-17 blocks.
+  RT came in 28.5 EUR/MWh below DA on average; R̂ was 14 above DA, so UNI ran long (mean q 30 vs BOOK 8).
+- Verdict: market-driven week (BOOK and the pure ladder both lost), amplified roughly 2× by UNI's long-biased ladder; over the whole window UNI still beat BOOK (+222k, t 0.6) and BL would have been worse.

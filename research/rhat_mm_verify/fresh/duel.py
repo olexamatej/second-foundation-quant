@@ -165,14 +165,14 @@ for day in pd.date_range(R3_START, END).strftime("%Y-%m-%d"):
         rh = RH.get(t, np.nan)
         book = mkt(q80, lim)
         if np.isfinite(rh):
-            uni, uni1 = lad(rh + 0.55 * q80), lad(rh + 1.0 * q80)
+            uni, uni1, mm0 = lad(rh + 0.55 * q80), lad(rh + 1.0 * q80), lad(rh)
             mmj60 = lad(rh + 60.0 * b.jz * rmm.jump_weight(h))
             bl = scale(mkt(q120, lim), .5) + scale(mmj60, .5)
         else:
             miss["rhat_nan"] += 1
-            uni = uni1 = book                      # bot: decide_unified returns None -> book orders
+            uni = uni1 = mm0 = book                # bot: decide_unified returns None -> book orders
             bl = mmj60 = mkt(q120, lim)             # fallback: book leg only, full size (never hit in R3)
-        C = {"OWN": live, "BOOK": book, "UNI": uni, "UNI1.0": uni1, "BL": bl, "BOOK120": mkt(q120, lim), "MMJ60": mmj60}
+        C = {"OWN": live, "BOOK": book, "UNI": uni, "UNI1.0": uni1, "BL": bl, "BOOK120": mkt(q120, lim), "MMJ60": mmj60, "MM0": mm0}
         r = dict(t=t, day=day, h=h, rt=RT[t], da=DA[t], q_own=NETS[day].get(h, 0.0), q80=q80, rhat=rh,
                  strat=STRAT[day])
         for n, o in C.items():
