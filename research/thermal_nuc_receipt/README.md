@@ -30,3 +30,28 @@ A saved VM selector (2d0e631, runs/rehearsal/strategy_vm_nolag1_snapshot.py) and
 Gate the default-off wrapper and replay of the saved selector against reference 20261129T010556Z_dev_oct_thermal_receipt_736c61 on the same October market_full/dev reconstruction. Use the reference through October 8 and the saved VM selector starting October 9. Freeze the feed payload, same-poll settlement rule, 121 warm-up gates, DA bias, drift parameters, ten-order split, official receipt targets and original source hashes. Verify the added selector's SHA256. Use the snapshot's native missing-log behavior for historical extras flags; do not synthesize a writer log or seed it from receipts. Record whether runs/live/bot.jsonl, pnl.jsonl, v2rb_shat.jsonl, v2rd_dhat.jsonl and data/shat_full.parquet are available in the staged project. A reconstructed parquet is only a possible source of logged_v2r observations, never writer-state input.
 
 Expect the full default-off output to match the original reference and the saved selector to change October 11 where lag was available. Expect October 23 to be unchanged if missing lag still triggers plain V2. Check all seven controls, per-hour ordered tuples, side and submitted MW. Exact accepted revision parity remains mandatory before any live thermal-off inference. If neither date matches, HOLD and stop; closer prices or matching side alone cannot validate thermal or identify the writer state. The comparison's PnL gate is descriptive only.
+
+## Writer identification result
+
+**HOLD live thermal attribution.** The October 11 and 23 writer labels can now be identified from the VM-derived export. Both rows say `v2rs-kguard-nosolar-thermal-nuc-nolag1`. Their rounded daily settlement totals corroborate the date joins to the official nonvoid revision-1 receipts. This corrects the earlier uncertainty about the selector label. The export contains the last settlement record by delivery day and does not preserve the per-attempt trace. [Dated export](../sf_losses_q4/out.txt#L199) · [Source of the strategy label](../sf_losses_q4/losses.py#L5-L18) · [Original handoff record](https://github.com/olexamatej/second-foundation-quant/blob/925fb14/docs/INFRASTRUCTURE.md#L408-L421)
+
+The VM-only selector edited at 23:34:52 UTC zeroes the lag contribution, records the original lag-inclusive prediction for rollback and reconstructs lag-free history for drift. Its historical fit selects extras using per-day feed counts from bot.jsonl and defaults missing entries to false. The prior-morning eligibility check in V2R still runs. Both receipts predate the devbox writer's documented 23:50:37 UTC start. The VM-log analysis names a read-only collection at `/tmp/sfl` and specifically identifies bot.jsonl, pnl.jsonl and v2rb_shat.jsonl as sources. It does not document a DA-store copy in that collection. Its availability today is unknown. [VM selector](../../runs/rehearsal/strategy_vm_nolag1_snapshot.py#L55-L116) · [VM log export provenance](../sf_losses_q4/REPORT.md#L1-L7)
+
+Both new jobs ran on meta-elmu1-18. Each directly checked the staged project and found no bot.jsonl, pnl.jsonl, v2rb_shat.jsonl or v2rd_dhat.jsonl under runs/live and no data/shat_full.parquet. This is a job-workspace result. The worker staging code excludes runs/live. The hub returned 117 job records at the check; only the two previous October receipt jobs had writer/receipt/state-export-related labels. The original reference job ran on meta-hildor4; its observer did not inventory files.
+
+| UTC date | Official revision 1 | Pinned reference | Archived VM selector |
+|---|---|---|---|
+| October 11 | 240 orders | 240 orders, side agrees on 22/24 hours | 234 orders, side agrees on 19/24 hours. All 24 replayed books changed from reference. Zero of the 17 exposed or seven control books matched the receipt. |
+| October 23 | 240 orders | 240 orders, side agrees on 21/24 hours | Identical to the pinned replay that day. Zero same-poll morning settlements meant thermal was bypassed in both replays. Zero of 24 books matched the receipt. |
+
+The wrapper with the writer flag off reproduced the original target orders, decision traces and all daily scores. Both new runs passed the causality probe and shared fingerprint 4dadcf889eb02d4a with the original. Their 48 target-hour signed fills were checked against their saved artifacts at observed DA. The descriptive 13-day PnL gate cannot establish a live treatment effect. No counterfactual auction was run. The stock ledger command shows no entries in the private download directory. The remote runs are identified by the saved summaries, leaderboard and summary-only diagnose.
+
+- [Default-off parity run](../../runs/summary/20261129T011345Z_dev_oct_vm_writer_receipt_a51c9a.json), job 575e6e19f8844fe6b1b49a75f2083570.
+- [Archived writer selector run](../../runs/summary/20261129T011341Z_dev_oct_vm_writer_receipt_93ccc4.json), job aeb370051ce24723be1d3d326d3dd8e6.
+
+```text
+GATE[dev]: n/a [IDENTICAL] vs 20261129T010556Z_dev_oct_thermal_receipt_736c61 | raw_Δ=+0.0000 | trimmed_Δ=+0.0000 | boot_p5=+0.0000 | DM(lag=0) p=1 | risk_adj_Δ=+0.0000 | tail_Δ=+0.0000 | cvar_ok=True(info)
+VERDICT: t=0.00 vs req=1.78 (deflate n=1) | shrink_Δ=+0.0000 (tried #1) | MDE=0.0000  <- IDENTICAL: same score every period (expected for A/A or all flags off)
+GATE[dev]: FAIL vs 20261129T010556Z_dev_oct_thermal_receipt_736c61 | raw_Δ=-27.3485 | trimmed_Δ=-230.9385 | boot_p5=-9948.5080 | DM(lag=2) p=0.996 | risk_adj_Δ=+5368.2170 | tail_Δ=+24273.9918 | cvar_ok=True(info)
+VERDICT: t=-0.01 vs req=1.78 (deflate n=1) | shrink_Δ=-27.3485 (tried #1) | MDE=13535.5030  <- NOISE: t below required, do not chase
+```
