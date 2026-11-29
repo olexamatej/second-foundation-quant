@@ -1,0 +1,21 @@
+=== 4. (leader - us) PnL on decoded days, split: day-level net stance vs within-day allocation; k€ (frictionless q*s)
+  day = 24*(mean qL - mean qU)*mean s ; within = rest
+pre-wk        aLLMight n 7 tot  -28.2 day  -16.9 within  -11.3 | gex n 7 tot   +9.6 day   -6.7 within  +16.4 | nahé op( n 7 tot  -10.2 day  -13.4 within   +3.2 | Gaians n 7 tot  -20.5 day  -25.4 within   +4.8
+wk1           aLLMight n 6 tot  +32.1 day  +19.7 within  +12.4 | gex n 7 tot  -58.0 day  -42.6 within  -15.5 | nahé op( n 5 tot  -33.2 day  -50.8 within  +17.6 | Gaians n 3 tot   -5.3 day  +16.9 within  -22.2
+wk2-5         aLLMight n15 tot +191.3 day +125.3 within  +66.0 | gex n19 tot +322.2 day +123.9 within +198.3 | nahé op( n21 tot +190.0 day  +10.9 within +179.1 | Gaians n 9 tot  +38.3 day   -1.5 within  +39.8
+09-01..10-15  aLLMight n26 tot  +98.6 day   +9.0 within  +89.6 | gex n34 tot  -20.4 day  -58.8 within  +38.4 | nahé op( n40 tot  -53.8 day   -2.1 within  -51.7 | Gaians n15 tot  -66.2 day  -85.6 within  +19.4
+
+=== 5. simple day-level gate rules, EUR/MW-cap/day (= 24*sign*s_day), live-only, t in ()
+2025-01-15 2025-07-30 n197 always_long: -164(-2.5) sg_m010: +102(+1.6) sg_r7:  +17(+0.3) sg_da1: -116(-1.7)
+2025-07-31 2025-08-02 n  3 always_long: +306(+1.0) sg_m010: -523(-4.6) sg_r7: -306(-1.0) sg_da1:  +45(+0.1)
+2025-07-31 2025-08-06 n  7 always_long: +322(+1.3) sg_m010:  -33(-0.1) sg_r7: -322(-1.3) sg_da1: -172(-0.6)
+2025-07-31 2025-08-13 n 14 always_long: +440(+1.9) sg_m010:   -8(-0.0) sg_r7: +118(+0.5) sg_da1:  +35(+0.1)
+2025-07-31 2025-08-31 n 32 always_long: +260(+1.6) sg_m010:  +89(+0.5) sg_r7:  -49(-0.3) sg_da1:  +33(+0.2)
+2025-09-01 2025-10-15 n 44 always_long:  -17(-0.2) sg_m010: +123(+1.2) sg_r7: +198(+1.9) sg_da1:   +0(+0.0)
+2025-07-31 2025-10-15 n 76 always_long: +101(+1.1) sg_m010: +109(+1.2) sg_r7:  +92(+1.0) sg_da1:  +14(+0.1)
+
+r7 and m010 sign around switch:
+        2025-07-27  2025-07-28  2025-07-29  2025-07-30  2025-07-31  2025-08-01  2025-08-02  2025-08-03  2025-08-04  2025-08-05  2025-08-06  2025-08-07  2025-08-08
+s             91.0         3.2       -57.7       -34.2        21.9       -13.6        29.9        31.5        12.0        43.8       -31.5         3.3        85.0
+m010_1       -35.9        42.9        22.5       -42.2       -61.6        25.1       -32.4        21.1        25.6         8.4        28.5       -57.0        24.4
+r7            -9.1       -22.4        -6.2       -17.4       -16.5       -22.9        -8.0         1.8        -8.4        -3.7         7.9        20.9        12.0
