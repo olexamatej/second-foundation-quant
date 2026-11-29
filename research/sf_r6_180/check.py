@@ -1,7 +1,7 @@
 """sf_r6_180 check kit: read-only measurements on settled days of one cap phase (built for the first 180 MW days).
 
 Usage (from the repo root):
-  .venv/bin/python -I research/sf_r6_180/check.py --from 2026-11-23 --to 2026-11-27 --cap 180 --fetch
+  .venv/bin/python -I research/sf_r6_180/check.py --from <first 180 day> --to <last settled> --cap 180 --book-cap 60 --fetch
   # dry run on 60 MW (reproduces research/sf_r5_nh):
   .venv/bin/python -I research/sf_r6_180/check.py --from 2025-07-31 --to 2026-04-25 --cap 60 \
       --shat research/sf_r5_nh/out/shat_full.parquet --h13-from 2026-01-26 --rd-dir /tmp/sfrefit_nh
@@ -251,12 +251,15 @@ def main() -> None:
     ap.add_argument("--from", dest="a", required=True)
     ap.add_argument("--to", dest="b", required=True)
     ap.add_argument("--cap", type=float, required=True, help="phase cap MW (books must match it)")
+    ap.add_argument("--book-cap", type=float, default=None,
+                    help="our per-product MW limit (live QMAX_MW, e.g. 60 under the 180 MW game cap); default = --cap")
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--shat", default=None, help="parquet with delivery_utc, s_final (else invert from the logged book)")
     ap.add_argument("--h13-from", default="0000", help="days before this were traded without H13 (dry run: 2026-01-26)")
     ap.add_argument("--rd-dir", action="append", default=None)
     ap.add_argument("--no-teams", action="store_true")
     a = ap.parse_args()
+    bc = a.book_cap if a.book_cap is not None else a.cap
     days = days_between(a.a, a.b)
     rd_dirs = [Path(x) for x in (a.rd_dir or ["/tmp/k180/rd"])]
     if a.fetch:
@@ -292,8 +295,8 @@ def main() -> None:
         if day not in days or not lg:
             continue
         mw_cap = max((sum(float(x["mw"]) for x in v) for v in byh.values()), default=0.0)
-        if mw_cap > a.cap + 1e-6 or (a.cap > 60 and mw_cap <= 60 + 1e-6):
-            print(f"WARN {day}: logged book max {mw_cap:.1f} MW/hour does not fit cap {a.cap}")
+        if mw_cap > bc + 1e-6 or (bc > 60 and mw_cap <= 60 + 1e-6):
+            print(f"WARN {day}: logged book max {mw_cap:.1f} MW/hour does not fit book cap {bc}")
         s_inv = invert_s(day, byh, fr, dh) if sh is None else {}
         weak = 13.0 if day >= a.h13_from else 0.0
         for pr in c["products"]:
@@ -311,7 +314,7 @@ def main() -> None:
             sg = 1.0 if orders[0][0] == "buy" else -1.0
             d = anchor(orders) - sg * abs(s)
             rs.WEAK_S = weak
-            rb = rs.ladder(s, d, a.cap, 10, LO, HI)
+            rb = rs.ladder(s, d, bc, 10, LO, HI)
             exact = (np.sign(s) == sg and len(rb) == 10
                      and max(abs(x[1] - y[1]) for x, y in zip(sorted(rb), sorted(orders))) < 0.02
                      and abs(sum(o[2] for o in rb) - sum(o[2] for o in orders)) < 0.05)
@@ -330,7 +333,7 @@ def main() -> None:
     H["net"] = cr.net.reindex(H.index).to_numpy()
     H["crowd"] = cr.crowd.reindex(H.index).to_numpy()
     H["ambig"] = cr.ambig.reindex(H.index).to_numpy()
-    print(f"=== window {a.a}..{a.b} cap {a.cap:g} MW: {len(H)} hours, {H.day.nunique()} days "
+    print(f"=== window {a.a}..{a.b} cap {a.cap:g} MW (book {bc:g}): {len(H)} hours, {H.day.nunique()} days "
           f"(of {len(days)} requested); rebuild-exact share {H.exact.mean():.3f}; Ŝ source: {'parquet' if sh is not None else 'inverted from book'}")
 
     # ---- 1. crowd size and its response to Ŝ
@@ -342,6 +345,9 @@ def main() -> None:
     print(f"  net ~ Ŝ: {b[1]:.1f} MW per € (t {t[1]:.1f}), corr {np.corrcoef(H.net, H.s)[0,1]:.2f}; "
           f"crowd agrees with sign(Ŝ) {(np.sign(H.crowd) == np.sign(H.s)).mean():.2f}")
     slope = b[1]
+    gc = H.groupby("day")[["crowd", "s"]].apply(lambda g: ols(g.crowd.to_numpy(), [g.s.to_numpy()])[0][1] if len(g) > 3 else np.nan).dropna()
+    se = gc.std(ddof=1) / np.sqrt(len(gc)) if len(gc) > 1 else np.nan
+    print(f"  crowd ~ Ŝ (excl. us), per-day slopes: mean {gc.mean():.1f} MW/€ ± {se:.1f} SE (n {len(gc)} days) | 60 MW ref 16–19; ≥28 = crowding ×2")
 
     # ---- 2. K two ways
     print("\n[2] K (€/MWh per MW of team net; tax share = K·slope)")
@@ -395,9 +401,9 @@ def main() -> None:
     sp = fr.spread.dropna()
     y12 = sp[sp.index.hour < 12].groupby(sp[sp.index.hour < 12].index.floor("D")).mean()
     H["ry12"] = (day_idx - pd.Timedelta(days=1)).map(y12).to_numpy()
-    H["nh"] = net_hat_wf(H, a.cap)
+    H["nh"] = net_hat_wf(H, bc)
 
-    def run(s_vec, cap=a.cap, weak_override=None):
+    def run(s_vec, cap=bc, weak_override=None):
         out = np.zeros((len(recs_), len(KS)))
         for j, (r, s) in enumerate(zip(recs_, s_vec)):
             if not np.isfinite(s) or s == 0:
@@ -421,7 +427,7 @@ def main() -> None:
     small = lambda T: np.where(np.abs(s) < T, -s, s)  # noqa: E731
     V = {
         "flip |Ŝ|<6": small(6), "flip |Ŝ|<13": small(13), "cut |Ŝ|<13": np.where(np.abs(s) < 13, 0.0, s),
-        "half size (cap/2)": ("cap", s, a.cap / 2),
+        "half size (cap/2)": ("cap", s, bc / 2),
         "Ŝ − 0.029·net_hat": s - 0.029 * H.nh.to_numpy(),
         "Ŝ − 0.0145·net_hat": s - 0.0145 * H.nh.to_numpy(),
         "no H13 (WEAK_S 0)": ("weak", s, 0.0),
