@@ -25,8 +25,26 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Enabled with the daily wind-level and nuclear thermal-merit corrections by default. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl`, `runs/live/fuel_anchor.json`, and read-only day-ahead forecasts in `runs/live/nuclear_day_ahead.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Enabled. Writes `runs/live/pnl.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 | Failover: Strategy Lab (VM down since 2026-11-28 23:45 UTC) | [sf.krejzac.cz](https://sf.krejzac.cz/) and its [agent API](https://sf.krejzac.cz/api/agent/v1), public, no login | On padi's Hetzner host: user unit `sf-dashboard.service` runs `dashboard/server.py --port 8766` from `~/second-foundation-quant`. It has no `SF_EVAL_HUB_URL`, because the page is public and a hub link would let anyone queue MetaCentrum jobs. The named tunnel `sf-dashboard` (Compose project in `~/sf-dashboard-deploy`, service `tunnel`) routes to it. That project's old `dashboard` container is stopped. | `curl -fsS https://sf.krejzac.cz/api/market/days`; `journalctl --user -u sf-dashboard` |
+| Failover: dashboard deploys | `https://sf-deploy.krejzac.cz/hook` (POST) | `.github/workflows/failover-dashboard.yml` pings the hook on each push to `master` that touches `dashboard/`, `sf_harness/`, `bot/` or `kit/`. The user units `sf-deploy-hook` (`~/sf-dashboard-deploy/hook.py`) and `sf-deploy-tunnel` receive it and start `sf-dashboard-deploy.service` (`watch.sh`), which fast-forwards `~/sf-dashboard-src`, rebuilds the frontend when needed, restarts the dashboard and rolls back on a failed health check. `sf-dashboard-deploy.timer` repeats the deploy every 15 min as a fallback. | `tail ~/sf-dashboard-deploy/watch.log` |
 | Failover: market indexer | Same host, `data/market_index/live.sqlite3` | User unit `sf-market-index.service` runs `bot/index_market.py ... watch` with the API key from the checkout's `.env`. It continues the VM copy taken at 23:47 UTC. Stop it before the VM watcher writes again. | `journalctl --user -u sf-market-index` |
-| Failover: Eval Hub | Team API at `https://sf-eval.krejzac.cz` (needs `SF_EVAL_HUB_TOKEN`, ask padi) and `http://127.0.0.1:8768` on that host; worker API through a quick tunnel (URL in `~/.local/state/sf-eval-hub/url`) | User units `sf-eval-hub.service` (`EVAL_TEAM_TOKEN` gates requests that come through Cloudflare) and `sf-eval-tunnel.service` (named tunnel `sf-eval`); the worker quick tunnel is a `setsid` `cloudflared`. State and tokens are in `~/.local/state/sf-eval-hub`. The MetaCentrum worker `meta-hildor4` reaches it through `frontend_sync.py` with that URL in `worker.env` (the old VM values are in `worker.env.vm-bak`). | `SF_EVAL_HUB_TOKEN=... python3 scripts/remote_eval.py --hub https://sf-eval.krejzac.cz status` |
+| Failover: Eval Hub | Team API at `https://sf-eval.krejzac.cz` (needs `SF_EVAL_HUB_TOKEN`, ask padi) and `http://127.0.0.1:8768` on that host; worker API at `https://sf-eval-worker.krejzac.cz` (user unit `sf-eval-worker-tunnel`) | User units `sf-eval-hub.service` (`EVAL_TEAM_TOKEN` gates requests that come through Cloudflare) and `sf-eval-tunnel.service` (named tunnel `sf-eval`). State and tokens are in `~/.local/state/sf-eval-hub`. The MetaCentrum worker `meta-hildor4` reaches it through `frontend_sync.py` with that URL in `worker.env` (the old VM values are in `worker.env.vm-bak`). | `SF_EVAL_HUB_TOKEN=... python3 scripts/remote_eval.py --hub https://sf-eval.krejzac.cz status` |
+
+### Run evals during the VM outage
+
+The VM eval hub is down. Submit dev evals to padi's MetaCentrum node (64 CPUs, 16 job slots) through the failover hub:
+
+```sh
+git pull                                   # remote_eval.py needs the token and User-Agent support
+export SF_EVAL_HUB_URL=https://sf-eval.krejzac.cz
+export SF_EVAL_HUB_TOKEN=<from padi>       # never in Git or a shared channel
+python3 scripts/remote_eval.py status
+python3 scripts/remote_eval.py eval --problem market_full --strategy <module:Class> --note <slug>   # no --wait
+python3 scripts/remote_eval.py pull <run_id>
+```
+
+- A `market_full` or `market_historical` eval takes about 3–5 min and up to ~16 min. One eval is mostly sequential, so more threads per job do not speed it up.
+- Submit variants in parallel, without `--wait`: up to 16 run at once, and the rest queue on the hub. Check progress with `status`, then fetch results with `pull`.
+- Summaries land in `runs/summary/` on padi's host as well. The dashboard at https://sf.krejzac.cz is read-only for evals; replays there run on the same node.
 
 ### Keep the service inventory current
 
