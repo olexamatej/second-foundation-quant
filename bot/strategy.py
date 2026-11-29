@@ -43,6 +43,11 @@ QMAX_MW: float | None = None
 # Q60: +4.8k EUR/day (t 3.16, ex-top-5 +160k, both blocks +), crowd x2 +3.1k (t 2.14); β 0.07-0.10 / cap 120-180 all
 # t 2.2-3.5. Mean |net| 38 vs 46 MW. Worst day ~ −190k vs −122k (R2). Rollback: SIZE_BETA = None, QMAX_MW = 60.0.
 SIZE_BETA: float | None = 0.10
+# Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
+SATURDAY_WEAK_BUY_NO_EXTRA = True
+# A selector hot-reload can precede loading its dependencies from the new checkout.
+_sat_weak_buy_supported = (hasattr(strategy_v2rs, "aggressive_offset")
+                          and hasattr(strategy_v2rs.v2, "ladder_for_product"))
 # The old process can reload this selector while its imported modules await restart.
 _wind_active = WIND_LEVEL and hasattr(strategy_v2rb, "wind_level") and strategy_v2rb.K != 0.0
 _thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and strategy_v2rb.K != 0.0
@@ -57,7 +62,8 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("-nonight" if NIGHT_OFF_UTC else "")
         + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
         + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
-        + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else ""))
+        + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
+        + ("-sat-weak-buy0" if SATURDAY_WEAK_BUY_NO_EXTRA and _sat_weak_buy_supported else ""))
 _active = False
 
 
@@ -118,7 +124,10 @@ def beta_ladder(s_hat, d_hat, cap_mw, n, lo, hi, fallback):
         return []
     q = min(cap_mw, SIZE_BETA * abs(s_hat) / (2 * rs.v2.K_REAL))
     na = min(n, max(1, round(n * rs.FRAC)))
-    off = rs.WEAK_OFF if abs(s_hat) < rs.WEAK_S else rs.OFF
+    if _sat_weak_buy_supported:
+        off = rs.aggressive_offset(s_hat)
+    else:
+        off = rs.WEAK_OFF if abs(s_hat) < rs.WEAK_S else rs.OFF
     out = rs._tranches(s_hat, d_hat, q * rs.FRAC, na, lo, hi, off)
     if na < n and rs.FRAC < 1:
         out += rs._tranches(s_hat, d_hat, q * (1 - rs.FRAC), n - na, lo, hi, 0.0)
@@ -153,10 +162,16 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             return base_ladder(s_hat, d_hat, cap_mw, n, lo, hi)
 
         strategy_v2rs.ladder = recording_ladder
+        old_sat_weak_buy = False
+        if _sat_weak_buy_supported:
+            old_sat_weak_buy = strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA
+            strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA = SATURDAY_WEAK_BUY_NO_EXTRA
         try:
             orders = drop_hours(strategy_v2rs.decide(brief, spreads, **kw), NIGHT_OFF_UTC)
         finally:
             strategy_v2rs.ladder = base_ladder
+            if _sat_weak_buy_supported:
+                strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA = old_sat_weak_buy
         _log_traded_shat(brief, calls)
         _record_day_ahead_forecast(brief, spreads)
         return orders

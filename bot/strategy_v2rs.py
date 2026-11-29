@@ -52,6 +52,17 @@ def _tranches(s: float, d: float, q: float, n: int, lo: float, hi: float, off: f
     return out
 
 
+def aggressive_offset(s_hat: float) -> float:
+    """Extra price offset for the aggressive tranche of the current product."""
+    if SATURDAY_WEAK_BUY_NO_EXTRA and 0 < s_hat < WEAK_S:
+        product = v2.ladder_delivery.get()
+        if product is not None:
+            delivery = pd.Timestamp(product)
+            if delivery.tzinfo is not None and delivery.tz_convert("UTC").day_of_week == 5:
+                return 0.0
+    return WEAK_OFF if abs(s_hat) < WEAK_S else OFF
+
+
 def ladder(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: float) -> list[tuple[str, float, float]]:
     if n < 2 or OFF == 0 or FRAC <= 0 or v2.BETA != 1.0:
         return _base_ladder(s_hat, d_hat, cap_mw, n, lo, hi)
@@ -59,13 +70,7 @@ def ladder(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: flo
         return []
     q = min(cap_mw, abs(s_hat) / (2 * v2.K_REAL))
     na = min(n, max(1, round(n * FRAC)))
-    off = WEAK_OFF if abs(s_hat) < WEAK_S else OFF
-    if SATURDAY_WEAK_BUY_NO_EXTRA and 0 < s_hat < WEAK_S:
-        product = v2.ladder_delivery.get()
-        if product is not None:
-            delivery = pd.Timestamp(product)
-            if delivery.tzinfo is not None and delivery.tz_convert("UTC").day_of_week == 5:
-                off = 0.0
+    off = aggressive_offset(s_hat)
     out = _tranches(s_hat, d_hat, q * FRAC, na, lo, hi, off)
     if na < n and FRAC < 1:
         out += _tranches(s_hat, d_hat, q * (1 - FRAC), n - na, lo, hi, 0.0)
