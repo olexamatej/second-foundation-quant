@@ -1,0 +1,234 @@
+market_da variants <ArrowStringArray>
+[          'STRUCT',      'STRUCT_hist',       'STRUCT_eqw',
+     'STRUCT_noout', 'STRUCT_flexconst',  'STRUCT_flexhour',
+        'STRUCT_ar',          'REF_OLS',     'REF_OLS_hist']
+Length: 9, dtype: str
+                                                                                piece    prod_metric      cr_metric  delta_pct          t months_cr_better_worse  mean_diff_ex_best5  t_ex_best5      winner
+0                                                Solar level MAE (MW; % of installed)    927 (4.56%)    849 (4.18%)  -8.411630  -6.479221                   11/0          -67.946347   -6.491290  clean room
+1                              Solar surprise corr vs common ref (equal-weight blend)          0.287          0.328  14.414510   3.560960                    9/2        78040.103691    2.781651  clean room
+2                                                 Wind level MAE (MW; % of installed)  1733 (10.04%)  1738 (10.06%)   0.249796   0.359136                    7/4           12.650220    1.076993         tie
+3                               Wind surprise corr vs common ref (equal-weight blend)          0.180          0.133 -25.875597  -0.956464                    4/7       -58825.992843   -1.636588         tie
+4                                             Demand level MAE (MW; % of mean demand)    793 (4.36%)    752 (4.14%)  -5.159861  -4.215719                   11/0          -35.300855   -3.979224  clean room
+5                             Demand surprise corr vs common ref (equal-weight blend)          0.238          0.362  52.168741   5.163036                   10/1        62487.333975    4.943478  clean room
+6   Thermal shortfall MAE (MW; realised-announced), clean room = nuclear+fossil total            613            638   3.922985   2.612465                    2/9           32.028443    3.529572  production
+7                                              Thermal shortfall corr(pred, realised)          0.495          0.429 -13.229254   2.255973                   1/10        59332.324868    3.285843  production
+8                                              DA price MAE (EUR/MWh; % of mean |DA|)  21.59 (32.4%)    3.44 (5.2%) -84.090491 -26.851919                   11/0          -17.776205  -26.416398  clean room
+9                                                             DA price RMSE (EUR/MWh)          27.26           6.87 -74.808353 -15.345516                   11/0         -651.317494  -16.731741  clean room
+10                                                 Spread forecast MSE skill vs 0 (%)          -6.51          -0.24   6.267598  -3.812163                   10/1         -150.415734   -3.178000  clean room
+11                                                        Spread corr(pred, realised)          0.085          0.148  74.625659  -3.812163                   10/1         -150.415734   -3.178000  clean room
+12                                                               Spread sign hit rate          0.521          0.547   4.954084   2.625116                   10/1            0.016232    1.584808  clean room
+13                                             Frictionless PnL, 60 MW sign (EUR/day)           4537           7660  68.831675   1.737662                    8/3         1086.457828    0.622130         tie
+14                                  Frictionless PnL, own sizing, 60 MW cap (EUR/day)           4567           7790  70.573849   1.794712                    8/3         1146.562058    0.660420         tie
+15                                            Frictionless PnL, 180 MW sign (EUR/day)          13610          22979  68.831675   1.737662                    8/3         3259.373483    0.622130         tie
+16                       50/50 blend vs prod S: frictionless 60 MW sign PnL (EUR/day)           4537           6533  44.008903   1.880758                    7/4         1002.206861    1.007098         tie
+17                     [struct-only] Prod s_struct vs cr spread_a: MSE skill vs 0 (%)          -0.32          -0.24   0.079587  -0.057738                    6/5           37.490482    0.873058         tie
+18                               [struct-only] Frictionless PnL, 60 MW sign (EUR/day)           8884           7660 -13.786449  -0.713892                    4/7        -3061.035821   -1.810848         tie
+19  [struct-only] 50/50 blend (prod s_struct + cr_a) vs prod s_struct, 60 MW sign PnL           8884           8995   1.241566   0.096743                    6/5        -1086.323611   -1.009651         tie
+20   [internal] prod s_struct vs prod final S-hat (after ridge+drift), 60 MW sign PnL           4537           8884  95.829627   2.987436                    9/2         2635.777390    2.145182  clean room
+                                            0             1             2            3          4
+piece                                   Solar          Wind        Demand      Thermal   DA price
+prod_mae                           926.849683   1733.175962    792.842759          NaN        NaN
+prod_rmse                         1687.738013    2223.80876   1012.357924          NaN        NaN
+prod_mae_pct                         4.559603     10.036557      4.360219          NaN        NaN
+cr_mae                             848.886518   1737.505371    751.933177          NaN        NaN
+cr_rmse                           1661.597747   2233.500388    971.127994          NaN        NaN
+cr_mae_pct                           4.176066     10.061628      4.135238          NaN        NaN
+prod_blend_mae                     911.172568   1862.399358    811.531375          NaN        NaN
+prod_blend_rmse                   1756.939433   2451.958315   1040.897096          NaN        NaN
+prod_blend_mae_pct                    4.48248      10.78487      4.462997          NaN        NaN
+cr_blend_mae                       906.272063    1805.71238    814.201847          NaN        NaN
+cr_blend_rmse                     1751.734531   2369.933295   1042.467153          NaN        NaN
+cr_blend_mae_pct                     4.458372     10.456604      4.477683          NaN        NaN
+equal_ref_mae                      912.731608   1822.815566    811.531375          NaN        NaN
+equal_ref_rmse                    1758.245357   2362.686921   1040.897096          NaN        NaN
+equal_ref_mae_pct                     4.49015     10.555646      4.462997          NaN        NaN
+corr_surprise_own_prod               0.287107      0.296477        0.2376          NaN        NaN
+corr_surprise_own_cr                 0.317114      0.244215      0.364556          NaN        NaN
+corr_surprise_common_prod            0.286672      0.179787        0.2376          NaN        NaN
+corr_surprise_common_cr              0.327994      0.133266      0.361553          NaN        NaN
+corr_surprise_own_prod_noextras      0.194182      0.286399      0.195319          NaN        NaN
+prod_noextras_mae                  953.747706   1740.818753    802.024098          NaN        NaN
+t_abs                               -6.479221      0.359136     -4.215719          NaN -26.851919
+months_abs                               11/0           7/4          11/0          NaN       11/0
+ex5_abs                            -67.946347      12.65022    -35.300855          NaN        NaN
+t_sq                                -1.531964        0.6523     -3.696403          NaN -15.345516
+months_sq                                 6/5           5/6           9/2          NaN        NaN
+t_sq_ex5                            -0.577807       1.41676     -3.240156          NaN        NaN
+cap_mw                           20327.419879  17268.630483  18183.553699          NaN        NaN
+prod_e_thermal_mae                        NaN           NaN           NaN   613.451145        NaN
+prod_e_thermal_rmse                       NaN           NaN           NaN   838.482917        NaN
+prod_e_thermal_corr                       NaN           NaN           NaN     0.494705        NaN
+cr_nuclear_only_mae                       NaN           NaN           NaN   848.200566        NaN
+cr_nuclear_only_rmse                      NaN           NaN           NaN  1168.418698        NaN
+cr_nuclear_only_corr                      NaN           NaN           NaN     0.356629        NaN
+cr_total_fossil+nuclear_mae               NaN           NaN           NaN   637.516739        NaN
+cr_total_fossil+nuclear_rmse              NaN           NaN           NaN   864.068023        NaN
+cr_total_fossil+nuclear_corr              NaN           NaN           NaN     0.429259        NaN
+cr_zT_expected_min0_mae                   NaN           NaN           NaN   642.251076        NaN
+cr_zT_expected_min0_rmse                  NaN           NaN           NaN   853.856563        NaN
+cr_zT_expected_min0_corr                  NaN           NaN           NaN     0.419076        NaN
+zero_mae                                  NaN           NaN           NaN   942.125976        NaN
+zero_rmse                                 NaN           NaN           NaN  1301.347824        NaN
+zero_corr                                 NaN           NaN           NaN          NaN        NaN
+t_abs_total                               NaN           NaN           NaN     2.612465        NaN
+t_sq_total                                NaN           NaN           NaN     2.255973        NaN
+months_abs_total                          NaN           NaN           NaN          2/9        NaN
+t_abs_nuc                                 NaN           NaN           NaN    14.953831        NaN
+months_abs_nuc                            NaN           NaN           NaN         0/11        NaN
+prod_dhat_mae                             NaN           NaN           NaN          NaN  21.591082
+prod_dhat_rmse                            NaN           NaN           NaN          NaN  27.255687
+prod_dhat_mae_pct                         NaN           NaN           NaN          NaN  32.407645
+prod_dhat_bias                            NaN           NaN           NaN          NaN   8.400282
+prod_dhat_plus_bias_mae                   NaN           NaN           NaN          NaN  18.780398
+prod_dhat_plus_bias_rmse                  NaN           NaN           NaN          NaN  24.533006
+prod_dhat_plus_bias_mae_pct               NaN           NaN           NaN          NaN  28.188883
+prod_dhat_plus_bias_bias                  NaN           NaN           NaN          NaN   0.251115
+prod_dhat_noextras_mae                    NaN           NaN           NaN          NaN  21.591082
+prod_dhat_noextras_rmse                   NaN           NaN           NaN          NaN  27.255687
+prod_dhat_noextras_mae_pct                NaN           NaN           NaN          NaN  32.407645
+prod_dhat_noextras_bias                   NaN           NaN           NaN          NaN   8.400282
+cr_market_da_mae                          NaN           NaN           NaN          NaN   3.435035
+cr_market_da_rmse                         NaN           NaN           NaN          NaN   6.866157
+cr_market_da_mae_pct                      NaN           NaN           NaN          NaN   5.155897
+cr_market_da_bias                         NaN           NaN           NaN          NaN  -1.027235
+t_abs_vs_prod_plus_bias                   NaN           NaN           NaN          NaN -19.416839
+mean_abs_da                               NaN           NaN           NaN          NaN  66.623421
+{
+ "team_pnl_per_day": 3107.7651651532133,
+ "team_t": 1.6055635039411762,
+ "book_frictionless_per_day": 4566.973992217408,
+ "book_vs_team": {
+  "mean_diff": 1459.2088270641948,
+  "t": 1.7070134950804912,
+  "months_cr_better": 7,
+  "months_cr_worse": 4,
+  "mean_ex_best5": 433.87074558808166,
+  "t_ex_best5": 0.5165725316291967,
+  "n_days": 331
+ },
+ "agree_test": 0.9621540513504502,
+ "agree_393": 0.9600379301002439,
+ "agree_by_window": {
+  "2025-07-31..2025-09-30": 0.9508670520231214,
+  "test 2025-10-01..2026-08-27": 0.9621540513504502
+ },
+ "team_trade_hours_share": 0.7550352467270897,
+ "n_both": 5998,
+ "days_agree_lt50": [
+  "2026-04-15"
+ ],
+ "n_days_agree_lt50": 1,
+ "team_src_counts": {
+  "book": 178,
+  "receipts": 153
+ },
+ "first_day_fallback": [
+  "2025-07-31"
+ ],
+ "cr_spread_a_sign_agree_with_team": null
+}
+                                   mse         mse0 skill_pct      corr  sign_hit   pnl_sign60   pnl_sign180    pnl_own60    pnl_own180 pnl_K0195_60 pnl_K0195_180     t_vs0 months_vs0 t_pnl_sign60 months_pos_neg_sign60 ex5_pnl_sign60
+prod_S_final(after drift)  3476.080506  3263.752655 -6.505635  0.084758  0.520896  4536.802345  13610.407035  4566.967439  13367.373073  4566.967439  13367.373073 -3.041005        4/7      2.03751                   7/4    2671.744693
+prod_S_noshift             3380.993825  3263.752655  -3.59222  0.101305  0.528953  6271.116664  18813.349991  6125.385805  16927.572022  6125.385805  16927.572022 -1.854689        4/7     3.304807                   9/2    4512.079758
+prod_s_struct              3274.119145  3263.752655 -0.317625  0.136345  0.545569  8884.403114  26653.209342  8787.859572  25330.034234  8787.859572  25330.034234 -0.196622        5/6     4.746519                  10/1     7123.36304
+prod_S_final_noextras      3475.140331  3263.752655 -6.476829  0.039239  0.509945  2554.045196   7662.135588  2221.157927   6915.858329  2221.157927   6915.858329 -3.443283        2/9     1.072721                   6/5     648.499711
+cr_spread_a                3271.521608  3263.752655 -0.238037  0.148009  0.546702   7659.55938   22978.67814  7790.052134  23785.263492  7929.026288  22969.471503 -0.114971        6/5     3.292153                   7/4     5872.74945
+cr_spread_b                3233.945684  3263.752655  0.913273  0.118445  0.543177  7197.705956  21593.117869  7369.018268  22173.337117  7375.141216  20493.677695  0.618744        7/4     2.890595                   8/3    5445.633384
+blend50_prodS+cr_a         3312.825013  3263.752655 -1.503556  0.124626  0.539653  6533.399303  19600.197908  6410.315066  18415.075907  6410.315066  18415.075907 -0.781207        4/7     2.949048                   7/4    4673.695091
+blend50_prod_struct+cr_a    3235.41593          NaN  0.868225  0.152687  0.551863  8994.708866  26984.126597   8956.96679           NaN          NaN           NaN       NaN        NaN          NaN                   NaN            NaN
+                          mean_diff         t  months_cr_better  months_cr_worse  mean_ex_best5  t_ex_best5  n_days
+mse                     -204.558898 -3.812163              10.0              1.0    -150.415734   -3.178000   331.0
+sign60                  3122.757035  1.737662               8.0              3.0    1086.457828    0.622130   331.0
+sign180                 9368.271104  1.737662               8.0              3.0    3259.373483    0.622130   331.0
+own60                   3223.084695  1.794712               8.0              3.0    1146.562058    0.660420   331.0
+own180                 10417.890419  2.010532               8.0              3.0    4516.972316    0.970715   331.0
+blend_vs_prod_mse       -163.255493 -6.206204              11.0              0.0    -134.590362   -5.534275   331.0
+blend_vs_cr_mse           41.303405  1.483533               3.0              8.0      67.491239    2.703708   331.0
+blend_vs_prod_sign60    1996.596957  1.880758               7.0              4.0    1002.206861    1.007098   331.0
+blend_vs_cr_sign60     -1126.160077 -1.085803               3.0              8.0   -2400.126993   -2.668108   331.0
+blend_vs_prod_own60     1843.347627  1.813491               7.0              4.0     890.282777    0.955747   331.0
+blend_vs_cr_own60      -1379.737068 -1.366866               4.0              7.0   -2569.832890   -2.877088   331.0
+blend_vs_prod_sign180   5989.790872  1.880758               7.0              4.0    3006.620584    1.007098   331.0
+blend_vs_cr_sign180    -3378.480232 -1.085803               3.0              8.0   -7200.380978   -2.668108   331.0
+               S  cap              K_size              K_true   net_eur_day      mean_q  share_at_cap         t
+0   prod_S_final   60       0.0195 (prod)       0.0195 (prod)   2989.917963   57.134815      0.904079  1.362007
+1   prod_S_final   60       0.0195 (prod)      0.066 (cr low)   -770.738478   57.134815      0.904079 -0.351625
+2   prod_S_final   60       0.0195 (prod)  0.085 (cr central)  -2307.350787   57.134815      0.904079 -1.053290
+3   prod_S_final   60      0.066 (cr low)       0.0195 (prod)   3087.112307   50.499652      0.689955  1.494195
+4   prod_S_final   60      0.066 (cr low)      0.066 (cr low)    -84.923959   50.499652      0.689955 -0.041314
+5   prod_S_final   60      0.066 (cr low)  0.085 (cr central)  -1381.024798   50.499652      0.689955 -0.673198
+6   prod_S_final   60  0.085 (cr central)       0.0195 (prod)   3091.212658   47.888951      0.606621  1.530129
+7   prod_S_final   60  0.085 (cr central)      0.066 (cr low)    149.241045   47.888951      0.606621  0.074348
+8   prod_S_final   60  0.085 (cr central)  0.085 (cr central)  -1052.854882   47.888951      0.606621 -0.525835
+9   prod_S_final  180       0.0195 (prod)       0.0195 (prod)   1043.480365  154.658645      0.720166  0.167629
+10  prod_S_final  180       0.0195 (prod)      0.066 (cr low) -28344.263783  154.658645      0.720166 -4.610492
+11  prod_S_final  180       0.0195 (prod)  0.085 (cr central) -40352.159241  154.658645      0.720166 -6.594420
+12  prod_S_final  180      0.066 (cr low)       0.0195 (prod)   4476.077706  103.543449      0.240055  0.905709
+13  prod_S_final  180      0.066 (cr low)      0.066 (cr low) -11699.636931  103.543449      0.240055 -2.417659
+14  prod_S_final  180      0.066 (cr low)  0.085 (cr central) -18309.068718  103.543449      0.240055 -3.806572
+15  prod_S_final  180  0.085 (cr central)       0.0195 (prod)   5538.896855   87.741227      0.133686  1.259312
+16  prod_S_final  180  0.085 (cr central)      0.066 (cr low)  -6801.648776   87.741227      0.133686 -1.584868
+17  prod_S_final  180  0.085 (cr central)  0.085 (cr central) -11844.022260   87.741227      0.133686 -2.779872
+18   cr_spread_a   60       0.0195 (prod)       0.0195 (prod)   6366.253446   56.724934      0.894008  2.752751
+19   cr_spread_a   60       0.0195 (prod)      0.066 (cr low)   2639.641286   56.724934      0.894008  1.141978
+20   cr_spread_a   60       0.0195 (prod)  0.085 (cr central)   1116.939543   56.724934      0.894008  0.483313
+21   cr_spread_a   60      0.066 (cr low)       0.0195 (prod)   6288.922603   49.146947      0.642246  2.821718
+22   cr_spread_a   60      0.066 (cr low)      0.066 (cr low)   3238.334742   49.146947      0.642246  1.457812
+23   cr_spread_a   60      0.066 (cr low)  0.085 (cr central)   1991.857981   49.146947      0.642246  0.897773
+24   cr_spread_a   60  0.085 (cr central)       0.0195 (prod)   6198.919379   46.152338      0.547583  2.851062
+25   cr_spread_a   60  0.085 (cr central)      0.066 (cr low)   3412.297863   46.152338      0.547583  1.576495
+26   cr_spread_a   60  0.085 (cr central)  0.085 (cr central)   2273.678318   46.152338      0.547583  1.052177
+27   cr_spread_a  180       0.0195 (prod)       0.0195 (prod)  11049.284687  151.080489      0.681017  1.644082
+28   cr_spread_a  180       0.0195 (prod)      0.066 (cr low) -17375.776183  151.080489      0.681017 -2.600623
+29   cr_spread_a  180       0.0195 (prod)  0.085 (cr central) -28990.317184  151.080489      0.681017 -4.344550
+30   cr_spread_a  180      0.066 (cr low)       0.0195 (prod)  14168.858449   92.941710      0.164401  2.711462
+31   cr_spread_a  180      0.066 (cr low)      0.066 (cr low)    688.704668   92.941710      0.164401  0.135821
+32   cr_spread_a  180      0.066 (cr low)  0.085 (cr central)  -4819.315156   92.941710      0.164401 -0.959379
+33   cr_spread_a  180  0.085 (cr central)       0.0195 (prod)  13851.273863   76.987689      0.084466  3.033979
+34   cr_spread_a  180  0.085 (cr central)      0.066 (cr low)   4027.124360   76.987689      0.084466  0.912957
+35   cr_spread_a  180  0.085 (cr central)  0.085 (cr central)     12.955745   76.987689      0.084466  0.002970
+36       blend50   60       0.0195 (prod)       0.0195 (prod)   4865.046071   56.282245      0.877266  2.206168
+37       blend50   60       0.0195 (prod)      0.066 (cr low)   1180.173853   56.282245      0.877266  0.536019
+38       blend50   60       0.0195 (prod)  0.085 (cr central)   -325.472860   56.282245      0.877266 -0.147918
+39       blend50   60      0.066 (cr low)       0.0195 (prod)   4847.532672   48.315807      0.623364  2.278872
+40       blend50   60      0.066 (cr low)      0.066 (cr low)   1861.568204   48.315807      0.623364  0.879990
+41       blend50   60      0.066 (cr low)  0.085 (cr central)    641.496701   48.315807      0.623364  0.303901
+42       blend50   60  0.085 (cr central)       0.0195 (prod)   4934.198758   45.241664      0.528575  2.385037
+43       blend50   60  0.085 (cr central)      0.066 (cr low)   2218.071272   45.241664      0.528575  1.079540
+44       blend50   60  0.085 (cr central)  0.085 (cr central)   1108.255740   45.241664      0.528575  0.540834
+45       blend50  180       0.0195 (prod)       0.0195 (prod)   6730.622875  148.683583      0.664653  1.049737
+46       blend50  180       0.0195 (prod)      0.066 (cr low) -21132.303584  148.683583      0.664653 -3.339231
+47       blend50  180       0.0195 (prod)  0.085 (cr central) -32517.155256  148.683583      0.664653 -5.161697
+48       blend50  180      0.066 (cr low)       0.0195 (prod)  10488.245940   91.049088      0.162261  2.155570
+49       blend50  180      0.066 (cr low)      0.066 (cr low)  -2715.605424   91.049088      0.162261 -0.575644
+50       blend50  180      0.066 (cr low)  0.085 (cr central)  -8110.727487   91.049088      0.162261 -1.735895
+51       blend50  180  0.085 (cr central)       0.0195 (prod)  10619.431003   75.515505      0.084340  2.485838
+52       blend50  180  0.085 (cr central)      0.066 (cr low)    962.684699   75.515505      0.084340  0.234078
+53       blend50  180  0.085 (cr central)  0.085 (cr central)  -2983.082607   75.515505      0.084340 -0.734548
+   cap              K_true  gain_of_matched_size_eur_day          t months
+0   60      0.066 (cr low)                    685.814519   2.644773   10/1
+1   60  0.085 (cr central)                   1254.495905   3.765669   10/1
+2  180      0.066 (cr low)                  16644.626852   9.070038   11/0
+3  180  0.085 (cr central)                  28508.136981  11.892679   11/0
+                               mean_q    median_q  share_cap  q_at_median_absS
+prod 0.0195 cap60           57.134815   60.000000   0.904079         60.000000
+prod 0.0195 cap180         154.658645  180.000000   0.720166        180.000000
+cr DA-only 0.00616 cap60    59.133425   60.000000   0.969789         60.000000
+cr DA-only 0.00616 cap180  171.862108  180.000000   0.908233        180.000000
+0.066 cap60                 50.499652   60.000000   0.689955         60.000000
+0.066 cap180               103.543449  102.674346   0.240055        102.674346
+0.085 cap60                 47.888951   60.000000   0.606621         60.000000
+0.085 cap180                87.741227   79.723610   0.133686         79.723610
+             mean  size  team_trade_share
+m                                        
+2025-10  0.890780   705          0.947581
+2025-11  0.940476   588          0.816667
+2025-12  0.996737   613          0.823925
+2026-01  0.997010   669          0.899194
+2026-02  0.998342   603          0.897321
+2026-03  1.000000   477          0.641129
+2026-04  0.976526   426          0.591667
+2026-05  0.986175   434          0.583333
+2026-06  0.946921   471          0.654167
+2026-07  0.924138   580          0.779570
+2026-08  0.942130   432          0.666667

@@ -1,0 +1,25 @@
+train Oct-Mar prod_S_final slope 0.262 winsor slope 0.24 corr 0.095
+train Oct-Mar prod_s_struct slope 0.526 winsor slope 0.475 corr 0.151
+test Apr-Aug prod_S_final slope 0.442 winsor slope 0.425 corr 0.14
+test Apr-Aug prod_s_struct slope 0.665 winsor slope 0.631 corr 0.177
+                        S     sp
+bin                             
+(-64.108, -24.882] -33.37 -15.17
+(-24.882, -16.438] -20.53  -1.06
+(-16.438, -9.965]  -13.03  -1.21
+(-9.965, -4.484]    -7.08   1.89
+(-4.484, 0.398]     -2.10   4.19
+(0.398, 5.521]       2.93   9.98
+(5.521, 10.973]      8.10   8.61
+(10.973, 18.044]    14.45   9.56
+(18.044, 27.892]    22.53  -3.00
+(27.892, 73.603]    38.23   7.32
+beta,alpha train [0.26161523 1.84237398]
+cap 60 K 0.0195 raw: agg 4908  lin.0845 4508  lin.13 3653 mean|q| 57.2
+cap 60 K 0.0195 calibrated: agg 4364  lin.0845 4112  lin.13 3549 mean|q| 49.4
+cap 60 K 0.0845 raw: agg 5186  lin.0845 4956  lin.13 4499 mean|q| 48.8
+cap 60 K 0.0845 calibrated: agg 3510  lin.0845 3601  lin.13 3817 mean|q| 24.3
+cap 180 K 0.0195 raw: agg -3940  lin.0845 -14226  lin.13 -31467 mean|q| 156.8
+cap 180 K 0.0195 calibrated: agg 2445  lin.0845 -1933  lin.13 -9138 mean|q| 96.2
+cap 180 K 0.0845 raw: agg 6962  lin.0845 2772  lin.13 -3628 mean|q| 91.6
+cap 180 K 0.0845 calibrated: agg 4003  lin.0845 4056  lin.13 4205 mean|q| 25.2

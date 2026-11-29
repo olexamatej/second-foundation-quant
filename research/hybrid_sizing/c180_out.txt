@@ -1,0 +1,42 @@
+
+== OOS Apr-Aug, UTC 03-06 hours  days 149  mean|S| 14.0
+cap 180: rule -> EUR/day agg | lin.066 | lin.0845 | lin.13 ; t vs prod K.0195 cap 180 (agg, lin.0845); max regret over {agg,lin.0845,lin.13}
+  0.0195        -1004    -1210    -1735    -3026  t:   -     -    regret 3149
+  0.045          -772     -928    -1272    -2117  t:  +1.0  +1.9  regret 2240
+  0.066          -519     -624     -841    -1376  t:  +1.5  +2.6  regret 1498
+  0.085          -332     -396     -531     -864  t:  +1.7  +2.9  regret 987
+  0.11           -181     -212     -282     -455  t:  +1.8  +3.1  regret 578
+  0.13            -95     -112     -152     -251  t:  +1.8  +3.1  regret 374
+  0.17            -13      -19      -30      -58  t:  +1.8  +3.0  regret 222
+  0.22             29       27       31       39  t:  +1.7  +2.9  regret 180
+  0.3              48       48       58       84  t:  +1.6  +2.8  regret 161
+  crowdmean      -498     -605     -811    -1317  t:  +1.4  +2.5  regret 1440
+  prod60          209      208      183      123  t:  +2.4  +3.8  regret 0
+
+== all test days (agg f in-sample), UTC 03-06  days 326  mean|S| 15.4
+cap 180: rule -> EUR/day agg | lin.066 | lin.0845 | lin.13 ; t vs prod K.0195 cap 180 (agg, lin.0845); max regret over {agg,lin.0845,lin.13}
+  0.0195        -2994    -3751    -4593    -6664  t:   -     -    regret 6667
+  0.045         -2126    -2736    -3312    -4727  t:  +3.7  +4.8  regret 4729
+  0.066         -1524    -1990    -2391    -3375  t:  +4.0  +5.3  regret 3378
+  0.085         -1084    -1411    -1678    -2335  t:  +4.0  +5.4  regret 2337
+  0.11           -671     -862    -1011    -1378  t:  +3.9  +5.3  regret 1380
+  0.13           -468     -589     -679     -901  t:  +3.8  +5.3  regret 904
+  0.17           -260     -307     -336     -407  t:  +3.6  +5.1  regret 410
+  0.22           -140     -152     -151     -148  t:  +3.4  +4.9  regret 150
+  0.3             -60      -55      -39        2  t:  +3.3  +4.7  regret 0
+  crowdmean     -1394    -1838    -2203    -3101  t:  +4.1  +5.4  regret 3103
+  prod60         -315     -322     -354     -433  t:  +3.7  +5.2  regret 435
+
+== OOS Apr-Aug, other hours at cap 60 K .085 (60 MW phase)  days 149  mean|S| 17.3
+cap 60: rule -> EUR/day agg | lin.066 | lin.0845 | lin.13 ; t vs prod K.0195 cap 60 (agg, lin.0845); max regret over {agg,lin.0845,lin.13}
+  0.0195         4699     4648     4325     3530  t:   -     -    regret 1622
+  0.045          4855     4807     4544     3899  t:  +0.7  +1.0  regret 1253
+  0.066          4978     4933     4719     4193  t:  +0.7  +1.0  regret 959
+  0.085          5044     5001     4827     4399  t:  +0.7  +1.0  regret 753
+  0.11           5059     5018     4892     4582  t:  +0.5  +0.8  regret 570
+  0.13           5077     5039     4947     4718  t:  +0.5  +0.7  regret 434
+  0.17           5133     5102     5067     4980  t:  +0.4  +0.7  regret 172
+  0.22           5111     5090     5108     5152  t:  +0.3  +0.6  regret 22
+  0.3            4828     4821     4894     5073  t:  +0.1  +0.4  regret 305
+  crowdmean      5022     4978     4781     4298  t:  +0.7  +1.0  regret 854
+  prod60         4699     4648     4325     3530  t:  +nan  +nan  regret 1622

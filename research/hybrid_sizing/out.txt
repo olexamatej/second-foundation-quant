@@ -1,0 +1,102 @@
+rows 6767 days 326 corr(oth_net,Noth) 1.0
+f train Oct-Mar: A=27.42 mu=0.09 nu=6.07 a=3.52  marginal EUR/MWh per MW at N=0,120,240,360: [np.float64(0.0753), np.float64(0.0683), np.float64(0.0511), np.float64(0.0329)]
+   shift for 60 MW sell from N=Noth: mean 3.76  180 MW: 10.65  (linear 0.0845: 5.07 / 15.2)
+f full: A=25.60 mu=-0.09 nu=5.29 a=3.41  marginal EUR/MWh per MW at N=0,120,240,360: [np.float64(0.0807), np.float64(0.0693), np.float64(0.0467), np.float64(0.0267)]
+   shift for 60 MW sell from N=Noth: mean 3.81  180 MW: 10.63  (linear 0.0845: 5.07 / 15.2)
+implied own marginal at actual positions (sell hours, full fit): mean 0.0608
+OOS check of f on Apr-Aug: R2 of e1 explained by f(N) (fit Oct-Mar): 0.251
+
+== Crowd prediction (others net sells, MW), walk-forward monthly ridge, eval Dec-2025..Aug-2026, n= 5301  sd of Noth 150.0 mean 27.4
+trailing 7d same-hour mean (D-2)       R2 vs sample mean -0.007  corr +0.281  sign acc 0.604  daily-mean corr +0.223
+ridge gate-info (no S)                 R2 vs sample mean +0.046  corr +0.353  sign acc 0.625  daily-mean corr +0.358
+ridge gate-info + prod S               R2 vs sample mean +0.306  corr +0.591  sign acc 0.721  daily-mean corr +0.635
+constant-sign accuracy (always sell): 0.585  (always buy): 0.415
+sign acc when |pred A| in top 30%: 0.725 n 1590
+corr(Noth, prod S) in eval: -0.521  corr(Noth, sign S): -0.399
+share hours others net side == our S side (others sell & S<0 or others buy & S>0): 0.686
+
+== OOS Apr-Aug 2026 (149 days), cap 60, signal prod_S_final, f fit Oct-Mar, crowd walk-forward
+rule                                        agg tanh         own lin .0845          own lin .066           own lin .13
+                                 EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)
+prod K .0195                                    4908                  4508                  4856                  3653
+fixed K .066                            5132 ( +0.5)          4857 ( +0.8)          5086 ( +0.5)          4295 ( +1.5)
+fixed K .085                            5185 ( +0.5)          4956 ( +0.8)          5140 ( +0.5)          4502 ( +1.5)
+fixed K .13                             5172 ( +0.3)          5037 ( +0.6)          5133 ( +0.3)          4801 ( +1.3)
+crowd-aware (oracle Noth)               5149 ( +0.5)          4853 ( +0.8)          5086 ( +0.5)          4279 ( +1.4)
+crowd-aware (predicted Noth)            5211 ( +0.6)          4948 ( +0.9)          5163 ( +0.6)          4420 ( +1.6)
+crowd-aware (mean Noth)                 5171 ( +0.5)          4916 ( +0.8)          5125 ( +0.5)          4401 ( +1.5)
+
+== Hours with crowd forecast (322 days, f full-sample = in-sample), cap 60, signal prod_S_final
+rule                                        agg tanh         own lin .0845          own lin .066           own lin .13
+                                 EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)
+prod K .0195                                    3146                  2787                  3094                  2030
+fixed K .066                            3429 ( +1.1)          3204 ( +1.6)          3384 ( +1.1)          2761 ( +2.7)
+fixed K .085                            3492 ( +1.1)          3313 ( +1.6)          3449 ( +1.1)          2978 ( +2.7)
+fixed K .13                             3525 ( +0.8)          3438 ( +1.3)          3491 ( +0.8)          3308 ( +2.5)
+crowd-aware (oracle Noth)               3380 ( +0.9)          3115 ( +1.2)          3300 ( +0.8)          2660 ( +2.3)
+crowd-aware (predicted Noth)            3498 ( +1.2)          3290 ( +1.7)          3451 ( +1.2)          2894 ( +2.9)
+crowd-aware (mean Noth)                 3467 ( +1.1)          3273 ( +1.6)          3423 ( +1.1)          2904 ( +2.7)
+
+== OOS Apr-Aug 2026 (149 days), cap 60, signal prod_s_struct, f fit Oct-Mar, crowd walk-forward
+rule                                        agg tanh         own lin .0845          own lin .066           own lin .13
+                                 EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)
+prod K .0195                                    8087                  7577                  8035                  6449
+fixed K .066                            8205 ( +0.3)          7878 ( +0.7)          8151 ( +0.3)          7205 ( +1.8)
+fixed K .085                            8016 ( -0.1)          7750 ( +0.3)          7965 ( -0.1)          7221 ( +1.5)
+fixed K .13                             7310 ( -1.1)          7168 ( -0.6)          7270 ( -1.1)          6917 ( +0.7)
+crowd-aware (oracle Noth)               8131 ( +0.1)          7782 ( +0.5)          8059 ( +0.1)          7099 ( +1.6)
+crowd-aware (predicted Noth)            8182 ( +0.2)          7875 ( +0.7)          8129 ( +0.2)          7250 ( +1.7)
+crowd-aware (mean Noth)                 8126 ( +0.1)          7827 ( +0.5)          8074 ( +0.1)          7220 ( +1.6)
+
+== Hours with crowd forecast (322 days, f full-sample = in-sample), cap 60, signal prod_s_struct
+rule                                        agg tanh         own lin .0845          own lin .066           own lin .13
+                                 EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)
+prod K .0195                                    6480                  5955                  6435                  4774
+fixed K .066                            6759 ( +1.1)          6441 ( +2.0)          6720 ( +1.2)          5755 ( +4.0)
+fixed K .085                            6717 ( +0.8)          6471 ( +1.7)          6684 ( +0.8)          5946 ( +3.8)
+fixed K .13                             6342 ( -0.3)          6236 ( +0.6)          6325 ( -0.3)          6018 ( +2.8)
+crowd-aware (oracle Noth)               6591 ( +0.4)          6219 ( +1.0)          6505 ( +0.3)          5517 ( +2.9)
+crowd-aware (predicted Noth)            6727 ( +0.9)          6439 ( +1.7)          6688 ( +0.9)          5826 ( +3.7)
+crowd-aware (mean Noth)                 6724 ( +0.8)          6455 ( +1.7)          6688 ( +0.9)          5880 ( +3.8)
+
+== OOS Apr-Aug 2026 (149 days), cap 180, signal prod_S_final, f fit Oct-Mar, crowd walk-forward
+rule                                        agg tanh         own lin .0845          own lin .066           own lin .13
+                                 EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)
+prod K .0195                                   -3940                -14226                 -7215                -31467
+fixed K .066                            5001 ( +3.0)          -589 ( +4.5)          2945 ( +3.4)         -9279 ( +7.1)
+fixed K .085                            7002 ( +2.9)          2846 ( +4.5)          5427 ( +3.4)         -3500 ( +7.2)
+fixed K .13                             8262 ( +2.5)          6377 ( +4.1)          7529 ( +3.0)          3545 ( +7.0)
+crowd-aware (oracle Noth)               4311 ( +3.1)         -2575 ( +4.4)          1445 ( +3.3)        -12461 ( +7.0)
+crowd-aware (predicted Noth)            5474 ( +3.0)          -197 ( +4.4)          3320 ( +3.3)         -8848 ( +6.8)
+crowd-aware (mean Noth)                 5504 ( +3.0)            35 ( +4.4)          3449 ( +3.4)         -8361 ( +7.0)
+
+== Hours with crowd forecast (322 days, f full-sample = in-sample), cap 180, signal prod_S_final
+rule                                        agg tanh         own lin .0845          own lin .066           own lin .13
+                                 EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)   EUR/day (t vs prod)
+prod K .0195                                   -8170                -20907                -13659                -38733
+fixed K .066                            1126 ( +5.3)         -6064 ( +7.9)         -2454 ( +6.1)        -14943 (+11.8)
+fixed K .085                            3442 ( +5.1)         -1868 ( +7.9)           730 ( +6.1)         -8257 (+11.9)
+fixed K .13                             5629 ( +4.3)          3305 ( +7.2)          4413 ( +5.5)           579 (+11.2)
+crowd-aware (oracle Noth)                315 ( +5.4)         -9344 ( +7.2)         -4962 ( +5.5)        -20119 (+11.1)
+crowd-aware (predicted Noth)            1451 ( +5.2)         -6016 ( +7.8)         -2376 ( +6.0)        -14969 (+11.7)
+crowd-aware (mean Noth)                 2027 ( +5.1)         -4769 ( +7.7)         -1435 ( +6.0)        -12970 (+11.5)
+
+calibration spread_obs ~ a + b*S_final: b= 0.245 a= -0.74  corr 0.085
+
+== K sweep, cap, OOS half, EUR/day (agg tanh | own .0845 | own .13)
+cap 60 K 0.0195: 4908 4508 3653  mean|q| 57.2
+cap 60 K 0.0300: 5002 4628 3835  mean|q| 56.0
+cap 60 K 0.0450: 5035 4703 4011  mean|q| 54.0
+cap 60 K 0.0660: 5132 4857 4295  mean|q| 51.3
+cap 60 K 0.0850: 5185 4956 4502  mean|q| 48.8
+cap 60 K 0.1100: 5176 5001 4676  mean|q| 45.6
+cap 60 K 0.1300: 5172 5037 4801  mean|q| 43.2
+cap 60 K 0.1700: 5212 5147 5066  mean|q| 38.5
+cap 180 K 0.0195: -3940 -14226 -31467  mean|q| 156.8
+cap 180 K 0.0300: -1459 -10571 -25550  mean|q| 144.4
+cap 180 K 0.0450: 1460 -6094 -18183  mean|q| 127.7
+cap 180 K 0.0660: 5001 -589 -9279  mean|q| 106.8
+cap 180 K 0.0850: 7002 2846 -3500  mean|q| 91.2
+cap 180 K 0.1100: 8127 5397 1279  mean|q| 75.0
+cap 180 K 0.1300: 8262 6377 3545  mean|q| 64.7
+cap 180 K 0.1700: 7743 6894 5621  mean|q| 50.0
