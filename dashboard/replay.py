@@ -38,6 +38,12 @@ def _remote_bundle() -> str:
     return base64.b64encode(output.getvalue()).decode("ascii")
 
 
+def _auto_bots() -> list[str]:
+    """Bots for the automatic daily replay: SF_REPLAY_AUTO_BOTS (comma list, oracle always added), else all."""
+    wanted = {b.strip() for b in os.environ.get("SF_REPLAY_AUTO_BOTS", "").split(",") if b.strip()}
+    return [v for v in STRATEGIES if not wanted or v in wanted or v == "oracle"]
+
+
 def _eval_hub_url() -> str:
     """Hub for replay offload. SF_REPLAY_HUB_URL lets a public dashboard offload replays (bot names only)
     without SF_EVAL_HUB_URL, which would also open eval-jobs (arbitrary strategy paths) to the internet."""
@@ -160,7 +166,7 @@ class ReplayJobs:
         self._prune_remote_jobs()
         return bool(self.remote_jobs)
 
-    def _start_remote(self, end: str, days: int, settings: dict, job: str) -> bool:
+    def _start_remote(self, end: str, days: int, settings: dict, job: str, versions: list[str] | None = None) -> bool:
         hub = _eval_hub_url()
         if not hub:
             return False
@@ -177,7 +183,7 @@ class ReplayJobs:
                 "start": start.isoformat(),
                 "end": end,
                 "days": int(days),
-                "versions": list(settings["selected"]),
+                "versions": list(versions or settings["selected"]),
                 "bundle_tar_gz_b64": _remote_bundle(),
                 "submitted_by": "dashboard",
                 "timeout": 180,
@@ -193,15 +199,16 @@ class ReplayJobs:
         directory.mkdir(parents=True, exist_ok=True)
         job = uuid4().hex
         target = runner if runner in RUNNERS else settings.get("runner", "auto")
+        bots = _auto_bots() if automatic else list(settings["selected"])
         if target == "remote":
-            if not self._start_remote(end, days, settings, job):
+            if not self._start_remote(end, days, settings, job, bots):
                 raise RuntimeError("Vzdálený MetaCentrum worker není dostupný nebo nepřijal úlohu.")
-        elif target == "local" or not self._start_remote(end, days, settings, job):
+        elif target == "local" or not self._start_remote(end, days, settings, job, bots):
             if self._local_busy():
                 return self.latest, False
             self.process = subprocess.Popen(
                 [sys.executable, "-m", "dashboard.replay_worker", end, str(days), str(history), str(database),
-                 str(directory), job, *(STRATEGIES if automatic else settings["selected"])],
+                 str(directory), job, *bots],
                 cwd=ROOT,
                 env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
                 stdin=subprocess.DEVNULL,
@@ -281,7 +288,7 @@ class ReplayJobs:
                 if record and record["release"] == release:
                     status = _read_status(directory, record["job"])
                     if (status.get("state") == "done"
-                            and {result["bot"] for result in status.get("results", [])} >= STRATEGIES.keys()):
+                            and {result["bot"] for result in status.get("results", [])} >= set(_auto_bots())):
                         continue
                     if time.time() < record["retry_after"]:
                         continue
