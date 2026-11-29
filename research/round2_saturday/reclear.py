@@ -100,6 +100,8 @@ def replay_hour(residual, orders, settlement):
 
 class CurveSaturdayReplay(OfficialSaturdayReplay):
     name = "round2_saturday_curves"
+    weekday = 5
+    weekday_label = "Saturday"
 
     def score(self, split, y_pred):
         frame = split.test_df
@@ -110,7 +112,7 @@ class CurveSaturdayReplay(OfficialSaturdayReplay):
         saturday_count = released_count = book_count = complete = 0
         for offset in range(0, len(frame), 24):
             day = frame["delivery_utc"].iloc[offset]
-            if day.day_of_week != 5:
+            if day.day_of_week != self.weekday:
                 continue
             saturday_count += 1
             period = day.strftime("%Y-%m-%d")
@@ -160,18 +162,21 @@ class CurveSaturdayReplay(OfficialSaturdayReplay):
             versions.append([period, sha256(path.read_bytes()).hexdigest(), [t.hour for t in valid]])
             complete += len(valid) == 18
         if not daily:
-            raise ValueError("No Saturday curves reproduced the final accepted books")
+            raise ValueError(f"No {self.weekday_label} curves reproduced the final accepted books")
         values = np.asarray(daily)
         fp = compute_data_fingerprint(self.name, split.zone, periods,
                                       np.column_stack((frame[PRICE], frame[SETTLEMENT])),
                                       {"snapshot": self.snapshot, "curves": versions, "impacts": IMPACTS})
         extras = {f"total_pnl_k_{k:g}": float(values[:, j].sum()) for j, k in enumerate(IMPACTS)}
-        extras.update(saturdays_scored=len(periods), saturdays_in_panel=saturday_count,
-                      saturdays_with_released_curves=released_count, saturdays_with_accepted_book=book_count,
-                      saturdays_with_all_active_hours=complete, validated_trading_hours=len(timestamps))
+        days = f"{self.weekday_label.lower()}s"
+        extras.update({f"{days}_scored": len(periods), f"{days}_in_panel": saturday_count,
+                       f"{days}_with_released_curves": released_count,
+                       f"{days}_with_accepted_book": book_count,
+                       f"{days}_with_all_active_hours": complete,
+                       "validated_trading_hours": len(timestamps)})
         return EvaluationOutput(
             self.metric_name, True, periods, values[:, 1], fp, timestamps=timestamps,
-            regimes=["Saturday"] * len(periods), extra_metrics=extras,
+            regimes=[self.weekday_label] * len(periods), extra_metrics=extras,
             hourly_results={"pnl_eur": pnl_trace, "net_energy_mwh": volume_trace},
         )
 

@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from research.round2_payoff.study import Round2
+from research.round2_saturday.replay import Round2
 from sf_harness.problems.live_market import PRICE, SETTLEMENT, Gate
 from sf_harness.problems.round2_official import Round2Official
 

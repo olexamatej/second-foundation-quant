@@ -149,3 +149,13 @@ Apply only the gate-reconstructed hourly-minus-global DA correction to accepted 
 HYPOTHESIS grid-model-r2: Independent gate-time load, renewable potential, nuclear offer, remaining thermal availability and dispatch forecasts can improve daily price and settlement errors, then improve counterfactual trading PnL. Pre-register the first 262 of 393 Round 2 dev days for family-adjusted isolated screening, freeze all components before production comparison, and reserve the final 131 for chronological confirmation. Full protocol in research/grid_model/README.md.
 HYPOTHESIS grid-model-solar-displacement: After frozen upstream demand, wind, nuclear, thermal and selected tape/fuel controls, expected solar should improve confirmation daily MAE for gross fossil-eligible supply and reduce its estimated daytime MW with other forecasts held fixed. Test three proxy price bands.
 HYPOTHESIS grid-model-execution: On matched parity-verified days, fill-conditioned conservative orders should improve EUR/day versus capped unconditional orders in the sign of predicted settlement basis. Test the unchanged books across three incremental RT sensitivities before comparison to production.
+
+### HYPOTHESIS · round2-sunday-weak-buy-no-extra
+
+On Sunday UTC, zero only the aggressive extra offset for 0 < s_hat < WEAK_S. Expect about one paired MDE from avoiding bad marginal buys if the Saturday mechanism transfers. Freeze the current HB14 and beta 0.10 selector with the Saturday flag unchanged. Compare the full observed Round 2 panel and reconciled Sunday curves at all three impact coefficients. Preregistered in `research/round2_sunday/README.md`.
+
+### KILL · round2-sunday-weak-buy-no-extra
+
+The fixed-price transfer lost €10.10/day on 231 captured days and €19.81/day on 462 organizer-clock days. Both gates failed with NOISE. The 462-day attribution had effective HB14 in 351 of 352 Sunday weak-buy products. Weak buys earned €8.42 per filled MWh and the remaining buys lost €4.94 per filled MWh.
+
+Curve run `20261129T025429Z_dev_round2_sunday_weak_buy_cdec84` versus `20261129T025406Z_dev_round2_sunday_weak_buy_20aaac` lost €41.22 per scored Sunday at k_RT 0.02 over 65 Sundays and 946 validated hours. `GATE[dev]: FAIL / NOISE`, t −0.49 versus 1.67 required, bootstrap p5 −€173.95. All three impact signs were negative. Dropping the five best dates leaves −€164.27 per Sunday. Kill the fixed Sunday-only offset removal with the Saturday, HB14 and beta 0.10 settings preserved.

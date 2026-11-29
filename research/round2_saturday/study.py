@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 
 from sf_harness.problems.live_market import PRICE, SETTLEMENT, orders_at_market
-from research.round2_payoff.study import Round2, incumbent_orders
+from research.round2_saturday.replay import Round2, incumbent_orders
 
 
 class SaturdayReplay(Round2):
