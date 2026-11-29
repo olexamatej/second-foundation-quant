@@ -1,0 +1,27 @@
+runs per (lead, issue hour, issue day offset D-x):
+lead  create_date_utc  cday
+1     11               1       1050624
+9     3                1       1050624
+17    19               2       1050624
+all rows create_date <= gate: OK; delivery 2025-01-01 00:00:00+00:00 .. 2027-07-01 23:00:00+00:00
+delivery days per run: max 1
+
+mean |brief outlook - vintage| MW (per provider):
+  wind  forecaster_1: v19   764.2  v03   526.0  v11     0.0
+  wind  forecaster_2: v19   779.1  v03   542.5  v11     0.0
+  wind  forecaster_3: v19   975.6  v03   677.0  v11     0.0
+  wind  forecaster_4: v19   778.1  v03   544.7  v11     0.0
+  load  forecaster_1: v19   178.2  v03   122.9  v11     0.0
+  load  forecaster_2: v19   154.5  v03   104.5  v11     0.0
+  load  forecaster_3: v19   214.0  v03   145.9  v11     0.0
+  load  forecaster_4: v19   155.3  v03   101.8  v11     0.0
+  solar forecaster_1: v19   309.9  v03   200.2  v11     0.0
+  solar forecaster_2: v19   308.8  v03   211.1  v11     0.0
+  solar forecaster_3: v19   309.3  v03   213.3  v11     0.0
+  solar forecaster_4: v19   361.2  v03   252.7  v11     0.0
+
+midnight wind jump decomposition (911 days): sd jump 2222, sd rev(v11-v19 @00) 1102, sd step(v19 D00 - v11 D-1 23) 2235, corr(jump,rev) 0.24, corr(jump,step) 0.88
+  wind: sd rev19 971 MW, sd rev03 671 MW, corr(rev19, rev03) 0.77
+  load: sd rev19 201 MW, sd rev03 136 MW, corr(rev19, rev03) 0.83
+  solar: sd rev19 579 MW, sd rev03 392 MW, corr(rev19, rev03) 0.79
+wrote /home/dev/projects/personal/second-foundation-quant/data/rev_timing/vint.parquet (21888, 15)
