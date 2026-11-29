@@ -1,0 +1,9 @@
+wind  S26: MAE dav   1778 | B14h   1754 | BEST7h   1860 | B28   1757 | equal   1759
+wind  S27: MAE dav   1696 | B14h   1640 | BEST7h   1820 | B28   1638 | equal   1640
+wind  2028: MAE dav   1663 | B14h   1673 | BEST7h   1850 | B28   1669 | equal   1668
+load  S26: MAE dav    690 | B14h    683 | BEST7h    719 | B28    686 | equal    690
+load  S27: MAE dav    731 | B14h    723 | BEST7h    768 | B28    725 | equal    731
+load  2028: MAE dav    720 | B14h    713 | BEST7h    819 | B28    715 | equal    720
+solar S26: MAE dav   2150 | B14h   2147 | BEST7h   2213 | B28   2151 | equal   2163
+solar S27: MAE dav   2430 | B14h   2434 | BEST7h   2571 | B28   2439 | equal   2444
+solar 2028: MAE dav   2985 | B14h   2952 | BEST7h   3019 | B28   2963 | equal   2982
