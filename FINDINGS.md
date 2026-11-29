@@ -302,3 +302,14 @@ The F3 correction passed the Round 2 dev gate at +€217.80/day and t 1.70. The 
 
 ### KILL nova-v3-strong-sizing
 Restoring beta 0.10 at |Ŝ| ≥ 25 EUR/MWh gained €366.25/day in Round 2 (dev PASS, t 2.29) and lost €6,090.94/day in fresh Round 3 (WORSE, t −2.25) at K=0.02. The Round 3 loss held across all three impact settings and was concentrated in 15–23 UTC. Runs `20261129T034622Z_dev_nova_v3_239cd8` and `20261129T034158Z_dev_nova_v3_b7c98f`. The combined flags lost on both rounds. Full gates, coverage, impact sensitivity and month counts are in research/nova_v3/README.md.
+
+### HYPOTHESIS holiday-load-five-date-screen
+
+A single downward adjustment to the median opening load forecast will reduce paired daily hourly MAE on five 2026 delivery dates: Good Friday (Apr 3), Easter Monday (Apr 6), May Day (May 1), Friday after Ascension (May 15) and Czech November 17. Freeze one common additive MW adjustment using the median of the ten 2023–2024 holiday-day mean load residuals after subtracting each day's mean residual on the four prior same weekdays, excluding the five candidate calendar rules. Constrain the adjustment to be nonpositive. Compare the flag on with the raw four-provider median on the five dates in the dev harness. Require a positive paired MAE gain and clean dev PASS to advance to a fresh production-forecast comparison. This is retrospective because the dates were selected after a descriptive screen. A forecast pass alone cannot authorize placing trades.
+
+
+### KEEP holiday-load-five-date-screen · load forecast only
+
+- The history-fitted common adjustment was −334.54 MW. Relative to the unadjusted opening median, the five retrospective dates improved in all five cases, with daily hourly MAE falling from 1,063.45 to 872.27 MW. The gain was 191.18 MW; the dev gate passed with bootstrap p5 +150.93 MW.
+- Control `20261129T034952Z_dev_holiday_load_five_dates_96775a`. Candidate `20261129T034953Z_dev_holiday_load_five_dates_129d2d`. `VERDICT: t=5.74 vs req=2.13 (deflate n=1) | shrink_Δ=+191.1813 (tried #1) | MDE=88.5355`.
+- Keep for shadow load testing on the five calendar rules. Rule selection used exploratory views of the scored dates, and the comparator was the four-provider opening median. Fresh paired results against the production forecast and the auction and PnL gates are still required to change orders.
