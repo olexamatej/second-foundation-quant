@@ -25,5 +25,5 @@ n = 0
 for day in ov["available_days"]:
     f = OUT / "days" / f"{day}.json"
     if f.exists() and json.loads(f.read_text()).get("complete"): continue
-    f.write_text(json.dumps(get(f"api/teams/day?day={day}"))); n += 1; time.sleep(0.05)
+    f.write_text(json.dumps(get(f"api/teams/day?day={day}"))); n += 1; time.sleep(1.0)
 print(f"days on disk {len(list((OUT/'days').glob('*.json')))}, fetched {n}, latest {ov['available_days'][-1]}")
