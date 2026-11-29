@@ -44,7 +44,14 @@ QMAX_MW: float | None = None
 # t 2.2-3.5. Mean |net| 38 vs 46 MW. Worst day ~ −190k vs −122k (R2). Rollback: SIZE_BETA = None, QMAX_MW = 60.0.
 # 2026-11-29: 0.10 -> 0.05 after the first 10 settled 180 MW days (logged -23.7k EUR/day, corr(S_hat, spread) -0.47;
 # proxy beta 0.05 vs 0.10 +5.3k/day t 1.46). research/sf_r6_180/out_180_n10_1123_1202.txt. Rollback: 0.10.
-SIZE_BETA: float | None = 0.05
+# 2026-11-29: 0.05 -> 0.025. Clean R3 re-check on 74 settled 180 MW days (11-23..02-04, live S_hat): corr(S_hat, spread)
+# -0.02; proxy 0.025 vs 0.05 +0.7k/day (t 0.4), last 14 d +5.6k (t 1.9); costs ~1.3k/day if S_hat regains R2 form.
+# /tmp/sf_lufy/clean.py. Rollback: 0.05.
+SIZE_BETA: float | None = 0.025
+# No buy orders for delivery hours 10-13 UTC (midday crowd overbuys at 180 MW). R3 proxy +1.4k/day (t 1.8), 2nd half
+# +2.1k (t 2.3), 1st half +0.4k; neighbouring windows 09-14/09-12/12-14 similar; window picked on the same data, so
+# a bet, not a verified edge. /tmp/sf_lufy/side_of.py. Rollback: frozenset().
+BUY_OFF_UTC = frozenset(range(10, 14))
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # A selector hot-reload can precede loading its dependencies from the new checkout.
@@ -62,6 +69,7 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("-thermal-nuc" if _thermal_active else "")
         + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else "")
         + ("-nonight" if NIGHT_OFF_UTC else "")
+        + (f"-nobuy{min(BUY_OFF_UTC)}-{max(BUY_OFF_UTC)}" if BUY_OFF_UTC else "")
         + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
         + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
@@ -117,6 +125,14 @@ def drop_hours(orders: list[dict[str, Any]], hours_utc: frozenset[int]) -> list[
     return [o for o in orders if pd.Timestamp(o["delivery_utc"]).tz_convert("UTC").hour not in hours_utc]
 
 
+def drop_buys(orders: list[dict[str, Any]], hours_utc: frozenset[int]) -> list[dict[str, Any]]:
+    """Orders without the buy orders whose delivery starts in one of the given UTC hours."""
+    if not hours_utc:
+        return orders
+    return [o for o in orders
+            if not (o["side"] == "buy" and pd.Timestamp(o["delivery_utc"]).tz_convert("UTC").hour in hours_utc)]
+
+
 def beta_ladder(s_hat, d_hat, cap_mw, n, lo, hi, fallback):
     """strategy_v2rs.ladder with q scaled by SIZE_BETA; any case v2rs does not ladder goes to fallback unchanged."""
     rs = strategy_v2rs
@@ -169,7 +185,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             old_sat_weak_buy = strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA
             strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA = SATURDAY_WEAK_BUY_NO_EXTRA
         try:
-            orders = drop_hours(strategy_v2rs.decide(brief, spreads, **kw), NIGHT_OFF_UTC)
+            orders = drop_buys(drop_hours(strategy_v2rs.decide(brief, spreads, **kw), NIGHT_OFF_UTC), BUY_OFF_UTC)
         finally:
             strategy_v2rs.ladder = base_ladder
             if _sat_weak_buy_supported:
