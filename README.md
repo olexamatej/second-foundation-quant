@@ -131,9 +131,10 @@ the historical cutoff day's API rows, identified by a null source round, and
 reconcile them by product if you combine them with the archive.
 
 Round 1 (`r1`) covers live delivery days before July 31, 2025 UTC. Round 2
-(`r2`) starts on that date, the first 60 MW delivery day. The snapshot flag
+(`r2`) starts on July 31, 2025, the first 60 MW delivery day. Round 3 (`r3`)
+starts on November 23, 2026, the first 180 MW delivery day. The snapshot flag
 scopes the exported releases, hourly rows and briefs and records the window
-in the manifest. The archive reference is shared across both rounds. Omit
+in the manifest. The archive reference is shared across rounds. Omit
 the flag for a full snapshot. Pass `competition_round=` to either live
 reader to select a round from an existing snapshot, or to the SQLite readers
 `latest_market`, `latest_own_results` and `latest_oracle_context`.

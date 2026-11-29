@@ -19,9 +19,12 @@ import pyarrow.parquet as pq
 SCHEMA_VERSION = 1
 # Round 2 starts with the first 60 MW delivery day (leaderboard round 212).
 ROUND2_START = date(2025, 7, 31)
+# Round 3 starts with the first 180 MW delivery day in the captured briefs.
+ROUND3_START = date(2026, 11, 23)
 COMPETITION_ROUNDS = {
     "r1": (date.min, ROUND2_START),
-    "r2": (ROUND2_START, date.max),
+    "r2": (ROUND2_START, ROUND3_START),
+    "r3": (ROUND3_START, date.max),
 }
 PRICE_COLUMNS = (
     "day_ahead_price_eur_mwh",
