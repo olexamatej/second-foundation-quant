@@ -16,7 +16,7 @@
 | `round_data` (≤3 days) | no. Market, fundamentals, `own_results` and `window_summary` for our team only. |
 | `results?round_id=` | no. Market prices and spreads only. |
 | `day_ahead_curves` | aggregate curves only. Teams' orders can only be inferred by decoding (see orders_decode, sf60_lead). |
-| VM dashboard `/api/teams/day` | this was the source of teams.json. It is down. It derived the data from leaderboard snapshots, which is what this poller does. |
+| VM dashboard `/api/teams/day` | this was the source of teams.json. It derived the data from leaderboard snapshots, which is what this poller does. |
 
 So no endpoint gives per-team daily PnL for 10-30 onward. The only history is `runs/live/leaderboard.jsonl` (written by sf-pnl), which stores the **top-5 plus us** about every 5 game days. Combined with the cumulative totals from teams.json at 10-29, that gives coarse blocks. The poller gives exact daily data from 2025-12-29 onward.
 

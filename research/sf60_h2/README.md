@@ -9,7 +9,7 @@ Data: `forecasts` holds 3 runs per provider per day. They are issued D−2 19:00
 Revision features correlate with the spread (wind_rev9 −0.14, net_rev17 −0.13), but **not with the Ŝ residual**.
 Every variant has |corr(res)| ≤ 0.025 hourly and ≤ 0.044 daily: rev17 (l1−l17), rev9_17 (l9−l17), provider-mean revs, revision dispersion.
 Ŝ already prices the revision, so no directional overlay was worth backtesting.
-Live check impossible: live vintages need get_forecasts (API key, forbidden), and the VM is unreachable (ssh timeout).
+The live check was skipped because the live forecast vintages were unavailable for this analysis.
 
 ## 2. Disagreement as uncertainty (shrink.py → shrink_out.txt)
 dis_tot = Σ_tech std across 4 providers (l1) / installed (load: / mean level). hi = above the trailing 60-d 67th percentile (D−1 back).

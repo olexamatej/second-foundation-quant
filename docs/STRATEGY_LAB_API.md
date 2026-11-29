@@ -1,7 +1,5 @@
 # Strategy Lab API for agents
 
-> **VM outage (since 2026-11-28 23:45 UTC).** `10.77.42.1` is down. Use `lab=https://sf.krejzac.cz` (public, no VPN, same paths as `/dashboard/` below). Our own orders and fills (`.../execution`) and the per-strategy Oracle split are missing there, because the bot logs are not on that host. Submit evals with `scripts/remote_eval.py` ([outage evals](INFRASTRUCTURE.md#run-evals-during-the-vm-outage)).
-
 Use the read-only [JSON catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard. Resolve its `path` values against `http://10.77.42.1/dashboard/`. A local dashboard started with `python -m dashboard.server` uses `http://127.0.0.1:8766/` by default. Requests use GET and require WireGuard access to the deployed service. Dates are UTC delivery dates and `end` is inclusive.
 
 ```sh

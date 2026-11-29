@@ -14,7 +14,7 @@ The spec is frozen from `research/sf_r4_br/cands.py`: ridge λ 1, intercept, fea
 ## Data (task 1)
 - **Curves.** sf_r4_cr and orders_decode fetch them with `GET /api/game/day-ahead-curves` through the kit `GameClient.get_day_ahead_curves`. The script is `research/orders_decode/fetch.py`, which writes `data/orders_decode/curves/curves_<D>.json`.
   - 01-28..04-25 were already on disk, from an uncommitted fetch in `research/sf_r5_nh`.
-  - `fetch_curves.py` added 04-26..05-01. It is the same call, without the dashboard day list, because the VM is down. 05-02 was not yet released.
+  - `fetch_curves.py` added 04-26..05-01. The script calls the API without using the dashboard day list. 05-02 was not yet released.
 - **Gate legality, checked live.** With round D = 05-02 open, the curve for 05-01 (D−1) was available and the curve for D was not. So net(D−1) is known at the D gate. The D−1 hours 00–11 had also been realised, so ry12 is known too.
 - **Ŝ.** `recompute.py` is the sf_r5_nh/sf_r3_sh walk-forward with the current live config and `/tmp/sfrefit` round data. Where `data/live_forecasts` stops (after 04-23), it falls back to `/tmp/sfrefit2/feeds_D` filtered to the gate.
   - The rebuilt v2r equals the logged live v2r exactly (max |Δ| 0.00) on every day to 04-28.

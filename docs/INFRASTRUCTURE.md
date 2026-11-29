@@ -2,14 +2,6 @@
 
 **Containerize new application services by default.** Prefer rootless Podman for bots, dashboards, workers, and their dependencies wherever the workload supports it. See [deployment runtime](#deployment-runtime) before provisioning a service.
 
-## VM outage
-
-**Status as of 2026-11-29 (CET).** The `sf-hackathon` VM is down, and all
-services hosted on it are unavailable. This includes WireGuard and SSH access,
-the Caddy gateway, Strategy Lab, Eval Hub and its worker tunnel, the live market
-indexer, and the VM-hosted trading bot and PnL monitor. See
-[trading bot operations](#trading-bot-operations) for the local devbox setup.
-
 ## Service inventory
 
 This is the entry point for deployed hackathon services. The access column
@@ -22,16 +14,16 @@ lists the URL or the way to reach a worker that has no HTTP listener.
 | Strategy Lab | [Dashboard](http://10.77.42.1/dashboard/) and [agent API catalog](http://10.77.42.1/dashboard/api/agent/v1) over WireGuard | Compose project `strategy-lab` runs as `metju` with read-only market data and execution logs under `runs/live` and attaches to `eval-hub_default` (`SF_EVAL_HUB_URL=http://eval-hub:8768`) for optional manual MetaCentrum replay offload. It evaluates each eligible settled day on the VM. Its offline replay jobs write only to `runs/live/dashboard-replays`. Stack configuration lives at `/srv/hackathon/apps/strategy-lab/compose.yaml`. `hackathon-deploy@strategy-lab.timer` checks the GHCR `production` tag. | [Market and team PnL verification](#verify-market-and-team-pnl), [agent API verification](#verify-the-agent-api), [offline replays](#offline-replays), and [GitHub deployment](#github-deployment) |
 | Eval Hub + Cloudflare Tunnel | [Eval Hub API](http://10.77.42.1/eval-hub/healthz) over WireGuard (team submissions) and ephemeral `https://<id>.trycloudflare.com` (Bearer-authenticated worker API only) | Docker Compose project `eval-hub` runs `eval-hub` as `metju:hackathon` (`127.0.0.1:8768` team API, `127.0.0.1:8769` worker API) alongside `cloudflared` (`--protocol http2 --url http://eval-hub:8769`). Stack config and SQLite queue live at `/srv/hackathon/apps/eval-hub`. Writes completed dev runs into `/srv/hackathon/apps/second-foundation-quant/runs/`. | [Remote MetaCentrum Eval Hub](#remote-metacentrum-eval-hub) |
 | Live market indexer | VM SSH, then a read-only SQLite query or a Parquet snapshot | Docker Compose project `market-index`, service `watcher`, runs as `lufy`. Stack configuration and persistent data live under `/srv/hackathon/apps/market-index`. | [Live reads, snapshots and watcher operations](#live-market-indexer) |
-| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Enabled with the daily wind-level and nuclear thermal-merit corrections by default. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl`, `runs/live/fuel_anchor.json`, and read-only day-ahead forecasts in `runs/live/nuclear_day_ahead.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
+| Trading bot | VM SSH and systemd. Outbound orders go to the organizer game API. | `second-foundation-bot.service` runs as `metju` from the dashboard checkout and reads `/etc/second-foundation-quant/market.env`. Keep this service stopped while the team bot runs elsewhere. The default strategy includes daily wind-level and nuclear thermal-merit corrections. Uses a single writer lock at `runs/live/writer.lock` and writes `runs/live/bot.jsonl`, `runs/live/fuel_anchor.json`, and read-only day-ahead forecasts in `runs/live/nuclear_day_ahead.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
 | PnL monitor | VM SSH and logs under the dashboard checkout's `runs/live` | `second-foundation-pnl.service` runs as `metju` from the dashboard checkout and reads the same environment file. Enabled. Writes `runs/live/pnl.jsonl`. | [Bot operations and fuel monitoring](#trading-bot-operations) |
-| Failover: Strategy Lab (VM down since 2026-11-28 23:45 UTC) | [sf.krejzac.cz](https://sf.krejzac.cz/) and its [agent API](https://sf.krejzac.cz/api/agent/v1), public, no login | On padi's Hetzner host: user unit `sf-dashboard.service` runs `dashboard/server.py --port 8766` from `~/second-foundation-quant`. It has no `SF_EVAL_HUB_URL`, because the page is public and a hub link would let anyone queue MetaCentrum jobs. The named tunnel `sf-dashboard` (Compose project in `~/sf-dashboard-deploy`, service `tunnel`) routes to it. That project's old `dashboard` container is stopped. | `curl -fsS https://sf.krejzac.cz/api/market/days`; `journalctl --user -u sf-dashboard` |
+| Failover: Strategy Lab | [sf.krejzac.cz](https://sf.krejzac.cz/) and its [agent API](https://sf.krejzac.cz/api/agent/v1), public, no login | On padi's Hetzner host: user unit `sf-dashboard.service` runs `dashboard/server.py --port 8766` from `~/second-foundation-quant`. It has no `SF_EVAL_HUB_URL`, because the page is public and a hub link would let anyone queue MetaCentrum jobs. The named tunnel `sf-dashboard` (Compose project in `~/sf-dashboard-deploy`, service `tunnel`) routes to it. That project's old `dashboard` container is stopped. | `curl -fsS https://sf.krejzac.cz/api/market/days`; `journalctl --user -u sf-dashboard` |
 | Failover: dashboard deploys | `https://sf-deploy.krejzac.cz/hook` (POST) | `.github/workflows/failover-dashboard.yml` pings the hook on each push to `master` that touches `dashboard/`, `sf_harness/`, `bot/` or `kit/`. The user units `sf-deploy-hook` (`~/sf-dashboard-deploy/hook.py`) and `sf-deploy-tunnel` receive it and start `sf-dashboard-deploy.service` (`watch.sh`), which fast-forwards `~/sf-dashboard-src`, rebuilds the frontend when needed, restarts the dashboard and rolls back on a failed health check. `sf-dashboard-deploy.timer` repeats the deploy every 15 min as a fallback. | `tail ~/sf-dashboard-deploy/watch.log` |
-| Failover: market indexer | Same host, `data/market_index/live.sqlite3` | User unit `sf-market-index.service` runs `bot/index_market.py ... watch` with the API key from the checkout's `.env`. It continues the VM copy taken at 23:47 UTC. Stop it before the VM watcher writes again. | `journalctl --user -u sf-market-index` |
+| Failover: market indexer | Same host, `data/market_index/live.sqlite3` | User unit `sf-market-index.service` runs `bot/index_market.py ... watch` with the API key from the checkout's `.env`. It was seeded from a VM snapshot. Coordinate which watcher maintains the live index before switching hosts. | `journalctl --user -u sf-market-index` |
 | Failover: Eval Hub | Team API at `https://sf-eval.krejzac.cz` (needs `SF_EVAL_HUB_TOKEN`, ask padi) and `http://127.0.0.1:8768` on that host; worker API at `https://sf-eval-worker.krejzac.cz` (user unit `sf-eval-worker-tunnel`) | User units `sf-eval-hub.service` (`EVAL_TEAM_TOKEN` gates requests that come through Cloudflare) and `sf-eval-tunnel.service` (named tunnel `sf-eval`). State and tokens are in `~/.local/state/sf-eval-hub`. The MetaCentrum worker `meta-hildor4` reaches it through `frontend_sync.py` with that URL in `worker.env` (the old VM values are in `worker.env.vm-bak`). | `SF_EVAL_HUB_TOKEN=... python3 scripts/remote_eval.py --hub https://sf-eval.krejzac.cz status` |
 
-### Run evals during the VM outage
+### Run dev evals through the failover hub
 
-The VM eval hub is down. Submit dev evals to padi's MetaCentrum node (64 CPUs, 16 job slots) through the failover hub:
+The failover hub submits dev evals to padi's MetaCentrum node.
 
 ```sh
 git pull                                   # remote_eval.py needs the token and User-Agent support
@@ -434,18 +426,13 @@ stopped before starting `second-foundation-bot`.
 
 #### Trading bot operations
 
-> **During the [VM outage](#vm-outage)**, the only order writer
-> now runs **locally on the devbox** as user units `sf-bot` and `sf-pnl`. They
-> have been live since 00:50:37 CET on `master` 4d2bd90, with strategy
-> `v2rs-kguard-nosolar-thermal-nuc` (solar is off; the fuel overlay keeps
-> running). Deploy by updating the local checkout, then hot reload or
-> `systemctl --user restart sf-bot`; do **not** use `vm-sync.sh`. When the VM
-> reconnects, a watcher runs
-> `systemctl disable --now second-foundation-bot second-foundation-pnl` on it
-> so that two writers never run at once. The VM instructions below apply only
-> after the bot moves back there.
+Confirm which host runs the team bot before deploying. While the devbox is
+the order writer, keep the VM writer stopped. The devbox uses the user units
+`sf-bot` and `sf-pnl`. Deploy there by updating its checkout and hot-reloading
+the strategy or restarting `sf-bot` with `systemctl --user restart sf-bot`.
+Stop the devbox writer before moving order submission back to the VM.
 
-The VM runs one order writer as `metju` under
+The VM order writer runs as `metju` under
 `second-foundation-bot.service`. The unit takes a nonblocking lock on
 `runs/live/writer.lock`. Any of the four teammates with a private VM access
 bundle can operate it through their own account and sudo. Push durable

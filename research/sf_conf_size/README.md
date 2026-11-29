@@ -83,7 +83,7 @@ Actual fills by ag_sstr (pnl.jsonl):
   - P1 / F13 fails: hist t 1.85–1.95, but the live re-clear is negative.
   - F20 is the best candidate overall: hist t 2.12, ex5 +15.5k. On the p60 projection Tier B nominally holds (same sign, z 2.18). On the 54 actual 60 MW/10 days it is −84 €/d (t −0.2), so "live not worse" fails on the real configuration and Tier A fails.
   - Thresholds 13 and 20 were both fixed before the live re-clear ran, but F20 was added after P1 failed in the history run. About 15 variants were tested in this study, so z 2.18 is weak.
-  - Do not deploy. What would make F20 pass: live curves after 09-03 (not available, VM down) showing p60 and actual Δ ≥ 0, or a forward shadow over about 40 days at 60 MW.
+  - Do not deploy. What would make F20 pass: live curves after 09-03 showing p60 and actual Δ ≥ 0, or a forward shadow over about 40 days at 60 MW.
 - **Not repeated**: sf60_conf's σ̂-ratio, coherence (coh) and asym multipliers. Coherence shows up here only as a table row: in L34, coherent days no longer earn.
 
 ## Files
