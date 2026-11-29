@@ -1,0 +1,74 @@
+Data: krejzac days 2025-01-01 .. 2027-09-15 | implied_avg_mw = team's implied mean MW (signed), cap-scaled below as % cap
+
+== mean day PnL (EUR) and implied MW as % of cap, by era x regime
+                                n  pnl_Els  pnl_Meow   pnl_us  impc_Els  impc_Meow  impc_us   fd  wind
+era           regime                                                                                  
+r1 20MW       mixed           121   3193.2    1277.0   3483.1       NaN        NaN      NaN -2.2   3.8
+              one_sided_buy    37  -4940.9   -3641.4   2079.7     -11.9      -10.8     10.3  1.1   3.7
+              one_sided_sell   53  11893.3    8345.2   7593.2     -44.0      -29.9    -29.4 -1.8   3.9
+r2 60MW       mixed           290   3598.0    3600.0   2453.9       NaN        NaN      NaN -2.1   4.0
+              one_sided_buy   102   3666.0    8693.8  -2072.1      12.4       11.9      3.0 -0.7   3.7
+              one_sided_sell   88  12397.2    -645.5   7393.4      -9.4       -0.8     -3.7 -2.1   4.1
+r3a Nov-Apr   mixed            91   8114.8    6735.5   2089.7       NaN        NaN      NaN -1.0   5.1
+              one_sided_buy    38 -14104.1    1848.0   3629.2      -8.3       -2.0      0.7  0.4   5.2
+              one_sided_sell   30  18385.8   13987.5  -9548.1      -6.2       -5.2      3.1 -1.6   4.9
+r3b May-Jun   mixed            35   7000.0    3376.6   1333.9       NaN        NaN      NaN -4.8   3.1
+              one_sided_buy    13  -8800.8   36291.6  28556.1      -4.1       17.2     12.8 -2.1   3.2
+              one_sided_sell   13  52271.8   -1245.1 -12501.3     -25.6       -0.4      3.8 -5.9   3.4
+r3c Jul-Sep15 mixed            52   3946.0    6669.2  -4979.8       NaN        NaN      NaN -0.7   3.3
+              one_sided_buy    12  69918.7   60712.1  34471.1      22.4       23.9     11.9 -4.0   3.0
+              one_sided_sell   13 -11535.0   -8336.2   6420.6       6.7        3.5     -3.2 -3.3   4.0
+
+== side right on one-sided days (sign implied == sign day mean spread), share
+                              hit_Els  hit_Meow  hit_us
+era           regime                                   
+r1 20MW       one_sided_buy      0.38      0.51    0.54
+              one_sided_sell     0.74      0.66    0.68
+r2 60MW       one_sided_buy      0.60      0.56    0.46
+              one_sided_sell     0.58      0.51    0.56
+r3a Nov-Apr   one_sided_buy      0.37      0.55    0.53
+              one_sided_sell     0.53      0.60    0.50
+r3b May-Jun   one_sided_buy      0.46      0.69    0.77
+              one_sided_sell     0.77      0.62    0.31
+r3c Jul-Sep15 one_sided_buy      0.75      0.92    0.75
+              one_sided_sell     0.38      0.54    0.54
+
+== does fd (gate) explain their implied MW? OLS impc ~ fd(per 10 EUR) + wind(GW) + q_us(%cap), by era (HC t)
+  r1 20MW        Els   n  90 const  +19.3 (+1.1) fd   +2.9 (+0.4) wind -11.6 (-2.7) us +0.57 (+5.9)
+  r1 20MW        Meow  n  90 const   -7.1 (-0.5) fd   +1.8 (+0.3) wind  -2.4 (-0.6) us +0.56 (+7.2)
+  r2 60MW        Els   n 190 const  +17.8 (+1.7) fd  +11.5 (+2.3) wind  -4.8 (-1.9) us +0.61 (+6.8)
+  r2 60MW        Meow  n 190 const  +18.9 (+2.7) fd   +0.8 (+0.3) wind  -3.4 (-2.1) us +0.07 (+1.0)
+  r3a Nov-Apr    Els   n  68 const   -2.1 (-0.2) fd   +9.9 (+2.7) wind  -1.8 (-0.8) us +1.45 (+5.4)
+  r3a Nov-Apr    Meow  n  68 const  +11.9 (+2.1) fd   +5.4 (+2.2) wind  -3.2 (-3.3) us +0.35 (+2.1)
+  r3b May-Jun    Els   n  26 const   -2.5 (-0.1) fd   +3.4 (+0.5) wind  -3.0 (-0.5) us -0.17 (-0.3)
+  r3b May-Jun    Meow  n  26 const  +19.7 (+1.3) fd   +2.6 (+0.5) wind  -4.0 (-1.0) us +0.56 (+1.4)
+  r3c Jul-Sep15  Els   n  25 const  +44.5 (+3.6) fd   -5.2 (-0.9) wind  -9.1 (-2.5) us +0.33 (+2.0)
+  r3c Jul-Sep15  Meow  n  25 const  +21.5 (+2.1) fd   -1.7 (-0.4) wind  -2.5 (-0.8) us +0.48 (+3.0)
+
+== sell days: Els/Meow implied %cap split by gate fd sign (fd<0 = providers below DA view on net long -> bearish)
+  r1 20MW        fd<0   n 29 Els  -54.7% pnl  +14,512 | Meow  -45.5% pnl  +11,613 | us  -40.3% pnl  +10,685
+  r1 20MW        fd>=0  n 24 Els  -31.0% pnl   +8,728 | Meow  -11.1% pnl   +4,396 | us  -16.3% pnl   +3,857
+  r2 60MW        fd<0   n 55 Els   -3.3% pnl   +6,074 | Meow   +6.7% pnl   -4,377 | us   +1.8% pnl   +2,530
+  r2 60MW        fd>=0  n 33 Els  -19.5% pnl  +22,936 | Meow  -13.3% pnl   +5,574 | us  -12.8% pnl  +15,499
+  r3a Nov-Apr    fd<0   n 19 Els  -18.0% pnl  +54,530 | Meow   -7.5% pnl  +24,831 | us   +0.9% pnl   -1,423
+  r3a Nov-Apr    fd>=0  n 11 Els  +14.1% pnl  -44,045 | Meow   -1.3% pnl   -4,743 | us   +7.0% pnl  -23,582
+  r3b May-Jun    fd<0   n 11 Els  -27.8% pnl  +59,378 | Meow   -1.6% pnl   +1,869 | us   +3.9% pnl  -13,319
+  r3b May-Jun    fd>=0  n  2 Els  -13.8% pnl  +13,190 | Meow   +5.8% pnl  -18,371 | us   +3.0% pnl   -8,007
+  r3c Jul-Sep15  fd<0   n  8 Els   -6.2% pnl  +13,819 | Meow   +1.9% pnl   -3,435 | us   -4.8% pnl  +12,361
+  r3c Jul-Sep15  fd>=0  n  5 Els  +27.3% pnl  -52,102 | Meow   +6.0% pnl  -16,179 | us   -0.8% pnl   -3,083
+
+== excess short of leaders on sell days vs their own non-sell days (pp of cap), r3 by month
+            n         Els        Meow          us          fd      
+sell    False True  False True  False True  False True  False True 
+m                                                                  
+2026-11     5     3 -14.1  33.0  10.0  22.5 -13.1  29.4  -2.9   1.9
+2026-12    26     5  28.6 -19.5  13.5  -0.3  14.6   0.2   0.6   0.8
+2027-01    22     9  -2.3  12.1 -17.3 -10.8  -1.8   1.5   1.2  -1.8
+2027-02    23     5 -34.1 -15.0 -22.4 -18.4 -12.7  -2.3   2.1  -3.9
+2027-03    27     4 -26.9 -28.1  -4.3  -4.1   1.2   0.2  -1.4  -1.0
+2027-04    26     4 -20.9 -27.3   2.5  -4.2  -2.0   0.7  -4.5  -4.8
+2027-05    27     4 -35.9 -14.1  -4.1   8.1   7.8  -0.7  -4.1  -3.7
+2027-06    21     9  23.1 -30.7  35.5  -4.2  17.1   5.8  -4.0  -6.9
+2027-07    26     5   8.9   6.6  15.8   3.7   3.5  -5.2  -2.3  -0.2
+2027-08    27     4  41.4  -7.7  35.4  -2.0  23.6   3.0  -1.1  -9.8
+2027-09    11     4   NaN  21.2   NaN   8.8   NaN  -6.9   0.6  -0.7
