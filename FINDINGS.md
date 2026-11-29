@@ -365,3 +365,9 @@ For 0 < |Ŝ| < 25 EUR/MWh, reverse BUY and SELL by negating the final signal bef
 
 ### KILL nova-v3-flip-weak-r3
 Reversing the full weak band at |Ŝ| < 25 EUR/MWh on the 0.05 parent lost €2,047.00/day on 61 days (t −1.10, FAIL/NOISE) and €449.70/day on all 154 days (t −0.38, FAIL/NOISE) at K=0.02. Both windows lost at every K. The 61-day loss was largest in 15–18 UTC. Flag-off parity held. Runs `20261129T035918Z_dev_nova_v3_fa57d5`, `20261129T035918Z_dev_nova_v3_45fb5c` and `20261129T035936Z_dev_nova_v3_93f182`.
+
+### OPERATOR OVERRIDE holiday-load-five-date-pnl
+
+The operator explicitly approved live activation after the failed five-date PnL gate. Apply the unchanged −334.5436 MW correction to the native v2rs structural spread on Good Friday, Easter Monday, May 1, the Friday after Ascension, and November 17. Keep the auction-price estimate and unadjusted drift history. The −335 MW correction passed the earlier load-only benchmark. The PnL result remains NOISE on the five retrospective 60 MW dates and this deployment is not a verified 180 MW edge.
+
+The rollback switch is `HOLIDAY_LOAD_ADJUSTMENT = False` in `bot/strategy.py`. The sole writer reloads the selector between rounds.

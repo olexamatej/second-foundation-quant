@@ -5,6 +5,7 @@ v2's fallback is v1, and v1's last resort calls bot.strategy.decide, which is th
 re-entry to v0 instead of recursing back into v2rs.
 """
 
+from datetime import date, timedelta
 import importlib
 from pathlib import Path
 import sys
@@ -12,6 +13,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from dateutil.easter import easter
 
 from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v2rs, thermal_merit, wind_level
 
@@ -97,6 +99,9 @@ JUMP_MU, JUMP_SD = 300.0, 2300.0
 RHAT_MM_JUMP = False
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
+# Operator override of the 60 MW holiday PnL gate. Rollback: False.
+HOLIDAY_LOAD_ADJUSTMENT = True
+HOLIDAY_LOAD_MW = -334.5436
 # A selector hot-reload can precede loading its dependencies from the new checkout.
 _sat_weak_buy_supported = (hasattr(strategy_v2rs, "aggressive_offset")
                           and hasattr(strategy_v2rs.v2, "ladder_for_product"))
@@ -120,7 +125,8 @@ NAME = (strategy_rhat_mm.NAME if (RHAT_MM_JUMP and strategy_rhat_mm is not None)
         + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else "")
         + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
-        + ("-sat-weak-buy0" if SATURDAY_WEAK_BUY_NO_EXTRA and _sat_weak_buy_supported else ""))
+        + ("-sat-weak-buy0" if SATURDAY_WEAK_BUY_NO_EXTRA and _sat_weak_buy_supported else "")
+        + ("-holiday-load" if HOLIDAY_LOAD_ADJUSTMENT else ""))
 _active = False
 
 
@@ -261,6 +267,50 @@ def jump_weight(h: int) -> float:
     return 1.0 if h < 12 else 0.5 if h < 18 else 0.0
 
 
+def _holiday_load_mw(delivery_day: Any) -> float:
+    """Demand shift on the five selected UTC delivery dates."""
+    if not HOLIDAY_LOAD_ADJUSTMENT:
+        return 0.0
+    try:
+        day = date.fromisoformat(str(delivery_day))
+    except ValueError:
+        return 0.0
+    sunday = easter(day.year)
+    applies = day in (
+        sunday - timedelta(days=2),
+        sunday + timedelta(days=1),
+        date(day.year, 5, 1),
+        sunday + timedelta(days=40),
+        date(day.year, 11, 17),
+    )
+    return HOLIDAY_LOAD_MW if applies else 0.0
+
+
+def _holiday_load_spread_shift(brief: dict[str, Any], spreads: pd.DataFrame) -> float:
+    """Propagate the MW correction through the native v2 structural spread term."""
+    load_mw = _holiday_load_mw(brief.get("delivery_day"))
+    if not load_mw or strategy_v2rb.K == 0.0:
+        return 0.0
+    try:
+        v2r = strategy_v2rb.v2r
+        core = v2r.core
+        day = v2r.v2.day_frame(brief, spreads)
+        if day is None:
+            return 0.0
+        latest_fit = int(core.training_arrays()["t"].max()) + 1
+        cutoff = min(int(v2r.v2._gate(brief).value), latest_fit)
+        extras = all(column in day and day[column].notna().all() for column in core.EXTRA_COLS)
+        model = v2r.core_r.fitted(cutoff, extras, v2r.v2.LAM)["base"]
+        load_index = tuple(core.TARGETS).index("load") + 1
+        weight, _, scale = model["final"]
+        shift = float((load_mw / 1000.0) * model["c"][load_index] * weight[-1] / scale[-1])
+        if np.isfinite(shift):
+            return shift
+    except Exception as error:
+        print(f"holiday load: {type(error).__name__}", flush=True)
+    return 0.0
+
+
 def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
     global _active
     if _active:
@@ -314,7 +364,20 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                 return beta_ladder(s_hat, d_hat, cap_mw, n, lo, hi, base_ladder)
             return base_ladder(s_hat, d_hat, cap_mw, n, lo, hi)
 
+        holiday_shift = _holiday_load_spread_shift(brief, spreads)
+        base_book = strategy_v2rd.book
+        holiday_applied = False
+
+        def holiday_book(book_brief, prediction, auction_shift):
+            nonlocal holiday_applied
+            if "s_v2" in prediction:
+                holiday_applied = True
+                prediction = prediction.assign(s_hat=prediction["s_hat"] + holiday_shift)
+            return base_book(book_brief, prediction, auction_shift)
+
         strategy_v2rs.ladder = recording_ladder
+        if holiday_shift:
+            strategy_v2rd.book = holiday_book
         old_sat_weak_buy = False
         if _sat_weak_buy_supported:
             old_sat_weak_buy = strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA
@@ -324,8 +387,12 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
                                           frozenset() if night_jump else NIGHT_OFF_UTC), BUY_OFF_UTC)
         finally:
             strategy_v2rs.ladder = base_ladder
+            if holiday_shift:
+                strategy_v2rd.book = base_book
             if _sat_weak_buy_supported:
                 strategy_v2rs.SATURDAY_WEAK_BUY_NO_EXTRA = old_sat_weak_buy
+        if holiday_applied:
+            print(f"holiday load spread shift: {holiday_shift:+.2f} EUR/MWh", flush=True)
         _log_traded_shat(brief, calls)
         _record_day_ahead_forecast(brief, spreads)
         return orders
