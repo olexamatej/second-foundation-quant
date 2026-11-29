@@ -1,0 +1,4 @@
+Sun Nov 29 03:06:36 AM UTC 2026
+settled 180 MW days with Ŝ: 16
+slope R_res|shm -0.497  95% [-0.976, -0.067]  slope y|shm -1.147
+verdict: NO FURTHER SCALING
