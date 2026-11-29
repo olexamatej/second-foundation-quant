@@ -442,3 +442,47 @@ Same overlay as da-ref-live, coefficient 3.87 (decomposition-residual slope from
 
 ### KEEP fetch-feeds-bot-notice-window (2026-11-29, `research/scripts/live_impact/fetch_feeds.py`)
 - `fetch_feeds.py` fetched notices for `[D, D+1)`; the bot fetches `[D-1, D+1]` (`bot/run.py:140`). That differs for `returning_outage_mw` on 115/405 live days and for the NUC feature on 14. The script now uses the bot's window and refetches any cached notices file without a `window` marker. The thermal-nuc-live-feeds runs already used the bot's window, so they need no re-test (result unchanged). Other readers of `cache_feeds` (`research/thermal_feeds/live.py`, `solar_live_eval`, `wind_revision_agreement`) were built on the old window; their live numbers were not re-run.
+## HYPOTHESIS: local-current-634
+
+Local read-only replay of current `bot/strategy.py` and execution variants on the same complete 634-day dataset (549 archive + 85 live through 2025-03-26) will confirm whether the MetaCentrum results are reproducible locally and isolate the thermal overlay. Explicit dev-only causality probe disabled to avoid duplicate fit; not select.
+
+## HOLD: local-current-634
+
+VERDICT: current `20261128T235746Z_dev_bot_current_strategy_d4960d` 15608.5071 EUR/day; v2rb `20261129T000542Z_dev_bot_v2rb_5faf12` -735.7569/day, WORSE t=-2.94; v2rs `20261129T000542Z_dev_bot_v2rs_22019c` -674.7067/day, WORSE t=-3.15; v2rss `20261129T000102Z_dev_bot_v2rss_9e5eea` -245.6864/day, NOISE; v2rst `20261129T000102Z_dev_bot_v2rst_5c73f5` -566.1605/day, NOISE. All share fingerprint a07f87715bbf26f4. Current-v2rs gain is +1174.1966/day in first half and +175.2168/day in second half: thermal benefit attenuates. Last 30 local live days are identical across variants. Keep current production; no candidate promoted. Local snapshot contains no Round 2 data.
+
+## [HOLD/KILL] crowd-adapt-phase2-20261129
+- **Report saved:** `research/crowd_adapt/REPORT.md`
+- **Runs (`market_historical`, 549d @ 60 MW, local eval after `10.77.42.1` outage; baseline `20261128T235509Z_dev_crowd_adapt_v2rs_4c84af` = `17,436.09 €/d`, exact parity with MetaCentrum `20261128T234111Z_dev_crowd_adapt_v2rs_4ca39d`):**
+  - **HOLD (pass historical sign + all 3 Ks + strong under exogenous crowd `k_exog=0.162`, awaiting Phase 2 live replay t >= 2.5):**
+    - `seasonal_k=2 + agg_off=8.0` (`20261129T002518Z_dev_crowd_adapt_v2rs_8e5f55`): `mean=17,862.85` (`raw_Δ=+426.76`, `t=1.21`, drop5 `+73.0`, 13/5 months, all 3 Ks `+432/+439/+444`, exogenous crowd `+1,253/d t=+3.4`).
+    - `seasonal_k=2` (`20261129T000949Z_dev_crowd_adapt_v2rs_85fc30`): `mean=17,843.92` (`raw_Δ=+407.83`, `t=1.14`, drop5 `+50.8`, 13/5 months, all 3 Ks `+399/+388/+380`, exogenous crowd `+1,024/d t=+2.7`).
+    - `agg_off=8.0` (`20261129T000449Z_dev_crowd_adapt_v2rs_6418f1`): `mean=17,449.01` (`raw_Δ=+12.92`, `t=0.11`, all 3 Ks `+27/+46/+58`, CVaR10 `-35,321 -> -34,364`, exogenous crowd `+316/d t=+2.9`).
+  - **KILL (fail historical sign check or live replay):**
+    - `agg_frac=1.0` (`20261129T001355Z_dev_crowd_adapt_v2rs_3beb85`): `raw_Δ=+170.33 (t=0.96)`, negative at K=0.020/0.028 (`-32/-114`), bad under crowd (`-667/d t=-3.8`).
+    - `passive_ladder` (`20261128T235909Z_dev_crowd_adapt_v2rs_0c8c26`): `raw_Δ=-230.18 (t=-1.20)`, AND MetaCentrum 76d Phase 2 live replay (`0cde17d3`, `ac0b57b5`, `dd31ca4a`) confirmed `v2rb` lost `-130,315 EUR` vs `v2rs` (`+60,870` vs `+191,185`).
+    - `no_lag1` (`20261129T000949Z_dev_crowd_adapt_v2rs_674439`): `raw_Δ=-1,037.16 (t=-1.95)`, 3/15 months, AND lost `-55,440 EUR` in 6 live days (`10-09..10-14`). Recommend reverting `LAG1_ENABLED=False` on VM.
+    - `crowd_k_mult=3.0` (`20261128T235909Z_dev_crowd_adapt_v2rs_d80d64`, `-571/d t=-4.55`), `crowd_cost=3.0` (`20261129T002518Z_dev_crowd_adapt_v2rs_92ce20`, `-756/d t=-3.94`), `passive+k3` (`20261129T001706Z_dev_crowd_adapt_v2rs_9ed54e`, `-931/d t=-3.64`), `crowd_cost=8.0` (`20261128T235909Z_dev_crowd_adapt_v2rs_9f54a9`, `-2,566/d t=-6.41`), `passive+cost8` (`20261129T001706Z_dev_crowd_adapt_v2rs_5c1442`, `-3,102/d t=-6.28`), `night_damp=0.0` (`20261129T001355Z_dev_crowd_adapt_v2rs_242d69`, `-4,058/d t=-9.32`). Note: `crowd_cost` and `crowd_k_mult` swing strongly positive (`+580..+1,842/d`) under exogenous crowd drag `k_exog=0.162`, so check queued MetaCentrum live replay jobs `f997c02d/42008c3a/6e5ddafe` once `10.77.42.1` returns before final burial.
+
+## [01:36] KILL wrong-side-fix-local-replay (all 8 online variants) — dev local
+
+Pre-registered rule: KEEP only if beats baseline on BOTH panels with t >= 2.0 and drops wrong-side share;
+KILL if it loses the archive sign-check. Result: **all 8 variants lose on both panels** (paired daily Δ vs
+`wsf_base_full60_live195` = wrong_side_fix all-off = exact live strategy, verified [IDENTICAL] 0.0 diff on all
+634 shared days):
+
+| variant | live slice Δ/day (193d R1-era @20MW) | live t | archive Δ/day (549d @60MW) |
+|---|---|---|---|
+| nodrift (+no_drift_shift) | +136 | +0.43 | −389 |
+| resid (online_residual+no_lags) | −519 | −0.79 | −2 490 |
+| soft (no_lags+soft_sizing) | −770 | −1.14 | −4 853 |
+| full (no_lags+dhat+soft) | −773 | −0.98 | −5 175 |
+| online (online_spread) | −816 | −1.26 | −2 078 |
+| fast (no_lags+fast_hl) | −1 144 | −1.54 | −4 666 |
+| pure (pure_outlook) | −1 909 | −2.30 | −6 535 |
+| nowind (drop_wind_level alone) | — | identical | 0 (wind level off in live) |
+
+Archive loses 4–6.5k/day for every online refit → the frozen v2rs model is *better* than a causal online
+refit on 2023-24 history; the MetaCentrum Round-2 fixed-price replay gains ([00:51] HOLD entry) do not
+reproduce on the order/fill-parity panel. `drop_wind_level` is a no-op (live has wind level off). No flag
+combination from the pre-registered set survives. Decision: **KILL the online-refit family on local panels;
+do not deploy any of it.** Round-2 replay still pending VM; re-run only if a variant wins BOTH panels.
