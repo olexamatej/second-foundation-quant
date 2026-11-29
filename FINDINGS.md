@@ -302,3 +302,6 @@ Night gate caveats. Against our **actual** night PnL on traded nights 07-31..12-
 - Risk: best of 9 variants on one 60-day slice, no paired t reported. R1 + 549-day archive gates (01:15 rule) not run;
   no local market DB for the current game and live briefs are not saved, so it cannot be replayed on today's game.
 - Effect size: +613k vs −8k over ~60 d (~+10k/day). It targets the diagnosed cause (frozen weights inverted live).
+### HYPOTHESIS direct-ridge-shape-v2-fallback (2026-11-29, conditional dev comparison)
+- If either preregistered spread regime has fewer than 20 complete native V2RS days in the parity trace and V2 fallback books are observed, repeat the same single removal only at the V2 fallback spread boundary. Use the same pinned selector, recorded prices, matched baseline run and unchanged DA model/ladder. This comparison identifies what the recorded fallback traded.
+- Expect native over flat by at least one paired MDE and positive measured shape alignment in both regimes if the direct shape is transferable. Report exposure, changed sides and fills, day-block uncertainty and ex-top-five; insufficient precision is unresolved. Do not attribute this follow-up to the V2RS overlays.
