@@ -1,1 +1,0 @@
-20261129T005530Z_dev_load_solar_anom_fc83cd vs 20261129T005530Z_dev_load_solar_anom_e50bbb: n=549 mean Δ +910 €/day total +499k t +0.71 ex-top5 mean -315 (t -0.27) months +12/−6 changed days 506 | gate: None

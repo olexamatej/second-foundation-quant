@@ -1,9 +1,0 @@
-expanding  k=0: rmse 38.05 mean err 15.50 sign-pnl/MWh 15.69
-expanding  k=0.5: rmse 35.56 mean err 5.33 sign-pnl/MWh 19.28
-expanding  k=1.0: rmse 36.36 mean err -4.85 sign-pnl/MWh 16.25
-ewm hl7    k=0: rmse 38.05 mean err 15.50 sign-pnl/MWh 15.69
-ewm hl7    k=0.5: rmse 35.75 mean err 7.06 sign-pnl/MWh 16.58
-ewm hl7    k=1.0: rmse 36.28 mean err -1.39 sign-pnl/MWh 15.02
-ewm hl14   k=0: rmse 38.05 mean err 15.50 sign-pnl/MWh 15.69
-ewm hl14   k=0.5: rmse 35.64 mean err 6.25 sign-pnl/MWh 16.54
-ewm hl14   k=1.0: rmse 36.21 mean err -3.01 sign-pnl/MWh 16.57

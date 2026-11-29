@@ -1,6 +1,0 @@
-h3:dwind_dnet_l1.0x1_60.csv Δ +293k t +1.91 ex5 +151k
-h3:dwind_dnet_l1.0x2_60.csv Δ +356k t +1.28 ex5 +116k
-h3:dwind_l0.1x1_60.csv Δ +283k t +1.51 ex5 +111k
-h3:dwind_l0.1x2_60.csv Δ +368k t +1.08 ex5 +51k
-h3:ridge_live_l1.0x1_60.csv Δ +106k t +1.15 ex5 +17k
-h3:ridge_live_l1.0x2_60.csv Δ +160k t +0.89 ex5 +5k

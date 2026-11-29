@@ -1,5 +1,0 @@
-20MW Jul        net per € s_v2 7.2 MW, per € lag1-inc 9.0 MW | c1(net~Ŝ) 6.9 | b_fund 0.01 − K·c1 0.20 = -0.18 vs observed b_spread -0.18 | lag1-inc slope on fund -1.26, on spread -1.61
-20MW May16-Jun  net per € s_v2 5.7 MW, per € lag1-inc 10.3 MW | c1(net~Ŝ) 6.4 | b_fund 1.03 − K·c1 0.18 = 0.84 vs observed b_spread 0.84 | lag1-inc slope on fund +1.76, on spread +1.33
-60a             net per € s_v2 20.7 MW, per € lag1-inc 24.3 MW | c1(net~Ŝ) 20.0 | b_fund 0.68 − K·c1 0.58 = 0.10 vs observed b_spread 0.10 | lag1-inc slope on fund +0.91, on spread +0.14
-60b             net per € s_v2 17.7 MW, per € lag1-inc 24.6 MW | c1(net~Ŝ) 18.0 | b_fund 0.78 − K·c1 0.52 = 0.26 vs observed b_spread 0.26 | lag1-inc slope on fund -0.11, on spread -0.99
-H13             net per € s_v2 12.6 MW, per € lag1-inc 66.3 MW | c1(net~Ŝ) 15.9 | b_fund -1.35 − K·c1 0.46 = -1.81 vs observed b_spread -1.81 | lag1-inc slope on fund -21.93, on spread -25.20

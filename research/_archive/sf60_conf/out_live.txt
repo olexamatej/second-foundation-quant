@@ -1,8 +1,0 @@
-live base k 2503 days 235
-{"set": "live", "variant": "confd", "days": 235, "delta_k": 6.5, "t": 1.36, "ex_top5_k": -1.3, "from0731_k": 3.4}
-{"set": "live", "variant": "confh", "days": 235, "delta_k": -1.2, "t": -0.18, "ex_top5_k": -9.0, "from0731_k": 2.1}
-{"set": "live", "variant": "coh0.3", "days": 235, "delta_k": -13.7, "t": -0.73, "ex_top5_k": -30.3, "from0731_k": -10.8}
-{"set": "live", "variant": "coh0.5", "days": 235, "delta_k": -16.2, "t": -0.68, "ex_top5_k": -41.8, "from0731_k": -3.9}
-{"set": "live", "variant": "cohlin", "days": 235, "delta_k": -19.5, "t": -1.15, "ex_top5_k": -34.5, "from0731_k": -7.1}
-{"set": "live", "variant": "asym0.5", "days": 235, "delta_k": -14.2, "t": -0.69, "ex_top5_k": -39.9, "from0731_k": 3.5}
-{"set": "live", "variant": "asym0.75", "days": 235, "delta_k": -9.7, "t": -1.21, "ex_top5_k": -17.7, "from0731_k": 1.9}
