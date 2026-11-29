@@ -313,3 +313,14 @@ A single downward adjustment to the median opening load forecast will reduce pai
 - The history-fitted common adjustment was −334.54 MW. Relative to the unadjusted opening median, the five retrospective dates improved in all five cases, with daily hourly MAE falling from 1,063.45 to 872.27 MW. The gain was 191.18 MW; the dev gate passed with bootstrap p5 +150.93 MW.
 - Control `20261129T034952Z_dev_holiday_load_five_dates_96775a`. Candidate `20261129T034953Z_dev_holiday_load_five_dates_129d2d`. `VERDICT: t=5.74 vs req=2.13 (deflate n=1) | shrink_Δ=+191.1813 (tried #1) | MDE=88.5355`.
 - Keep for shadow load testing on the five calendar rules. Rule selection used exploratory views of the scored dates, and the comparator was the four-provider opening median. Fresh paired results against the production forecast and the auction and PnL gates are still required to change orders.
+
+### HYPOTHESIS holiday-load-five-date-pnl
+
+The frozen −334.5436 MW correction may improve the pinned production spread estimate and raise paired daily PnL on the five already selected 2026 dates. Test one demand switch with the same production auction center, book ladder, gate limits, and scored hours. Re-clear matched official books at the three registered self-impact settings. See research/holiday_load/README.md for the frozen decision rule.
+
+
+### KILL holiday-load-five-date-pnl · pinned structural spread path
+
+All five selected 60 MW days matched the accepted fills and pinned selector book. The holiday adjustment gained €2,798.40 / €2,457.30 / €2,215.81 at incremental settlement K = 0.0087 / 0.02 / 0.028. At primary K = 0.02, the dev gate failed, removing the best day left −€14,582.00, and one month gained while two lost. The forecast benchmark remains a load diagnostic.
+
+Primary run `20261129T035509Z_dev_grid_thermal_demand_pinned_ladder_demand_a8efe4`. `VERDICT: t=0.08 vs req=2.13 (deflate n=1) | shrink_Δ=+491.4591 (tried #1) | MDE=16210.8661  <- NOISE: t below required, do not chase`. See research/holiday_load/README.md.

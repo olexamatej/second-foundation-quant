@@ -1,0 +1,87 @@
+{
+  "run_id": "20261129T035509Z_dev_grid_thermal_demand_pinned_ladder_demand_a8efe4",
+  "timestamp_utc": "2026-11-29T03:55:09+00:00",
+  "problem": "grid_trading_holiday_load_five_dates",
+  "strategy": "grid_thermal_demand_pinned_ladder_demand",
+  "strategy_spec": "holiday_pnl:demand",
+  "zone": "dev",
+  "kind": "eval",
+  "metric_name": "daily_pnl_eur",
+  "higher_is_better": true,
+  "mean_score": 13463.647145,
+  "median_score": 2692.413883,
+  "cvar_10": -26330.217173,
+  "risk_adj": -1902.754018,
+  "n_periods": 5,
+  "wall_seconds": 0.024,
+  "data_fingerprint": "c1447de6a68f663b",
+  "period_ids": [
+    "2026-04-03",
+    "2026-04-06",
+    "2026-05-01",
+    "2026-05-15",
+    "2026-11-17"
+  ],
+  "period_scores": [
+    63010.35359947011,
+    30818.612353816483,
+    -2872.9269368343666,
+    -26330.21717270194,
+    2692.4138826457674
+  ],
+  "params": {
+    "clean_auction": false,
+    "thermal": false,
+    "demand": true,
+    "demand_auction": false
+  },
+  "extra_metrics": {
+    "paired_hours": 120.0,
+    "incremental_rt_impact_eur_mwh_per_mw": 0.02
+  },
+  "git_sha": "nogit",
+  "strategy_sha256": "879d0c39bb8b",
+  "causality_checked": true,
+  "causality_disabled": false,
+  "oracle": false,
+  "code_sha256": "0a0f2ae15cf5",
+  "risk_penalty": 0.5,
+  "reference": false,
+  "note": "holiday-load-five-date-pnl-K=0.02",
+  "select_runs_so_far": null,
+  "gate": {
+    "passed": false,
+    "baseline_run_id": "20261129T035509Z_dev_grid_thermal_demand_pinned_ladder_control_41f7af",
+    "identical": false,
+    "raw_delta": 491.459128,
+    "trimmed_delta": 491.459128,
+    "bootstrap_p5": -11058.643721,
+    "dm_stat": 0.080585,
+    "dm_p": 0.939643,
+    "dm_lag": 2,
+    "cvar_baseline": -6445.237288,
+    "cvar_candidate": -26330.217173,
+    "paired_tail_gain": 3572.310351,
+    "cvar_ok": false,
+    "checks": {
+      "trimmed_gain_positive": true,
+      "block_bootstrap_p5_positive": false,
+      "risk_adj_not_worse": false,
+      "t_clears_required": false
+    },
+    "se": 5454.812187,
+    "t_stat": 0.080585,
+    "n_trials": 1,
+    "z_required": 2.131847,
+    "mde": 16210.866068,
+    "n_tried": 1,
+    "shrink_delta": 491.459128,
+    "risk_adj_gain": -4565.613177,
+    "risk_penalty": 0.5,
+    "alpha": 0.05,
+    "binding_checks": [
+      "block_bootstrap_p5_positive",
+      "t_clears_required"
+    ]
+  }
+}
