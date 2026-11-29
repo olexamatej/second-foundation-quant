@@ -324,3 +324,11 @@ Total −406k over 187 days, t −2.36, 62 % losing nights. Full book − 00–0
 
 Status: full 24 h book stays live. The lead's instruction (00:35 UTC) is not to switch the night off at 03:00;
 `research/sf180_search/REPORT.md` now carries that and these numbers at the top. Nothing deployed from this entry.
+
+### HYPOTHESIS wind-vintage-coverage-pinned · dev data availability
+- Verify the runner's staged live feed for both original −9 h/−1 h wind vintages, four providers, opening-outlook agreement, and gate capture provenance on the 29 pinned 2025-08-29..09-26 dates. Complete dated live coverage is required to advance. Missing coverage is HOLD. No market decision or PnL claim. Registered in research/wind_vintage_coverage/README.md.
+- Coverage-only follow-up before a second check: the documented JSON/cache and captured-brief pass found zero pairs (dev run 20261129T004343Z_dev_complete_wind_vintage_requirement_329934). Also inspect nested forecast-related files within staged project data, excluding historical training and evaluation zones. Same dates, provenance rule and decision.
+
+### HOLD wind-vintage-coverage-pinned · live revisions unavailable on the staged runner
+- The coverage-only follow-up above belongs to this wind hypothesis. Both dev checks matched the public August 29–September 26, 2025 cohort. Initial run 20261129T004343Z_dev_complete_wind_vintage_requirement_329934; expanded staged-data check 20261129T004500Z_dev_complete_wind_vintage_requirement_661b46. Each verified zero of 696 paired late/early wind hours. MetaCentrum's staged project data contained only a history directory, the separate live index had no wind/forecast/feed tables, and no matching live JSON cache was found in the checked locations. The issue-only count was zero before any capture filter.
+- No physical or economic comparison was scored. Resume from a staged live feed export with provider issue and delivery times, MW, matching opening-round provenance, and late-run agreement with its outlook. The full-feed model already uses the weighted revision; a distinct test is incremental information in provider revision agreement.
