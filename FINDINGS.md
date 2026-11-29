@@ -283,3 +283,6 @@ Live book unchanged: `v2rs-kguard-nosolar-thermal-nuc`, full 24 h. Data to sim 2
 | **night gate**: trade 00–05 UTC only if own night proxy PnL over the last k known nights ≥ 0 | +1,573..+1,985 (k 2..21) | 2.34..2.72 | −0.33..−1.76 (−42..−301/day) | only one with t > 2 |
 
 Night gate caveats. Against our **actual** night PnL on traded nights 07-31..12-14 it saves 1.4–1.6k/day, t 2.1–2.3. But inside Aug–Nov it is off 68–100 % of nights and the nights it leaves on are *worse* than the ones it switches off (−3.5k vs −2.2k), so it shows no night-by-night skill. Its edge over the static filter is one regime switch: it turned nights back on for 12-15..01-08 (off only 18–23 %) and off again from 01-09. Not deployed; needs the user's OK.
+
+### HYPOTHESIS thermal-nuc-pinned-archive (dev, historical only)
+- Compare the 8b774cb all-hours selector with the same selector disabling only its nuclear return correction. Expect positive on-minus-off PnL confined to announced nuclear return hours. Both 60 and 180 MW use the same historical events. Exact cutoff, parity checks, decision rule and limits are registered in research/thermal_nuc_pinned/README.md. This is a separate question from thermal-nuc-attrib on the later night-filtered policy.
