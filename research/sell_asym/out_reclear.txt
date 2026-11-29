@@ -1,0 +1,186 @@
+frame 2025-01-01 00:00:00+00:00 .. 2027-09-23 11:00:00+00:00
+self-check OWN: hours 3576, |cp-DA|<0.01 1.000, |q-q_own|<0.5 0.997
+days 149 (2027-04-05..2027-08-31)
+
+===== k=0.02, 24 h, Δ vs CUR (UNI55 book)
+--- 04-05..07-30: CUR n117 mean +8,360 t+1.60 ex5 +1,706 worst-229,756
+   A1 LCAP20    Δ n117 mean -1,217 t-1.08 ex5 -2,417 worst -76,647
+   A2 LCAP0     Δ n117 mean -2,988 t-1.51 ex5 -4,876 worst-109,393
+   A3 LSH50     Δ n117 mean -1,307 t-1.41 ex5 -2,258 worst -49,002
+   A4 SSH50     Δ n117 mean   -330 t-0.42 ex5 -1,258 worst -36,172
+   A5 SYM50     Δ n117 mean -1,637 t-1.36 ex5 -2,856 worst -49,002
+   A8 SYMCAP20  Δ n117 mean -1,561 t-1.16 ex5 -3,117 worst -76,647
+   A6 BUYCAP90  Δ n117 mean   -658 t-0.30 ex5 -3,819 worst-116,197
+   A7 BUY75     Δ n117 mean   -201 t-0.18 ex5 -1,797 worst -57,814
+   A9 RLSH50    Δ n117 mean   -563 t-0.45 ex5 -2,118 worst -63,566
+   A10 RLCAP10  Δ n117 mean   -933 t-0.45 ex5 -3,805 worst-119,108
+--- 04-05..06-30: CUR n 87 mean +7,954 t+1.28 ex5   -417 worst-229,756
+   A1 LCAP20    Δ n 87 mean -1,371 t-1.05 ex5 -2,730 worst -76,647
+   A2 LCAP0     Δ n 87 mean -3,135 t-1.38 ex5 -5,567 worst-109,393
+   A3 LSH50     Δ n 87 mean -1,378 t-1.31 ex5 -2,557 worst -39,618
+   A4 SSH50     Δ n 87 mean    -67 t-0.08 ex5 -1,219 worst -20,031
+   A5 SYM50     Δ n 87 mean -1,445 t-1.08 ex5 -2,972 worst -39,618
+   A8 SYMCAP20  Δ n 87 mean -1,400 t-0.93 ex5 -3,297 worst -76,647
+   A6 BUYCAP90  Δ n 87 mean   -327 t-0.12 ex5 -4,166 worst-116,197
+   A7 BUY75     Δ n 87 mean    -32 t-0.02 ex5 -1,967 worst -57,814
+   A9 RLSH50    Δ n 87 mean -1,052 t-0.67 ex5 -3,051 worst -63,566
+   A10 RLCAP10  Δ n 87 mean -2,789 t-1.20 ex5 -5,620 worst-119,108
+--- OOS 07-01..07-30: CUR n 30 mean +9,537 t+0.98 ex5 -7,784 worst-145,098
+   A1 LCAP20    Δ n 30 mean   -771 t-0.35 ex5 -2,662 worst -58,469
+   A2 LCAP0     Δ n 30 mean -2,560 t-0.64 ex5 -6,978 worst-101,766
+   A3 LSH50     Δ n 30 mean -1,101 t-0.56 ex5 -3,306 worst -49,002
+   A4 SSH50     Δ n 30 mean -1,092 t-0.57 ex5 -3,568 worst -36,172
+   A5 SYM50     Δ n 30 mean -2,193 t-0.81 ex5 -5,799 worst -49,002
+   A8 SYMCAP20  Δ n 30 mean -2,029 t-0.68 ex5 -6,022 worst -58,469
+   A6 BUYCAP90  Δ n 30 mean -1,617 t-0.42 ex5 -7,451 worst -43,656
+   A7 BUY75     Δ n 30 mean   -691 t-0.36 ex5 -3,643 worst -21,751
+   A9 RLSH50    Δ n 30 mean   +858 t+0.50 ex5 -2,159 worst -21,633
+   A10 RLCAP10  Δ n 30 mean +4,452 t+1.03 ex5 -2,053 worst -31,023
+--- extra OOS 07-31..: CUR n 32 mean +8,409 t+0.97 ex5 -7,118 worst -99,880
+   A1 LCAP20    Δ n 32 mean +4,514 t+1.58 ex5   -188 worst  -4,386
+   A2 LCAP0     Δ n 32 mean +6,234 t+1.24 ex5 -1,833 worst -24,180
+   A3 LSH50     Δ n 32 mean +2,929 t+1.23 ex5   -673 worst  -8,609
+   A4 SSH50     Δ n 32 mean   +269 t+0.19 ex5 -1,568 worst -31,547
+   A5 SYM50     Δ n 32 mean +3,198 t+1.16 ex5 -1,416 worst -31,547
+   A8 SYMCAP20  Δ n 32 mean +3,776 t+1.08 ex5 -2,055 worst -53,668
+   A6 BUYCAP90  Δ n 32 mean -1,626 t-0.38 ex5 -8,005 worst -72,513
+   A7 BUY75     Δ n 32 mean   -651 t-0.31 ex5 -3,868 worst -36,125
+   A9 RLSH50    Δ n 32 mean -3,073 t-1.62 ex5 -5,205 worst -36,907
+   A10 RLCAP10  Δ n 32 mean -3,711 t-1.22 ex5 -6,897 worst -62,368
+--- May-Jun: CUR n 61 mean +9,023 t+1.16 ex5 -2,365 worst-229,756
+   A1 LCAP20    Δ n 61 mean -2,016 t-1.18 ex5 -3,330 worst -76,647
+   A2 LCAP0     Δ n 61 mean -4,137 t-1.44 ex5 -6,855 worst-109,393
+   A3 LSH50     Δ n 61 mean -1,950 t-1.49 ex5 -3,196 worst -39,618
+   A4 SSH50     Δ n 61 mean   -519 t-0.71 ex5 -1,590 worst -20,031
+   A5 SYM50     Δ n 61 mean -2,469 t-1.66 ex5 -4,191 worst -39,618
+   A8 SYMCAP20  Δ n 61 mean -2,167 t-1.20 ex5 -4,006 worst -76,647
+   A6 BUYCAP90  Δ n 61 mean   -728 t-0.20 ex5 -5,931 worst-116,197
+   A7 BUY75     Δ n 61 mean   -203 t-0.11 ex5 -2,840 worst -57,814
+   A9 RLSH50    Δ n 61 mean   -369 t-0.19 ex5 -3,162 worst -63,566
+   A10 RLCAP10  Δ n 61 mean -1,788 t-0.60 ex5 -5,659 worst-119,108
+
+by krejzac regime 04-05..07-30 (k 0.02): CUR one_sided_sell:-448(n22) one_sided_buy:+21416(n26) mixed:+6249(n69)
+   A1 LCAP20    one_sided_sell:+3545 one_sided_buy:-8855 mixed:+142
+   A2 LCAP0     one_sided_sell:+11096 one_sided_buy:-23384 mixed:+207
+   A3 LSH50     one_sided_sell:+4966 one_sided_buy:-10597 mixed:+194
+   A4 SSH50     one_sided_sell:-5330 one_sided_buy:+4166 mixed:-429
+   A5 SYM50     one_sided_sell:-364 one_sided_buy:-6431 mixed:-236
+   A8 SYMCAP20  one_sided_sell:+689 one_sided_buy:-5502 mixed:-794
+   A6 BUYCAP90  one_sided_sell:+19051 one_sided_buy:-17318 mixed:-664
+   A7 BUY75     one_sided_sell:+9676 one_sided_buy:-8486 mixed:-229
+   A9 RLSH50    one_sided_sell:+6765 one_sided_buy:-11049 mixed:+1052
+   A10 RLCAP10  one_sided_sell:+10368 one_sided_buy:-15427 mixed:+926
+
+===== k=0.0087, 24 h, Δ vs CUR (UNI55 book)
+--- 04-05..07-30: CUR n117 mean +9,194 t+1.75 ex5 +2,514 worst-227,977
+   A1 LCAP20    Δ n117 mean -1,262 t-1.12 ex5 -2,448 worst -77,423
+   A2 LCAP0     Δ n117 mean -2,999 t-1.52 ex5 -4,880 worst-110,260
+   A3 LSH50     Δ n117 mean -1,351 t-1.46 ex5 -2,288 worst -49,082
+   A4 SSH50     Δ n117 mean   -367 t-0.47 ex5 -1,295 worst -36,224
+   A5 SYM50     Δ n117 mean -1,718 t-1.43 ex5 -2,927 worst -49,082
+   A8 SYMCAP20  Δ n117 mean -1,631 t-1.21 ex5 -3,175 worst -77,423
+   A6 BUYCAP90  Δ n117 mean -1,064 t-0.49 ex5 -4,196 worst-118,036
+   A7 BUY75     Δ n117 mean   -456 t-0.42 ex5 -2,033 worst -58,913
+   A9 RLSH50    Δ n117 mean   -646 t-0.51 ex5 -2,189 worst -64,391
+   A10 RLCAP10  Δ n117 mean   -962 t-0.46 ex5 -3,834 worst-120,072
+--- 04-05..06-30: CUR n 87 mean +9,073 t+1.46 ex5   +657 worst-227,977
+   A1 LCAP20    Δ n 87 mean -1,426 t-1.09 ex5 -2,775 worst -77,423
+   A2 LCAP0     Δ n 87 mean -3,159 t-1.39 ex5 -5,591 worst-110,260
+   A3 LSH50     Δ n 87 mean -1,429 t-1.36 ex5 -2,600 worst -40,157
+   A4 SSH50     Δ n 87 mean   -124 t-0.15 ex5 -1,275 worst -20,325
+   A5 SYM50     Δ n 87 mean -1,553 t-1.16 ex5 -3,078 worst -40,157
+   A8 SYMCAP20  Δ n 87 mean -1,507 t-1.00 ex5 -3,386 worst -77,423
+   A6 BUYCAP90  Δ n 87 mean   -801 t-0.30 ex5 -4,608 worst-118,036
+   A7 BUY75     Δ n 87 mean   -321 t-0.24 ex5 -2,236 worst -58,913
+   A9 RLSH50    Δ n 87 mean -1,157 t-0.73 ex5 -3,133 worst -64,391
+   A10 RLCAP10  Δ n 87 mean -2,834 t-1.21 ex5 -5,640 worst-120,072
+--- OOS 07-01..07-30: CUR n 30 mean +9,547 t+0.98 ex5 -7,771 worst-145,175
+   A1 LCAP20    Δ n 30 mean   -787 t-0.35 ex5 -2,661 worst -58,510
+   A2 LCAP0     Δ n 30 mean -2,534 t-0.63 ex5 -6,956 worst-101,657
+   A3 LSH50     Δ n 30 mean -1,125 t-0.57 ex5 -3,310 worst -49,082
+   A4 SSH50     Δ n 30 mean -1,072 t-0.57 ex5 -3,542 worst -36,224
+   A5 SYM50     Δ n 30 mean -2,197 t-0.81 ex5 -5,776 worst -49,082
+   A8 SYMCAP20  Δ n 30 mean -1,991 t-0.67 ex5 -5,957 worst -58,510
+   A6 BUYCAP90  Δ n 30 mean -1,826 t-0.48 ex5 -7,610 worst -44,015
+   A7 BUY75     Δ n 30 mean   -848 t-0.44 ex5 -3,761 worst -21,921
+   A9 RLSH50    Δ n 30 mean   +833 t+0.49 ex5 -2,171 worst -21,837
+   A10 RLCAP10  Δ n 30 mean +4,464 t+1.03 ex5 -2,050 worst -31,173
+--- extra OOS 07-31..: CUR n 32 mean +8,377 t+0.97 ex5 -7,132 worst -99,817
+   A1 LCAP20    Δ n 32 mean +4,571 t+1.59 ex5   -141 worst  -3,355
+   A2 LCAP0     Δ n 32 mean +6,454 t+1.27 ex5 -1,686 worst -24,243
+   A3 LSH50     Δ n 32 mean +2,963 t+1.24 ex5   -642 worst  -8,647
+   A4 SSH50     Δ n 32 mean   +249 t+0.18 ex5 -1,596 worst -31,785
+   A5 SYM50     Δ n 32 mean +3,212 t+1.16 ex5 -1,420 worst -31,785
+   A8 SYMCAP20  Δ n 32 mean +3,804 t+1.09 ex5 -2,044 worst -53,812
+   A6 BUYCAP90  Δ n 32 mean -1,888 t-0.44 ex5 -8,207 worst -72,956
+   A7 BUY75     Δ n 32 mean   -851 t-0.40 ex5 -4,021 worst -36,494
+   A9 RLSH50    Δ n 32 mean -3,074 t-1.62 ex5 -5,219 worst -37,020
+   A10 RLCAP10  Δ n 32 mean -3,487 t-1.15 ex5 -6,768 worst -58,538
+--- May-Jun: CUR n 61 mean+10,045 t+1.28 ex5 -1,403 worst-227,977
+   A1 LCAP20    Δ n 61 mean -2,055 t-1.19 ex5 -3,359 worst -77,423
+   A2 LCAP0     Δ n 61 mean -4,151 t-1.44 ex5 -6,882 worst-110,260
+   A3 LSH50     Δ n 61 mean -1,987 t-1.51 ex5 -3,226 worst -40,157
+   A4 SSH50     Δ n 61 mean   -575 t-0.79 ex5 -1,622 worst -20,325
+   A5 SYM50     Δ n 61 mean -2,562 t-1.72 ex5 -4,271 worst -40,157
+   A8 SYMCAP20  Δ n 61 mean -2,251 t-1.24 ex5 -4,075 worst -77,423
+   A6 BUYCAP90  Δ n 61 mean -1,212 t-0.34 ex5 -6,372 worst-118,036
+   A7 BUY75     Δ n 61 mean   -502 t-0.28 ex5 -3,112 worst -58,913
+   A9 RLSH50    Δ n 61 mean   -486 t-0.25 ex5 -3,252 worst -64,391
+   A10 RLCAP10  Δ n 61 mean -1,835 t-0.61 ex5 -5,676 worst-120,072
+
+===== k=0.028, 24 h, Δ vs CUR (UNI55 book)
+--- 04-05..07-30: CUR n117 mean +7,769 t+1.49 ex5 +1,135 worst-231,016
+   A1 LCAP20    Δ n117 mean -1,185 t-1.06 ex5 -2,395 worst -76,097
+   A2 LCAP0     Δ n117 mean -2,980 t-1.51 ex5 -4,875 worst-108,779
+   A3 LSH50     Δ n117 mean -1,275 t-1.38 ex5 -2,237 worst -48,945
+   A4 SSH50     Δ n117 mean   -303 t-0.39 ex5 -1,231 worst -36,135
+   A5 SYM50     Δ n117 mean -1,579 t-1.31 ex5 -2,806 worst -48,945
+   A8 SYMCAP20  Δ n117 mean -1,512 t-1.12 ex5 -3,076 worst -76,097
+   A6 BUYCAP90  Δ n117 mean   -370 t-0.17 ex5 -3,552 worst-114,895
+   A7 BUY75     Δ n117 mean    -20 t-0.02 ex5 -1,630 worst -57,036
+   A9 RLSH50    Δ n117 mean   -503 t-0.40 ex5 -2,067 worst -62,983
+   A10 RLCAP10  Δ n117 mean   -912 t-0.44 ex5 -3,784 worst-118,426
+--- 04-05..06-30: CUR n 87 mean +7,162 t+1.16 ex5 -1,178 worst-231,016
+   A1 LCAP20    Δ n 87 mean -1,332 t-1.02 ex5 -2,698 worst -76,097
+   A2 LCAP0     Δ n 87 mean -3,118 t-1.37 ex5 -5,550 worst-108,779
+   A3 LSH50     Δ n 87 mean -1,341 t-1.28 ex5 -2,527 worst -39,237
+   A4 SSH50     Δ n 87 mean    -26 t-0.03 ex5 -1,179 worst -19,824
+   A5 SYM50     Δ n 87 mean -1,368 t-1.03 ex5 -2,898 worst -39,237
+   A8 SYMCAP20  Δ n 87 mean -1,325 t-0.88 ex5 -3,235 worst -76,097
+   A6 BUYCAP90  Δ n 87 mean     +9 t+0.00 ex5 -3,854 worst-114,895
+   A7 BUY75     Δ n 87 mean   +173 t+0.13 ex5 -1,777 worst -57,036
+   A9 RLSH50    Δ n 87 mean   -979 t-0.62 ex5 -2,992 worst -62,983
+   A10 RLCAP10  Δ n 87 mean -2,758 t-1.19 ex5 -5,605 worst-118,426
+--- OOS 07-01..07-30: CUR n 30 mean +9,531 t+0.98 ex5 -7,793 worst-145,043
+   A1 LCAP20    Δ n 30 mean   -760 t-0.34 ex5 -2,662 worst -58,440
+   A2 LCAP0     Δ n 30 mean -2,577 t-0.64 ex5 -6,994 worst-101,844
+   A3 LSH50     Δ n 30 mean -1,084 t-0.55 ex5 -3,304 worst -48,945
+   A4 SSH50     Δ n 30 mean -1,106 t-0.58 ex5 -3,586 worst -36,135
+   A5 SYM50     Δ n 30 mean -2,190 t-0.80 ex5 -5,816 worst -48,945
+   A8 SYMCAP20  Δ n 30 mean -2,055 t-0.68 ex5 -6,068 worst -58,440
+   A6 BUYCAP90  Δ n 30 mean -1,469 t-0.38 ex5 -7,338 worst -43,528
+   A7 BUY75     Δ n 30 mean   -580 t-0.30 ex5 -3,559 worst -21,658
+   A9 RLSH50    Δ n 30 mean   +875 t+0.51 ex5 -2,151 worst -21,489
+   A10 RLCAP10  Δ n 30 mean +4,444 t+1.03 ex5 -2,055 worst -30,917
+--- extra OOS 07-31..: CUR n 32 mean +8,432 t+0.97 ex5 -7,108 worst -99,925
+   A1 LCAP20    Δ n 32 mean +4,473 t+1.57 ex5   -221 worst  -5,117
+   A2 LCAP0     Δ n 32 mean +6,078 t+1.21 ex5 -1,937 worst -24,136
+   A3 LSH50     Δ n 32 mean +2,905 t+1.23 ex5   -695 worst  -8,582
+   A4 SSH50     Δ n 32 mean   +283 t+0.20 ex5 -1,549 worst -31,379
+   A5 SYM50     Δ n 32 mean +3,188 t+1.16 ex5 -1,414 worst -31,379
+   A8 SYMCAP20  Δ n 32 mean +3,757 t+1.08 ex5 -2,064 worst -53,566
+   A6 BUYCAP90  Δ n 32 mean -1,440 t-0.34 ex5 -7,862 worst -72,199
+   A7 BUY75     Δ n 32 mean   -510 t-0.24 ex5 -3,759 worst -35,864
+   A9 RLSH50    Δ n 32 mean -3,073 t-1.61 ex5 -5,195 worst -36,827
+   A10 RLCAP10  Δ n 32 mean -3,869 t-1.26 ex5 -6,989 worst -65,080
+--- May-Jun: CUR n 61 mean +8,299 t+1.07 ex5 -3,046 worst-231,016
+   A1 LCAP20    Δ n 61 mean -1,989 t-1.17 ex5 -3,309 worst -76,097
+   A2 LCAP0     Δ n 61 mean -4,128 t-1.43 ex5 -6,836 worst-108,779
+   A3 LSH50     Δ n 61 mean -1,924 t-1.47 ex5 -3,178 worst -39,237
+   A4 SSH50     Δ n 61 mean   -479 t-0.66 ex5 -1,567 worst -19,824
+   A5 SYM50     Δ n 61 mean -2,403 t-1.62 ex5 -4,133 worst -39,237
+   A8 SYMCAP20  Δ n 61 mean -2,108 t-1.17 ex5 -3,957 worst -76,097
+   A6 BUYCAP90  Δ n 61 mean   -386 t-0.11 ex5 -5,619 worst-114,895
+   A7 BUY75     Δ n 61 mean     +8 t+0.00 ex5 -2,648 worst -57,036
+   A9 RLSH50    Δ n 61 mean   -286 t-0.15 ex5 -3,098 worst -62,983
+   A10 RLCAP10  Δ n 61 mean -1,756 t-0.59 ex5 -5,647 worst-118,426

@@ -1,0 +1,43 @@
+daily mean spread (24h), by era: n mean sd skew  p5 p95  share<-16 share>19  mean|y| of tails (neg/pos)
+arch23           n 365 mean  -1.3 sd 32.5 skew-0.26 kurt +0.1 p5 -58.3 p95 +51.6 neg-tail mean -61.1 pos-tail mean +52.4
+arch24           n 365 mean  -1.3 sd 37.3 skew-0.29 kurt +0.3 p5 -66.9 p95 +56.5 neg-tail mean -71.4 pos-tail mean +59.5
+r1               n 211 mean  -4.3 sd 38.5 skew+0.28 kurt -0.3 p5 -67.0 p95 +67.1 neg-tail mean -67.5 pos-tail mean +67.9
+r2               n 480 mean  +1.5 sd 37.3 skew-0.07 kurt +0.2 p5 -58.2 p95 +64.6 neg-tail mean -63.6 pos-tail mean +67.7
+r3               n 133 mean  +0.4 sd 45.7 skew+0.12 kurt -0.2 p5 -71.9 p95 +70.8 neg-tail mean -76.8 pos-tail mean +79.0
+r3 04-05..07-30  n 117 mean  +0.5 sd 40.0 skew+0.01 kurt -0.0 p5 -58.6 p95 +63.3 neg-tail mean -68.2 pos-tail mean +70.0
+r3 Aug-Sep       n  47 mean  -2.7 sd 40.8 skew+0.27 kurt +0.4 p5 -65.2 p95 +64.9 neg-tail mean -71.7 pos-tail mean +74.5
+
+== r1  n211 cap 20  mean qbar -0.9 MW  share long 0.45  corr(qbar,ybar) +0.25
+  qbar>0: n 94 pnl  +3,655 daymean-comp  +2,233 intra  +1,775 |qbar| 11.5  ybar  +5.4 hit0.59 skew(dm)+0.14 worst dm -29,874 best +35,928
+  qbar<0: n117 pnl  +4,763 daymean-comp  +3,757 intra  +1,006 |qbar| 10.9  ybar -12.1 hit0.65 skew(dm)+0.18 worst dm -29,072 best +38,971
+  one_sided_sell  n 53 pnl  +7,593 dm  +6,700 intra    +893 qbar  -4.9 long-share0.30
+  one_sided_buy   n 37 pnl  +2,080 dm  +1,818 intra    +262 qbar  +1.9 long-share0.54
+  mixed           n121 pnl  +3,483 dm  +1,877 intra  +1,880 qbar  -0.1 long-share0.48
+
+== r2  n480 cap 60  mean qbar +0.4 MW  share long 0.50  corr(qbar,ybar) +nan
+  qbar>0: n242 pnl  +2,098 daymean-comp  +2,424 intra    -552 |qbar| 30.4  ybar  +2.6 hit0.56 skew(dm)-0.30 worst dm-131,428 best +96,844
+  qbar<0: n233 pnl  +3,043 daymean-comp  +2,188 intra  +1,375 |qbar| 30.8  ybar  +0.1 hit0.46 skew(dm)-0.09 worst dm-138,619 best+123,697
+  one_sided_sell  n 88 pnl  +7,393 dm  +4,086 intra  +3,586 qbar  -1.6 long-share0.49
+  one_sided_buy   n102 pnl  -1,816 dm    +438 intra  -1,528 qbar  +2.8 long-share0.51
+  mixed           n290 pnl  +2,591 dm  +2,421 intra     +93 qbar  +0.1 long-share0.51
+
+== r3  n133 cap 180  mean qbar +3.5 MW  share long 0.46  corr(qbar,ybar) +0.01
+  qbar>0: n 61 pnl    +903 daymean-comp  +2,327 intra     +25 |qbar| 25.6  ybar  +1.5 hit0.56 skew(dm)-0.56 worst dm-155,535 best+124,716
+  qbar<0: n 72 pnl    -996 daymean-comp  -1,469 intra     +35 |qbar| 15.1  ybar  -0.5 hit0.49 skew(dm)-1.45 worst dm -88,530 best +44,127
+  one_sided_sell  n 26 pnl -10,186 dm -11,994 intra    +165 qbar  +7.6 long-share0.50
+  one_sided_buy   n 32 pnl  +4,986 dm  +8,664 intra    -928 qbar  +4.4 long-share0.47
+  mixed           n 75 pnl  +1,182 dm    +943 intra    +393 qbar  +1.8 long-share0.44
+
+== r3 04-05..07-30  n117 cap 180  mean qbar +3.2 MW  share long 0.53  corr(qbar,ybar) +0.10
+  qbar>0: n 62 pnl  +5,053 daymean-comp    +867 intra  +4,220 |qbar| 23.6  ybar  +1.9 hit0.50 skew(dm)-1.38 worst dm-118,454 best +67,640
+  qbar<0: n 55 pnl  +5,542 daymean-comp  +5,158 intra    +324 |qbar| 19.9  ybar  -1.1 hit0.53 skew(dm)+5.26 worst dm -25,976 best+214,145
+  one_sided_sell  n 22 pnl  -3,394 dm    +493 intra  -4,627 qbar  +1.0 long-share0.59
+  one_sided_buy   n 26 pnl +16,516 dm +10,423 intra  +6,811 qbar  +8.7 long-share0.62
+  mixed           n 69 pnl  +3,817 dm    +806 intra  +2,959 qbar  +1.8 long-share0.48
+
+== r3 Aug-Sep  n47 cap 180  mean qbar +1.3 MW  share long 0.60  corr(qbar,ybar) +0.05
+  qbar>0: n 28 pnl  -7,886 daymean-comp    -964 intra  -6,921 |qbar| 38.1  ybar  -2.2 hit0.43 skew(dm)+0.87 worst dm -68,990 best+115,453
+  qbar<0: n 19 pnl  +8,484 daymean-comp  +8,047 intra    +437 |qbar| 53.0  ybar  -3.5 hit0.47 skew(dm)-0.00 worst dm-108,612 best +96,613
+  one_sided_sell  n  8 pnl  -2,766 dm +16,426 intra -19,192 qbar -16.4 long-share0.50
+  one_sided_buy   n  5 pnl +69,491 dm +48,882 intra +20,608 qbar +29.4 long-share1.00
+  mixed           n 34 pnl -11,321 dm  -7,351 intra  -3,971 qbar  +1.3 long-share0.56
