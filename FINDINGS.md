@@ -259,3 +259,27 @@ verified on two live rounds). Any season- or regime-conditional night rule needs
 ### KILL wind-native-timing-one-slope · captured no-extras wind head
 - Native 20261129T002512Z_dev_native_wind_MW_2e2baa, all-off [IDENTICAL] 20261129T002541Z_dev_native_wind_ramp_timing_114bfe, on 20261129T002622Z_dev_native_wind_ramp_timing_2ba1dc. MetaCentrum dev, 29 matched dates/696 hours, fingerprint 54e402f7788dd96b, causality checked. GATE[dev]: FAIL. VERDICT: t=-1.00 vs req=1.70 (deflate n=1) | shrink_Δ=-8282.4885 (tried #1) | MDE=20616.9713 | NOISE. Paired gain in daily demeaned wind MSE (MW²) −8,282, moving-day-block 95% interval [−27,257, +5,069]. Shape RMSE 1,203.80 → 1,207.23 MW. Rising and falling steep-hour MSE both worsened; strongest signed ramp timing did not improve. No price or order test under the pre-registered stop rule.
 - Scope: all 696 physical predictions changed, daily mean stayed equal to numerical precision. No scored day had separate forecast-feed extras or sufficient D−1 morning prices in the strict captured index. Full-feed and fresh-round performance remain unmeasured; this retrospective window overlaps the prior wind-level replay. No select, holdout, orders or production change.
+
+## 2026-11-29 00:30 UTC — 60 MW: where the gap to the leaders comes from; fix candidates tested on data only (nothing deployed)
+
+Live book unchanged: `v2rs-kguard-nosolar-thermal-nuc`, full 24 h. Data to sim 2026-01-16 (`crowd_table.pkl` refreshed). Scripts in `research/scripts/live_impact/`: `fix_candidates.py`, `block_split.py`, `block_bias.py`, `night_gate_actual.py` (run from the repo root with `uv run --no-sync python`).
+
+**Gap.** `runs/live/leaderboard.jsonl`: around sim 05-01 we were rank 2, 55k behind the first team. By 10-29 rank 10, 771k behind. At 01-16: rank 7, 1,187k vs gex 2,003k (gap 815k). So the hole was dug before 10-29 (07-31..11-08: our actual PnL −0.25k/day vs 2.1k/day for the crowd-average team) and has stayed roughly flat since. Over the poller's 17 noon windows 12-29..01-14 we earned more per day than gex, aLLMonds, Els and opice (see `research/sf_re_re1/README.md`).
+
+**Correlation with leaders** (13 noon windows 12-30..01-11, daily PnL): us vs gex −0.08, aLLMonds 0.05, Els 0.36, Gaians 0.47, 2Good 0.62, nahé op(i)ce 0.74. Us vs the crowd-average team 0.76 (7 windows); aLLMonds/Els/Gaians/opice/Mixstars vs the crowd average 0.86–0.99, gex 0.50. n is small.
+
+**Blocks** (actual own×S vs crowd-average team, EUR/day). 12-15..01-08: night −699 vs +2,536 (static night filter live), evening 18–23 −1,164 vs +1,035, morning −569 vs +343, afternoon 1,609 vs 1,488. 01-09..01-16 (n 6, full book): total −13.4k vs crowd −16.1k; night −6.7k (sign hit of Ŝ 0.36), evening −11.2k (hit 0.13; mean Ŝ −10.6, mean S +22.6), afternoon +8.3k.
+
+**Candidates** (proxy book `q = clip(Ŝ/0.039, ±cap)`, PnL `q·(S + K·own − K·q)`, paired per day vs the full book; 159 days at 60 MW, 138 days at 20 MW):
+
+| candidate | 60 MW diff/day | t | 20 MW t | verdict |
+|---|---|---|---|---|
+| drop hours where sign(Ŝ) ≠ sign(others' flow D−1) | +404 | 0.23 | 0.13 | no |
+| flip those hours / trade crowd sign | −947 / −1,191 | −0.27 / −0.33 | ~0 | no |
+| no buys when D−1 00–11 mean spread < 0 (long-tilt cap) | −2,203 | −1.59 | 0.23 | no |
+| no sells when D−1 00–11 mean spread > 0 | +719 | 0.59 | −2.99 | no |
+| per-block gate on trailing k-day proxy PnL, all blocks, k 3..14 | −83..−756 | −0.05..−0.44 | −1.2..−1.9 | no |
+| per-block trailing bias shift of Ŝ, k 3..21, w 0.5/1 | −2,389..+543 | −1.26..+0.35 | −1.7..+0.5 | no |
+| **night gate**: trade 00–05 UTC only if own night proxy PnL over the last k known nights ≥ 0 | +1,573..+1,985 (k 2..21) | 2.34..2.72 | −0.33..−1.76 (−42..−301/day) | only one with t > 2 |
+
+Night gate caveats. Against our **actual** night PnL on traded nights 07-31..12-14 it saves 1.4–1.6k/day, t 2.1–2.3. But inside Aug–Nov it is off 68–100 % of nights and the nights it leaves on are *worse* than the ones it switches off (−3.5k vs −2.2k), so it shows no night-by-night skill. Its edge over the static filter is one regime switch: it turned nights back on for 12-15..01-08 (off only 18–23 %) and off again from 01-09. Not deployed; needs the user's OK.
