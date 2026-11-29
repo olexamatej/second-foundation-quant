@@ -59,6 +59,7 @@ def _archive_days(
     warmup_rows: list[dict] = []
     scored_rows: list[dict] = []
     fp_rows: list[list] = []
+    complete_days: list[str] = []
 
     for day_str, day_df in prices.groupby("delivery_day", sort=True):
         day_d = date.fromisoformat(str(day_str))
@@ -69,6 +70,7 @@ def _archive_days(
             continue
         if day_df[["da", "realised"]].isna().any().any():
             continue
+        complete_days.append(str(day_str))
         brief = make_brief(
             day_df,
             "UTC",
@@ -98,7 +100,7 @@ def _archive_days(
             )
         fp_rows.append(["archive", str(day_str), gate.isoformat()])
 
-    return spreads_all, warmup_rows, scored_rows, fp_rows, archive.name
+    return spreads_all, warmup_rows, scored_rows, fp_rows, archive.name, complete_days
 
 
 def _live_days(
@@ -106,7 +108,7 @@ def _live_days(
     archive_spreads: pd.DataFrame,
     start: date,
     stop: date | None,
-    archive_last_day: str,
+    archive_last_day: str | None,
 ) -> tuple[list[dict], list[dict], list[list], dict]:
     if not db_path.is_file():
         return [], [], [], {"live_db": None}
@@ -158,7 +160,9 @@ def _live_days(
     fp_rows: list[list] = []
 
     for day, rows in sorted(days.items()):
-        if day <= archive_last_day:
+        # The final archive day has incomplete realised settlement; live rows
+        # for the same UTC day are the complete captured version, not a duplicate.
+        if archive_last_day is not None and day < archive_last_day:
             continue
         record = briefs.get(rows[0]["source_round_id"])
         if record is None or len(rows) != 24 or any(row["source_round_id"] != record["round_id"] for row in rows):
@@ -211,14 +215,12 @@ def load_market_panel(
     limit_mw: float,
     max_orders: int,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    archive_spreads, warmup, scored, fp_rows, archive_name = _archive_days(
+    archive_spreads, warmup, scored, fp_rows, archive_name, complete_archive_days = _archive_days(
         history_root, start, stop, limit_mw, max_orders
     )
-    archive_last = (
-        max((r[1] for r in fp_rows if r[0] == "archive"), default="0000-00-00")
-        if fp_rows
-        else "0000-00-00"
-    )
+    # Only a complete 24-hour settled day bounds live. The final archive day
+    # has incomplete realised settlement and must not hide same-day live rows.
+    archive_last = max(complete_archive_days, default=None)
     meta: dict = {
         "panel": "full" if include_live else "historical",
         "archive": archive_name,

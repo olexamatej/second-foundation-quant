@@ -1,0 +1,1999 @@
+{
+  "parts_requested": [
+    "waterfall",
+    "fundamentals",
+    "volatility",
+    "time_calendar",
+    "execution_mm",
+    "crowd"
+  ],
+  "comparison": [
+    {
+      "strategy": "bot.strategy_v2:decide",
+      "EUR/d": 37136,
+      "cap%": 24.1,
+      "sharpe": 7.57,
+      "wind%": 21.8,
+      "solar%": 23.5,
+      "load%": 29.3,
+      "s_corr": 0.3116,
+      "Q1_EUR": -304301,
+      "Q4%": 36.5,
+      "wkd%": 27.2,
+      "wke%": 15.6,
+      "minHr%": 21.8,
+      "fill%": 68.6,
+      "hit%": 64.3,
+      "net/MWh": 15.66,
+      "herd_EUR/d": 12264
+    },
+    {
+      "strategy": "bot.strategy_v2r:decide",
+      "EUR/d": 40614,
+      "cap%": 26.3,
+      "sharpe": 7.77,
+      "wind%": 24.3,
+      "solar%": 25.8,
+      "load%": 29.9,
+      "s_corr": 0.3494,
+      "Q1_EUR": -334087,
+      "Q4%": 39.1,
+      "wkd%": 27.7,
+      "wke%": 22.5,
+      "minHr%": 24.3,
+      "fill%": 71.2,
+      "hit%": 64.7,
+      "net/MWh": 16.19,
+      "herd_EUR/d": 14886
+    }
+  ],
+  "strategies": {
+    "bot.strategy_v2:decide": {
+      "meta": {
+        "strategy": "bot.strategy_v2:decide",
+        "start": "2024-07-01",
+        "end": "2024-12-31",
+        "n_days": 184,
+        "limit_mw": 180.0,
+        "max_orders": 10
+      },
+      "findings": [
+        {
+          "rank": 1,
+          "part": "fundamentals",
+          "severity": "HIGH",
+          "label": "Weak WIND imbalance capture (51% of ceiling)",
+          "impact_eur_day": 61783.6,
+          "metric": "dom capture 21.8%, corr(net_mw)=+0.232, gap 61,784/d",
+          "diagnosis": "wind drives 51.4% of the oracle ceiling but bot only captures 21.8% when wind dominates."
+        },
+        {
+          "rank": 2,
+          "part": "waterfall",
+          "severity": "HIGH",
+          "label": "Direction signal gap (wrong side of spread)",
+          "impact_eur_day": 57128.21,
+          "metric": "+57,128 EUR/d if true sign at bot's own sizing",
+          "diagnosis": "Largest single bottleneck: improving spread direction accuracy beats any execution tweak."
+        },
+        {
+          "rank": 3,
+          "part": "fundamentals",
+          "severity": "HIGH",
+          "label": "Weak SOLAR imbalance capture (22% of ceiling)",
+          "impact_eur_day": 27583.9,
+          "metric": "dom capture 23.5%, corr(net_mw)=+0.092, gap 27,584/d",
+          "diagnosis": "solar drives 21.9% of the oracle ceiling but bot only captures 23.5% when solar dominates."
+        },
+        {
+          "rank": 4,
+          "part": "fundamentals",
+          "severity": "HIGH",
+          "label": "Weak LOAD imbalance capture (19% of ceiling)",
+          "impact_eur_day": 20176.8,
+          "metric": "dom capture 29.3%, corr(net_mw)=+0.127, gap 20,177/d",
+          "diagnosis": "load drives 19.1% of the oracle ceiling but bot only captures 29.3% when load dominates."
+        },
+        {
+          "rank": 5,
+          "part": "volatility",
+          "severity": "HIGH",
+          "label": "Negative PnL bleed in Q1 calm hours",
+          "impact_eur_day": 1653.8,
+          "metric": "Q1 calm PnL -304,301 EUR (-30.4% capture)",
+          "diagnosis": "Bot over-trades low-spread hours where impact tax exceeds directional edge; needs confidence / deadzone gate."
+        },
+        {
+          "rank": 6,
+          "part": "time_calendar",
+          "severity": "MEDIUM",
+          "label": "Weak UTC hour block: 12-17_solar",
+          "impact_eur_day": 36760.4,
+          "metric": "12-17_solar capture 21.8% vs best 00-05_night 28.9%",
+          "diagnosis": "Per-hour model error or fill rate drops during this window; inspect hour-specific features & shrinkage."
+        },
+        {
+          "rank": 7,
+          "part": "time_calendar",
+          "severity": "MEDIUM",
+          "label": "Weekday vs weekend capture gap",
+          "impact_eur_day": null,
+          "metric": "weekday 27.2% vs weekend 15.6% (+11.6 pp)",
+          "diagnosis": "Calendar / load-profile difference between weekdays and weekends is under-modeled."
+        },
+        {
+          "rank": 8,
+          "part": "waterfall",
+          "severity": "LOW",
+          "label": "Volatility / magnitude sizing gap",
+          "impact_eur_day": 993.72,
+          "metric": "+994 EUR/d with true |spread| sizing at bot's own sign",
+          "diagnosis": "Sizing trades too uniformly across calm vs volatile hours."
+        }
+      ],
+      "parts": {
+        "waterfall": {
+          "title": "PART 1 \u00b7 CEILING WATERFALL (Signal vs DA-Price vs Execution)",
+          "summary": {
+            "bot_daily_eur": 37136.04,
+            "oracle_daily_eur": 154314.35,
+            "frictionless_daily_eur": 174342.17,
+            "capture_pct": 24.07,
+            "total_gap_daily_eur": 117178.31,
+            "impact_tax_pct": 11.49,
+            "sharpe": 7.57,
+            "signal_gap_daily_eur": 108983.0,
+            "da_error_at_L0_daily_eur": 348.25,
+            "da_error_at_L1_daily_eur": 7842.72,
+            "sizing_book_gap_daily_eur": 352.6,
+            "limit_vs_taker_daily_eur": -77.83,
+            "two_sided_mm_vs_L0_daily_eur": -5140.97,
+            "direction_gap_daily_eur": 57128.21,
+            "vol_sizing_gap_daily_eur": 993.72
+          },
+          "tables": {
+            "waterfall": [
+              {
+                "variant": "L0 current bot",
+                "total_EUR": 6833031,
+                "EUR/day": 37136,
+                "d_vs_L0/d": 0,
+                "t_vs_L0": 0.0,
+                "sharpe": 7.57,
+                "capture%": 24.1,
+                "fill%": 68.6
+              },
+              {
+                "variant": "L0_taker_same_size",
+                "total_EUR": 6847352,
+                "EUR/day": 37214,
+                "d_vs_L0/d": 78,
+                "t_vs_L0": 0.02,
+                "sharpe": 6.84,
+                "capture%": 24.1,
+                "fill%": 100.0
+              },
+              {
+                "variant": "L0_2sided_MM_book",
+                "total_EUR": 5887092,
+                "EUR/day": 31995,
+                "d_vs_L0/d": -5141,
+                "t_vs_L0": -1.36,
+                "sharpe": 5.32,
+                "capture%": 20.7,
+                "fill%": 99.0
+              },
+              {
+                "variant": "swap:oracle_DA_price",
+                "total_EUR": 6897108,
+                "EUR/day": 37484,
+                "d_vs_L0/d": 348,
+                "t_vs_L0": 0.11,
+                "sharpe": 7.09,
+                "capture%": 24.3,
+                "fill%": 100.0
+              },
+              {
+                "variant": "swap:oracle_vol_sizing",
+                "total_EUR": 7015875,
+                "EUR/day": 38130,
+                "d_vs_L0/d": 994,
+                "t_vs_L0": 0.29,
+                "sharpe": 6.79,
+                "capture%": 24.7,
+                "fill%": 85.8
+              },
+              {
+                "variant": "swap:oracle_sign_only",
+                "total_EUR": 17344622,
+                "EUR/day": 94264,
+                "d_vs_L0/d": 57128,
+                "t_vs_L0": 15.12,
+                "sharpe": 24.83,
+                "capture%": 61.1,
+                "fill%": 70.0
+              },
+              {
+                "variant": "L1:oracle_spread+strat_DA",
+                "total_EUR": 26885903,
+                "EUR/day": 146119,
+                "d_vs_L0/d": 108983,
+                "t_vs_L0": 18.14,
+                "sharpe": 35.98,
+                "capture%": 94.7,
+                "fill%": 85.9
+              },
+              {
+                "variant": "L1+:oracle_spread+oracle_DA",
+                "total_EUR": 28328962,
+                "EUR/day": 153962,
+                "d_vs_L0/d": 116826,
+                "t_vs_L0": 19.01,
+                "sharpe": 38.99,
+                "capture%": 99.8,
+                "fill%": 100.0
+              },
+              {
+                "variant": "L2 oracle:mm_2sided",
+                "total_EUR": 28328852,
+                "EUR/day": 153961,
+                "d_vs_L0/d": 116825,
+                "t_vs_L0": 19.01,
+                "sharpe": 38.99,
+                "capture%": 99.8,
+                "fill%": 98.9
+              },
+              {
+                "variant": "L2 oracle:sign_cap",
+                "total_EUR": 28087034,
+                "EUR/day": 152647,
+                "d_vs_L0/d": 115511,
+                "t_vs_L0": 18.73,
+                "sharpe": 38.34,
+                "capture%": 98.9,
+                "fill%": 100.0
+              },
+              {
+                "variant": "L2 oracle:full",
+                "total_EUR": 28393840,
+                "EUR/day": 154314,
+                "d_vs_L0/d": 117178,
+                "t_vs_L0": 19.08,
+                "sharpe": 39.13,
+                "capture%": 100.0,
+                "fill%": 100.0
+              }
+            ]
+          }
+        },
+        "fundamentals": {
+          "title": "PART 2 \u00b7 FUNDAMENTAL SIGNALS (Wind / Solar / Load / Thermal / Residual)",
+          "summary": {
+            "oracle_total_eur": 28393840.3,
+            "s_hat_corr": 0.3116,
+            "s_hat_r2": 0.0909,
+            "s_hat_mae": 38.46,
+            "s_hat_bias": -4.14,
+            "s_hat_std_ratio": 0.308,
+            "d_hat_mae": 20.47,
+            "d_hat_bias": 8.7,
+            "weakest_major_component": "wind"
+          },
+          "tables": {
+            "fundamentals": [
+              {
+                "component": "wind",
+                "share%": 51.4,
+                "contrib_EUR": 16349694,
+                "standalone_EUR": 17063192,
+                "std_EUR": 36.27,
+                "corr_spread": 0.702,
+                "corr_s_hat": 0.268,
+                "corr_net_mw": 0.232,
+                "dom_hours": 2166,
+                "dom_capture%": 21.8,
+                "dom_hit%": 66.0,
+                "dom_gap_EUR": 11368180
+              },
+              {
+                "component": "solar",
+                "share%": 21.9,
+                "contrib_EUR": 6971782,
+                "standalone_EUR": 9192463,
+                "std_EUR": 24.84,
+                "corr_spread": 0.532,
+                "corr_s_hat": 0.1,
+                "corr_net_mw": 0.092,
+                "dom_hours": 753,
+                "dom_capture%": 23.5,
+                "dom_hit%": 57.8,
+                "dom_gap_EUR": 5075438
+              },
+              {
+                "component": "load",
+                "share%": 19.1,
+                "contrib_EUR": 6064264,
+                "standalone_EUR": 10004948,
+                "std_EUR": 20.3,
+                "corr_spread": 0.417,
+                "corr_s_hat": 0.126,
+                "corr_net_mw": 0.127,
+                "dom_hours": 1057,
+                "dom_capture%": 29.3,
+                "dom_hit%": 64.3,
+                "dom_gap_EUR": 3712524
+              },
+              {
+                "component": "thermal",
+                "share%": 4.1,
+                "contrib_EUR": 1309378,
+                "standalone_EUR": 2274838,
+                "std_EUR": 8.11,
+                "corr_spread": 0.22,
+                "corr_s_hat": 0.102,
+                "corr_net_mw": 0.043,
+                "dom_hours": 209,
+                "dom_capture%": 24.0,
+                "dom_hit%": 62.7,
+                "dom_gap_EUR": 656940
+              },
+              {
+                "component": "residual",
+                "share%": 3.5,
+                "contrib_EUR": 1119181,
+                "standalone_EUR": 1921502,
+                "std_EUR": 13.42,
+                "corr_spread": 0.272,
+                "corr_s_hat": 0.059,
+                "corr_net_mw": 0.142,
+                "dom_hours": 219,
+                "dom_capture%": 32.2,
+                "dom_hit%": 73.3,
+                "dom_gap_EUR": 747727
+              }
+            ]
+          }
+        },
+        "volatility": {
+          "title": "PART 3 \u00b7 VOLATILITY, TAILS & CONFIDENCE CALIBRATION",
+          "summary": {
+            "q1_calm_bot_pnl": -304301.0,
+            "q1_calm_capture_pct": -30.4,
+            "q4_extreme_capture_pct": 36.5,
+            "q4_extreme_gap_eur": 10318698.0,
+            "pos_spread_capture_pct": 26.4,
+            "neg_spread_capture_pct": 21.3,
+            "pos_neg_asymmetry_pp": 5.1
+          },
+          "tables": {
+            "abs_spread_quartiles": [
+              {
+                "bucket": "Q1_calm",
+                "hours": 1101,
+                "avg_|sp|": 8.5,
+                "bot_pnl": -304301,
+                "oracle_pnl": 1001616,
+                "capture%": -30.4,
+                "gap_eur": 1305917,
+                "fill%": 67.5,
+                "avg_mw": 140.9,
+                "orc_mw": 132.4,
+                "hit%": 54.6,
+                "impact/MWh": -4.25
+              },
+              {
+                "bucket": "Q2_low",
+                "hours": 1101,
+                "avg_|sp|": 23.7,
+                "bot_pnl": 157848,
+                "oracle_pnl": 3826576,
+                "capture%": 4.1,
+                "gap_eur": 3668728,
+                "fill%": 66.9,
+                "avg_mw": 137.7,
+                "orc_mw": 178.4,
+                "hit%": 61.1,
+                "impact/MWh": -4.06
+              },
+              {
+                "bucket": "Q3_high",
+                "hours": 1101,
+                "avg_|sp|": 41.8,
+                "bot_pnl": 1043226,
+                "oracle_pnl": 7310692,
+                "capture%": 14.3,
+                "gap_eur": 6267466,
+                "fill%": 66.2,
+                "avg_mw": 149.2,
+                "orc_mw": 178.9,
+                "hit%": 65.2,
+                "impact/MWh": -4.67
+              },
+              {
+                "bucket": "Q4_extreme",
+                "hours": 1101,
+                "avg_|sp|": 87.8,
+                "bot_pnl": 5936258,
+                "oracle_pnl": 16254956,
+                "capture%": 36.5,
+                "gap_eur": 10318698,
+                "fill%": 73.8,
+                "avg_mw": 149.1,
+                "orc_mw": 179.8,
+                "hit%": 75.3,
+                "impact/MWh": -5.3
+              }
+            ],
+            "vol_15m_quartiles": [
+              {
+                "bucket": "Q1_low15m",
+                "hours": 1101,
+                "avg_|sp|": 34.5,
+                "bot_pnl": 1193542,
+                "oracle_pnl": 5917308,
+                "capture%": 20.2,
+                "gap_eur": 4723766,
+                "fill%": 67.7,
+                "avg_mw": 138.6,
+                "orc_mw": 179.5,
+                "hit%": 65.6,
+                "impact/MWh": -4.28
+              },
+              {
+                "bucket": "Q2_med15m",
+                "hours": 1101,
+                "avg_|sp|": 42.7,
+                "bot_pnl": 1671664,
+                "oracle_pnl": 7534185,
+                "capture%": 22.2,
+                "gap_eur": 5862521,
+                "fill%": 65.9,
+                "avg_mw": 147.5,
+                "orc_mw": 169.9,
+                "hit%": 63.8,
+                "impact/MWh": -4.49
+              },
+              {
+                "bucket": "Q3_hi15m",
+                "hours": 1101,
+                "avg_|sp|": 37.8,
+                "bot_pnl": 1790538,
+                "oracle_pnl": 6636897,
+                "capture%": 27.0,
+                "gap_eur": 4846359,
+                "fill%": 69.6,
+                "avg_mw": 147.1,
+                "orc_mw": 157.4,
+                "hit%": 63.8,
+                "impact/MWh": -4.54
+              },
+              {
+                "bucket": "Q4_spike15m",
+                "hours": 1101,
+                "avg_|sp|": 46.9,
+                "bot_pnl": 2177287,
+                "oracle_pnl": 8305451,
+                "capture%": 26.2,
+                "gap_eur": 6128163,
+                "fill%": 71.3,
+                "avg_mw": 144.3,
+                "orc_mw": 162.8,
+                "hit%": 63.9,
+                "impact/MWh": -5.06
+              }
+            ],
+            "signed_tails": [
+              {
+                "bucket": "<-60_crash",
+                "hours": 452,
+                "avg_|sp|": 93.1,
+                "bot_pnl": 2381257,
+                "oracle_pnl": 7114603,
+                "capture%": 33.5,
+                "gap_eur": 4733347,
+                "fill%": 73.9,
+                "avg_mw": 146.4,
+                "orc_mw": 179.8,
+                "hit%": 74.0,
+                "impact/MWh": -5.35
+              },
+              {
+                "bucket": "-60..-20_neg",
+                "hours": 921,
+                "avg_|sp|": 35.9,
+                "bot_pnl": 590349,
+                "oracle_pnl": 5158555,
+                "capture%": 11.4,
+                "gap_eur": 4568206,
+                "fill%": 67.3,
+                "avg_mw": 146.5,
+                "orc_mw": 178.7,
+                "hit%": 63.1,
+                "impact/MWh": -4.45
+              },
+              {
+                "bucket": "-20..0_mild_neg",
+                "hours": 638,
+                "avg_|sp|": 10.2,
+                "bot_pnl": -194997,
+                "oracle_pnl": 760847,
+                "capture%": -25.6,
+                "gap_eur": 955844,
+                "fill%": 68.3,
+                "avg_mw": 142.7,
+                "orc_mw": 139.0,
+                "hit%": 51.8,
+                "impact/MWh": -4.24
+              },
+              {
+                "bucket": "0..+20_mild_pos",
+                "hours": 715,
+                "avg_|sp|": 10.5,
+                "bot_pnl": -94466,
+                "oracle_pnl": 882735,
+                "capture%": -10.7,
+                "gap_eur": 977201,
+                "fill%": 67.6,
+                "avg_mw": 136.9,
+                "orc_mw": 142.8,
+                "hit%": 60.2,
+                "impact/MWh": -4.08
+              },
+              {
+                "bucket": "+20..+60_pos",
+                "hours": 1191,
+                "avg_|sp|": 36.7,
+                "bot_pnl": 911368,
+                "oracle_pnl": 6841047,
+                "capture%": 13.3,
+                "gap_eur": 5929679,
+                "fill%": 66.1,
+                "avg_mw": 143.4,
+                "orc_mw": 178.8,
+                "hit%": 64.0,
+                "impact/MWh": -4.54
+              },
+              {
+                "bucket": ">+60_spike",
+                "hours": 487,
+                "avg_|sp|": 92.9,
+                "bot_pnl": 3239521,
+                "oracle_pnl": 7636053,
+                "capture%": 42.4,
+                "gap_eur": 4396532,
+                "fill%": 74.3,
+                "avg_mw": 152.6,
+                "orc_mw": 179.8,
+                "hit%": 78.5,
+                "impact/MWh": -5.34
+              }
+            ],
+            "confidence_calibration": [
+              {
+                "bucket": "P1_weak_sig",
+                "hours": 1101,
+                "avg_|sp|": 36.3,
+                "bot_pnl": 214813,
+                "oracle_pnl": 6288645,
+                "capture%": 3.4,
+                "gap_eur": 6073832,
+                "fill%": 52.9,
+                "avg_mw": 60.2,
+                "orc_mw": 165.5,
+                "hit%": 56.0,
+                "impact/MWh": -2.35
+              },
+              {
+                "bucket": "P2_mod_sig",
+                "hours": 1101,
+                "avg_|sp|": 37.9,
+                "bot_pnl": 1019416,
+                "oracle_pnl": 6597231,
+                "capture%": 15.5,
+                "gap_eur": 5577815,
+                "fill%": 64.2,
+                "avg_mw": 152.9,
+                "orc_mw": 165.9,
+                "hit%": 63.1,
+                "impact/MWh": -4.54
+              },
+              {
+                "bucket": "P3_strong_sig",
+                "hours": 1101,
+                "avg_|sp|": 40.5,
+                "bot_pnl": 1401776,
+                "oracle_pnl": 7136772,
+                "capture%": 19.6,
+                "gap_eur": 5734996,
+                "fill%": 70.9,
+                "avg_mw": 165.9,
+                "orc_mw": 168.1,
+                "hit%": 63.9,
+                "impact/MWh": -4.69
+              },
+              {
+                "bucket": "P4_max_sig",
+                "hours": 1101,
+                "avg_|sp|": 47.1,
+                "bot_pnl": 4197026,
+                "oracle_pnl": 8371191,
+                "capture%": 50.1,
+                "gap_eur": 4174166,
+                "fill%": 86.5,
+                "avg_mw": 171.8,
+                "orc_mw": 170.0,
+                "hit%": 70.6,
+                "impact/MWh": -5.06
+              }
+            ]
+          }
+        },
+        "time_calendar": {
+          "title": "PART 4 \u00b7 TIME-OF-DAY, CALENDAR & MONTHLY STABILITY",
+          "summary": {
+            "worst_hour_block": "12-17_solar",
+            "worst_hour_capture_pct": 21.8,
+            "best_hour_block": "00-05_night",
+            "best_hour_capture_pct": 28.9,
+            "hour_block_spread_pp": 7.1,
+            "weekday_capture_pct": 27.2,
+            "weekend_capture_pct": 15.6,
+            "weekend_gap_pp": 11.6,
+            "worst_month": "2024-12",
+            "worst_month_capture_pct": 5.1
+          },
+          "tables": {
+            "hour_blocks": [
+              {
+                "bucket": "00-05_night",
+                "hours": 1104,
+                "avg_|sp|": 29.2,
+                "bot_pnl": 1437336,
+                "oracle_pnl": 4976459,
+                "capture%": 28.9,
+                "gap_eur": 3539124,
+                "fill%": 69.8,
+                "avg_mw": 137.5,
+                "orc_mw": 164.1,
+                "hit%": 68.7,
+                "impact/MWh": -4.16
+              },
+              {
+                "bucket": "06-11_morn",
+                "hours": 1104,
+                "avg_|sp|": 45.5,
+                "bot_pnl": 2011377,
+                "oracle_pnl": 8063697,
+                "capture%": 24.9,
+                "gap_eur": 6052320,
+                "fill%": 75.9,
+                "avg_mw": 153.1,
+                "orc_mw": 167.9,
+                "hit%": 62.4,
+                "impact/MWh": -4.85
+              },
+              {
+                "bucket": "12-17_solar",
+                "hours": 1098,
+                "avg_|sp|": 48.5,
+                "bot_pnl": 1888657,
+                "oracle_pnl": 8652565,
+                "capture%": 21.8,
+                "gap_eur": 6763908,
+                "fill%": 71.7,
+                "avg_mw": 146.4,
+                "orc_mw": 169.1,
+                "hit%": 60.0,
+                "impact/MWh": -4.73
+              },
+              {
+                "bucket": "18-23_eve",
+                "hours": 1098,
+                "avg_|sp|": 38.7,
+                "bot_pnl": 1495661,
+                "oracle_pnl": 6701119,
+                "capture%": 22.3,
+                "gap_eur": 5205458,
+                "fill%": 57.0,
+                "avg_mw": 138.5,
+                "orc_mw": 168.4,
+                "hit%": 66.8,
+                "impact/MWh": -4.6
+              }
+            ],
+            "weekday_vs_weekend": [
+              {
+                "bucket": "weekday",
+                "hours": 3156,
+                "avg_|sp|": 41.2,
+                "bot_pnl": 5641730,
+                "oracle_pnl": 20735616,
+                "capture%": 27.2,
+                "gap_eur": 15093886,
+                "fill%": 71.5,
+                "avg_mw": 144.8,
+                "orc_mw": 167.3,
+                "hit%": 65.2,
+                "impact/MWh": -4.64
+              },
+              {
+                "bucket": "weekend",
+                "hours": 1248,
+                "avg_|sp|": 38.6,
+                "bot_pnl": 1191301,
+                "oracle_pnl": 7658225,
+                "capture%": 15.6,
+                "gap_eur": 6466923,
+                "fill%": 61.4,
+                "avg_mw": 143.0,
+                "orc_mw": 167.5,
+                "hit%": 61.5,
+                "impact/MWh": -4.48
+              }
+            ],
+            "monthly": [
+              {
+                "bucket": "2024-07",
+                "hours": 744,
+                "avg_|sp|": 36.1,
+                "bot_pnl": 758532,
+                "oracle_pnl": 4162716,
+                "capture%": 18.2,
+                "gap_eur": 3404184,
+                "fill%": 71.8,
+                "avg_mw": 140.7,
+                "orc_mw": 165.3,
+                "hit%": 59.0,
+                "impact/MWh": -5.12
+              },
+              {
+                "bucket": "2024-08",
+                "hours": 744,
+                "avg_|sp|": 41.8,
+                "bot_pnl": 1603183,
+                "oracle_pnl": 4956808,
+                "capture%": 32.3,
+                "gap_eur": 3353625,
+                "fill%": 72.0,
+                "avg_mw": 140.9,
+                "orc_mw": 165.2,
+                "hit%": 67.7,
+                "impact/MWh": -4.45
+              },
+              {
+                "bucket": "2024-09",
+                "hours": 720,
+                "avg_|sp|": 38.9,
+                "bot_pnl": 608249,
+                "oracle_pnl": 4442145,
+                "capture%": 13.7,
+                "gap_eur": 3833896,
+                "fill%": 71.9,
+                "avg_mw": 141.0,
+                "orc_mw": 165.8,
+                "hit%": 58.9,
+                "impact/MWh": -4.52
+              },
+              {
+                "bucket": "2024-10",
+                "hours": 744,
+                "avg_|sp|": 42.2,
+                "bot_pnl": 1324456,
+                "oracle_pnl": 5044854,
+                "capture%": 26.3,
+                "gap_eur": 3720397,
+                "fill%": 65.7,
+                "avg_mw": 141.7,
+                "orc_mw": 169.0,
+                "hit%": 66.9,
+                "impact/MWh": -4.45
+              },
+              {
+                "bucket": "2024-11",
+                "hours": 720,
+                "avg_|sp|": 48.3,
+                "bot_pnl": 2329330,
+                "oracle_pnl": 5666871,
+                "capture%": 41.1,
+                "gap_eur": 3337541,
+                "fill%": 67.5,
+                "avg_mw": 152.0,
+                "orc_mw": 171.1,
+                "hit%": 74.5,
+                "impact/MWh": -4.61
+              },
+              {
+                "bucket": "2024-12",
+                "hours": 732,
+                "avg_|sp|": 35.6,
+                "bot_pnl": 209280,
+                "oracle_pnl": 4120446,
+                "capture%": 5.1,
+                "gap_eur": 3911166,
+                "fill%": 62.7,
+                "avg_mw": 151.1,
+                "orc_mw": 168.0,
+                "hit%": 59.0,
+                "impact/MWh": -4.44
+              }
+            ]
+          }
+        },
+        "execution_mm": {
+          "title": "PART 5 \u00b7 MARKET MAKING & EXECUTION (Fills, Adverse Selection, Curve Impact)",
+          "summary": {
+            "fill_rate_hrs_pct": 68.6,
+            "fill_rate_mw_pct": 67.3,
+            "hit_rate_pct": 64.3,
+            "da_slip_eur_mwh": -1.38,
+            "real_imp_eur_mwh": -3.22,
+            "net_eur_mwh": 15.66,
+            "adverse_selection_edge_gap_eur_mwh": -16.01,
+            "limit_vs_taker_daily_eur": -77.8
+          },
+          "tables": {
+            "execution_summary": [
+              {
+                "bot": "current bot",
+                "EUR/d": 37136,
+                "capture%": 24.1,
+                "fillH%": 68.6,
+                "fillMW%": 67.3,
+                "avgMW": 144.3,
+                "hit%": 64.3,
+                "gross/MWh": 20.27,
+                "DA_slp": -1.38,
+                "real_imp": -3.22,
+                "net/MWh": 15.66
+              },
+              {
+                "bot": "oracle:mm_2sided",
+                "EUR/d": 153961,
+                "capture%": 99.8,
+                "fillH%": 98.9,
+                "fillMW%": 46.9,
+                "avgMW": 170.7,
+                "hit%": 100.0,
+                "gross/MWh": 42.95,
+                "DA_slp": -1.42,
+                "real_imp": -3.45,
+                "net/MWh": 38.08
+              },
+              {
+                "bot": "oracle:full",
+                "EUR/d": 154314,
+                "capture%": 100.0,
+                "fillH%": 100.0,
+                "fillMW%": 100.0,
+                "avgMW": 167.8,
+                "hit%": 100.0,
+                "gross/MWh": 43.16,
+                "DA_slp": -1.21,
+                "real_imp": -3.43,
+                "net/MWh": 38.52
+              }
+            ],
+            "da_steepness": [
+              {
+                "bucket": "Q1_liquid",
+                "hours": 1101,
+                "avg_|sp|": 36.4,
+                "bot_pnl": 1167597,
+                "oracle_pnl": 6529792,
+                "capture%": 17.9,
+                "gap_eur": 5362196,
+                "fill%": 68.6,
+                "avg_mw": 146.2,
+                "orc_mw": 169.8,
+                "hit%": 63.2,
+                "impact/MWh": -3.34
+              },
+              {
+                "bucket": "Q2_norm",
+                "hours": 1101,
+                "avg_|sp|": 37.9,
+                "bot_pnl": 1789160,
+                "oracle_pnl": 6795489,
+                "capture%": 26.3,
+                "gap_eur": 5006330,
+                "fill%": 68.7,
+                "avg_mw": 142.0,
+                "orc_mw": 167.7,
+                "hit%": 63.5,
+                "impact/MWh": -3.52
+              },
+              {
+                "bucket": "Q3_thin",
+                "hours": 1101,
+                "avg_|sp|": 40.1,
+                "bot_pnl": 1950610,
+                "oracle_pnl": 7127656,
+                "capture%": 27.4,
+                "gap_eur": 5177046,
+                "fill%": 66.7,
+                "avg_mw": 148.6,
+                "orc_mw": 170.1,
+                "hit%": 67.0,
+                "impact/MWh": -4.02
+              },
+              {
+                "bucket": "Q4_steep",
+                "hours": 1101,
+                "avg_|sp|": 47.4,
+                "bot_pnl": 1925665,
+                "oracle_pnl": 7940903,
+                "capture%": 24.2,
+                "gap_eur": 6015238,
+                "fill%": 70.6,
+                "avg_mw": 140.8,
+                "orc_mw": 162.0,
+                "hit%": 63.6,
+                "impact/MWh": -7.52
+              }
+            ],
+            "adverse_selection": [
+              {
+                "subset": "filled_hours",
+                "hours": 3022,
+                "avg_|s_hat|": 14.47,
+                "avg_|spread|": 42.09,
+                "sign_hit%": 64.3,
+                "avg_edge/MWh": 17.9,
+                "da_err_signed": -7.52
+              },
+              {
+                "subset": "unfilled_hours",
+                "hours": 1382,
+                "avg_|s_hat|": 8.51,
+                "avg_|spread|": 36.92,
+                "sign_hit%": 53.2,
+                "avg_edge/MWh": 1.89,
+                "da_err_signed": -11.3
+              }
+            ]
+          }
+        },
+        "crowd": {
+          "title": "PART 6 \u00b7 MULTI-PLAYER CROWD STRESS TEST (Noise & Herding Flow)",
+          "summary": {
+            "zero_crowd_bot_daily": 37136.0,
+            "heavy_herd_bot_daily": 12264.0,
+            "heavy_herd_capture_pct": 14.0,
+            "heavy_herd_limit_edge_vs_taker": -3746.0,
+            "heavy_herd_2sided_mm_edge": -13879.0
+          },
+          "tables": {
+            "crowd_scenarios": [
+              {
+                "scenario": "zero_crowd",
+                "crowd_std": 0.0,
+                "crowd_herd": 0.0,
+                "bot_EUR/d": 37136,
+                "taker_EUR/d": 37214,
+                "2sidedMM_EUR/d": 31995,
+                "oracle_EUR/d": 154314,
+                "bot_cap%": 24.1,
+                "bot_vs_taker": -78,
+                "2sided_vs_bot": -5141
+              },
+              {
+                "scenario": "noise_400MW",
+                "crowd_std": 400.0,
+                "crowd_herd": 0.0,
+                "bot_EUR/d": 38010,
+                "taker_EUR/d": 35886,
+                "2sidedMM_EUR/d": 35086,
+                "oracle_EUR/d": 158626,
+                "bot_cap%": 24.0,
+                "bot_vs_taker": 2124,
+                "2sided_vs_bot": -2924
+              },
+              {
+                "scenario": "herd_500MW",
+                "crowd_std": 250.0,
+                "crowd_herd": 500.0,
+                "bot_EUR/d": 22657,
+                "taker_EUR/d": 26163,
+                "2sidedMM_EUR/d": 10622,
+                "oracle_EUR/d": 116658,
+                "bot_cap%": 19.4,
+                "bot_vs_taker": -3506,
+                "2sided_vs_bot": -12035
+              },
+              {
+                "scenario": "heavy_herd_1000MW",
+                "crowd_std": 400.0,
+                "crowd_herd": 1000.0,
+                "bot_EUR/d": 12264,
+                "taker_EUR/d": 16010,
+                "2sidedMM_EUR/d": -1615,
+                "oracle_EUR/d": 87807,
+                "bot_cap%": 14.0,
+                "bot_vs_taker": -3746,
+                "2sided_vs_bot": -13879
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bot.strategy_v2r:decide": {
+      "meta": {
+        "strategy": "bot.strategy_v2r:decide",
+        "start": "2024-07-01",
+        "end": "2024-12-31",
+        "n_days": 184,
+        "limit_mw": 180.0,
+        "max_orders": 10
+      },
+      "findings": [
+        {
+          "rank": 1,
+          "part": "fundamentals",
+          "severity": "HIGH",
+          "label": "Weak WIND imbalance capture (51% of ceiling)",
+          "impact_eur_day": 59875.4,
+          "metric": "dom capture 24.3%, corr(net_mw)=+0.255, gap 59,875/d",
+          "diagnosis": "wind drives 51.4% of the oracle ceiling but bot only captures 24.3% when wind dominates."
+        },
+        {
+          "rank": 2,
+          "part": "waterfall",
+          "severity": "HIGH",
+          "label": "Direction signal gap (wrong side of spread)",
+          "impact_eur_day": 56740.75,
+          "metric": "+56,741 EUR/d if true sign at bot's own sizing",
+          "diagnosis": "Largest single bottleneck: improving spread direction accuracy beats any execution tweak."
+        },
+        {
+          "rank": 3,
+          "part": "fundamentals",
+          "severity": "HIGH",
+          "label": "Weak SOLAR imbalance capture (22% of ceiling)",
+          "impact_eur_day": 26745.4,
+          "metric": "dom capture 25.8%, corr(net_mw)=+0.093, gap 26,745/d",
+          "diagnosis": "solar drives 21.9% of the oracle ceiling but bot only captures 25.8% when solar dominates."
+        },
+        {
+          "rank": 4,
+          "part": "fundamentals",
+          "severity": "HIGH",
+          "label": "Weak LOAD imbalance capture (19% of ceiling)",
+          "impact_eur_day": 19993.3,
+          "metric": "dom capture 29.9%, corr(net_mw)=+0.120, gap 19,993/d",
+          "diagnosis": "load drives 19.1% of the oracle ceiling but bot only captures 29.9% when load dominates."
+        },
+        {
+          "rank": 5,
+          "part": "volatility",
+          "severity": "HIGH",
+          "label": "Negative PnL bleed in Q1 calm hours",
+          "impact_eur_day": 1815.7,
+          "metric": "Q1 calm PnL -334,087 EUR (-33.4% capture)",
+          "diagnosis": "Bot over-trades low-spread hours where impact tax exceeds directional edge; needs confidence / deadzone gate."
+        },
+        {
+          "rank": 6,
+          "part": "execution_mm",
+          "severity": "MEDIUM",
+          "label": "Limit ladder underperforms plain taker",
+          "impact_eur_day": 1194.5,
+          "metric": "limit - taker = -1,194 EUR/d",
+          "diagnosis": "Current limit pricing loses more from missed good fills than it saves in slippage."
+        },
+        {
+          "rank": 7,
+          "part": "volatility",
+          "severity": "MEDIUM",
+          "label": "Directional asymmetry: weak on negative spreads (sell)",
+          "impact_eur_day": null,
+          "metric": "pos capture 30.8% vs neg 21.0% (+9.8 pp)",
+          "diagnosis": "Check bias in s_hat or asymmetric error in supply/demand forecasts."
+        },
+        {
+          "rank": 8,
+          "part": "time_calendar",
+          "severity": "MEDIUM",
+          "label": "Weekday vs weekend capture gap",
+          "impact_eur_day": null,
+          "metric": "weekday 27.7% vs weekend 22.5% (+5.2 pp)",
+          "diagnosis": "Calendar / load-profile difference between weekdays and weekends is under-modeled."
+        },
+        {
+          "rank": 9,
+          "part": "waterfall",
+          "severity": "LOW",
+          "label": "DA clearing-price forecast error in limit book",
+          "impact_eur_day": 1488.73,
+          "metric": "+1,489 EUR/d at L0 (+7,843/d at L1)",
+          "diagnosis": "Errors in d_hat shift limit tranches away from the clearing price, causing missed fills or adverse fills."
+        }
+      ],
+      "parts": {
+        "waterfall": {
+          "title": "PART 1 \u00b7 CEILING WATERFALL (Signal vs DA-Price vs Execution)",
+          "summary": {
+            "bot_daily_eur": 40614.05,
+            "oracle_daily_eur": 154314.35,
+            "frictionless_daily_eur": 174342.17,
+            "capture_pct": 26.32,
+            "total_gap_daily_eur": 113700.3,
+            "impact_tax_pct": 11.49,
+            "sharpe": 7.77,
+            "signal_gap_daily_eur": 105504.99,
+            "da_error_at_L0_daily_eur": 1488.73,
+            "da_error_at_L1_daily_eur": 7842.72,
+            "sizing_book_gap_daily_eur": 352.6,
+            "limit_vs_taker_daily_eur": -1194.54,
+            "two_sided_mm_vs_L0_daily_eur": -5254.59,
+            "direction_gap_daily_eur": 56740.75,
+            "vol_sizing_gap_daily_eur": 344.4
+          },
+          "tables": {
+            "waterfall": [
+              {
+                "variant": "L0 current bot",
+                "total_EUR": 7472984,
+                "EUR/day": 40614,
+                "d_vs_L0/d": 0,
+                "t_vs_L0": 0.0,
+                "sharpe": 7.77,
+                "capture%": 26.3,
+                "fill%": 71.2
+              },
+              {
+                "variant": "L0_taker_same_size",
+                "total_EUR": 7692781,
+                "EUR/day": 41809,
+                "d_vs_L0/d": 1195,
+                "t_vs_L0": 0.37,
+                "sharpe": 7.23,
+                "capture%": 27.1,
+                "fill%": 100.0
+              },
+              {
+                "variant": "L0_2sided_MM_book",
+                "total_EUR": 6506140,
+                "EUR/day": 35359,
+                "d_vs_L0/d": -5255,
+                "t_vs_L0": -1.39,
+                "sharpe": 5.71,
+                "capture%": 22.9,
+                "fill%": 99.1
+              },
+              {
+                "variant": "swap:oracle_DA_price",
+                "total_EUR": 7746911,
+                "EUR/day": 42103,
+                "d_vs_L0/d": 1489,
+                "t_vs_L0": 0.47,
+                "sharpe": 7.46,
+                "capture%": 27.3,
+                "fill%": 100.0
+              },
+              {
+                "variant": "swap:oracle_vol_sizing",
+                "total_EUR": 7536354,
+                "EUR/day": 40958,
+                "d_vs_L0/d": 344,
+                "t_vs_L0": 0.1,
+                "sharpe": 6.95,
+                "capture%": 26.5,
+                "fill%": 86.5
+              },
+              {
+                "variant": "swap:oracle_sign_only",
+                "total_EUR": 17913282,
+                "EUR/day": 97355,
+                "d_vs_L0/d": 56741,
+                "t_vs_L0": 13.82,
+                "sharpe": 24.55,
+                "capture%": 63.1,
+                "fill%": 71.6
+              },
+              {
+                "variant": "L1:oracle_spread+strat_DA",
+                "total_EUR": 26885903,
+                "EUR/day": 146119,
+                "d_vs_L0/d": 105505,
+                "t_vs_L0": 16.82,
+                "sharpe": 35.98,
+                "capture%": 94.7,
+                "fill%": 85.9
+              },
+              {
+                "variant": "L1+:oracle_spread+oracle_DA",
+                "total_EUR": 28328962,
+                "EUR/day": 153962,
+                "d_vs_L0/d": 113348,
+                "t_vs_L0": 17.69,
+                "sharpe": 38.99,
+                "capture%": 99.8,
+                "fill%": 100.0
+              },
+              {
+                "variant": "L2 oracle:mm_2sided",
+                "total_EUR": 28328852,
+                "EUR/day": 153961,
+                "d_vs_L0/d": 113347,
+                "t_vs_L0": 17.69,
+                "sharpe": 38.99,
+                "capture%": 99.8,
+                "fill%": 98.9
+              },
+              {
+                "variant": "L2 oracle:sign_cap",
+                "total_EUR": 28087034,
+                "EUR/day": 152647,
+                "d_vs_L0/d": 112033,
+                "t_vs_L0": 17.43,
+                "sharpe": 38.34,
+                "capture%": 98.9,
+                "fill%": 100.0
+              },
+              {
+                "variant": "L2 oracle:full",
+                "total_EUR": 28393840,
+                "EUR/day": 154314,
+                "d_vs_L0/d": 113700,
+                "t_vs_L0": 17.75,
+                "sharpe": 39.13,
+                "capture%": 100.0,
+                "fill%": 100.0
+              }
+            ]
+          }
+        },
+        "fundamentals": {
+          "title": "PART 2 \u00b7 FUNDAMENTAL SIGNALS (Wind / Solar / Load / Thermal / Residual)",
+          "summary": {
+            "oracle_total_eur": 28393840.3,
+            "s_hat_corr": 0.3494,
+            "s_hat_r2": 0.1179,
+            "s_hat_mae": 37.81,
+            "s_hat_bias": -3.38,
+            "s_hat_std_ratio": 0.341,
+            "d_hat_mae": 20.47,
+            "d_hat_bias": 8.7,
+            "weakest_major_component": "wind"
+          },
+          "tables": {
+            "fundamentals": [
+              {
+                "component": "wind",
+                "share%": 51.4,
+                "contrib_EUR": 16349694,
+                "standalone_EUR": 17063192,
+                "std_EUR": 36.27,
+                "corr_spread": 0.702,
+                "corr_s_hat": 0.302,
+                "corr_net_mw": 0.255,
+                "dom_hours": 2166,
+                "dom_capture%": 24.3,
+                "dom_hit%": 66.8,
+                "dom_gap_EUR": 11017076
+              },
+              {
+                "component": "solar",
+                "share%": 21.9,
+                "contrib_EUR": 6971782,
+                "standalone_EUR": 9192463,
+                "std_EUR": 24.84,
+                "corr_spread": 0.532,
+                "corr_s_hat": 0.113,
+                "corr_net_mw": 0.093,
+                "dom_hours": 753,
+                "dom_capture%": 25.8,
+                "dom_hit%": 58.8,
+                "dom_gap_EUR": 4921156
+              },
+              {
+                "component": "load",
+                "share%": 19.1,
+                "contrib_EUR": 6064264,
+                "standalone_EUR": 10004948,
+                "std_EUR": 20.3,
+                "corr_spread": 0.417,
+                "corr_s_hat": 0.122,
+                "corr_net_mw": 0.12,
+                "dom_hours": 1057,
+                "dom_capture%": 29.9,
+                "dom_hit%": 62.9,
+                "dom_gap_EUR": 3678769
+              },
+              {
+                "component": "thermal",
+                "share%": 4.1,
+                "contrib_EUR": 1309378,
+                "standalone_EUR": 2274838,
+                "std_EUR": 8.11,
+                "corr_spread": 0.22,
+                "corr_s_hat": 0.11,
+                "corr_net_mw": 0.043,
+                "dom_hours": 209,
+                "dom_capture%": 33.5,
+                "dom_hit%": 65.8,
+                "dom_gap_EUR": 574822
+              },
+              {
+                "component": "residual",
+                "share%": 3.5,
+                "contrib_EUR": 1119181,
+                "standalone_EUR": 1921502,
+                "std_EUR": 13.42,
+                "corr_spread": 0.272,
+                "corr_s_hat": 0.09,
+                "corr_net_mw": 0.145,
+                "dom_hours": 219,
+                "dom_capture%": 33.9,
+                "dom_hit%": 72.9,
+                "dom_gap_EUR": 729034
+              }
+            ]
+          }
+        },
+        "volatility": {
+          "title": "PART 3 \u00b7 VOLATILITY, TAILS & CONFIDENCE CALIBRATION",
+          "summary": {
+            "q1_calm_bot_pnl": -334087.0,
+            "q1_calm_capture_pct": -33.4,
+            "q4_extreme_capture_pct": 39.1,
+            "q4_extreme_gap_eur": 9897874.0,
+            "pos_spread_capture_pct": 30.8,
+            "neg_spread_capture_pct": 21.0,
+            "pos_neg_asymmetry_pp": 9.8
+          },
+          "tables": {
+            "abs_spread_quartiles": [
+              {
+                "bucket": "Q1_calm",
+                "hours": 1101,
+                "avg_|sp|": 8.5,
+                "bot_pnl": -334087,
+                "oracle_pnl": 1001616,
+                "capture%": -33.4,
+                "gap_eur": 1335704,
+                "fill%": 70.9,
+                "avg_mw": 141.1,
+                "orc_mw": 132.4,
+                "hit%": 55.3,
+                "impact/MWh": -4.29
+              },
+              {
+                "bucket": "Q2_low",
+                "hours": 1101,
+                "avg_|sp|": 23.7,
+                "bot_pnl": 231148,
+                "oracle_pnl": 3826576,
+                "capture%": 6.0,
+                "gap_eur": 3595429,
+                "fill%": 69.2,
+                "avg_mw": 141.6,
+                "orc_mw": 178.4,
+                "hit%": 61.2,
+                "impact/MWh": -4.06
+              },
+              {
+                "bucket": "Q3_high",
+                "hours": 1101,
+                "avg_|sp|": 41.8,
+                "bot_pnl": 1218843,
+                "oracle_pnl": 7310692,
+                "capture%": 16.7,
+                "gap_eur": 6091850,
+                "fill%": 69.8,
+                "avg_mw": 151.6,
+                "orc_mw": 178.9,
+                "hit%": 64.6,
+                "impact/MWh": -4.67
+              },
+              {
+                "bucket": "Q4_extreme",
+                "hours": 1101,
+                "avg_|sp|": 87.8,
+                "bot_pnl": 6357081,
+                "oracle_pnl": 16254956,
+                "capture%": 39.1,
+                "gap_eur": 9897874,
+                "fill%": 74.7,
+                "avg_mw": 154.6,
+                "orc_mw": 179.8,
+                "hit%": 77.0,
+                "impact/MWh": -5.43
+              }
+            ],
+            "vol_15m_quartiles": [
+              {
+                "bucket": "Q1_low15m",
+                "hours": 1101,
+                "avg_|sp|": 34.5,
+                "bot_pnl": 1356437,
+                "oracle_pnl": 5917308,
+                "capture%": 22.9,
+                "gap_eur": 4560872,
+                "fill%": 72.0,
+                "avg_mw": 142.2,
+                "orc_mw": 179.5,
+                "hit%": 65.7,
+                "impact/MWh": -4.29
+              },
+              {
+                "bucket": "Q2_med15m",
+                "hours": 1101,
+                "avg_|sp|": 42.7,
+                "bot_pnl": 1789425,
+                "oracle_pnl": 7534185,
+                "capture%": 23.8,
+                "gap_eur": 5744760,
+                "fill%": 68.5,
+                "avg_mw": 150.8,
+                "orc_mw": 169.9,
+                "hit%": 63.0,
+                "impact/MWh": -4.52
+              },
+              {
+                "bucket": "Q3_hi15m",
+                "hours": 1101,
+                "avg_|sp|": 37.8,
+                "bot_pnl": 2052257,
+                "oracle_pnl": 6636897,
+                "capture%": 30.9,
+                "gap_eur": 4584639,
+                "fill%": 72.8,
+                "avg_mw": 148.8,
+                "orc_mw": 157.4,
+                "hit%": 63.4,
+                "impact/MWh": -4.6
+              },
+              {
+                "bucket": "Q4_spike15m",
+                "hours": 1101,
+                "avg_|sp|": 46.9,
+                "bot_pnl": 2274866,
+                "oracle_pnl": 8305451,
+                "capture%": 27.4,
+                "gap_eur": 6030585,
+                "fill%": 71.4,
+                "avg_mw": 147.6,
+                "orc_mw": 162.8,
+                "hit%": 66.7,
+                "impact/MWh": -5.15
+              }
+            ],
+            "signed_tails": [
+              {
+                "bucket": "<-60_crash",
+                "hours": 452,
+                "avg_|sp|": 93.1,
+                "bot_pnl": 2369216,
+                "oracle_pnl": 7114603,
+                "capture%": 33.3,
+                "gap_eur": 4745388,
+                "fill%": 72.6,
+                "avg_mw": 152.2,
+                "orc_mw": 179.8,
+                "hit%": 74.1,
+                "impact/MWh": -5.55
+              },
+              {
+                "bucket": "-60..-20_neg",
+                "hours": 921,
+                "avg_|sp|": 35.9,
+                "bot_pnl": 599838,
+                "oracle_pnl": 5158555,
+                "capture%": 11.6,
+                "gap_eur": 4558717,
+                "fill%": 70.9,
+                "avg_mw": 148.4,
+                "orc_mw": 178.7,
+                "hit%": 60.9,
+                "impact/MWh": -4.48
+              },
+              {
+                "bucket": "-20..0_mild_neg",
+                "hours": 638,
+                "avg_|sp|": 10.2,
+                "bot_pnl": -227262,
+                "oracle_pnl": 760847,
+                "capture%": -29.9,
+                "gap_eur": 988110,
+                "fill%": 71.2,
+                "avg_mw": 143.3,
+                "orc_mw": 139.0,
+                "hit%": 50.9,
+                "impact/MWh": -4.3
+              },
+              {
+                "bucket": "0..+20_mild_pos",
+                "hours": 715,
+                "avg_|sp|": 10.5,
+                "bot_pnl": -87608,
+                "oracle_pnl": 882735,
+                "capture%": -9.9,
+                "gap_eur": 970343,
+                "fill%": 69.9,
+                "avg_mw": 139.4,
+                "orc_mw": 142.8,
+                "hit%": 61.6,
+                "impact/MWh": -4.13
+              },
+              {
+                "bucket": "+20..+60_pos",
+                "hours": 1191,
+                "avg_|sp|": 36.7,
+                "bot_pnl": 1201730,
+                "oracle_pnl": 6841047,
+                "capture%": 17.6,
+                "gap_eur": 5639318,
+                "fill%": 69.4,
+                "avg_mw": 147.7,
+                "orc_mw": 178.8,
+                "hit%": 65.4,
+                "impact/MWh": -4.53
+              },
+              {
+                "bucket": ">+60_spike",
+                "hours": 487,
+                "avg_|sp|": 92.9,
+                "bot_pnl": 3617072,
+                "oracle_pnl": 7636053,
+                "capture%": 47.4,
+                "gap_eur": 4018981,
+                "fill%": 76.4,
+                "avg_mw": 155.9,
+                "orc_mw": 179.8,
+                "hit%": 82.5,
+                "impact/MWh": -5.39
+              }
+            ],
+            "confidence_calibration": [
+              {
+                "bucket": "P1_weak_sig",
+                "hours": 1101,
+                "avg_|sp|": 35.1,
+                "bot_pnl": 99649,
+                "oracle_pnl": 6038432,
+                "capture%": 1.7,
+                "gap_eur": 5938783,
+                "fill%": 55.9,
+                "avg_mw": 62.6,
+                "orc_mw": 163.8,
+                "hit%": 53.4,
+                "impact/MWh": -2.6
+              },
+              {
+                "bucket": "P2_mod_sig",
+                "hours": 1101,
+                "avg_|sp|": 37.7,
+                "bot_pnl": 588168,
+                "oracle_pnl": 6571460,
+                "capture%": 9.0,
+                "gap_eur": 5983292,
+                "fill%": 64.2,
+                "avg_mw": 159.3,
+                "orc_mw": 167.7,
+                "hit%": 59.4,
+                "impact/MWh": -4.54
+              },
+              {
+                "bucket": "P3_strong_sig",
+                "hours": 1101,
+                "avg_|sp|": 40.8,
+                "bot_pnl": 1709916,
+                "oracle_pnl": 7187261,
+                "capture%": 23.8,
+                "gap_eur": 5477345,
+                "fill%": 75.2,
+                "avg_mw": 167.4,
+                "orc_mw": 169.1,
+                "hit%": 65.9,
+                "impact/MWh": -4.74
+              },
+              {
+                "bucket": "P4_max_sig",
+                "hours": 1101,
+                "avg_|sp|": 48.2,
+                "bot_pnl": 5075251,
+                "oracle_pnl": 8596688,
+                "capture%": 59.0,
+                "gap_eur": 3521436,
+                "fill%": 89.3,
+                "avg_mw": 174.9,
+                "orc_mw": 169.0,
+                "hit%": 74.6,
+                "impact/MWh": -5.09
+              }
+            ]
+          }
+        },
+        "time_calendar": {
+          "title": "PART 4 \u00b7 TIME-OF-DAY, CALENDAR & MONTHLY STABILITY",
+          "summary": {
+            "worst_hour_block": "18-23_eve",
+            "worst_hour_capture_pct": 24.3,
+            "best_hour_block": "00-05_night",
+            "best_hour_capture_pct": 30.1,
+            "hour_block_spread_pp": 5.8,
+            "weekday_capture_pct": 27.7,
+            "weekend_capture_pct": 22.5,
+            "weekend_gap_pp": 5.2,
+            "worst_month": "2024-12",
+            "worst_month_capture_pct": 11.0
+          },
+          "tables": {
+            "hour_blocks": [
+              {
+                "bucket": "00-05_night",
+                "hours": 1104,
+                "avg_|sp|": 29.2,
+                "bot_pnl": 1498306,
+                "oracle_pnl": 4976459,
+                "capture%": 30.1,
+                "gap_eur": 3478153,
+                "fill%": 73.5,
+                "avg_mw": 145.8,
+                "orc_mw": 164.1,
+                "hit%": 68.3,
+                "impact/MWh": -4.25
+              },
+              {
+                "bucket": "06-11_morn",
+                "hours": 1104,
+                "avg_|sp|": 45.5,
+                "bot_pnl": 2245082,
+                "oracle_pnl": 8063697,
+                "capture%": 27.8,
+                "gap_eur": 5818615,
+                "fill%": 76.2,
+                "avg_mw": 153.6,
+                "orc_mw": 167.9,
+                "hit%": 63.4,
+                "impact/MWh": -4.88
+              },
+              {
+                "bucket": "12-17_solar",
+                "hours": 1098,
+                "avg_|sp|": 48.5,
+                "bot_pnl": 2099381,
+                "oracle_pnl": 8652565,
+                "capture%": 24.3,
+                "gap_eur": 6553184,
+                "fill%": 73.1,
+                "avg_mw": 148.4,
+                "orc_mw": 169.1,
+                "hit%": 61.9,
+                "impact/MWh": -4.75
+              },
+              {
+                "bucket": "18-23_eve",
+                "hours": 1098,
+                "avg_|sp|": 38.7,
+                "bot_pnl": 1630216,
+                "oracle_pnl": 6701119,
+                "capture%": 24.3,
+                "gap_eur": 5070903,
+                "fill%": 61.8,
+                "avg_mw": 140.0,
+                "orc_mw": 168.4,
+                "hit%": 65.4,
+                "impact/MWh": -4.67
+              }
+            ],
+            "weekday_vs_weekend": [
+              {
+                "bucket": "weekday",
+                "hours": 3156,
+                "avg_|sp|": 41.2,
+                "bot_pnl": 5750382,
+                "oracle_pnl": 20735616,
+                "capture%": 27.7,
+                "gap_eur": 14985234,
+                "fill%": 73.3,
+                "avg_mw": 147.5,
+                "orc_mw": 167.3,
+                "hit%": 65.1,
+                "impact/MWh": -4.68
+              },
+              {
+                "bucket": "weekend",
+                "hours": 1248,
+                "avg_|sp|": 38.6,
+                "bot_pnl": 1722603,
+                "oracle_pnl": 7658225,
+                "capture%": 22.5,
+                "gap_eur": 5935622,
+                "fill%": 65.7,
+                "avg_mw": 146.7,
+                "orc_mw": 167.5,
+                "hit%": 63.5,
+                "impact/MWh": -4.55
+              }
+            ],
+            "monthly": [
+              {
+                "bucket": "2024-07",
+                "hours": 744,
+                "avg_|sp|": 36.1,
+                "bot_pnl": 731068,
+                "oracle_pnl": 4162716,
+                "capture%": 17.6,
+                "gap_eur": 3431648,
+                "fill%": 76.9,
+                "avg_mw": 137.2,
+                "orc_mw": 165.3,
+                "hit%": 56.6,
+                "impact/MWh": -5.05
+              },
+              {
+                "bucket": "2024-08",
+                "hours": 744,
+                "avg_|sp|": 41.8,
+                "bot_pnl": 1809084,
+                "oracle_pnl": 4956808,
+                "capture%": 36.5,
+                "gap_eur": 3147723,
+                "fill%": 73.9,
+                "avg_mw": 148.0,
+                "orc_mw": 165.2,
+                "hit%": 69.3,
+                "impact/MWh": -4.62
+              },
+              {
+                "bucket": "2024-09",
+                "hours": 720,
+                "avg_|sp|": 38.9,
+                "bot_pnl": 587346,
+                "oracle_pnl": 4442145,
+                "capture%": 13.2,
+                "gap_eur": 3854800,
+                "fill%": 72.9,
+                "avg_mw": 142.8,
+                "orc_mw": 165.8,
+                "hit%": 59.4,
+                "impact/MWh": -4.62
+              },
+              {
+                "bucket": "2024-10",
+                "hours": 744,
+                "avg_|sp|": 42.2,
+                "bot_pnl": 1558054,
+                "oracle_pnl": 5044854,
+                "capture%": 30.9,
+                "gap_eur": 3486800,
+                "fill%": 68.7,
+                "avg_mw": 147.8,
+                "orc_mw": 169.0,
+                "hit%": 68.7,
+                "impact/MWh": -4.47
+              },
+              {
+                "bucket": "2024-11",
+                "hours": 720,
+                "avg_|sp|": 48.3,
+                "bot_pnl": 2336101,
+                "oracle_pnl": 5666871,
+                "capture%": 41.2,
+                "gap_eur": 3330770,
+                "fill%": 71.0,
+                "avg_mw": 156.1,
+                "orc_mw": 171.1,
+                "hit%": 72.6,
+                "impact/MWh": -4.64
+              },
+              {
+                "bucket": "2024-12",
+                "hours": 732,
+                "avg_|sp|": 35.6,
+                "bot_pnl": 451331,
+                "oracle_pnl": 4120446,
+                "capture%": 11.0,
+                "gap_eur": 3669115,
+                "fill%": 63.5,
+                "avg_mw": 153.9,
+                "orc_mw": 168.0,
+                "hit%": 62.2,
+                "impact/MWh": -4.44
+              }
+            ]
+          }
+        },
+        "execution_mm": {
+          "title": "PART 5 \u00b7 MARKET MAKING & EXECUTION (Fills, Adverse Selection, Curve Impact)",
+          "summary": {
+            "fill_rate_hrs_pct": 71.2,
+            "fill_rate_mw_pct": 70.0,
+            "hit_rate_pct": 64.7,
+            "da_slip_eur_mwh": -1.38,
+            "real_imp_eur_mwh": -3.26,
+            "net_eur_mwh": 16.19,
+            "adverse_selection_edge_gap_eur_mwh": -17.07,
+            "limit_vs_taker_daily_eur": -1194.5
+          },
+          "tables": {
+            "execution_summary": [
+              {
+                "bot": "current bot",
+                "EUR/d": 40614,
+                "capture%": 26.3,
+                "fillH%": 71.2,
+                "fillMW%": 70.0,
+                "avgMW": 147.3,
+                "hit%": 64.7,
+                "gross/MWh": 20.83,
+                "DA_slp": -1.38,
+                "real_imp": -3.26,
+                "net/MWh": 16.19
+              },
+              {
+                "bot": "oracle:mm_2sided",
+                "EUR/d": 153961,
+                "capture%": 99.8,
+                "fillH%": 98.9,
+                "fillMW%": 46.9,
+                "avgMW": 170.7,
+                "hit%": 100.0,
+                "gross/MWh": 42.95,
+                "DA_slp": -1.42,
+                "real_imp": -3.45,
+                "net/MWh": 38.08
+              },
+              {
+                "bot": "oracle:full",
+                "EUR/d": 154314,
+                "capture%": 100.0,
+                "fillH%": 100.0,
+                "fillMW%": 100.0,
+                "avgMW": 167.8,
+                "hit%": 100.0,
+                "gross/MWh": 43.16,
+                "DA_slp": -1.21,
+                "real_imp": -3.43,
+                "net/MWh": 38.52
+              }
+            ],
+            "da_steepness": [
+              {
+                "bucket": "Q1_liquid",
+                "hours": 1101,
+                "avg_|sp|": 36.4,
+                "bot_pnl": 1388100,
+                "oracle_pnl": 6529792,
+                "capture%": 21.3,
+                "gap_eur": 5141692,
+                "fill%": 72.3,
+                "avg_mw": 149.3,
+                "orc_mw": 169.8,
+                "hit%": 64.3,
+                "impact/MWh": -3.37
+              },
+              {
+                "bucket": "Q2_norm",
+                "hours": 1101,
+                "avg_|sp|": 37.9,
+                "bot_pnl": 1998176,
+                "oracle_pnl": 6795489,
+                "capture%": 29.4,
+                "gap_eur": 4797313,
+                "fill%": 71.7,
+                "avg_mw": 147.1,
+                "orc_mw": 167.7,
+                "hit%": 63.6,
+                "impact/MWh": -3.6
+              },
+              {
+                "bucket": "Q3_thin",
+                "hours": 1101,
+                "avg_|sp|": 40.1,
+                "bot_pnl": 2106066,
+                "oracle_pnl": 7127656,
+                "capture%": 29.5,
+                "gap_eur": 5021590,
+                "fill%": 69.2,
+                "avg_mw": 149.2,
+                "orc_mw": 170.1,
+                "hit%": 67.3,
+                "impact/MWh": -4.03
+              },
+              {
+                "bucket": "Q4_steep",
+                "hours": 1101,
+                "avg_|sp|": 47.4,
+                "bot_pnl": 1980642,
+                "oracle_pnl": 7940903,
+                "capture%": 24.9,
+                "gap_eur": 5960261,
+                "fill%": 71.5,
+                "avg_mw": 143.7,
+                "orc_mw": 162.0,
+                "hit%": 63.7,
+                "impact/MWh": -7.67
+              }
+            ],
+            "adverse_selection": [
+              {
+                "subset": "filled_hours",
+                "hours": 3134,
+                "avg_|s_hat|": 16.04,
+                "avg_|spread|": 41.6,
+                "sign_hit%": 64.7,
+                "avg_edge/MWh": 18.49,
+                "da_err_signed": -7.69
+              },
+              {
+                "subset": "unfilled_hours",
+                "hours": 1270,
+                "avg_|s_hat|": 9.01,
+                "avg_|spread|": 37.68,
+                "sign_hit%": 53.0,
+                "avg_edge/MWh": 1.42,
+                "da_err_signed": -11.21
+              }
+            ]
+          }
+        },
+        "crowd": {
+          "title": "PART 6 \u00b7 MULTI-PLAYER CROWD STRESS TEST (Noise & Herding Flow)",
+          "summary": {
+            "zero_crowd_bot_daily": 40614.0,
+            "heavy_herd_bot_daily": 14886.0,
+            "heavy_herd_capture_pct": 17.0,
+            "heavy_herd_limit_edge_vs_taker": -3717.0,
+            "heavy_herd_2sided_mm_edge": -13324.0
+          },
+          "tables": {
+            "crowd_scenarios": [
+              {
+                "scenario": "zero_crowd",
+                "crowd_std": 0.0,
+                "crowd_herd": 0.0,
+                "bot_EUR/d": 40614,
+                "taker_EUR/d": 41809,
+                "2sidedMM_EUR/d": 35359,
+                "oracle_EUR/d": 154314,
+                "bot_cap%": 26.3,
+                "bot_vs_taker": -1195,
+                "2sided_vs_bot": -5255
+              },
+              {
+                "scenario": "noise_400MW",
+                "crowd_std": 400.0,
+                "crowd_herd": 0.0,
+                "bot_EUR/d": 41328,
+                "taker_EUR/d": 40674,
+                "2sidedMM_EUR/d": 38179,
+                "oracle_EUR/d": 158626,
+                "bot_cap%": 26.1,
+                "bot_vs_taker": 654,
+                "2sided_vs_bot": -3149
+              },
+              {
+                "scenario": "herd_500MW",
+                "crowd_std": 250.0,
+                "crowd_herd": 500.0,
+                "bot_EUR/d": 26035,
+                "taker_EUR/d": 29736,
+                "2sidedMM_EUR/d": 14465,
+                "oracle_EUR/d": 116658,
+                "bot_cap%": 22.3,
+                "bot_vs_taker": -3700,
+                "2sided_vs_bot": -11570
+              },
+              {
+                "scenario": "heavy_herd_1000MW",
+                "crowd_std": 400.0,
+                "crowd_herd": 1000.0,
+                "bot_EUR/d": 14886,
+                "taker_EUR/d": 18603,
+                "2sidedMM_EUR/d": 1562,
+                "oracle_EUR/d": 87807,
+                "bot_cap%": 17.0,
+                "bot_vs_taker": -3717,
+                "2sided_vs_bot": -13324
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

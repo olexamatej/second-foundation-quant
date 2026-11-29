@@ -166,3 +166,31 @@ The dashboard can evaluate every checked-in bot policy, including the live selec
 ### HOLD — `round2-daily-fundamental-level`
 - Got: replay candidate implemented; remote Round 2 baseline submission timed out at Eval Hub and no job ID was returned. VM SSH also timed out; direct MetaCentrum access was not available with the current credentials. Neither eval result nor `[IDENTICAL]` is verified. No bot changes.
 - Why / next: restore access, check the queue for `round2-daily-fundamental-level-r2-base` before resubmitting, then run Round 2 baseline/parity/candidate and repeat on the full panel. This HOLD is infrastructure-only, not a verdict on the mechanic.
+
+## [01:15] HYPOTHESIS wrong-side-fix-local-replay (Explore)
+
+Pre-registered before looking at results. VM + dashboard are down (docs/INFRASTRUCTURE.md), user explicitly
+authorized local evals for this session. No local DB covers Round 2 (2025-07-31+): best local panel is
+/tmp/live_wind_eval.sqlite3, 195 brief days 2024-12-31..2025-07-14 (Round 1 era, 20 MW), plus the 2023-24 archive.
+
+Local evidence panels (dev, `market_full` = archive 549d @60MW/10 orders + live rounds from the DB @ their own
+constraints):
+- `local-current-634` baseline: 20261128T235746Z_dev_bot_current_strategy_d4960d (n=634, mean 15608.5/day).
+- R1-era live slice (20 MW, 1 order): SF_MARKET_DB=/tmp/live_wind_eval.sqlite3, window 2025-01-15..2025-07-14.
+
+Variants under WrongSideFix flags (one mechanic = one flag, all-off = [IDENTICAL] to bot.strategy.decide):
+- v2a_nowind  (drop_wind_level): drop the wind level adjustment (frozen wind weights live-inverted).
+- v2a_nodrift (drop_wind_level + no_drift_shift): also drop the v2rb drift shift.
+- v2a_online  (drop_wind_level + online_spread): online refit of the spread model, causal, half-life 45d.
+- v2a_fast    (drop_wind_level + online_no_lags + online_fast_hl): drop lag overlays + faster online refit (21d).
+- v2a_pure    (drop_wind_level + online_pure_outlook): online refit on pure gate-known outlook features only.
+- v2a_pure_fast (drop_wind_level + online_pure_outlook + online_fast_hl): pure outlook + 21d half-life.
+- v2a_resid   (drop_wind_level + online_residual + online_no_lags): online model of the residual after frozen s_v2.
+- v2a_soft    (drop_wind_level + online_no_lags + soft_sizing): soft sizing slope k=0.08 with min_edge deadzone.
+- v2a_full    (drop_wind_level + online_no_lags + online_dhat + soft_sizing): online spread + online d_hat + soft sizing.
+
+Decision rule (fixed now, before any run): evaluate on (a) archive-only market_historical 549d @60MW/10
+and (b) the R1-era live slice 2025-01-15..2025-07-14 @20MW/1 order. KEEP a variant only if it beats the
+all-off baseline on BOTH panels with paired t >= 2.0 (deflate over days) AND drops the wrong-side share on
+(b). KILL any variant that loses on the archive sign-check. Round 2 (2025-07-31+) replay stays pending
+until the VM recovers; no KEEP/PROMOTE from local panels alone — they gate only which variants to re-run.

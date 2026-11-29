@@ -1,5 +1,6 @@
 .venv/
 .env
+/openrouter_ping.py
 __pycache__/
 *.pyc
 .pytest_cache/

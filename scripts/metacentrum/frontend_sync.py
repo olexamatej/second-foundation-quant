@@ -23,7 +23,6 @@ from pathlib import Path
 from typing import Any
 
 COMPUTE_HEARTBEAT_TTL_S = 90
-MARKET_DB_REFRESH_S = 30
 KERBEROS_RENEW_INTERVAL_S = 4 * 3600
 
 
@@ -136,7 +135,6 @@ def main() -> int:
     signal.signal(signal.SIGINT, _stop)
     signal.signal(signal.SIGTERM, _stop)
 
-    last_market_db_fetch = 0.0
     last_kinit_renew = time.time()
     print(f"[frontend_sync] started on {frontend_host} | hub={base_url} | spool={spool}", flush=True)
 
@@ -225,9 +223,12 @@ def main() -> int:
                                 or spec.get("dataset") == "full"
                             )
                             if needs_market_db:
-                                if time.time() - last_market_db_fetch >= MARKET_DB_REFRESH_S or not (spool / "market_db" / "live.sqlite3").is_file():
-                                    client.download("/worker/market-db", spool / "market_db" / "live.sqlite3")
-                                    last_market_db_fetch = time.time()
+                                # Refresh for each claimed batch. The previous
+                                # 30-second cache let a burst of jobs silently
+                                # score a stale, archive-only Round 2 window.
+                                # HubClient.download replaces atomically, so a
+                                # running compute worker never sees a partial DB.
+                                client.download("/worker/market-db", spool / "market_db" / "live.sqlite3")
                             atomic_write_json(spool / "inbox" / f"{job_id}.json", job)
                             print(f"[frontend_sync] staged {job['kind']} job {job_id[:8]} -> inbox/", flush=True)
                         except Exception as exc:
