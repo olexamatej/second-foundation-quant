@@ -1,0 +1,7 @@
+hours with da, d_hat, cpimp: 7391 2025-07-31 2027-09-22
+r2: MAE d_hat  22.28  cpimp   8.03  naive cp(D-1)  25.48 | corr(da-d_hat, cpimp-d_hat) +0.845 n3407
+    hourly y ~ S + gap(06-23): b_gap +0.034 (t +0.8); b_S +0.44
+    daily  y ~ S + gap: b_gap -0.003 (t -0.0) n142
+r3: MAE d_hat  35.97  cpimp   5.02  naive cp(D-1)  15.44 | corr(da-d_hat, cpimp-d_hat) +0.977 n3984
+    hourly y ~ S + gap(06-23): b_gap -0.024 (t -1.0); b_S +0.09
+    daily  y ~ S + gap: b_gap +0.266 (t +1.5) n166

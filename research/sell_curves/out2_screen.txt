@@ -1,0 +1,28 @@
+hourly 43224 days 1801 2023-01-02..2027-12-09; with curve feature 38016 h
+SELL rule vs krejzac label: 1.0000 (n 1072)
+validation hourly corr(DA_D - cp_D-1, impA) +0.926, with lin +0.396, n 38016
+   hist: corr +0.930  slope +1.03  n 17496
+   r1: corr +0.932  slope +1.07  n 1800
+   r2: corr +0.927  slope +1.14  n 11424
+   r3: corr +0.915  slope +1.15  n 7296
+
+Day: y ~ shm + x (x per 1 sd) | coef(t) | AUC of -x for SELL (high implied DA -> SELL)
+impA       | hist 23-07..24  -3.5(-2.1) AUC 0.47 | r1+r2 05-17..   +0.9(+0.5) AUC 0.52 | r3 all ..09-22  -0.6(-0.2) AUC 0.48 | r3 May-Jun      +5.4(+0.8) AUC 0.59 | r3 07-01..09-2  -1.5(-0.3) AUC 0.40
+impB       | hist 23-07..24  -3.7(-2.3) AUC 0.46 | r1+r2 05-17..   +1.0(+0.5) AUC 0.52 | r3 all ..09-22  +0.7(+0.3) AUC 0.51 | r3 May-Jun      +7.0(+1.1) AUC 0.62 | r3 07-01..09-2  +0.3(+0.1) AUC 0.45
+lin        | hist 23-07..24  -1.1(-0.7) AUC 0.48 | r1+r2 05-17..   -0.8(-0.4) AUC 0.50 | r3 all ..09-22  -5.8(-2.0) AUC 0.46 | r3 May-Jun      +3.0(+0.4) AUC 0.62 | r3 07-01..09-2  +0.8(+0.2) AUC 0.37
+nonlin     | hist 23-07..24  -3.0(-1.8) AUC 0.47 | r1+r2 05-17..   +2.8(+1.5) AUC 0.53 | r3 all ..09-22  +9.4(+3.3) AUC 0.53 | r3 May-Jun      +3.0(+0.5) AUC 0.49 | r3 07-01..09-2  -4.3(-0.8) AUC 0.52
+impA_z     | hist 23-07..24  -3.3(-2.0) AUC 0.47 | r1+r2 05-17..   +0.3(+0.2) AUC 0.51 | r3 all ..09-22  -0.8(-0.3) AUC 0.48 | r3 May-Jun      +6.5(+1.0) AUC 0.61 | r3 07-01..09-2  -1.2(-0.2) AUC 0.40
+impB_z     | hist 23-07..24  -3.6(-2.2) AUC 0.46 | r1+r2 05-17..   +0.5(+0.2) AUC 0.51 | r3 all ..09-22  +0.3(+0.1) AUC 0.51 | r3 May-Jun      +8.0(+1.2) AUC 0.65 | r3 07-01..09-2  +0.2(+0.0) AUC 0.44
+lin_z      | hist 23-07..24  -1.2(-0.7) AUC 0.48 | r1+r2 05-17..   -0.5(-0.3) AUC 0.50 | r3 all ..09-22  -4.3(-1.5) AUC 0.46 | r3 May-Jun      +3.6(+0.5) AUC 0.63 | r3 07-01..09-2  +0.9(+0.2) AUC 0.37
+nonlin_z   | hist 23-07..24  -3.1(-1.9) AUC 0.46 | r1+r2 05-17..   +2.4(+1.3) AUC 0.54 | r3 all ..09-22  +6.2(+2.2) AUC 0.52 | r3 May-Jun      +3.3(+0.5) AUC 0.50 | r3 07-01..09-2  -4.4(-0.8) AUC 0.51
+
+Hourly: y_h ~ S_h + x_h (x per 1 sd), hours 06-23
+impA     | hist -3.23(-6.0) n9882 | r1r2 -0.11(-0.2) n9918 | r3 -0.44(-0.5) n5472
+nonlin   | hist -1.34(-2.5) n9882 | r1r2 +0.51(+0.8) n9918 | r3 +1.54(+1.6) n5472
+
+SELL vs non-SELL day means of impA (EUR/MWh), shm:
+  hist 23-07..24     SELL n105 impA  +3.36 shm  -7.67 | other impA  -0.50 shm  +2.29
+  r1+r2 05-17..      SELL n141 impA  -1.78 shm  -2.95 | other impA  -0.06 shm  +1.58
+  r3 all ..09-22     SELL n 70 impA  -0.07 shm  +0.13 | other impA  -1.47 shm  +0.66
+  r3 May-Jun         SELL n 13 impA  -3.13 shm  +1.02 | other impA  -0.32 shm  -0.69
+  r3 07-01..09-22    SELL n 27 impA  +1.86 shm  -3.14 | other impA  -1.52 shm  +1.85

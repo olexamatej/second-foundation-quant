@@ -115,3 +115,110 @@ feats → screen → control → proxy → reclear
 ```
 
 Run every script with `.venv/bin/python -I`.
+
+---
+
+# Round 2 (2026-11-29 ~05:30 UTC): leak re-measured to 12-11, curve-implied DA move
+
+**Verdict: KILL. All 4 pre-registered candidates fail Tier A and Tier B. No live change is proposed.**
+The main finding is a mechanism: released curves forecast tomorrow's DA very well, but the R̂ MM ladder already trades
+against the realised DA, so a DA forecast cannot add to the book.
+The May–Jun SELL-day leak was mostly a property of the book that traded then. It reversed from July onward.
+
+## Data cutoffs
+| source | range |
+|---|---|
+| `data/mirror/r3.csv` (krejzac mirror) | delivery 2026-11-23..2027-12-11, settled to 12-09 in the hourly frame |
+| `data/krejzac/days` | complete days 2025-01-01..**2027-12-11** (1075) |
+| curves (`data/sf_shadow` + `data/orders_decode` + 2023-24 archive) | to **2027-09-21**, so curve features exist for target days to 09-22 only |
+| pre-tilt Ŝ (`prep2.py` → `/tmp/sell_curves2/base.parquet`) | the stale VM log `/tmp/sf_r3x/fresh/shat_all.jsonl` (to 09-23, used only for pre-tilt Ŝ history) plus local `runs/live/shat_final.jsonl` (04-05..12-20), identical on the 4008 overlapping hours. Tilt check: slope 1.560 / 1.561 / 1.559 (all, ≤09-23, after) |
+| D̂ log | `runs/live/v2rd_dhat.jsonl` snapshot |
+| re-clear | 2027-04-05..09-21 (170 full days), own book from `pnl_vm.jsonl`. Own re-clear vs logged fill corr 1.0000, mean \|Δ\| 0.029 MW, cp vs DA 0.000 |
+
+No VM, no ssh, no game API and no network calls. All data came from local files.
+
+## 0. Leak re-measured (`leak.py`, `out2_leak.txt`)
+- The label rule |Σy|/Σ|y| ≥ 0.8 reproduces krejzac on 1075/1075 days.
+- In the table, "side right" means the sign of implied_avg_mw matches the side of the day.
+
+| SELL days | n | us €/d (t) | Els | Meow | side right us / Els / Meow | us implied MW |
+|---|---|---|---|---|---|---|
+| r1 | 53 | +7593 (3.4) | +11893 | +8345 | 0.68 / 0.74 / 0.66 | −5.9 |
+| r2 | 88 | +7393 (1.5) | +12397 | −645 | 0.56 / 0.58 / 0.51 | −4.0 |
+| r3 ..04-04 | 26 | −10334 (−1.4) | +11093 | +15306 | 0.54 / 0.46 / 0.58 | +6.3 |
+| r3 May–Jun | 13 | **−12501** (−1.3) | +52272 | −1245 | 0.31 / 0.77 / 0.62 | +6.8 |
+| r3 Jul–Sep | 18 | +29386 (1.3) | −14875 | +3263 | 0.67 / 0.33 / 0.56 | −22.9 |
+| r3 Oct–12-11 | 10 | +32620 (0.8) | −14049 | +15338 | 0.50 / 0.40 / 0.40 | −15.6 |
+| **r3 07-01..12-11** | 28 | **+30541** (1.6) | −14580 | +7575 | 0.61 / 0.36 / 0.50 | −20.3 |
+| r3 all | 71 | +5721 (0.7) | +11590 | +8670 | 0.51 / 0.51 / 0.56 | −4.4 |
+
+- The leak does not persist out of sample. From 07-01 we beat Els on SELL days by +45k/d, while Els lost on them.
+- **Re-clear of today's master book (k 0.02):**
+  - May–Jun SELL days: **+8227 €/d**, against −12501 logged.
+  - All 31 SELL days 04-05..09-21: +13090, against +3189 logged.
+  - The current book has already closed most of the gap.
+
+## 1. What is new in this angle
+Round 1 used curve *shape* in isolation: slope, cheap-supply depth, headroom and elasticity. This round combines the curve
+with the gate forecast change.
+- Take D−1's released curve for hour h.
+- Shift supply by ΔWind+ΔSolar (variant B also adds ΔThermal_announced) and demand by ΔLoad. Each Δ is the provider-mean
+  gate forecast of D minus that of D−1.
+- Re-clear the shifted curve. impA_h = cp_implied − cp(D−1,h) is the curve-implied DA move, which accounts for merit-order
+  steepness at the actual size of tomorrow's net-load shift.
+- Split impA into a linear part (lin = sl100 × Δnet / 100) and a nonlinear part (nonlin = impA − lin).
+
+It is gate-legal: X = D−1 curves are served at the D−2 12:00 round, and both forecasts are known by D−1 12:00. Script: `feats2.py`.
+
+**It is a very good DA forecaster** (`screen2.py`, `dhat2.py`):
+- corr(DA_D − cp_{D−1}, impA) is +0.93 in hist, r1, r2 and r3, with slope 1.03–1.15.
+- In r3, DA MAE is **5.0 EUR/MWh with cpimp versus 36.0 with our logged D̂** (r2: 8.0 vs 22.3).
+- **It still adds nothing to the spread beyond Ŝ.** In y ~ S + (D̂ − cpimp), b_gap is +0.03 (t 0.8) in r2 hourly and −0.02 (t −1.0) in r3.
+  - The book uses Ŝ for the size and the R̂ MM ladder for limits, and the ladder already conditions on the realised DA clearing.
+  - Knowing DA in advance is therefore redundant. Only RT-side information could help.
+
+## 2. Screen: y_D (mean 06–23) ~ shm + x, coefficient per 1 sd (t)
+| x | hist 23-07..24 | r1+r2 | r3 ..09-22 | r3 May–Jun | r3 07-01..09-22 | SELL AUC hist / May–Jun / OOS |
+|---|---|---|---|---|---|---|
+| impB_z | −3.7 (−2.3) | +1.0 (0.5) | +0.7 (0.3) | +7.0 (1.1) | +0.3 (0.1) | 0.46 / 0.62 / 0.45 |
+| impA hourly (y_h ~ S_h + x_h) | −3.2 (−6.0) | −0.1 (−0.2) | −0.4 (−0.5) | | | |
+| nonlin_z | −3.1 (−1.9) | +2.4 (1.3) | +6.2 (2.2) | +3.3 (0.5) | −4.4 (−0.8) | 0.46 / 0.50 / 0.51 |
+
+The archive effect is a zero-team artefact: archive curves contain no other teams. It is gone once the field trades (r1 onward).
+SELL days do not follow any particular curve-implied move (AUC 0.40–0.62, unstable sign).
+
+## 3. Scoring: increment over the master book, 20 MW/sd tilts on 06–23
+Proxy: `proxy2.py`, HIST = arch 23-07..24 + r1 (05-17..) + r2, R3 to 09-22. Re-clear: `reclear2.py`, unified R̂ MM `ew5-nel-8-44`, α 0.60.
+
+| cand | proxy HIST €/d (t), K .0195 | K .03 | proxy R3 ..09-22 | proxy OOS 07-01..09-22 | re-clear 04-05..09-21 (k .02) | re-clear OOS 07-01..09-21 | re-clear May–Jun SELL | verdict |
+|---|---|---|---|---|---|---|---|---|
+| P1 day impB_z, short when high | −35 (−0.08) | −143 (−0.33) | −838 (−0.87) | −685 (−0.43) | **−3324 (−2.22)**, ex5 −4838 | −1132 (−0.57) | −15224 | KILL |
+| P2 hourly impA/29 | −249 (−0.68) | −347 (−0.95) | −106 (−0.20) | −44 (−0.06) | −896 (−1.05) | −18 (−0.01) | −5401 | KILL |
+| P3 = P1 short-only (SELL fix) | −328 (−1.01) | −382 (−1.18) | −770 (−1.27) | −1036 (−1.01) | −1943 (−1.80) | −1159 (−0.81) | +1583 | KILL (helps SELL days, loses more elsewhere) |
+| C1 nonlin_z, + (control) | −83 (−0.22) | −125 (−0.33) | +874 (1.01) | −811 (−0.49) | −899 (−0.58) | −2353 (−0.87) | +994 | KILL |
+
+- k 0.0087 and 0.028 change the re-clear means by ≤ 0.1k.
+- Tier B z, using the hist proxy t and the re-clear t:
+  - P1: −1.63
+  - P2: −1.22
+  - P3: −1.99
+  - C1: −0.57
+- The proxy OOS cannot reach 12-11, because the features need curves and the curves end 09-21.
+
+## Recommendation
+- No live change.
+- Stop treating SELL days as a direction leak to fix:
+  - Under today's master the re-clear is +8.2k/d on the May–Jun SELL days.
+  - Logged live is +30.5k/d on 28 SELL days from 07-01 to 12-11.
+- Do not retest:
+  - the curve-implied DA move as a spread/day tilt;
+  - a curve-implied DA forecast as a D̂ replacement. It is a far better DA forecast (MAE 5 vs 36), but the MM ladder makes it redundant.
+- Still open, low EV: use cpimp only where the book prices against D̂, i.e. any remaining D̂-based ladder path. Master uses R̂ MM on all products, so there is nothing to wire today.
+
+Run order for round 2:
+
+```
+leak → prep2 → feats2 → screen2 → dhat2 → proxy2 → reclear2
+```
+
+Use `.venv/bin/python -I` for every script. Outputs are in `out2_*.txt`. Intermediate files are in `/tmp/sell_curves2/` (not committed).
