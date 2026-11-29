@@ -1,0 +1,122 @@
+re-clear hours 6996, days 394, 2025-07-31..2026-10-11, late from 2026-08-29
+max |frame Ŝ - record Ŝ| = 0 (n missing frame rows 0)
+
+################ cap 180 (β = 0.10) ################
+
+-- base rc: hist +nan€/d (n 0) | live20 +nan€/d (n 0) | live60 +4910€/d (n 394) | fresh +3378
+
+-- base px: hist +12718€/d (n 549) | live20 +13438€/d (n 211) | live60 +5257€/d (n 438) | fresh +2335
+
+== s_REN_wf_all
+  px hist    n 549 |    -427 €/d | t -1.39 | ex5    -630 | halves -0.69/-1.97 | pos 0.36 | months +5/-10
+  px live20  n 211 |   +1090 €/d | t +1.63 | ex5    +544 | halves +1.22/+1.10 | pos 0.55 | months +5/-2
+  px live60  n 438 |    +150 €/d | t +0.15 | ex5    -640 | halves -0.49/+0.40 | pos 0.49 | months +8/-8
+  px fresh   n  52 |   -6831 €/d | t -2.64 | ex5  -10270 | halves -1.93/-1.71 | pos 0.42 | months +1/-2
+  rc live60  n 394 |    -332 €/d | t -0.38 | ex5   -1119 | halves -0.89/+0.03 | pos 0.48 | months +8/-8
+  rc fresh   n  46 |   -7649 €/d | t -2.91 | ex5  -11426 | halves -1.98/-2.02 | pos 0.37 | months +1/-2
+  rc pre-fresh60 n 348 |    +636 €/d | t +0.76 | ex5    -244 | halves -1.20/+1.54 | pos 0.50 | months +8/-6
+
+== s_REN_wf_live
+  px hist    n 549 |      +0 €/d | t  +nan | ex5      +0 | halves  +nan/ +nan | pos 0.00 | months +0/-0
+  px live20  n 211 |   +2316 €/d | t +1.25 | ex5    +747 | halves +1.68/+0.50 | pos 0.34 | months +3/-1
+  px live60  n 438 |    -217 €/d | t -0.14 | ex5   -1487 | halves -0.84/+0.32 | pos 0.48 | months +8/-8
+  px fresh   n  52 |  -10464 €/d | t -2.70 | ex5  -15587 | halves -1.99/-1.74 | pos 0.40 | months +1/-2
+  rc live60  n 394 |   -1083 €/d | t -0.77 | ex5   -2295 | halves -1.15/-0.18 | pos 0.48 | months +7/-9
+  rc fresh   n  46 |  -12058 €/d | t -2.99 | ex5  -17814 | halves -2.09/-2.00 | pos 0.37 | months +1/-2
+  rc pre-fresh60 n 348 |    +368 €/d | t +0.27 | ex5    -986 | halves -1.30/+1.22 | pos 0.50 | months +7/-7
+
+== s_WREV_wf_all
+  px hist    n 549 |     -83 €/d | t -0.99 | ex5    -162 | halves -1.59/+1.10 | pos 0.41 | months +10/-5
+  px live20  n 211 |    +207 €/d | t +1.27 | ex5     +31 | halves +1.36/+0.28 | pos 0.58 | months +5/-2
+  px live60  n 438 |    +244 €/d | t +2.22 | ex5    +145 | halves +1.23/+1.80 | pos 0.52 | months +12/-4
+  px fresh   n  52 |    +282 €/d | t +1.39 | ex5     -84 | halves +1.83/+0.13 | pos 0.52 | months +2/-1
+  rc live60  n 394 |    +190 €/d | t +1.66 | ex5     +74 | halves +1.08/+1.24 | pos 0.53 | months +12/-4
+  rc fresh   n  46 |    +282 €/d | t +1.45 | ex5    -102 | halves +0.76/+1.37 | pos 0.57 | months +3/-0
+  rc pre-fresh60 n 348 |    +178 €/d | t +1.40 | ex5     +47 | halves +0.93/+1.02 | pos 0.53 | months +10/-4
+
+== s_WREV_wf_live
+  px hist    n 549 |      +0 €/d | t  +nan | ex5      +0 | halves  +nan/ +nan | pos 0.00 | months +0/-0
+  px live20  n 211 |    +191 €/d | t +0.62 | ex5    -122 | halves +1.03/+0.06 | pos 0.31 | months +3/-1
+  px live60  n 438 |    +416 €/d | t +2.05 | ex5    +243 | halves +1.19/+1.62 | pos 0.52 | months +12/-4
+  px fresh   n  52 |    +422 €/d | t +1.35 | ex5    -143 | halves +1.82/+0.10 | pos 0.52 | months +2/-1
+  rc live60  n 394 |    +312 €/d | t +1.51 | ex5    +124 | halves +0.91/+1.21 | pos 0.53 | months +12/-4
+  rc fresh   n  46 |    +400 €/d | t +1.31 | ex5    -178 | halves +0.83/+0.99 | pos 0.52 | months +2/-1
+  rc pre-fresh60 n 348 |    +300 €/d | t +1.30 | ex5     +87 | halves +0.81/+1.01 | pos 0.53 | months +10/-4
+
+== s_WSKILL_wf_all
+  px hist    n 549 |    -129 €/d | t -0.49 | ex5    -317 | halves +0.51/-0.63 | pos 0.39 | months +10/-4
+  px live20  n 211 |     -19 €/d | t -0.09 | ex5    -303 | halves +0.54/-1.14 | pos 0.50 | months +3/-4
+  px live60  n 438 |     -14 €/d | t -0.28 | ex5     -65 | halves -0.07/-0.52 | pos 0.48 | months +8/-8
+  px fresh   n  52 |     -86 €/d | t -1.15 | ex5    -180 | halves -1.03/-0.66 | pos 0.35 | months +2/-1
+  rc live60  n 394 |     -12 €/d | t -0.21 | ex5     -67 | halves +0.34/-1.28 | pos 0.49 | months +8/-8
+  rc fresh   n  46 |    -130 €/d | t -1.82 | ex5    -210 | halves -1.70/-0.94 | pos 0.43 | months +2/-1
+  rc pre-fresh60 n 348 |      +4 €/d | t +0.07 | ex5     -59 | halves +0.60/-1.19 | pos 0.50 | months +7/-7
+
+== s_WSKILL_wf_live
+  px hist    n 549 |      +0 €/d | t  +nan | ex5      +0 | halves  +nan/ +nan | pos 0.00 | months +0/-0
+  px live20  n 211 |    -118 €/d | t -0.49 | ex5    -377 | halves +0.37/-0.93 | pos 0.29 | months +1/-3
+  px live60  n 438 |     -71 €/d | t -0.84 | ex5    -143 | halves -0.68/-0.50 | pos 0.48 | months +8/-8
+  px fresh   n  52 |    -234 €/d | t -1.29 | ex5    -467 | halves -1.15/-0.74 | pos 0.35 | months +2/-1
+  rc live60  n 394 |     -96 €/d | t -1.09 | ex5    -177 | halves -0.53/-1.11 | pos 0.49 | months +7/-9
+  rc fresh   n  46 |    -255 €/d | t -1.16 | ex5    -512 | halves -1.82/-0.13 | pos 0.41 | months +2/-1
+  rc pre-fresh60 n 348 |     -75 €/d | t -0.80 | ex5    -167 | halves -0.43/-0.80 | pos 0.50 | months +6/-8
+
+################ cap 60 (β = 0.10) ################
+
+-- base rc: hist +nan€/d (n 0) | live20 +nan€/d (n 0) | live60 +2999€/d (n 394) | fresh +1521
+
+-- base px: hist +9700€/d (n 549) | live20 +9858€/d (n 211) | live60 +3248€/d (n 438) | fresh +541
+
+== s_REN_wf_all
+  px hist    n 549 |    -296 €/d | t -1.25 | ex5    -478 | halves -0.46/-2.04 | pos 0.34 | months +5/-10
+  px live20  n 211 |    +393 €/d | t +0.83 | ex5     -66 | halves +0.83/+0.40 | pos 0.49 | months +5/-2
+  px live60  n 438 |    -359 €/d | t -0.51 | ex5    -942 | halves -0.97/-0.06 | pos 0.50 | months +6/-10
+  px fresh   n  52 |   -4312 €/d | t -2.51 | ex5   -7431 | halves -1.69/-1.75 | pos 0.42 | months +1/-2
+  rc live60  n 394 |    -568 €/d | t -0.93 | ex5   -1067 | halves -1.07/-0.43 | pos 0.48 | months +5/-11
+  rc fresh   n  46 |   -5032 €/d | t -2.98 | ex5   -8271 | halves -1.84/-2.18 | pos 0.37 | months +1/-2
+  rc pre-fresh60 n 348 |     +22 €/d | t +0.04 | ex5    -511 | halves -1.35/+0.93 | pos 0.50 | months +5/-9
+
+== s_REN_wf_live
+  px hist    n 549 |      +0 €/d | t  +nan | ex5      +0 | halves  +nan/ +nan | pos 0.00 | months +0/-0
+  px live20  n 211 |    +237 €/d | t +0.23 | ex5    -960 | halves +1.28/-0.03 | pos 0.29 | months +2/-2
+  px live60  n 438 |    -917 €/d | t -0.84 | ex5   -1832 | halves -1.22/-0.22 | pos 0.49 | months +6/-10
+  px fresh   n  52 |   -5869 €/d | t -2.32 | ex5  -10240 | halves -1.40/-1.81 | pos 0.38 | months +1/-2
+  rc live60  n 394 |   -1250 €/d | t -1.29 | ex5   -1952 | halves -1.24/-0.68 | pos 0.49 | months +5/-11
+  rc fresh   n  46 |   -7119 €/d | t -2.74 | ex5  -11670 | halves -1.61/-2.14 | pos 0.37 | months +1/-2
+  rc pre-fresh60 n 348 |    -474 €/d | t -0.47 | ex5   -1223 | halves -1.37/+0.50 | pos 0.50 | months +5/-9
+
+== s_WREV_wf_all
+  px hist    n 549 |    -115 €/d | t -1.87 | ex5    -178 | halves -1.73/-0.77 | pos 0.38 | months +7/-8
+  px live20  n 211 |     +44 €/d | t +0.39 | ex5     -72 | halves +0.46/-0.00 | pos 0.49 | months +4/-3
+  px live60  n 438 |    +157 €/d | t +1.88 | ex5     +73 | halves +0.67/+1.73 | pos 0.51 | months +10/-6
+  px fresh   n  52 |    +160 €/d | t +0.79 | ex5    -119 | halves +1.28/-0.14 | pos 0.48 | months +2/-1
+  rc live60  n 394 |    +103 €/d | t +1.31 | ex5     +16 | halves +0.76/+1.04 | pos 0.53 | months +9/-7
+  rc fresh   n  46 |    +179 €/d | t +0.93 | ex5    -110 | halves +0.11/+1.51 | pos 0.54 | months +2/-1
+  rc pre-fresh60 n 348 |     +93 €/d | t +1.09 | ex5      -6 | halves +0.77/+0.75 | pos 0.53 | months +8/-6
+
+== s_WREV_wf_live
+  px hist    n 549 |      +0 €/d | t  +nan | ex5      +0 | halves  +nan/ +nan | pos 0.00 | months +0/-0
+  px live20  n 211 |     -66 €/d | t -0.39 | ex5    -314 | halves -0.84/-0.27 | pos 0.24 | months +2/-2
+  px live60  n 438 |    +267 €/d | t +1.74 | ex5    +111 | halves +0.69/+1.56 | pos 0.51 | months +11/-5
+  px fresh   n  52 |    +239 €/d | t +0.76 | ex5    -200 | halves +1.28/-0.17 | pos 0.46 | months +2/-1
+  rc live60  n 394 |    +174 €/d | t +1.23 | ex5     +33 | halves +0.57/+1.12 | pos 0.52 | months +11/-5
+  rc fresh   n  46 |    +243 €/d | t +0.81 | ex5    -205 | halves +0.18/+1.14 | pos 0.54 | months +2/-1
+  rc pre-fresh60 n 348 |    +165 €/d | t +1.06 | ex5      +5 | halves +0.64/+0.82 | pos 0.52 | months +10/-4
+
+== s_WSKILL_wf_all
+  px hist    n 549 |    -190 €/d | t -0.96 | ex5    -314 | halves -0.13/-0.97 | pos 0.37 | months +6/-8
+  px live20  n 211 |    -128 €/d | t -0.96 | ex5    -262 | halves -0.46/-0.98 | pos 0.47 | months +1/-6
+  px live60  n 438 |     +13 €/d | t +0.30 | ex5     -32 | halves +0.36/-0.10 | pos 0.47 | months +9/-7
+  px fresh   n  52 |     -41 €/d | t -0.74 | ex5    -137 | halves -0.65/-0.40 | pos 0.35 | months +2/-1
+  rc live60  n 394 |     +19 €/d | t +0.44 | ex5     -32 | halves +0.85/-1.02 | pos 0.49 | months +9/-7
+  rc fresh   n  46 |     -82 €/d | t -1.72 | ex5    -158 | halves -1.53/-0.90 | pos 0.46 | months +2/-1
+  rc pre-fresh60 n 348 |     +32 €/d | t +0.68 | ex5     -26 | halves +1.16/-1.14 | pos 0.49 | months +8/-6
+
+== s_WSKILL_wf_live
+  px hist    n 549 |      +0 €/d | t  +nan | ex5      +0 | halves  +nan/ +nan | pos 0.00 | months +0/-0
+  px live20  n 211 |    -152 €/d | t -1.21 | ex5    -257 | halves -1.13/-1.03 | pos 0.27 | months +0/-4
+  px live60  n 438 |     -20 €/d | t -0.29 | ex5     -85 | halves +0.16/-0.63 | pos 0.47 | months +10/-6
+  px fresh   n  52 |    -122 €/d | t -0.90 | ex5    -355 | halves -0.83/-0.44 | pos 0.35 | months +2/-1
+  rc live60  n 394 |     -38 €/d | t -0.55 | ex5    -112 | halves +0.29/-1.28 | pos 0.48 | months +10/-6
+  rc fresh   n  46 |    -138 €/d | t -0.82 | ex5    -382 | halves -1.70/+0.13 | pos 0.48 | months +2/-1
+  rc pre-fresh60 n 348 |     -25 €/d | t -0.33 | ex5    -108 | halves +0.44/-1.24 | pos 0.49 | months +9/-5
