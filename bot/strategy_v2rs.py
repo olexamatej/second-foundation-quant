@@ -27,6 +27,10 @@ from bot import strategy_v2rb as v2rb
 
 OFF = float(os.environ.get("SF_V2RS_OFF", "20"))  # EUR/MWh
 FRAC = float(os.environ.get("SF_V2RS_FRAC", "0.5"))
+# H13 (research/sf60_fills, research/sf_re_re6): when |Ŝ| < WEAK_S the aggressive half sits WEAK_OFF EUR over the
+# ladder instead of OFF. Live re-clear 60 MW 120 d +426 EUR/day (t 2.41); history 550 d t 1.41. WEAK_S = 0 disables it.
+WEAK_S = float(os.environ.get("SF_V2RS_WEAK_S", "13"))  # EUR/MWh
+WEAK_OFF = float(os.environ.get("SF_V2RS_WEAK_OFF", "10"))  # EUR/MWh
 _base_ladder = v2.ladder
 
 
@@ -54,7 +58,8 @@ def ladder(s_hat: float, d_hat: float, cap_mw: float, n: int, lo: float, hi: flo
         return []
     q = min(cap_mw, abs(s_hat) / (2 * v2.K_REAL))
     na = min(n, max(1, round(n * FRAC)))
-    out = _tranches(s_hat, d_hat, q * FRAC, na, lo, hi, OFF)
+    off = WEAK_OFF if abs(s_hat) < WEAK_S else OFF
+    out = _tranches(s_hat, d_hat, q * FRAC, na, lo, hi, off)
     if na < n and FRAC < 1:
         out += _tranches(s_hat, d_hat, q * (1 - FRAC), n - na, lo, hi, 0.0)
     return out

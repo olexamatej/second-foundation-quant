@@ -5,6 +5,7 @@ v2's fallback is v1, and v1's last resort calls bot.strategy.decide, which is th
 re-entry to v0 instead of recursing back into v2rs.
 """
 
+import importlib
 from pathlib import Path
 import sys
 from typing import Any
@@ -12,6 +13,11 @@ from typing import Any
 import pandas as pd
 
 from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rs, thermal_merit, wind_level
+
+# The running process imported strategy_v2rs before H13 existed; reload it once so the hot-reloaded selector gets it.
+# Safe between rounds: v2rs only holds constants and captures v2.ladder, which decide() always restores.
+if not hasattr(strategy_v2rs, "WEAK_S"):
+    strategy_v2rs = importlib.reload(strategy_v2rs)
 
 FUEL_LIMITS = False
 WIND_LEVEL = False
@@ -25,7 +31,8 @@ _thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and 
 NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("" if strategy_v2rb.SOLAR else "-nosolar")
         + ("-wind-level" if _wind_active else "")
-        + ("-thermal-nuc" if _thermal_active else ""))
+        + ("-thermal-nuc" if _thermal_active else "")
+        + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else ""))
 _active = False
 
 
