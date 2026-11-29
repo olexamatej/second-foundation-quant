@@ -347,8 +347,8 @@ class Handler(BaseHTTPRequestHandler):
                     if agent_teams and (params.keys() - {"end", "days"} or any(len(v) != 1 for v in params.values())):
                         raise ValueError
                     span = (params.get("days") or ["7"])[0]
-                    if span not in ("1", "7", "14", "30", "all"):
-                        raise ValueError("days must be 1, 7, 14, 30, or all")
+                    if span not in ("1", "7", "14", "30", "all", "r2"):
+                        raise ValueError("days must be 1, 7, 14, 30, r2, or all")
                     end_raw = (params.get("end") or [""])[0].strip()
                     end_day = str(delivery_date(end_raw)) if end_raw else None
                 except ValueError:

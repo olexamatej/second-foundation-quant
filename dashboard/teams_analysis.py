@@ -43,6 +43,16 @@ else:
     from market import DEPLOYED_STRATEGIES, _canonical_hour_iso
 
 DEFAULT_SCREEN_URL = "https://hackathon.ana.secfo.dev/screen/data"
+# Round 2 of the game: first 60 MW delivery day (leaderboard round 212).
+ROUND2_START = date(2025, 7, 31)
+
+
+def round2_start_day(all_days: list[str]) -> str | None:
+    """First leaderboard delivery day of Round 2, or None if it is not in the data."""
+    for day_str in all_days:
+        if date.fromisoformat(day_str) >= ROUND2_START:
+            return day_str
+    return None
 DEFAULT_TEAM_NAME = "bahnaci.cz"
 SCREEN_CACHE_TTL_SEC = 20.0
 SCREEN_TIMEOUT_SEC = 8.0
@@ -577,6 +587,14 @@ def teams_overview(
     if span == "all":
         start_idx = 0
         span_label = f"Vše ({end_idx + 1} dní)"
+    elif span == "r2":
+        r2_day = round2_start_day(all_days)
+        if r2_day is None:
+            raise RuntimeError("Round 2 zatím nezačala (žádné kolo od 2025-07-31).")
+        if date.fromisoformat(all_days[end_idx]) < ROUND2_START:
+            end_idx = all_days.index(r2_day)
+        start_idx = all_days.index(r2_day)
+        span_label = f"Round 2 ({end_idx - start_idx + 1} dní)"
     else:
         count = max(1, int(span))
         start_idx = max(0, end_idx - count + 1)

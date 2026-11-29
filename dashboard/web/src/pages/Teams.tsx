@@ -22,10 +22,10 @@ import type {
 import { pnlClass } from "./MarketBots";
 
 const SPANS: { value: TeamsSpan; label: string }[] = [
-  { value: "1", label: "1 den" },
   { value: "7", label: "7 dní" },
   { value: "14", label: "14 dní" },
   { value: "30", label: "30 dní" },
+  { value: "r2", label: "Round 2" },
   { value: "all", label: "Vše" },
 ];
 

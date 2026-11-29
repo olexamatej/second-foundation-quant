@@ -49,7 +49,7 @@ def catalog() -> dict:
             },
             "teams": {
                 "path": "api/agent/v1/teams",
-                "query": {"days": ["1", "7", "14", "30", "all"], "end": "optional YYYY-MM-DD from available_days"},
+                "query": {"days": ["1", "7", "14", "30", "r2", "all"], "end": "optional YYYY-MM-DD from available_days; r2 anchors the start at Round 2's first 60 MW delivery day (2025-07-31)"},
                 "description": "All teams, every published daily PnL in the window, rankings, benchmarks and regime losses.",
             },
             "team_day": {

@@ -175,7 +175,7 @@ export interface LiveDayAnalysis {
   rows: AnalysisHour[];
 }
 
-export type TeamsSpan = "1" | "7" | "14" | "30" | "all";
+export type TeamsSpan = "1" | "7" | "14" | "30" | "r2" | "all";
 export type TeamsRegime = "one_sided_sell" | "one_sided_buy" | "mixed" | "unknown";
 export type TeamsTone = "bad" | "warn" | "good" | "info";
 
