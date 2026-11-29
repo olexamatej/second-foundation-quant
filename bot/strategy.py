@@ -108,11 +108,11 @@ RHAT_MM_JUMP = False
 #   R3 180 MW (202d) +15,620 (+3.16M) vs +12,562 (+3,058/d, ex5 +4);
 #   All 654d: +11,375 vs +8,900 (Δ +2,474/d, t=+1.99, ex5 +1,482, Shrp +4.08 vs +3.77, DD -382k vs -446k).
 # Zero flags overridden; every change to JUMP/SHAPE/HOLIDAY/BUY_OFF/QMAX propagates automatically. Rollback: 0.0.
-# 2026-11-29 04:4x: off, replaced by RHAT_BLEND below. Independent curve re-clear (released curves, all 24 h, own book
+# 2026-11-29 04:4x: proposed off (replace by RHAT_BLEND below), not approved; stays live as deployed by 1dc4ceb. Independent curve re-clear (released curves, all 24 h, own book
 # stripped, /tmp/sf_lufy/h2h3.py) vs the 8f4436b book 80/40 at k 0.02: 180 MW +5.9k/day but t 1.62 (ex5 +1.4k,
 # DD -263k), 60 MW 2026 -3.5k/day (t -2.33, 3+/8- months), 2025 -1.4k. Fails Tier B and is significantly negative at
 # 60 MW. Code stays. Rollback: 0.55.
-RHAT_UNIFIED_ALPHA = 0.0
+RHAT_UNIFIED_ALPHA = 0.55
 # Book + R_hat MM blend: half of the book sized with jump RHAT_BLEND_JUMP (day/night MW/z) plus half of the R_hat
 # convex MM (strategy_rhat_mm ladder, all 24 h) centred at R_hat + RHAT_BLEND_JUMP_EUR * z * w(h); both legs are netted
 # into one monotone, non-crossing buy + sell ladder per product. MM leg missing (warm-up, error) -> the plain book.
@@ -120,7 +120,8 @@ RHAT_UNIFIED_ALPHA = 0.0
 # (/tmp/sf_lufy/h2h3.py): 180 MW +7.4k/day (t 3.17, 5/5 months +, ex5 +4.7k; k 0.0087/0.028 t 3.50/2.92), on the 45 days
 # after the grid window (02-15..03-31) +8.1k (t 2.01); 60 MW 2026 -0.35k (t -0.95), 2025 +0.57k (t 0.90).
 # Rollback: RHAT_BLEND = False.
-RHAT_BLEND = True
+# Not live: waits for the user's OK and a re-check on post-04-04 data. Enable: True (and RHAT_UNIFIED_ALPHA = 0.0).
+RHAT_BLEND = False
 RHAT_BLEND_W = 0.5
 RHAT_BLEND_JUMP = (120.0, 60.0)
 RHAT_BLEND_JUMP_EUR = 60.0
