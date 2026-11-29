@@ -511,3 +511,6 @@ do not deploy any of it.** Round-2 replay still pending VM; re-run only if a var
 
 ### HYPOTHESIS thermal-nuc-oct-receipt — exact accepted-book parity on exposed live gates
 - Before a thermal-off comparison, reconstruct the pinned 8b774cb selector on the two October round IDs in research/thermal_nuc_receipt/README.md. Require exact ordered receipt parity independently on each date. Missing parity means HOLD for live attribution. This is an execution diagnostic, with no expected performance gate, select query, or holdout use.
+### HYPOTHESIS full-path-structural-shape-fresh (2026-11-29, dev)
+
+- Freeze the all-hours 8b774cb reference on previously unused 2025-10-28 through 2026-03-22 dates. Retaining the demeaned final structural term should improve centered spread alignment and economic performance by at least one paired MDE across spread regimes on full-path days. Audit actual opening-time history, native branch and caps first. Zero exposed days ends the comparison as HOLD. Freeze fallback and every other component. Protocol in research/structural_shape_fresh/README.md.
