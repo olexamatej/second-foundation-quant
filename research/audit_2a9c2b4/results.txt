@@ -1,0 +1,62 @@
+=== VALIDATION: OWN re-clear vs actual daily PnL
+n753 corr 1.0000 mean +2513 vs +2512
+ladder sim NEW vs live 2a9c2b4 book (4 d, 2027-09-11..2027-09-14): buy MW corr 1.0000, best buy px corr 0.9977 mean diff +2.23, best sell px corr 0.9977 mean diff +2.23
+
+=== Matyáš-style: pre-R3 at cap 180  (k 0.02)
+R2a                  level CUR   +7179 U55   +9293 NEW  +14738 | NEW−U55 n238   +5445 t+2.46 ex5  +3044 | U55−CUR n238   +2115 t+1.28 ex5   +119 | NEW−CUR n238   +7559 t+2.69 ex5  +4655
+R2b                  level CUR   +8518 U55  +11755 NEW  +18167 | NEW−U55 n232   +6412 t+2.73 ex5  +3586 | U55−CUR n232   +3237 t+1.72 ex5  +1334 | NEW−CUR n232   +9649 t+3.40 ex5  +6706
+R3 ..08-07 (his)     level CUR  +11772 U55  +15223 NEW  +22589 | NEW−U55 n258   +7366 t+2.84 ex5  +4926 | U55−CUR n258   +3452 t+1.33 ex5   +863 | NEW−CUR n258  +10817 t+2.80 ex5  +6515
+R3 H1 ..03-31        level CUR  +17930 U55  +23207 NEW  +33297 | NEW−U55 n129  +10090 t+2.54 ex5  +5221 | U55−CUR n129   +5277 t+1.46 ex5   +879 | NEW−CUR n129  +15367 t+2.68 ex5  +8091
+R3 H2 04-01..08-07   level CUR   +5613 U55   +7240 NEW  +11881 | NEW−U55 n129   +4641 t+1.39 ex5   +635 | U55−CUR n129   +1626 t+0.43 ex5  -2633 | NEW−CUR n129   +6268 t+1.21 ex5  -1019
+OOS 08-08..          level CUR   -3314 U55   +7034 NEW   +8239 | NEW−U55 n 25   +1205 t+0.18 ex5 -12881 | U55−CUR n 25  +10348 t+1.31 ex5  -3472 | NEW−CUR n 25  +11553 t+1.09 ex5  -7786
+ALL ..08-07          level CUR   +9233 U55  +12180 NEW  +18613 | NEW−U55 n728   +6434 t+4.64 ex5  +5411 | U55−CUR n728   +2946 t+2.41 ex5  +1984 | NEW−CUR n728   +9380 t+4.99 ex5  +7802
+ALL                  level CUR   +8817 U55  +12009 NEW  +18269 | NEW−U55 n753   +6260 t+4.61 ex5  +5270 | U55−CUR n753   +3192 t+2.64 ex5  +2264 | NEW−CUR n753   +9452 t+5.11 ex5  +7928
+
+=== REAL caps: pre-R3 at 60 MW  (k 0.02)
+R2a                  level CUR   +5582 U55   +2793 NEW   +5992 | NEW−U55 n238   +3199 t+3.84 ex5  +2275 | U55−CUR n238   -2789 t-1.96 ex5  -4051 | NEW−CUR n238    +409 t+0.41 ex5   -598
+R2b                  level CUR   +6131 U55   +3348 NEW   +7012 | NEW−U55 n232   +3664 t+4.27 ex5  +2518 | U55−CUR n232   -2784 t-1.75 ex5  -4154 | NEW−CUR n232    +880 t+0.70 ex5   -318
+R3 ..08-07 (his)     level CUR  +11772 U55  +15223 NEW  +22589 | NEW−U55 n258   +7366 t+2.84 ex5  +4926 | U55−CUR n258   +3452 t+1.33 ex5   +863 | NEW−CUR n258  +10817 t+2.80 ex5  +6515
+R3 H1 ..03-31        level CUR  +17930 U55  +23207 NEW  +33297 | NEW−U55 n129  +10090 t+2.54 ex5  +5221 | U55−CUR n129   +5277 t+1.46 ex5   +879 | NEW−CUR n129  +15367 t+2.68 ex5  +8091
+R3 H2 04-01..08-07   level CUR   +5613 U55   +7240 NEW  +11881 | NEW−U55 n129   +4641 t+1.39 ex5   +635 | U55−CUR n129   +1626 t+0.43 ex5  -2633 | NEW−CUR n129   +6268 t+1.21 ex5  -1019
+OOS 08-08..          level CUR   -3314 U55   +7034 NEW   +8239 | NEW−U55 n 25   +1205 t+0.18 ex5 -12881 | U55−CUR n 25  +10348 t+1.31 ex5  -3472 | NEW−CUR n 25  +11553 t+1.09 ex5  -7786
+ALL ..08-07          level CUR   +7951 U55   +7375 NEW  +12199 | NEW−U55 n728   +4824 t+4.84 ex5  +3952 | U55−CUR n728    -576 t-0.50 ex5  -1509 | NEW−CUR n728   +4248 t+2.88 ex5  +2697
+ALL                  level CUR   +7577 U55   +7364 NEW  +12067 | NEW−U55 n753   +4704 t+4.75 ex5  +3860 | U55−CUR n753    -213 t-0.19 ex5  -1138 | NEW−CUR n753   +4491 t+3.06 ex5  +2993
+
+=== k sensitivity, NEW−U55 R3 ..08-07 / OOS
+0.0087 R3 n258   +9003 t+3.46 ex5  +6525 | OOS n 25   +2349 t+0.35 ex5 -11832
+0.02 R3 n258   +7366 t+2.84 ex5  +4926 | OOS n 25   +1205 t+0.18 ex5 -12881
+0.028 R3 n258   +6207 t+2.40 ex5  +3794 | OOS n 25    +394 t+0.06 ex5 -13623
+
+=== leave-one-feature-out (R3, real cap): Δ(NEW − variant) = contribution of that feature
+NEW-ew    R3..08-07 n258    +311 t+0.30 ex5   -804 | H1 n129    +979 t+0.69 ex5   -837 | H2 n129    -357 t-0.23 ex5  -2339 | OOS n 25    +906 t+0.32 ex5  -4634
+NEW-ne    R3..08-07 n258   +2668 t+2.18 ex5  +1314 | H1 n129   +3474 t+1.70 ex5  +1024 | H2 n129   +1861 t+1.36 ex5   -134 | OOS n 25   +2922 t+0.80 ex5  -3488
+NEW-load  R3..08-07 n258   +1060 t+1.58 ex5   +399 | H1 n129   +1093 t+1.13 ex5    -50 | H2 n129   +1026 t+1.09 ex5   -139 | OOS n 25   +1128 t+0.78 ex5  -1521
+NEW-lad   R3..08-07 n258   +3235 t+2.17 ex5  +1798 | H1 n129   +4353 t+2.00 ex5  +1736 | H2 n129   +2118 t+1.04 ex5   -440 | OOS n 25   -2143 t-0.56 ex5  -9344
+NEW-a55   R3..08-07 n258    +555 t+1.96 ex5   +211 | H1 n129    +476 t+1.36 ex5    +53 | H2 n129    +635 t+1.42 ex5    -65 | OOS n 25    -990 t-1.19 ex5  -2350
+  same on R2 at cap 180 (Matyáš-style) / real cap 60:
+NEW-ew    R2@180 n470    +654 t+0.97 ex5     +0 | R2@60 n470    +183 t+0.72 ex5    -77
+NEW-ne    R2@180 n470   +2742 t+3.42 ex5  +1872 | R2@60 n470   +1345 t+4.58 ex5  +1008
+NEW-load  R2@180 n470    +922 t+2.47 ex5   +522 | R2@60 n470    +367 t+2.43 ex5   +201
+NEW-lad   R2@180 n470   +2183 t+2.22 ex5  +1335 | R2@60 n470   +1800 t+4.86 ex5  +1470
+NEW-a55   R2@180 n470    +159 t+0.87 ex5    +11 | R2@60 n470    +226 t+3.32 ex5   +167
+
+=== RISK (R3, real cap)
+CUR  R3 ..08-07   mean  +11772 sd  46586 maxDD  -240k worst  -135k q05   -44k mean|q|  41.0 MW
+CUR  OOS 08-08..  mean   -3314 sd  38076 maxDD  -173k worst   -91k q05   -54k mean|q|  40.6 MW
+CUR  07-01..      mean   +1547 sd  40171 maxDD  -239k worst  -135k q05   -44k mean|q|  39.3 MW
+U55  R3 ..08-07   mean  +15223 sd  62792 maxDD  -300k worst  -230k q05   -58k mean|q|  49.9 MW
+U55  OOS 08-08..  mean   +7034 sd  50303 maxDD  -162k worst  -100k q05   -61k mean|q|  45.7 MW
+U55  07-01..      mean   +7807 sd  51178 maxDD  -214k worst  -145k q05   -62k mean|q|  44.1 MW
+NEW  R3 ..08-07   mean  +22589 sd  92992 maxDD  -411k worst  -269k q05  -106k mean|q|  86.8 MW
+NEW  OOS 08-08..  mean   +8239 sd  70691 maxDD  -191k worst  -108k q05   -80k mean|q|  77.3 MW
+NEW  07-01..      mean   +7173 sd  80994 maxDD  -346k worst  -201k q05   -93k mean|q|  79.0 MW
+
+mean|q| OWN (actual) 07-01..: 46.3
+
+monthly NEW−U55 R3:
+day    2026-11  2026-12  2027-01  2027-02  2027-03  2027-04  2027-05  2027-06  2027-07  2027-08  2027-09
+mean    6900.0  -1793.0   9742.0  12250.0  21194.0    968.0  12918.0   7978.0   1263.0  -1962.0 -18271.0
+count      8.0     31.0     31.0     28.0     31.0     30.0     31.0     30.0     31.0     31.0      1.0
+
+worst/best 5 days NEW−U55: {'2027-08-04': -138556.0, '2026-12-18': -106430.0, '2027-07-03': -95613.0, '2027-02-01': -91326.0, '2026-12-02': -89282.0} {'2027-02-20': 122305.0, '2026-11-27': 128739.0, '2027-03-14': 129500.0, '2027-03-16': 135913.0, '2027-03-05': 137747.0}
+corr(daily size gap NEW−U55, daily Δ): 0.128 | sd ratio NEW/U55 R3: 1.48
