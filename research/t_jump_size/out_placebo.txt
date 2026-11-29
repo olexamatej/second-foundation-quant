@@ -1,0 +1,27 @@
+## shift 37
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-07-31..2026-11-22 | J80 mean +2,385 worst -180,027 DD -509k P(<-150k) 0.002
+  J100    Δ      -9/d t-0.07 ex5   -128 new60   -578(t-2.4) mo 6+/11- | worst  -195k (J80 -180k) DD  -530k (J80 -509k) CVaR5 -79k (-77k) P<-150k 0.002 sd 36k (35k) Δsd 2.9k worstΔ -15k
+--- R3 180 v2rs (mkt Δ): n 215 days 2026-11-23..2027-06-30 | J80 mean -1,252 worst -171,849 DD -597k P(<-150k) 0.014
+  J100    Δ    -597/d t-0.79 ex5 -1,295 new60   -352(t-0.2) mo 2+/6- | worst  -209k (J80 -172k) DD  -816k (J80 -597k) CVaR5 -155k (-127k) P<-150k 0.023 sd 56k (47k) Δsd 11.1k worstΔ -60k
+--- R3 180 unified (exact): n 131 days 2027-07-01..2027-12-19 | J80 mean +13,259 worst -153,791 DD -629k P(<-150k) 0.015
+  J100    Δ  -2,559/d t-2.67 ex5 -3,268 new60 -3,195(t-2.1) mo 0+/5- | worst  -200k (J80 -154k) DD  -664k (J80 -629k) CVaR5 -149k (-135k) P<-150k 0.008 sd 74k (73k) Δsd 11.0k worstΔ -48k
+  combined z (Stouffer over 3 eras): J100 -2.03, J120 -2.33, CONVEX -1.69, AGREE -1.04
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-07-31..2026-11-22 | J80 mean +2,320 worst -180,423 DD -512k P(<-150k) 0.002
+## shift 91
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-07-31..2026-11-22 | J80 mean +2,180 worst -156,240 DD -478k P(<-150k) 0.002
+  J100    Δ     -40/d t-0.28 ex5   -156 new60   +195(t+0.7) mo 9+/8- | worst  -166k (J80 -156k) DD  -513k (J80 -478k) CVaR5 -92k (-87k) P<-150k 0.002 sd 38k (37k) Δsd 3.1k worstΔ -11k
+--- R3 180 v2rs (mkt Δ): n 215 days 2026-11-23..2027-06-30 | J80 mean -829 worst -140,105 DD -582k P(<-150k) 0.000
+  J100    Δ    -973/d t-1.28 ex5 -1,694 new60 -1,305(t-0.7) mo 3+/5- | worst  -165k (J80 -140k) DD  -703k (J80 -582k) CVaR5 -140k (-119k) P<-150k 0.023 sd 50k (43k) Δsd 11.1k worstΔ -48k
+--- R3 180 unified (exact): n 131 days 2027-07-01..2027-12-19 | J80 mean +13,259 worst -153,791 DD -629k P(<-150k) 0.015
+  J100    Δ  +1,696/d t+2.20 ex5   +591 new60   +695(t+0.5) mo 5+/0- | worst  -146k (J80 -154k) DD  -601k (J80 -629k) CVaR5 -127k (-135k) P<-150k 0.000 sd 72k (73k) Δsd 8.8k worstΔ -30k
+  combined z (Stouffer over 3 eras): J100 +0.37, J120 +0.12, CONVEX -1.86, AGREE +0.01
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-07-31..2026-11-22 | J80 mean +2,097 worst -156,770 DD -481k P(<-150k) 0.002
+## shift 173
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-07-31..2026-11-22 | J80 mean +2,326 worst -146,490 DD -430k P(<-150k) 0.000
+  J100    Δ    -111/d t-0.81 ex5   -224 new60   -355(t-1.4) mo 7+/10- | worst  -149k (J80 -146k) DD  -442k (J80 -430k) CVaR5 -83k (-80k) P<-150k 0.000 sd 37k (36k) Δsd 2.9k worstΔ -13k
+--- R3 180 v2rs (mkt Δ): n 215 days 2026-11-23..2027-06-30 | J80 mean -1,949 worst -161,531 DD -942k P(<-150k) 0.009
+  J100    Δ    -313/d t-0.43 ex5 -1,164 new60 +2,611(t+1.7) mo 3+/5- | worst  -211k (J80 -162k) DD -1176k (J80 -942k) CVaR5 -135k (-116k) P<-150k 0.019 sd 50k (42k) Δsd 10.7k worstΔ -50k
+--- R3 180 unified (exact): n 131 days 2027-07-01..2027-12-19 | J80 mean +13,259 worst -153,791 DD -629k P(<-150k) 0.015
+  J100    Δ  +1,594/d t+1.82 ex5   +472 new60 +2,284(t+2.1) mo 4+/1- | worst  -167k (J80 -154k) DD  -580k (J80 -629k) CVaR5 -134k (-135k) P<-150k 0.008 sd 74k (73k) Δsd 10.0k worstΔ -38k
+  combined z (Stouffer over 3 eras): J100 +0.33, J120 -0.06, CONVEX +0.64, AGREE +0.62
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-07-31..2026-11-22 | J80 mean +2,253 worst -146,539 DD -430k P(<-150k) 0.000

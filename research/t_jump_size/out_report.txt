@@ -1,0 +1,41 @@
+
+================ k = 0.0195
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-08-01..2026-11-22 | J80 mean +4,875 worst -98,380 DD -313k P(<-150k) 0.000
+  J100    Δ    +475/d t+3.49 ex5   +338 new60    -41(t-0.2) mo 13+/3- | worst  -100k (J80 -98k) DD  -284k (J80 -313k) CVaR5 -63k (-63k) P<-150k 0.000 sd 33k (32k) Δsd 3.0k worstΔ -9k
+  J120    Δ    +890/d t+3.52 ex5   +644 new60   -111(t-0.2) mo 13+/3- | worst  -101k (J80 -98k) DD  -273k (J80 -313k) CVaR5 -64k (-63k) P<-150k 0.000 sd 33k (32k) Δsd 5.5k worstΔ -17k
+  CONVEX  Δ    +145/d t+1.13 ex5     -1 new60    +48(t+0.3) mo 8+/8- | worst   -95k (J80 -98k) DD  -334k (J80 -313k) CVaR5 -64k (-63k) P<-150k 0.000 sd 32k (32k) Δsd 2.8k worstΔ -13k
+  AGREE   Δ     +64/d t+0.91 ex5     +4 new60    +35(t+0.3) mo 9+/7- | worst   -97k (J80 -98k) DD  -313k (J80 -313k) CVaR5 -63k (-63k) P<-150k 0.000 sd 32k (32k) Δsd 1.5k worstΔ -8k
+--- R3 180 v2rs (mkt Δ): n 215 days 2026-11-23..2027-06-30 | J80 mean +10,973 worst -195,438 DD -236k P(<-150k) 0.005
+  J100    Δ  +2,015/d t+2.89 ex5 +1,249 new60   +541(t+0.5) mo 8+/0- | worst  -218k (J80 -195k) DD  -265k (J80 -236k) CVaR5 -110k (-98k) P<-150k 0.005 sd 58k (50k) Δsd 10.2k worstΔ -30k
+  J120    Δ  +3,574/d t+2.67 ex5 +2,116 new60   +957(t+0.4) mo 8+/0- | worst  -241k (J80 -195k) DD  -299k (J80 -236k) CVaR5 -127k (-98k) P<-150k 0.005 sd 66k (50k) Δsd 19.6k worstΔ -60k
+  CONVEX  Δ    +935/d t+1.49 ex5   +249 new60   -791(t-0.9) mo 5+/3- | worst  -241k (J80 -195k) DD  -242k (J80 -236k) CVaR5 -107k (-98k) P<-150k 0.005 sd 54k (50k) Δsd 9.2k worstΔ -45k
+  AGREE   Δ    +486/d t+1.34 ex5   +162 new60   -212(t-0.4) mo 6+/2- | worst  -203k (J80 -195k) DD  -237k (J80 -236k) CVaR5 -103k (-98k) P<-150k 0.005 sd 52k (50k) Δsd 5.3k worstΔ -28k
+--- R3 180 unified (exact): n 131 days 2027-07-01..2027-12-19 | J80 mean +13,259 worst -153,791 DD -629k P(<-150k) 0.015
+  J100    Δ    -465/d t-0.50 ex5 -1,475 new60   +522(t+0.4) mo 3+/2- | worst  -169k (J80 -154k) DD  -668k (J80 -629k) CVaR5 -152k (-135k) P<-150k 0.015 sd 78k (73k) Δsd 10.6k worstΔ -55k
+  J120    Δ    -954/d t-0.57 ex5 -2,720 new60 +1,541(t+0.7) mo 2+/3- | worst  -213k (J80 -154k) DD  -710k (J80 -629k) CVaR5 -169k (-135k) P<-150k 0.031 sd 82k (73k) Δsd 19.2k worstΔ -86k
+  CONVEX  Δ    -739/d t-0.85 ex5 -1,767 new60   -768(t-0.7) mo 3+/2- | worst  -189k (J80 -154k) DD  -688k (J80 -629k) CVaR5 -145k (-135k) P<-150k 0.015 sd 76k (73k) Δsd 9.9k worstΔ -62k
+  AGREE   Δ    -602/d t-1.54 ex5   -967 new60 -1,016(t-1.5) mo 2+/3- | worst  -149k (J80 -154k) DD  -630k (J80 -629k) CVaR5 -136k (-135k) P<-150k 0.000 sd 73k (73k) Δsd 4.5k worstΔ -19k
+  combined z (Stouffer over 3 eras): J100 +3.39, J120 +3.25, CONVEX +1.02, AGREE +0.41
+
+================ k = 0.03
+--- R2 60MW (v2rs, mkt Δ): n 469 days 2025-08-01..2026-11-22 | J80 mean +4,841 worst -98,393 DD -314k P(<-150k) 0.000
+  J100    Δ    +452/d t+3.33 ex5   +315 new60    -62(t-0.3) mo 13+/3- | worst  -100k (J80 -98k) DD  -286k (J80 -314k) CVaR5 -63k (-63k) P<-150k 0.000 sd 33k (32k) Δsd 2.9k worstΔ -9k
+  J120    Δ    +844/d t+3.35 ex5   +599 new60   -155(t-0.3) mo 12+/4- | worst  -101k (J80 -98k) DD  -274k (J80 -314k) CVaR5 -64k (-63k) P<-150k 0.000 sd 33k (32k) Δsd 5.5k worstΔ -17k
+  CONVEX  Δ    +134/d t+1.05 ex5    -11 new60    +38(t+0.2) mo 8+/8- | worst   -95k (J80 -98k) DD  -336k (J80 -314k) CVaR5 -64k (-63k) P<-150k 0.000 sd 32k (32k) Δsd 2.8k worstΔ -13k
+  AGREE   Δ     +61/d t+0.87 ex5     +1 new60    +37(t+0.3) mo 9+/7- | worst   -97k (J80 -98k) DD  -314k (J80 -314k) CVaR5 -63k (-63k) P<-150k 0.000 sd 32k (32k) Δsd 1.5k worstΔ -8k
+--- R3 180 v2rs (mkt Δ): n 215 days 2026-11-23..2027-06-30 | J80 mean +10,447 worst -200,733 DD -237k P(<-150k) 0.005
+  J100    Δ  +1,755/d t+2.54 ex5   +997 new60   +397(t+0.4) mo 8+/0- | worst  -224k (J80 -201k) DD  -267k (J80 -237k) CVaR5 -111k (-99k) P<-150k 0.005 sd 58k (50k) Δsd 10.2k worstΔ -30k
+  J120    Δ  +3,043/d t+2.29 ex5 +1,596 new60   +621(t+0.3) mo 7+/1- | worst  -248k (J80 -201k) DD  -303k (J80 -237k) CVaR5 -129k (-99k) P<-150k 0.009 sd 66k (50k) Δsd 19.5k worstΔ -60k
+  CONVEX  Δ    +794/d t+1.28 ex5   +132 new60   -813(t-0.9) mo 5+/3- | worst  -248k (J80 -201k) DD  -243k (J80 -237k) CVaR5 -109k (-99k) P<-150k 0.005 sd 54k (50k) Δsd 9.1k worstΔ -47k
+  AGREE   Δ    +436/d t+1.21 ex5   +112 new60   -239(t-0.5) mo 6+/2- | worst  -208k (J80 -201k) DD  -238k (J80 -237k) CVaR5 -105k (-99k) P<-150k 0.005 sd 52k (50k) Δsd 5.3k worstΔ -27k
+--- R3 180 unified (exact): n 131 days 2027-07-01..2027-12-19 | J80 mean +13,260 worst -153,791 DD -629k P(<-150k) 0.015
+  J100    Δ    -613/d t-0.65 ex5 -1,609 new60   +322(t+0.2) mo 2+/3- | worst  -169k (J80 -154k) DD  -669k (J80 -629k) CVaR5 -152k (-135k) P<-150k 0.015 sd 78k (73k) Δsd 10.7k worstΔ -57k
+  J120    Δ  -1,273/d t-0.75 ex5 -3,009 new60 +1,154(t+0.5) mo 2+/3- | worst  -215k (J80 -154k) DD  -712k (J80 -629k) CVaR5 -170k (-135k) P<-150k 0.031 sd 82k (73k) Δsd 19.3k worstΔ -88k
+  CONVEX  Δ    -836/d t-0.97 ex5 -1,841 new60   -860(t-0.8) mo 3+/2- | worst  -190k (J80 -154k) DD  -689k (J80 -629k) CVaR5 -145k (-135k) P<-150k 0.015 sd 76k (73k) Δsd 9.9k worstΔ -63k
+  AGREE   Δ    -628/d t-1.61 ex5   -993 new60 -1,049(t-1.5) mo 2+/3- | worst  -149k (J80 -154k) DD  -630k (J80 -629k) CVaR5 -136k (-135k) P<-150k 0.000 sd 73k (73k) Δsd 4.5k worstΔ -19k
+  combined z (Stouffer over 3 eras): J100 +3.01, J120 +2.82, CONVEX +0.78, AGREE +0.27
+
+=== risk view, all R3 180 MW days, k 0.0195: CE = mean - var/(2*T) for risk tolerance T
+  T=1000k: J80 +10,072 J100 +10,718 J120 +11,059 CONVEX +10,143 AGREE +10,069
+  T=300k: J80 +5,950 J100 +5,594 J120 +4,900 CONVEX +5,484 AGREE +5,768
+  T=100k: J80 -5,828 J100 -9,047 J120 -12,695 CONVEX -7,827 AGREE -6,522
