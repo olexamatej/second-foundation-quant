@@ -1,0 +1,44 @@
+OWN vs actual daily corr 1.0 mean [1873.0, 1874.0]
+OWN q vs q_own corr 1.0
+CUR q vs qlive corr 1.0
+
+=== k=0.0105   Δ vs CUR (8f4436b book)
+CUR level    R2a:  +6949 | R2b:  +6088 | R3: +16378 | R3late: +20424 | R3all: +17868
+UNI.35       | R2a: n143   -5023 t-2.12 ex5 -7273 min -135k | R2b: n220   -3654 t-2.04 ex5 -5142 min -111k | R3: n 84   +2917 t+0.61 ex5 -3359 min -104k | R3late: n 49   -5598 t-0.92 ex5-14698 min -123k | R3all: n133    -220 t-0.06 ex5 -4790 min -123k
+UNI.45       | R2a: n143   -4592 t-2.02 ex5 -6780 min -130k | R2b: n220   -3342 t-1.94 ex5 -4782 min -109k | R3: n 84   +5633 t+1.22 ex5  -523 min  -98k | R3late: n 49   -1679 t-0.31 ex5-10042 min  -84k | R3all: n133   +2939 t+0.83 ex5 -1426 min  -98k
+UNI.55       | R2a: n143   -4000 t-1.86 ex5 -6117 min -122k | R2b: n220   -2945 t-1.79 ex5 -4347 min -108k | R3: n 84   +6770 t+1.45 ex5  +610 min  -92k | R3late: n 49   +3469 t+0.66 ex5 -4921 min  -72k | R3all: n133   +5554 t+1.57 ex5 +1259 min  -92k
+UNI.75       | R2a: n143   -2661 t-1.46 ex5 -4558 min -103k | R2b: n220   -1976 t-1.37 ex5 -3300 min -102k | R3: n 84   +7846 t+1.59 ex5 +1170 min  -98k | R3late: n 49  +10449 t+1.75 ex5  +558 min  -49k | R3all: n133   +8805 t+2.32 ex5 +3964 min  -98k
+UNI1.0       | R2a: n143   -1072 t-0.80 ex5 -2606 min  -67k | R2b: n220    -921 t-0.80 ex5 -2062 min  -85k | R3: n 84  +11041 t+2.06 ex5 +3801 min -106k | R3late: n 49  +14053 t+2.12 ex5 +2878 min  -53k | R3all: n133  +12151 t+2.92 ex5 +6853 min -106k
+UNI.55c120   | R2a: n143   -4000 t-1.86 ex5 -6117 min -122k | R2b: n220   -2945 t-1.79 ex5 -4347 min -108k | R3: n 84    -340 t-0.10 ex5 -4668 min  -87k | R3late: n 49   -3704 t-0.83 ex5-10633 min  -80k | R3all: n133   -1579 t-0.58 ex5 -4873 min  -87k
+MM0          | R2a: n143   -5994 t-2.28 ex5 -8504 min -145k | R2b: n220   -4780 t-2.38 ex5 -6428 min -123k | R3: n 84   -9002 t-1.49 ex5-15614 min -202k | R3late: n 49  -16971 t-1.80 ex5-29182 min -212k | R3all: n133  -11938 t-2.32 ex5-17108 min -212k
+HALF.55      | R2a: n143   -1906 t-1.77 ex5 -2971 min  -61k | R2b: n220   -1387 t-1.68 ex5 -2090 min  -53k | R3: n 84   +3696 t+1.57 ex5  +586 min  -45k | R3late: n 49   +2066 t+0.78 ex5 -2145 min  -36k | R3all: n133   +3096 t+1.74 ex5  +942 min  -45k
+
+=== k=0.02   Δ vs CUR (8f4436b book)
+CUR level    R2a:  +6637 | R2b:  +5783 | R3: +15691 | R3late: +19552 | R3all: +17113
+UNI.35       | R2a: n143   -4709 t-1.99 ex5 -6972 min -134k | R2b: n220   -3349 t-1.87 ex5 -4842 min -110k | R3: n 84   +2691 t+0.57 ex5 -3546 min -104k | R3late: n 49   -5784 t-0.95 ex5-14843 min -121k | R3all: n133    -431 t-0.12 ex5 -5008 min -121k
+UNI.45       | R2a: n143   -4286 t-1.89 ex5 -6488 min -129k | R2b: n220   -3046 t-1.77 ex5 -4491 min -109k | R3: n 84   +5172 t+1.13 ex5  -958 min  -97k | R3late: n 49   -2115 t-0.39 ex5-10460 min  -83k | R3all: n133   +2488 t+0.71 ex5 -1887 min  -97k
+UNI.55       | R2a: n143   -3707 t-1.73 ex5 -5837 min -121k | R2b: n220   -2662 t-1.62 ex5 -4072 min -107k | R3: n 84   +6062 t+1.31 ex5    -8 min  -91k | R3late: n 49   +2741 t+0.52 ex5 -5609 min  -72k | R3all: n133   +4839 t+1.38 ex5  +562 min  -91k
+UNI.75       | R2a: n143   -2405 t-1.32 ex5 -4314 min -102k | R2b: n220   -1731 t-1.20 ex5 -3063 min -101k | R3: n 84   +6633 t+1.36 ex5   +44 min -101k | R3late: n 49   +9195 t+1.55 ex5  -674 min  -50k | R3all: n133   +7577 t+2.01 ex5 +2775 min -101k
+UNI1.0       | R2a: n143    -886 t-0.66 ex5 -2430 min  -67k | R2b: n220    -739 t-0.65 ex5 -1888 min  -85k | R3: n 84   +9228 t+1.73 ex5 +2043 min -109k | R3late: n 49  +12145 t+1.84 ex5 +1028 min  -57k | R3all: n133  +10302 t+2.49 ex5 +5037 min -109k
+UNI.55c120   | R2a: n143   -3707 t-1.73 ex5 -5837 min -121k | R2b: n220   -2662 t-1.62 ex5 -4072 min -107k | R3: n 84    -225 t-0.07 ex5 -4588 min  -86k | R3late: n 49   -3507 t-0.79 ex5-10450 min  -79k | R3all: n133   -1434 t-0.53 ex5 -4734 min  -86k
+MM0          | R2a: n143   -5669 t-2.16 ex5 -8195 min -144k | R2b: n220   -4464 t-2.22 ex5 -6121 min -123k | R3: n 84   -8655 t-1.44 ex5-15301 min -199k | R3late: n 49  -16660 t-1.78 ex5-28774 min -211k | R3all: n133  -11604 t-2.27 ex5-16771 min -211k
+HALF.55      | R2a: n143   -1704 t-1.59 ex5 -2778 min  -60k | R2b: n220   -1191 t-1.45 ex5 -1899 min  -53k | R3: n 84   +3530 t+1.51 ex5  +445 min  -45k | R3late: n 49   +1891 t+0.71 ex5 -2305 min  -36k | R3all: n133   +2926 t+1.66 ex5  +775 min  -45k
+
+=== k=0.028   Δ vs CUR (8f4436b book)
+CUR level    R2a:  +6375 | R2b:  +5526 | R3: +15113 | R3late: +18818 | R3all: +16478
+UNI.35       | R2a: n143   -4444 t-1.88 ex5 -6719 min -133k | R2b: n220   -3092 t-1.73 ex5 -4590 min -110k | R3: n 84   +2501 t+0.53 ex5 -3712 min -105k | R3late: n 49   -5941 t-0.98 ex5-14965 min -120k | R3all: n133    -609 t-0.16 ex5 -5191 min -120k
+UNI.45       | R2a: n143   -4029 t-1.78 ex5 -6242 min -128k | R2b: n220   -2797 t-1.63 ex5 -4247 min -108k | R3: n 84   +4784 t+1.05 ex5 -1325 min  -98k | R3late: n 49   -2481 t-0.46 ex5-10812 min  -82k | R3all: n133   +2107 t+0.60 ex5 -2276 min  -98k
+UNI.55       | R2a: n143   -3459 t-1.61 ex5 -5600 min -121k | R2b: n220   -2424 t-1.47 ex5 -3841 min -107k | R3: n 84   +5467 t+1.19 ex5  -539 min  -91k | R3late: n 49   +2127 t+0.40 ex5 -6188 min  -73k | R3all: n133   +4236 t+1.21 ex5   -26 min  -91k
+UNI.75       | R2a: n143   -2189 t-1.20 ex5 -4109 min -101k | R2b: n220   -1525 t-1.06 ex5 -2864 min -101k | R3: n 84   +5612 t+1.16 ex5  -904 min -103k | R3late: n 49   +8139 t+1.37 ex5 -1712 min  -51k | R3all: n133   +6543 t+1.74 ex5 +1752 min -103k
+UNI1.0       | R2a: n143    -729 t-0.54 ex5 -2281 min  -66k | R2b: n220    -585 t-0.51 ex5 -1741 min  -84k | R3: n 84   +7700 t+1.45 ex5  +563 min -112k | R3late: n 49  +10538 t+1.60 ex5  -529 min  -60k | R3all: n133   +8746 t+2.12 ex5 +3508 min -112k
+UNI.55c120   | R2a: n143   -3459 t-1.61 ex5 -5600 min -121k | R2b: n220   -2424 t-1.47 ex5 -3841 min -107k | R3: n 84    -129 t-0.04 ex5 -4521 min  -86k | R3late: n 49   -3341 t-0.75 ex5-10296 min  -78k | R3all: n133   -1312 t-0.48 ex5 -4617 min  -86k
+MM0          | R2a: n143   -5396 t-2.06 ex5 -7935 min -143k | R2b: n220   -4198 t-2.09 ex5 -5863 min -122k | R3: n 84   -8363 t-1.40 ex5-15037 min -196k | R3late: n 49  -16398 t-1.77 ex5-28430 min -210k | R3all: n133  -11323 t-2.23 ex5-16490 min -210k
+HALF.55      | R2a: n143   -1534 t-1.43 ex5 -2615 min  -60k | R2b: n220   -1026 t-1.25 ex5 -1738 min  -53k | R3: n 84   +3389 t+1.46 ex5  +327 min  -45k | R3late: n 49   +1745 t+0.66 ex5 -2440 min  -36k | R3all: n133   +2783 t+1.58 ex5  +635 min  -45k
+
+=== by hour block, R3all, k=0.02, mean Δ/day vs CUR
+UNI.55 {'00-05': 307, '06-11': 3277, '12-17': 1585, '18-23': -330}
+MM0 {'00-05': -1682, '06-11': -6661, '12-17': -2884, '18-23': -377}
+HALF.55 {'00-05': 235, '06-11': 1771, '12-17': 923, '18-23': -2}
+
+mean |q| R3all: {'CUR': np.float64(43.9), 'UNI.55': np.float64(54.3), 'MM0': np.float64(26.6), 'HALF.55': np.float64(48.1)}
+corr q UNI.55 vs CUR R3: 0.742
