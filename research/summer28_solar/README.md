@@ -1,5 +1,7 @@
 # summer28_solar: summer solar R̂ shift for the 2028 summer
 
+> **Deployed instead (c473f59, user's choice 2026-11-29):** the C2_12 solar-bias leg from `research/s_c2_reclear` (exact curve re-clear PASS_A), in `bot/solar_bias.py`, wired through `bot.strategy._with_solar_bias`. The leg is active in months 4–9 and is tagged `-sb12`. Rollback: `SOLAR_BIAS_GAIN = 0.0`. `test_solar_bias.py` reproduces the research legs exactly on summer 2027: 2,265 of 2,265 hours, with a difference of 0 MW. Exact netting puts the net position within 0.06 MW of book + leg, clipped. The combined R̂ shift below (`bot/solar_summer.py`) is **not** wired. Its provider-reweight half belongs to a family that `research/t_solar_hunt` killed on exact re-clear.
+
 Research only. Nothing live changed. The candidate module is `bot/solar_summer.py`, which is OFF unless `SF_SOLAR_SUMMER > 0`. This is a separate study from `research/summer_solar/`, which another agent owns.
 
 Data: the mirror's R1/R2/R3 analysis CSVs (2025-01-01..2028-04-03) plus the 2023–24 archive. They load through `load.py` into `/tmp/ss28/work`, and every script reads from there. No curves exist on this machine, so all PnL figures here are a **fixed-price, linear-impact proxy**: an increment to the realised net positions of `q·(spread − K·(net+q))`. That makes them diagnostic only under AGENTS rule 4.

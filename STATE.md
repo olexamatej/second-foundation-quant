@@ -9,6 +9,8 @@
   - **Active guards:** `NIGHT_OFF_UTC = 00–05 UTC`, `QMAX_MW = 60.0` (intentional defensive cap managed by ramsay for the 180 MW transition).
   - **Single writer:** runs on ramsay's machine. Never start `bot/run.py` or call write endpoints elsewhere.
 
+- **2026-11-29 06:05 UTC — summer solar leg `-sb12` pushed (c473f59), awaiting ramsay's pull.** C2_12 (`bot/solar_bias.py`) adds `clip(−12·b3·w_h, ±60)` MW in months 4–9, where b3 is the D−4..D−2 mean 08–15 UTC realised − DA-view solar. It is a market-order increment netted into the unified ladder. Realised solar is captured from round data through a `merge_live` tap, so no restart is needed. The leg starts about 2–3 rounds after the reload. Rollback: `SOLAR_BIAS_GAIN = 0.0`. [Re-clear evidence](research/s_c2_reclear/README.md) · [integration tests](research/summer28_solar/README.md)
+
 ## 2. Live Standings & Gap (Round 582, `hackathon.ana.secfo.dev/screen/data`)
 - **#8 / 21 (`bahnaci.cz`):** `+2,082,072 EUR`
 - **Leaders:** `#1 Els Quantre Fantàstics` (`+3.16M`), `#2 fritezovane opice` (`+3.03M`, 60 MW Sharpe `3.45`, lowest corr to us `0.53–0.59`), `#3 Gaians` (`+2.73M`).
