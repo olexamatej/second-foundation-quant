@@ -101,3 +101,33 @@ Run the frozen HB14 Saturday weak-buy flag across the full eligible captured Rou
 The 193-day strict capture run `20261129T023401Z_dev_round2_saturday_weak_buy_9eaa87` lost €5.62/day. The 424-day organizer-clock run `20261129T023700Z_dev_round2_saturday_weak_buy_e72261` gained €45.21/day. Both read `FAIL / NOISE`. The wider panel had 61 Saturdays and 265 eligible weak buys with effective HB14 correction. Exact flag-off parity and the target-only and prefix audits passed.
 
 Paired re-clear `20261129T024103Z_dev_round2_saturday_weak_buy_7640a9` against `20261129T024044Z_dev_round2_saturday_weak_buy_9cbf64` gained €407.80 per scored Saturday at 0.02 EUR/MWh per MW. `GATE[dev]: PASS`, t 1.75 versus 1.67 required, bootstrap p5 €46.36. The gain was positive at all three impact coefficients. The 59 Saturdays contain 848 validated hours. The top five supplied 94% of net gain and dropping them leaves €27.72 per scored Saturday. HOLD the observed-window mechanism for untouched confirmation. The 17-day result and its decision scope are unchanged.
+### HYPOTHESIS wind-ramp6-r2-full · causal six-hour wind trajectory in the native ridge (dev)
+- **Scope:** finish the audit's strongest unused gate-known feature as a separate experiment, without changing `bot/` or the concurrent `wind_augmented` writer. Fresh `live_bots:active` control and all candidate runs use `market_full`, delivery dates 2025-07-31 through 2026-09-21 (`--stop 2026-09-22`), dev only, 60 MW. This covers the available settled R2 interval; incomplete 2026-09-22 is excluded. The signal was found in an exploratory full-R2 correlation screen, so this remains selection-window evidence and never authorizes deployment/select by itself.
+- **Mechanism:** `sf_harness/strategies/wind_ramp6.py` refits only the native wind imbalance ridge with two additional columns: current DA-blend wind minus its value six hours earlier, and that ramp times DA wind capacity factor. The six lagged hourly values are in the same opening outlook; first six UTC hours use zero and are already excluded by the production night rule. All other structural heads, final ridge, drift, DA forecast and execution stay identical. One boolean `wind_ramp6`, default false, must reproduce active exactly. This is distinct from the concurrent provider-range/one-hour-ramp experiment and from the previously killed 1h ramp overlay.
+- **Expected:** at least +1 paired MDE if six-hour wind trajectory adds directional information beyond same-hour provider deviations; expected benefit primarily on high-ramp hours, without a blanket wind-side flip or abstention.
+- **Protocol / decision:** run fresh baseline, flags-off parity and exactly one enabled arm on the same window and bundle. Require `[IDENTICAL]` for off, then read actual `GATE[dev]` / `VERDICT` and `diagnose`. Clean PASS without WORSE/NOISE, ex-top-5 positive, with gains in high-ramp hours = KEEP as a research candidate only. WORSE or NOISE = KILL this exact specification; other gate failure = HOLD. Report raw Δ, t/req, ex-top-5, month signs and changed-day/tail attribution. No parameter sweep, no production edit, no select/holdout. Any later live auction decision still requires independent fresh paired data and the prescribed curve re-clear at K=0.0087/0.02/0.028.
+
+### KILL: wind-augmented-r2 — 2026-11-29 (Eval/Explore)
+
+Pinned code comparison: all current model code from `c196b8a` (the β=0.10 current
+when this pair was submitted) plus only this new experiment. The first pre-pin pair
+against the older QMAX current is superseded and is not evidence about this current.
+
+- **Off parity:** `20261129T024328Z_dev_wind_augmented_55cc7d` = **IDENTICAL** to fresh
+  current `20261129T024014Z_dev_bot_active_5e7256`, total **+354,693.01 €**, mean
+  **+5,720.86 €/day**, n=62, `[causal-ok]`.
+- **Wind-on:** `20261129T024327Z_dev_wind_augmented_e9e279`, total **+382,327.92 €**, mean
+  **+6,166.58 €/day**, raw Δ **+445.72 €/day**. **`GATE[dev]: FAIL`**, `t=0.20`,
+  `req=1.67`, **NOISE**; boot_p5 −3,753.43, risk-adjusted Δ −4,729.59, tail Δ
+  −14,451.91. Same 62-day window/fingerprint and `[causal-ok]`.
+- **Diagnostics:** changed 849 hours/62 days, flipped 39 hours/20 days. Flipped days
+  contributed +82,132 €; non-flipped days −54,497 €. Ex-top-5-days Δ **−126,588 €**
+  (**−2,220.84 €/day**). May −57,128 €, June +37,597 €, July +47,166 €.
+  Mean absolute hourly energy rose from 17.38 to 27.95 MWh, so raw gain came with much
+  more exposure; it is not evidence of a better wind forecast.
+
+**Decision: KILL; no deploy and no select.** The preregistered dev gate failed, the
+mean gain is noise, and tail/risk and leave-top-five diagnostics are adverse. This is
+one combined four-feature test, not attribution to any individual feature. Keep the
+isolated adapter with its flag off for reproduction only. Do not reuse the leaked
+research wind panels/vectors as a candidate. Production `bot/strategy.py` unchanged.
