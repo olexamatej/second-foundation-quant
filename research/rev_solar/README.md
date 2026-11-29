@@ -1,0 +1,46 @@
+# rev_solar: does a pre-gate SOLAR forecast revision work like the wind/load midnight jumps?
+
+Research only. Nothing in `bot/` changed, nothing deployed, no game API call. Data: local caches only
+(`data/history/*/forecasts` archive runs 2023-24, `data/live_forecasts/<day>.json` gate-filtered runs, curves
+`data/orders_decode/curves ∪ data/sf_shadow/curves`, the audit's `/tmp` frame caches).
+
+## Pre-registration (written before any result was computed)
+
+**Signal.** For delivery day D every provider publishes runs at D-2 19:00 (lead 17 h before gate), D-1 03:00
+(lead 9) and D-1 11:00 (lead 1). The gate (D-1 12:00) outlook is the lead-1 run. Hourly means of the 15-min values.
+
+- `rev_p(h) = (solar_p_l1(h) − solar_p_l9(h)) / solar_installed_mw(h)` (capacity-factor units), h in 06..18 UTC.
+- Clear-sky weight `w(h, D)` = `bot/solar_geometry` envelope (geometry fitted on the archive before 2024-01-01),
+  normalised so max_h w = 1 on each day, zero outside 06..18.
+- Day signal `X_src(D) = Σ_h w·rev_src(h) / Σ_h w`, `z_src = X_src / σ_src`, σ_src = SD of X_src over the archive
+  2023-24 (outside every scored window). Clip z to ±4.
+- `src`: **mean** = mean of the 4 providers; **best** = the single provider with the lowest archive-2023-24 daylight MAE
+  of its lead-1 run vs realised solar (fixed from the archive, reported below).
+
+**Candidate.** Increment over the live 2a9c2b4 book (the audit's `NEW` variant, re-cleared 1:1 on the DA curve with own
+MW stripped): ladder centre `r_hat_ew + 0.60·q0 + ne + ld` gets `+ c · z_src · w(h, D)` (EUR). Sign `+` is fixed by
+analogy with the wind jump (forecast revised up → DA clears lower → buy). Nothing else changes.
+
+**Grid (6 cells):** c ∈ {5, 10, 20} EUR/z × src ∈ {mean, best}.
+
+**Fix variants (only if the grid fails, 2 cells, c = 10, mean-provider shape):**
+- F1 `da`: provider blend with the bot's DA weights (exactly the `solar_rev` the v2 extras model sees).
+- F2 `l17`: the older vintage, `l1 − l17` (closer to the ~24 h vintage gap behind the wind jump).
+
+**Evaluation.** PnL `q·(rt − k·(q − q_own) − cp)`, k 0.02 (also 0.0087 / 0.028). Windows as in the audit: R2a
+2025-07-31..2026-03-31, R2b 2026-04-01..2026-11-22 (real 60 MW cap and the 180 MW counterfactual), R3 by month,
+H1/H2, FRESH = delivery days from 2027-08-08. Ex-top-5, worst day. Also: correlation of z_solar with the wind jump
+`jz` and the load jump `jlz`; univariate IC of z_solar vs realised spread on the archive (no book).
+Tiers: A = paired t_hist ≥ 2, fresh not worse, ex-top-5 > 0; B = same sign hist & fresh, (t_hist + t_fresh)/√2 ≥ 2.
+
+**Known data limit (checked before the grid ran).** Forecast vintages exist locally only through **2026-10-17**
+(`data/live_forecasts`, fetched once via the game API by `research/deep_audit/r3_ext/fetch_fc.py`). The dashboard GET
+API (`weather`, `rounds/*/analysis`, round briefs) exposes only the gate run, one value per hour, so the l1 − l9
+revision cannot be rebuilt for R3 or the fresh window without a game API call, which this research does not make.
+Unlike wind/load, a solar revision has no midnight proxy (solar is 0 at 23:00 and 00:00), so the cross-midnight
+trick the live jumps use does not transfer. The scoreable window is therefore R2 (2025-07-31..2026-10-17) plus the
+archive IC; R3 and FRESH are reported as "n/a".
+
+## Results
+
+(filled in below after the run)
