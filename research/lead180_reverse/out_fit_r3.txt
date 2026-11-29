@@ -1,0 +1,68 @@
+spec                     all  blocks  blocks+fc  ...   lag  shat  shat_dm
+team                                             ...                     
+Els Quantre Fantàstics  0.44   -0.36       0.02  ... -0.48  0.50     0.52
+Gaians                  0.57    0.05       0.18  ...  0.01  0.58     0.58
+Meow                    0.06   -0.16       0.23  ... -0.07  0.26     0.28
+Mixstars                0.77   -0.34       0.20  ...  0.46  0.30     0.30
+Pastikari              -0.06   -0.25      -0.36  ...  0.24  0.14     0.15
+Shift Happens           0.34   -0.33      -0.20  ... -0.44  0.35     0.39
+bahnaci.cz              0.72   -0.13      -0.04  ... -0.20  0.74     0.74
+fritezovane opice       0.52   -0.34       0.38  ...  0.23  0.17     0.15
+nahé op(i)ce           -0.66   -0.19      -0.35  ... -0.33  0.05    -0.01
+qs595                   0.32    0.06       0.31  ...  0.22  0.05     0.04
+
+[10 rows x 8 columns]
+spec                     all  blocks  blocks+fc  ...   lag  shat  shat_dm
+team                                             ...                     
+Els Quantre Fantàstics  0.71    0.03       0.38  ...  0.11  0.52     0.56
+Gaians                  0.80    0.17       0.52  ...  0.22  0.63     0.64
+Meow                    0.63    0.10       0.55  ...  0.30  0.28     0.31
+Mixstars                0.86    0.06       0.57  ...  0.56  0.42     0.42
+Pastikari               0.46    0.02       0.29  ...  0.33  0.16     0.17
+Shift Happens           0.73    0.09       0.31  ...  0.25  0.42     0.47
+bahnaci.cz              0.89    0.15       0.40  ...  0.25  0.83     0.83
+fritezovane opice       0.78    0.07       0.63  ...  0.50  0.24     0.27
+nahé op(i)ce            0.40    0.08       0.27  ...  0.19  0.15     0.18
+qs595                   0.62    0.20       0.51  ...  0.35  0.12     0.13
+
+[10 rows x 8 columns]
+Shift Happens blocks blk_night=18(0.3) blk_morning=73(1.3) blk_solar=-35(-1.2) blk_evening=37(0.9) blk_late=24(0.3)
+Shift Happens fc nowcast_daymean=-3(-0.1) nowcast=-2(-0.1) wind_fc=-46(-4.1) solar_fc=-37(-2.9) load_fc=34(2.6)
+Shift Happens all blk_night=-18(-0.4) blk_morning=21(0.5) blk_solar=89(1.6) blk_evening=-46(-1.3) blk_late=14(0.3) lag_m2=-7(-0.8) lag_m2_7=-3(-0.4) lag_m2_28=3(0.5) lagsamehour2=27(2.2) shat_daymean=40(2.8) shat=-7(-0.5) nowcast_daymean=17(0.9) nowcast=7(0.4) wind_fc=-5(-0.6) solar_fc=-70(-2.6) load_fc=12(1.1)
+Shift Happens shat_dm shat_daymean=34(2.7) shat=-6(-0.5)
+Mixstars blocks blk_night=-7(-0.2) blk_morning=22(0.6) blk_solar=-32(-1.7) blk_evening=17(0.6) blk_late=-61(-1.3)
+Mixstars fc nowcast_daymean=18(1.2) nowcast=-38(-2.7) wind_fc=-43(-6.8) solar_fc=-21(-2.8) load_fc=19(2.6)
+Mixstars all blk_night=16(0.8) blk_morning=-15(-0.8) blk_solar=-36(-1.4) blk_evening=-27(-1.6) blk_late=44(1.7) lag_m2=6(1.4) lag_m2_7=16(5.4) lag_m2_28=2(0.8) lagsamehour2=14(2.3) shat_daymean=-4(-0.6) shat=10(1.5) nowcast_daymean=-21(-2.2) nowcast=3(0.3) wind_fc=-27(-6.0) solar_fc=-9(-0.7) load_fc=24(4.5)
+Mixstars shat_dm shat_daymean=9(1.1) shat=8(1.0)
+Meow blocks blk_night=-53(-1.7) blk_morning=62(1.9) blk_solar=-9(-0.5) blk_evening=31(1.3) blk_late=-93(-2.2)
+Meow fc nowcast_daymean=49(3.7) nowcast=-68(-5.4) wind_fc=-23(-4.0) solar_fc=-11(-1.6) load_fc=15(2.2)
+Meow all blk_night=-70(-2.4) blk_morning=41(1.5) blk_solar=47(1.2) blk_evening=-5(-0.2) blk_late=-69(-1.8) lag_m2=-8(-1.3) lag_m2_7=5(1.2) lag_m2_28=12(3.0) lagsamehour2=5(0.6) shat_daymean=-3(-0.3) shat=7(0.8) nowcast_daymean=43(3.1) nowcast=-53(-4.0) wind_fc=-9(-1.3) solar_fc=-28(-1.5) load_fc=-0(-0.0)
+Meow shat_dm shat_daymean=-16(-1.9) shat=26(3.3)
+Pastikari blocks blk_night=15(0.2) blk_morning=-20(-0.2) blk_solar=3(0.1) blk_evening=54(0.9) blk_late=-33(-0.3)
+Pastikari fc nowcast_daymean=-39(-1.0) nowcast=-14(-0.4) wind_fc=-46(-2.9) solar_fc=-13(-0.7) load_fc=27(1.4)
+Pastikari all blk_night=-18(-0.2) blk_morning=14(0.2) blk_solar=5(0.0) blk_evening=19(0.3) blk_late=92(0.8) lag_m2=-12(-0.7) lag_m2_7=38(2.9) lag_m2_28=34(2.7) lagsamehour2=11(0.4) shat_daymean=-5(-0.2) shat=8(0.3) nowcast_daymean=-76(-1.8) nowcast=38(1.0) wind_fc=-11(-0.6) solar_fc=11(0.2) load_fc=-14(-0.6)
+Pastikari shat_dm shat_daymean=26(1.1) shat=0(0.0)
+qs595 blocks blk_night=-20(-0.9) blk_morning=21(0.9) blk_solar=-5(-0.4) blk_evening=-15(-0.9) blk_late=-61(-2.0)
+qs595 fc nowcast_daymean=18(1.5) nowcast=-17(-1.5) wind_fc=-22(-4.3) solar_fc=-6(-1.0) load_fc=11(1.8)
+qs595 all blk_night=-4(-0.2) blk_morning=-23(-1.1) blk_solar=14(0.5) blk_evening=-54(-2.9) blk_late=-20(-0.7) lag_m2=-3(-0.7) lag_m2_7=8(2.5) lag_m2_28=-5(-1.6) lagsamehour2=7(1.1) shat_daymean=-2(-0.3) shat=5(0.7) nowcast_daymean=5(0.5) nowcast=-2(-0.2) wind_fc=-21(-4.1) solar_fc=-21(-1.5) load_fc=25(4.1)
+qs595 shat_dm shat_daymean=-7(-0.9) shat=12(1.8)
+bahnaci.cz blocks blk_night=3(0.1) blk_morning=36(1.5) blk_solar=11(1.0) blk_evening=23(1.3) blk_late=-63(-2.1)
+bahnaci.cz fc nowcast_daymean=-7(-0.6) nowcast=-6(-0.6) wind_fc=-19(-4.1) solar_fc=-1(-0.1) load_fc=12(2.2)
+bahnaci.cz all blk_night=11(1.0) blk_morning=3(0.3) blk_solar=2(0.1) blk_evening=17(1.7) blk_late=-13(-0.9) lag_m2=-4(-1.5) lag_m2_7=0(0.2) lag_m2_28=3(1.6) lagsamehour2=2(0.7) shat_daymean=-2(-0.5) shat=18(4.8) nowcast_daymean=-4(-0.7) nowcast=9(1.7) wind_fc=5(1.7) solar_fc=-0(-0.0) load_fc=-2(-0.5)
+bahnaci.cz shat_dm shat_daymean=-2(-0.5) shat=17(5.7)
+Els Quantre Fantàstics blocks blk_night=-13(-0.3) blk_morning=76(1.4) blk_solar=-10(-0.4) blk_evening=6(0.1) blk_late=-36(-0.5)
+Els Quantre Fantàstics fc nowcast_daymean=-1(-0.0) nowcast=-28(-1.3) wind_fc=-24(-2.3) solar_fc=-23(-1.9) load_fc=39(3.2)
+Els Quantre Fantàstics all blk_night=-35(-0.9) blk_morning=44(1.1) blk_solar=112(2.1) blk_evening=-94(-2.8) blk_late=-66(-1.3) lag_m2=23(2.7) lag_m2_7=-18(-3.0) lag_m2_28=6(1.0) lagsamehour2=-11(-0.9) shat_daymean=38(2.7) shat=-9(-0.7) nowcast_daymean=20(1.0) nowcast=-24(-1.3) wind_fc=12(1.3) solar_fc=-74(-2.8) load_fc=31(2.8)
+Els Quantre Fantàstics shat_dm shat_daymean=29(2.6) shat=0(0.0)
+fritezovane opice blocks blk_night=37(0.8) blk_morning=25(0.5) blk_solar=-44(-1.7) blk_evening=37(1.0) blk_late=7(0.1)
+fritezovane opice fc nowcast_daymean=-18(-1.0) nowcast=-20(-1.2) wind_fc=-14(-1.9) solar_fc=-43(-4.9) load_fc=32(3.5)
+fritezovane opice all blk_night=-28(-0.8) blk_morning=24(0.7) blk_solar=108(2.5) blk_evening=-60(-2.2) blk_late=-17(-0.4) lag_m2=-12(-1.7) lag_m2_7=-1(-0.2) lag_m2_28=30(6.2) lagsamehour2=18(1.8) shat_daymean=13(1.1) shat=-4(-0.4) nowcast_daymean=-7(-0.4) nowcast=-14(-0.9) wind_fc=11(1.5) solar_fc=-69(-3.2) load_fc=8(0.9)
+fritezovane opice shat_dm shat_daymean=28(2.1) shat=-8(-0.7)
+Gaians blocks blk_night=-13(-0.5) blk_morning=65(2.2) blk_solar=19(1.2) blk_evening=22(1.0) blk_late=-69(-1.8)
+Gaians fc nowcast_daymean=-1(-0.1) nowcast=-21(-1.7) wind_fc=-11(-2.0) solar_fc=3(0.4) load_fc=19(2.8)
+Gaians all blk_night=15(0.8) blk_morning=29(1.5) blk_solar=-17(-0.7) blk_evening=20(1.2) blk_late=-6(-0.2) lag_m2=-4(-1.0) lag_m2_7=-1(-0.2) lag_m2_28=1(0.5) lagsamehour2=-3(-0.5) shat_daymean=-7(-0.9) shat=22(3.4) nowcast_daymean=2(0.3) nowcast=-6(-0.7) wind_fc=11(2.5) solar_fc=10(0.8) load_fc=4(0.7)
+Gaians shat_dm shat_daymean=-8(-1.3) shat=24(4.5)
+nahé op(i)ce blocks blk_night=-14(-0.2) blk_morning=-19(-0.2) blk_solar=140(3.2) blk_evening=-57(-0.9) blk_late=-77(-0.7)
+nahé op(i)ce fc nowcast_daymean=58(1.5) nowcast=-97(-2.6) wind_fc=-19(-1.1) solar_fc=61(3.0) load_fc=-1(-0.0)
+nahé op(i)ce all blk_night=26(0.3) blk_morning=-71(-0.8) blk_solar=107(0.9) blk_evening=-44(-0.6) blk_late=60(0.5) lag_m2=19(1.0) lag_m2_7=28(2.0) lag_m2_28=-5(-0.3) lagsamehour2=-9(-0.3) shat_daymean=-41(-1.3) shat=43(1.4) nowcast_daymean=8(0.2) nowcast=-45(-1.1) wind_fc=12(0.5) solar_fc=3(0.0) load_fc=-12(-0.4)
+nahé op(i)ce shat_dm shat_daymean=-47(-1.9) shat=64(2.9)
