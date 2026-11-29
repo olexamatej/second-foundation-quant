@@ -76,3 +76,16 @@ The independent `flip_weak` flag negates final signals with `0 < |Ŝ| < 25 EUR/M
 | [Nov 23 through Apr 25](../../runs/summary/20261129T035918Z_dev_nova_v3_45fb5c.json) | 154 | −393.30 / −449.70 / −489.64 | −0.38 | −1,639.82 | 2 / 4 | FAIL, NOISE |
 
 The two windows agree on every overlapping day's score. The largest loss on the 61-day panel came from 15–18 UTC at −€965.14/day. The flag-off replay was [identical to the active control](../../runs/summary/20261129T035936Z_dev_nova_v3_93f182.json). This rejects reversing the full weak-signal band on this parent and leaves other thresholds unevaluated.
+
+## Lowering the cutoff to €13/MWh
+
+The cutoff experiment kept the pinned `0.05` parent and changed the skip boundary from 25 to 13. The existing H13 pricing boundary set the level before replay. The primary window contains the next 29 settled 180 MW days, with all 696 hourly auctions passing accepted-book and fill reproduction. The prior window provides a direct comparison to the earlier €25 benchmark.
+
+| Round 3 window | Days | Δ €/day at K = 0.0087 / 0.02 / 0.028 | t at K = 0.02 | Ex-top-five €/day at K = 0.02 | Positive / negative months | Dev gate |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Apr 26 through May 24](../../runs/summary/20261129T040458Z_dev_nova_v3_adbad7.json) | 29 | −170.51 / −161.31 / −154.80 | −0.39 | −1,039.69 | 0 / 2 | FAIL, NOISE |
+| [Nov 23 through Apr 25](../../runs/summary/20261129T040251Z_dev_nova_v3_4dd8f0.json) | 154 | −67.11 / −66.86 / −66.69 | −0.37 | −219.45 | 4 / 2 | FAIL, NOISE |
+
+On the shared 154-day panel, the €13 rule lost €66.86/day versus the active control at K = 0.02, while the €25 rule lost €168.58/day. On the fresh panel the €13 rule was negative in each active hour block. The largest loss was 15–18 UTC at −€91.41/day. The [fresh control](../../runs/summary/20261129T040431Z_dev_bot_active_869963.json) is pinned to the same parent. The lower rule remains disabled.
+
+To reproduce, set `cut_weak=true` and `weak_cutoff=13`. The default cutoff is 25 for earlier runs with `cut_weak=true`.

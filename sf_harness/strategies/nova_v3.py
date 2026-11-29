@@ -57,6 +57,7 @@ class LoadCalibration:
 class NovaV3(BotOrders):
     DEFAULTS = {
         "cut_weak": False,
+        "weak_cutoff": 25.0,
         "flip_weak": False,
         "attenuate_midday_buy": False,
         "f3_load": False,
@@ -69,6 +70,11 @@ class NovaV3(BotOrders):
 
     def fit_predict(self, split, params):
         flags = {**self.DEFAULTS, **params}
+        weak_cutoff = float(flags["weak_cutoff"])
+        if flags["cut_weak"] and (not np.isfinite(weak_cutoff) or weak_cutoff < 0):
+            raise ValueError("weak_cutoff must be a finite nonnegative spread magnitude")
+        if not any(flags[key] for key, default in self.DEFAULTS.items() if isinstance(default, bool)):
+            return super().fit_predict(split, params)
         calibration = LoadCalibration()
         native_decide, native_ladder = live.decide, v2rs.ladder
         native_beta_ladder = getattr(live, "beta_ladder", None)
@@ -97,7 +103,7 @@ class NovaV3(BotOrders):
                     center = load_by_hour.get(delivery.hour, deviation)
                     s_hat += float(np.clip(slope * (deviation - center), -10.0, 10.0))
                     cap_mw = side_cap(s_hat)
-                if flags["cut_weak"] and abs(s_hat) < 25:
+                if flags["cut_weak"] and abs(s_hat) < weak_cutoff:
                     return []
                 if flags["flip_weak"] and 0 < abs(s_hat) < 25:
                     s_hat = -s_hat
@@ -122,8 +128,6 @@ class NovaV3(BotOrders):
             with patch.object(v2rs, "ladder", ladder), patch.object(live, "beta_ladder", sized_ladder, create=True):
                 return native_decide(brief, spreads)
 
-        if not any(flags.values()):
-            return super().fit_predict(split, params)
         with patch.object(live, "decide", decide):
             return super().fit_predict(split, params)
 

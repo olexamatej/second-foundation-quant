@@ -371,3 +371,9 @@ Reversing the full weak band at |Ŝ| < 25 EUR/MWh on the 0.05 parent lost €2,0
 The operator explicitly approved live activation after the failed five-date PnL gate. Apply the unchanged −334.5436 MW correction to the native v2rs structural spread on Good Friday, Easter Monday, May 1, the Friday after Ascension, and November 17. Keep the auction-price estimate and unadjusted drift history. The −335 MW correction passed the earlier load-only benchmark. The PnL result remains NOISE on the five retrospective 60 MW dates and this deployment is not a verified 180 MW edge.
 
 The rollback switch is `HOLIDAY_LOAD_ADJUSTMENT = False` in `bot/strategy.py`. The sole writer reloads the selector between rounds.
+
+### HYPOTHESIS nova-v3-cut13-r3
+Test the fixed 13 EUR/MWh weak-signal cut on the original 0.05 parent. The existing H13 pricing boundary anchors the threshold. Preserve the 13–25 EUR/MWh orders removed by the earlier cutoff and expect gains only if the smallest forecasts are dominated by weak fills. The primary 180 MW window is April 26 through May 24, 2027 UTC. The previous 154-day panel supplies a matched comparison to the 25 EUR/MWh result. Evaluate the same fixed candidate on both windows and apply the existing dev and live gates.
+
+### KILL nova-v3-cut13-r3
+The fixed 13 EUR/MWh skip rule on the 0.05 parent lost €161.31/day on the 29 fresh 180 MW days (t −0.39, FAIL/NOISE) and €66.86/day on the matched 154-day comparison (t −0.37, FAIL/NOISE) at K=0.02. Both windows lost at all three K values. The fresh loss was −€1,039.69/day after removing the five best periods, with both month slices negative. Runs `20261129T040458Z_dev_nova_v3_adbad7` and `20261129T040251Z_dev_nova_v3_4dd8f0`.
