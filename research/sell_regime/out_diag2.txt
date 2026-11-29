@@ -1,0 +1,69 @@
+krejzac r3 days 384: 2026-11-23..2027-12-11; regimes {'mixed': 233, 'one_sided_buy': 80, 'one_sided_sell': 71}
+
+(1) LEAK by window and regime: mean EUR/day (us / Els / Meow), our implied avg MW, side-right share
+  May-Jun 2027         one_sided_sell  n 13 us   -12501 els   +52272 meow    -1245 | us avg MW   +6.8 side-right us 0.31 els 0.77 meow 0.62
+  May-Jun 2027         one_sided_buy   n 13 us   +28556 els    -8801 meow   +36292 | us avg MW  +23.0 side-right us 0.77 els 0.46 meow 0.69
+  May-Jun 2027         mixed           n 35 us    +1334 els    +7000 meow    +3377 | us avg MW   +nan
+  r3 ..04-04           one_sided_sell  n 26 us   -10334 els   +11093 meow   +15306 | us avg MW   +6.3 side-right us 0.54 els 0.46 meow 0.58
+  r3 ..04-04           one_sided_buy   n 32 us    +4986 els    -8793 meow     +432 | us avg MW   +2.1 side-right us 0.53 els 0.41 meow 0.50
+  r3 ..04-04           mixed           n 75 us    +1272 els    +4792 meow    +4848 | us avg MW   +nan
+  04-05..06-30         one_sided_sell  n 17 us   -10604 els   +55452 meow     +322 | us avg MW   +5.5 side-right us 0.29 els 0.82 meow 0.65
+  04-05..06-30         one_sided_buy   n 19 us   +18400 els   -19420 meow   +27800 | us avg MW  +14.8 side-right us 0.68 els 0.37 meow 0.74
+  04-05..06-30         mixed           n 51 us    +2773 els   +12236 meow    +7206 | us avg MW   +nan
+  07-01..09-14         one_sided_sell  n 13 us    +6421 els   -11535 meow    -8336 | us avg MW   -5.8 side-right us 0.54 els 0.38 meow 0.54
+  07-01..09-14         one_sided_buy   n 12 us   +34471 els   +69919 meow   +60712 | us avg MW  +21.3 side-right us 0.75 els 0.75 meow 0.92
+  07-01..09-14         mixed           n 51 us    -5197 els    +4123 meow    +7375 | us avg MW   +nan
+  UNSEEN 09-15..12-11  one_sided_sell  n 15 us   +51445 els   -17220 meow   +21365 | us avg MW  -32.8 side-right us 0.67 els 0.33 meow 0.47
+  UNSEEN 09-15..12-11  one_sided_buy   n 17 us   +47604 els   +38606 meow    +8552 | us avg MW  +29.7 side-right us 0.53 els 0.76 meow 0.47
+  UNSEEN 09-15..12-11  mixed           n 56 us    +8984 els    -1102 meow    -4465 | us avg MW   +nan
+  R3 all               one_sided_sell  n 71 us    +5721 els   +11590 meow    +8670 | us avg MW   -4.4 side-right us 0.51 els 0.51 meow 0.56
+  R3 all               one_sided_buy   n 80 us   +21651 els   +10562 meow   +17699 | us avg MW  +13.9 side-right us 0.60 els 0.53 meow 0.61
+  R3 all               mixed           n233 us    +2038 els    +4858 meow    +3679 | us avg MW   +nan
+
+  sell-day leak by month (n, us, els, meow, us avg MW):
+         n        us      els     meow    mw
+mo                                          
+2026-11  3  -79255.0 -81805.0 -42235.0  53.0
+2026-12  5   -3138.0  37863.0   2422.0   0.0
+2027-01  9   -3157.0 -31145.0  30880.0   3.0
+2027-02  5    4716.0  58165.0  38979.0  -4.0
+2027-03  4   -2602.0  83501.0   9937.0   0.0
+2027-04  4   -4437.0  65788.0   5415.0   1.0
+2027-05  4    1836.0  14468.0 -14603.0  -1.0
+2027-06  9  -18874.0  69074.0   4692.0  10.0
+2027-07  5   21119.0  -7251.0   1088.0  -9.0
+2027-08  4  -16369.0   9755.0  -2651.0   5.0
+2027-09  9   54313.0 -30058.0   7100.0 -43.0
+2027-10  2    2485.0 -23605.0   2738.0  -2.0
+2027-11  5  -12860.0 -29464.0 -15888.0  23.0
+2027-12  3  128510.0  18013.0  75781.0 -90.0
+
+hourly frame 2023-01-01..2027-12-09, full days 1803
+
+(2) persistence (state at D-2 only is gate-legal)
+  HIST                   n1421 P(sell) 0.21 | P(sell|sell D-2) 0.23 | P(sell|nsell3>=1) 0.26 | P(sell|nsell3>=2) 0.29 | P(sell|ms7<0) 0.22 | ac(r) lag1 +0.21 lag2 +0.09 lag7 +0.01 | corr(sell,nsell3) +0.13 corr(r,r7) +0.08
+  R3 ..09-14 (v1 saw)    n 296 P(sell) 0.19 | P(sell|sell D-2) 0.21 | P(sell|nsell3>=1) 0.18 | P(sell|nsell3>=2) 0.18 | P(sell|ms7<0) 0.21 | ac(r) lag1 +0.09 lag2 -0.01 lag7 +0.06 | corr(sell,nsell3) -0.01 corr(r,r7) +0.09
+  R3 UNSEEN 09-15..      n  86 P(sell) 0.16 | P(sell|sell D-2) 0.27 | P(sell|nsell3>=1) 0.20 | P(sell|nsell3>=2) 0.12 | P(sell|ms7<0) 0.18 | ac(r) lag1 +0.12 lag2 -0.02 lag7 +0.00 | corr(sell,nsell3) +0.04 corr(r,r7) +0.14
+  R3 all                 n 382 P(sell) 0.18 | P(sell|sell D-2) 0.23 | P(sell|nsell3>=1) 0.19 | P(sell|nsell3>=2) 0.17 | P(sell|ms7<0) 0.20 | ac(r) lag1 +0.09 lag2 -0.02 lag7 +0.05 | corr(sell,nsell3) +0.00 corr(r,r7) +0.10
+
+(3) flag precision P(sell|sell flag) and P(buy|buy flag) vs base
+  S1 HIST                   sellflag 0.45 P(sell|flag) 0.26 vs 0.21 | buyflag 0.46 P(buy|flag) 0.22 vs 0.20
+  S1 R3 ..09-14 (v1 saw)    sellflag 0.45 P(sell|flag) 0.18 vs 0.19 | buyflag 0.52 P(buy|flag) 0.19 vs 0.21
+  S1 R3 UNSEEN 09-15..      sellflag 0.41 P(sell|flag) 0.20 vs 0.16 | buyflag 0.44 P(buy|flag) 0.18 vs 0.19
+  S1 R3 all                 sellflag 0.44 P(sell|flag) 0.19 vs 0.18 | buyflag 0.50 P(buy|flag) 0.19 vs 0.21
+  S2 HIST                   sellflag 0.21 P(sell|flag) 0.25 vs 0.21 | buyflag 0.19 P(buy|flag) 0.19 vs 0.20
+  S2 R3 ..09-14 (v1 saw)    sellflag 0.13 P(sell|flag) 0.18 vs 0.19 | buyflag 0.15 P(buy|flag) 0.20 vs 0.21
+  S2 R3 UNSEEN 09-15..      sellflag 0.10 P(sell|flag) 0.11 vs 0.16 | buyflag 0.16 P(buy|flag) 0.29 vs 0.19
+  S2 R3 all                 sellflag 0.12 P(sell|flag) 0.17 vs 0.18 | buyflag 0.15 P(buy|flag) 0.22 vs 0.21
+  S3 HIST                   sellflag 0.50 P(sell|flag) 0.22 vs 0.21 | buyflag 0.49 P(buy|flag) 0.21 vs 0.20
+  S3 R3 ..09-14 (v1 saw)    sellflag 0.52 P(sell|flag) 0.21 vs 0.19 | buyflag 0.48 P(buy|flag) 0.22 vs 0.21
+  S3 R3 UNSEEN 09-15..      sellflag 0.58 P(sell|flag) 0.18 vs 0.16 | buyflag 0.42 P(buy|flag) 0.31 vs 0.19
+  S3 R3 all                 sellflag 0.53 P(sell|flag) 0.20 vs 0.18 | buyflag 0.47 P(buy|flag) 0.23 vs 0.21
+  S4 HIST                   sellflag 0.17 P(sell|flag) 0.25 vs 0.21 | buyflag 0.15 P(buy|flag) 0.28 vs 0.20
+  S4 R3 ..09-14 (v1 saw)    sellflag 0.00 P(sell|flag) nan vs 0.19 | buyflag 0.02 P(buy|flag) 0.50 vs 0.21
+  S4 R3 UNSEEN 09-15..      sellflag 0.00 P(sell|flag) nan vs 0.16 | buyflag 0.05 P(buy|flag) 0.00 vs 0.19
+  S4 R3 all                 sellflag 0.00 P(sell|flag) nan vs 0.18 | buyflag 0.03 P(buy|flag) 0.30 vs 0.21
+  S5 HIST                   sellflag 0.13 P(sell|flag) 0.21 vs 0.21 | buyflag 0.00 P(buy|flag) nan vs 0.20
+  S5 R3 ..09-14 (v1 saw)    sellflag 0.17 P(sell|flag) 0.20 vs 0.19 | buyflag 0.00 P(buy|flag) nan vs 0.21
+  S5 R3 UNSEEN 09-15..      sellflag 0.12 P(sell|flag) 0.20 vs 0.16 | buyflag 0.00 P(buy|flag) nan vs 0.19
+  S5 R3 all                 sellflag 0.16 P(sell|flag) 0.20 vs 0.18 | buyflag 0.00 P(buy|flag) nan vs 0.21
