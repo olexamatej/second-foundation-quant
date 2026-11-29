@@ -1,0 +1,51 @@
+--- a/bot/strategy.py	2026-11-29 00:17:19.571192130 +0000
++++ b/bot/strategy.py	2026-11-29 00:18:23.962986923 +0000
+@@ -24,6 +24,11 @@
+ # night PnL that a plain switch-off gave away (FINDINGS.md 2026-11-29). 0 = full book, inf = block off.
+ NIGHT_UTC = frozenset(range(6))
+ NIGHT_MIN_ABS_SHAT = 20.0
++# Per-product size cap. The other teams scale with the cap: from 20 to 60 MW their flow per EUR of S-hat grew 3.4x
++# and the slope of the realised spread on S-hat fell 0.43 -> 0.21. If they triple again at 180 MW (calibrated on that
++# step) the full 180 MW book loses ~-26k EUR/day and a 60 MW cap ~-7k. If the crowd does not scale, the cap costs
++# -4.2k..+2.6k/day (research/sf180_search/REPORT.md). Minimax-regret hedge, not a gated win. No-op at 60 MW. 0 = off.
++QMAX_MW = 60.0
+ # The old process can reload this selector while its imported modules await restart.
+ _wind_active = WIND_LEVEL and hasattr(strategy_v2rb, "wind_level") and strategy_v2rb.K != 0.0
+ _thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and strategy_v2rb.K != 0.0
+@@ -34,7 +39,8 @@
+         + ("" if strategy_v2rb.SOLAR else "-nosolar")
+         + ("-wind-level" if _wind_active else "")
+         + ("-thermal-nuc" if _thermal_active else "")
+-        + (f"-night{NIGHT_MIN_ABS_SHAT:g}" if NIGHT_MIN_ABS_SHAT > 0 else ""))
++        + (f"-night{NIGHT_MIN_ABS_SHAT:g}" if NIGHT_MIN_ABS_SHAT > 0 else "")
++        + (f"-qmax{QMAX_MW:g}" if QMAX_MW > 0 else ""))
+ _active = False
+ 
+ 
+@@ -67,6 +73,17 @@
+     return weak
+ 
+ 
++def capped(brief: dict[str, Any], qmax_mw: float) -> dict[str, Any]:
++    """The brief with max_buy/sell_mw_per_product lowered to qmax_mw, so the ladder sizes and prices for that cap."""
++    if qmax_mw <= 0:
++        return brief
++    lim = dict(brief["order_constraints"])
++    for key in ("max_buy_mw_per_product", "max_sell_mw_per_product"):
++        if lim.get(key):
++            lim[key] = min(float(lim[key]), qmax_mw)
++    return {**brief, "order_constraints": lim}
++
++
+ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]:
+     global _active
+     if _active:
+@@ -78,7 +95,7 @@
+             kw["wind"] = True
+         if _thermal_active:
+             kw["thermal"] = True
+-        orders = strategy_v2rs.decide(brief, spreads, **kw)
++        orders = strategy_v2rs.decide(capped(brief, QMAX_MW), spreads, **kw)
+         weak = weak_products(brief["products"], strategy_v2rb.core_b.store(), NIGHT_UTC, NIGHT_MIN_ABS_SHAT)
+         orders = [o for o in orders if o["delivery_utc"] not in weak]
+         _record_day_ahead_forecast(brief, spreads)

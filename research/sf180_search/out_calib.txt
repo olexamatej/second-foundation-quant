@@ -1,0 +1,12 @@
+20 MW (03-01..07-30): 138 d, slope S_no_own~Ŝ 0.426, others~Ŝ 6.5 MW per EUR, others·sign(Ŝ) 131 MW/h
+60 MW (07-31..12-21): 139 d, slope S_no_own~Ŝ 0.207, others~Ŝ 22.0 MW per EUR, others·sign(Ŝ) 363 MW/h
+
+observed crowd multiplier 20→60 (others per EUR of Ŝ): ×3.36
+20 MW days projected to 60 MW, crowd ×1.00: slope 0.426, book (cap 60, 00-05 off) 8,009 EUR/day
+20 MW days projected to 60 MW, crowd ×2.00: slope 0.292, book (cap 60, 00-05 off) 5,186 EUR/day
+20 MW days projected to 60 MW, crowd ×3.36: slope 0.110, book (cap 60, 00-05 off) 1,354 EUR/day
+20 MW days projected to 60 MW, crowd ×3.00: slope 0.158, book (cap 60, 00-05 off) 2,364 EUR/day
+actual 60 MW days, same book: 3,894 EUR/day, slope 0.207
+60 MW days projected to 180 MW crowd ×1: slope S~Ŝ 0.207
+60 MW days projected to 180 MW crowd ×2: slope S~Ŝ -0.244
+60 MW days projected to 180 MW crowd ×3: slope S~Ŝ -0.694
