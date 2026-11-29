@@ -1,0 +1,13 @@
+# Pings the krejzac.cz failover dashboard's deploy hook on every push to master. The hook only fetches
+# origin/master and redeploys (see docs/INFRASTRUCTURE.md, "Failover: Strategy Lab"), so it needs no secret.
+name: failover-dashboard
+on:
+  push:
+    branches: [master]
+    paths: ["dashboard/**", "sf_harness/**", "bot/**", "kit/**"]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl -fsS --retry 3 --max-time 20 -X POST https://sf-deploy.krejzac.cz/hook
