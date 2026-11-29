@@ -58,4 +58,4 @@ Uvnitř dne vychází sklon rezidua na hodinový tok týmů z křivek −0,0005 
 - Pooled regrese s dummy cap60: identifikace přichází ze ztrojnásobení Fc.
 
 ## 4. Aktualizace z 60MW dat
-(doplním do 03:00 CET)
+**01:07 CET:** WireGuard na tomto stroji je dole, dashboard i `ssh sf-vm` hlásí timeout a rozhraní wg chybí. 60MW data zatím nemám. `refresh.sh` čeká do 02:45 a po obnovení spojení pustí `analyze.py` a `test60.py`. Verdikt v1 zatím platí.
