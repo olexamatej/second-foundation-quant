@@ -486,3 +486,16 @@ refit on 2023-24 history; the MetaCentrum Round-2 fixed-price replay gains ([00:
 reproduce on the order/fill-parity panel. `drop_wind_level` is a no-op (live has wind level off). No flag
 combination from the pre-registered set survives. Decision: **KILL the online-refit family on local panels;
 do not deploy any of it.** Round-2 replay still pending VM; re-run only if a variant wins BOTH panels.
+### [00:56] HYPOTHESIS load-solar-anom · Explore (research/leaders60)
+- **Why:** at 60 MW, 829k of gex's 900k lead over us comes from the 42 `one_sided_buy` days. On one-sided days the leaders' implied side (PnL / full-buy) is +0.12..+0.20 of cap and tracks the realised side; ours is +0.01 and does not (our net sign hits 46 %). Their side beyond ours loads on the gate-known load anomaly (+0.31) and solar anomaly (−0.21), which also predict the realised side (+0.25 / −0.35). Ours loads on neither (+0.02).
+- **Mechanic (one flag `anom_c`, 0 = active):** `sf_harness/strategies/load_solar_anom.py`. z = (L(D) − ½(L(D−7)+L(D−14)))/1500 MW − (S(D) − ½(S(D−7)+S(D−14)))/500 MW from the gate outlook's 4-provider mean load / solar. Ŝ_h += anom_c·clip(z, ±2) in every hour of D. Fixed **anom_c = 6** (the measured slope of the daily mean spread on clipped z: history 5.9, live 20 MW 2.7, live 60 MW 7.6 EUR/MWh per unit z; same sign in all three, raw spread, without controlling for Ŝ). One variant, not tuned.
+- **Runs:** (a) `market_historical` 2023-07..2024-12 at `--limit-mw 180`, anom_c 6 vs 0. (b) `market_full` `--start 2025-07-31` (live 60 MW), anom_c 6 vs 0. Same bundle for both arms.
+- **Decision rule (pre-registered):** KEEP → hand to the lead as a 180 MW candidate only if (b) has paired daily Δ t ≥ 2.5, (a) has Δ ≥ 0, (b) stays > 0 after dropping its top-5 days, and the months count is reported. If (a) ≥ 0 and (b) has t in [1.5, 2.5), HOLD and monitor at 180 MW. Otherwise KILL. The three self-impact K values are not covered by these harness runs, so even a KEEP needs the K check before shipping.
+
+### [01:02] HOLD load-solar-anom (live `20261129T005531Z_dev_load_solar_anom_fa5bbc` vs `20261129T005810Z_dev_load_solar_anom_824cd7`; history 180 MW `20261129T005530Z_dev_load_solar_anom_fc83cd` vs `20261129T005530Z_dev_load_solar_anom_e50bbb`)
+- **Got:**
+  - Live 60 MW (07-31..03-16, 201 paired days): Δ **+2,443 €/day**, +491k, **t 2.27**. Without the top-5 days: +1,155 €/day (t 1.24). Months: 7 positive, 2 negative.
+  - History 180 MW (549 d): Δ +910 €/day, +499k, t 0.71. Without the top-5 days: −315 €/day. Months: 12 positive, 6 negative.
+  - Both arms ran on the same bundle (`anom_c` 6 vs 0).
+- **Why HOLD:** the history sign is not negative, but live t 2.27 < 2.5, so it falls in the pre-registered [1.5, 2.5) band. The three self-impact K values were not run. These are harness numbers, not a `bot/impact.clear_with_order` re-clear on live curves.
+- **Next:** if the lead wants it at 180 MW, run the K check and the live re-clear first. Then monitor paired live Δ at 180 MW. Not deployed; `bot/` untouched.

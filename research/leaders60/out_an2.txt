@@ -1,0 +1,73 @@
+
+== gap vs us by regime (k€/day, n)
+                  gex  Gaians  fritezov  Els Quan    us    n
+regime                                                      
+mixed            1.60    0.99      2.49      0.63  1.83  107
+one_sided_buy   19.74   13.96     15.83     20.73 -1.43   42
+one_sided_sell  -2.72    3.04     -1.39     -5.87 -1.66   37
+sum k€: {'mixed': 172.0, 'one_sided_buy': 829.0, 'one_sided_sell': -100.0}
+
+== gap vs us by dominant_driver (k€/day, n)
+                   gex  Gaians  fritezov  Els Quan     us    n
+dominant_driver                                               
+load             21.20    7.11     15.50     15.62  -3.04   19
+residual         -8.38   -4.36    -10.39     -4.48  -9.91   12
+solar             5.63    8.14      9.35      5.93   5.57   24
+thermal          10.34   -8.88      1.49     -4.90  23.62    3
+wind              3.37    4.32      3.74      2.74   0.36  128
+sum k€: {'load': 403.0, 'residual': -101.0, 'solar': 135.0, 'thermal': 31.0, 'wind': 432.0}
+
+== gap vs us by wd (k€/day, n)
+     gex  Gaians  fritezov  Els Quan    us   n
+wd                                            
+0   9.67   15.42      7.76     14.27 -1.47  26
+1   0.25   -0.88      8.51      0.46  1.98  26
+2   2.57   -2.86     -5.22      1.12 -0.11  26
+3   7.17    2.08      2.96      0.24  0.30  27
+4   3.20   -3.75      3.79     -1.46  9.06  27
+5   2.24    5.87      8.18      0.53  1.62  27
+6   8.71   14.35      7.23     12.13 -8.62  27
+sum k€: {0: 251.0, 1: 6.0, 2: 67.0, 3: 194.0, 4: 87.0, 5: 60.0, 6: 235.0}
+
+== gap vs us by season (k€/day, n)
+           gex  Gaians  fritezov  Els Quan    us   n
+season                                              
+shoulder  7.55    0.67      2.95      2.94 -1.14  62
+sum       9.60    8.40      8.81      7.73  2.88  32
+win       1.36    5.37      4.52      3.16  0.57  92
+sum k€: {'shoulder': 468.0, 'sum': 307.0, 'win': 125.0}
+
+== gap vs us by mon (k€/day, n)
+           gex  Gaians  fritezov  Els Quan     us   n
+mon                                                  
+2025-07  12.76   -5.23     37.29     20.42 -43.78   1
+2025-08   9.50    8.84      7.89      7.33   4.39  31
+2025-09   3.84   -3.15      1.37      2.71  -0.02  30
+2025-10  10.86    3.87      4.15      2.60  -5.33  31
+2025-11  -3.55   10.26     -4.64     -5.15  12.56   2
+2025-12   7.65    8.40      9.84      8.13   6.68  31
+2026-01  -1.29    3.12      1.41      0.81  -1.45  31
+2026-02  -2.33    4.17      2.39      0.86  -4.82  28
+2026-03  16.11   16.11     12.92     20.60  94.91   1
+sum k€: {'2025-07': 13.0, '2025-08': 295.0, '2025-09': 115.0, '2025-10': 337.0, '2025-11': -7.0, '2025-12': 237.0, '2026-01': -40.0, '2026-02': -65.0, '2026-03': 16.0}
+
+our wrong_side_cost / underfill (k€/day) by regime
+                wrong_side_cost_eur  underfill_cost_eur  our_fill_pct
+regime                                                               
+mixed                       42123.0              6448.3          75.4
+one_sided_buy               65009.7              9060.0          77.6
+one_sided_sell              62774.2             10317.9          78.5
+
+us mean on one_sided_buy/sell: {'mixed': 1826.0, 'one_sided_buy': -1430.0, 'one_sided_sell': -1661.0}
+gex: {'mixed': 3431.0, 'one_sided_buy': 18312.0, 'one_sided_sell': -4377.0}
+full_sell by regime: {'mixed': -973.0, 'one_sided_buy': -69554.0, 'one_sided_sell': 69745.0}
+gex one_sided_buy pnl/|full| = 0.263
+gex one_sided_sell pnl/|full| = -0.063
+Gaians one_sided_buy pnl/|full| = 0.18
+Gaians one_sided_sell pnl/|full| = 0.02
+fritezov one_sided_buy pnl/|full| = 0.219
+fritezov one_sided_sell pnl/|full| = -0.098
+Els Quan one_sided_buy pnl/|full| = 0.278
+Els Quan one_sided_sell pnl/|full| = -0.108
+bahnaci. one_sided_buy pnl/|full| = -0.021
+bahnaci. one_sided_sell pnl/|full| = -0.024
