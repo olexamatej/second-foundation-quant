@@ -70,8 +70,11 @@ SHAPE_MW_PER_EUR = 2.0
 # (no S_hat, no shape). Walk-forward vs b0.025+nobuy+shape14x2+jump20 (d3 harness, impact 0.0105; 0.028 similar):
 # day 40/night 20 R2a +1.7k/day (t 2.8), R2b +1.8k (3.2), R3 +4.1k (2.7), all t 5.1; night alone +1.3/+0.9/+1.4k, every
 # night hour positive; 200 day-permutation placebos all below. /tmp/sf_r3x/main/jcombo.py. Rollback: 20.0 and 0.0.
-JUMP_MW_PER_Z = 40.0
-NIGHT_JUMP_MW_PER_Z = 20.0
+# 2026-11-29 05h: 40/20 -> 60/30. Δ vs 40/20 (data to 2027-03-31, impact 0.0105; 0.0195 within 0.2k): R2a +0.5k/day
+# (t 1.3), R2b +1.7 (2.6), R2c +0.7 (1.5), R3a +1.6 (0.7), R3b +4.6 (3.2), R3 +3.9 (3.2); worst day Δ -28k.
+# /tmp/sf_lufy/njump_scale.py. Rollback: 40.0 and 20.0.
+JUMP_MW_PER_Z = 60.0
+NIGHT_JUMP_MW_PER_Z = 30.0
 JUMP_MU, JUMP_SD = 300.0, 2300.0
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
