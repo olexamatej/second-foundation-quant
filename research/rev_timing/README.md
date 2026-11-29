@@ -52,5 +52,37 @@ Evaluation:
   - **PROMISING** if t_hist ≥ 2, ex-top-5 > 0, the R3 sign is positive and no R3 half has t < −1.
   - Otherwise **KILL**.
 
-## 3. RESULTS
-(filled after the run)
+## 3. RESULTS (`rev.py` → `analyze.py` → `out_analyze.txt`)
+
+Validation:
+- Re-clear of our own book vs actual PnL: corr 1.0000, +2545 vs +2543 €/d, on 664 days (2025-07-31..2027-07-01 with curves and books).
+- The NEW book here equals the audit's NEW on every one of 15,936 common hours (max |Δq| 0, max |Δcp| 0).
+- The frame's brief wind DA blend equals the v11 blend to 1e-13 MW.
+
+Walk-forward γ (€/MWh per GW of revision):
+- wind v11−v19 is −2.4 in 2025, then drifts to +0.3 by 2027-07.
+- load v11−v19 is +8 → +2.
+- solar v11−v19 is −2 → +0.2.
+- The coefficients decay toward zero over the sample. The average |shift| is only 0.7–2.0 €/MWh.
+
+Paired Δ = arm − NEW, €/day, k 0.02:
+
+| arm | R2a 60 MW | R2b 60 MW | R3 180 MW | R3 H1 | R3 H2 | HIST all 664 d (t) | ex-top-5 | worst day | fresh 08-08+ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **P1 REV19** | +14 (0.12) | +152 (1.43) | −43 (−0.26) | −49 | −35 | +43 (0.57) | −12 | −15.0k | N/A |
+| P2 REV03 | +178 (1.21) | +303 (1.61) | +373 (0.95) | +89 (0.27) | +740 (0.93) | +279 (**1.93**) | +109 (R3: −186) | −25.7k | N/A |
+| F1 WREV19 | +63 | +91 | −97 (−0.86) | −67 | −135 (−1.10) | +24 (0.45) | −18 | −9.2k | N/A |
+| F2 REV19h | −13 | +46 | −63 (−0.59) | −36 | −98 | −8 (−0.18) | −54 | −11.5k | N/A |
+
+- R3 by month for P2: XI −1.4k, XII −0.3k, I −0.6k, II +0.2k, III +2.2k, IV +3.1k, V 0.0k, VI −0.5k, VII(1 d) −1.5k. For P1: XI −1.0k, XII +0.5k, I −0.3k, II −0.5k, III +0.5k, IV +0.8k, V −0.3k, VI −0.4k.
+- k sensitivity, HIST t at 0.0087 / 0.02 / 0.028: P1 0.51 / 0.57 / 0.61, P2 1.89 / 1.93 / 1.96. The numbers are size-neutral: mean |q| is unchanged (42.1 vs 41.9 MW).
+
+## 4. Verdict: KILL
+
+- **The hypothesis is false as stated.** Before the gate, only three vintages exist (D-2 19:00, D-1 03:00, D-1 11:00), and the brief that every team gets *is* the latest one (v11). No later pre-gate snapshot exists for the crowd to miss. The midnight jump is mostly the vintage step from D-1's brief to D's v19 (corr 0.88), not the intra-D-1 revision (corr 0.24).
+- **P1 REV19 (primary): KILL.** HIST t 0.57, R3 negative, ex5 < 0. Both pre-registered fixes are also KILL: F1 wind-only (R3 H2 t −1.10) and F2 half-γ (t −0.18).
+- **P2 REV03 is a near miss, so KILL by the pre-registered rule.** HIST t is 1.93 (< 2). The R3 gain comes from March–April only (R3 ex-top-5 −186), and the worst day is −25.7k.
+  - It would be worth at most about +0.3k/day against a +41.8k/day book.
+  - The live v2 already carries this exact revision (`{tech}_rev = blend(v11) − blend(v03)`, `bot/_v2_core.EXTRA_COLS`) whenever the bot's forecast feed is up. The audit re-clear builds R_hat without extras, so part of this small Δ is probably already in the live book.
+- **No fresh test is possible.** There is no vintage data for 08-08+ without a game-API call. Any future revisit needs the live bot to log `get_forecasts` per day, which is a bot change and not part of this research.
+- No live change is recommended.
