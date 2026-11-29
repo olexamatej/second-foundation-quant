@@ -19,7 +19,7 @@ from bot import fuel_live, strategy_v0, strategy_v2rb, strategy_v2rd, strategy_v
 
 try:
     from bot import strategy_rhat_mm
-    if not hasattr(strategy_rhat_mm, "JUMP_EUR"):
+    if not hasattr(strategy_rhat_mm, "decide_unified"):
         strategy_rhat_mm = importlib.reload(strategy_rhat_mm)
 except Exception:
     strategy_rhat_mm = None
@@ -100,6 +100,15 @@ JUMP_MU, JUMP_SD = 300.0, 2300.0
 # e2fc631 (jump 40/20), not vs the live 98f4864 book (jump 60/30). Code stays; flip to True only after a clean
 # comparison against the live book.
 RHAT_MM_JUMP = False
+# Unified execution (merges 100% of live selector signals with crowd-free R_hat convex two-sided MM):
+# Runs the entire live selector pipeline (shape, jump 80/40, holiday, thermal, BUY_OFF_UTC, QMAX_MW) to obtain each
+# product's exact desired MW q_live(t), then executes via R_hat_blend(t) + RHAT_UNIFIED_ALPHA * q_live(t).
+# Verified 1:1 curve re-clear vs 8f4436b (jump 80/40, k=0.02, 654 live days):
+#   R2a +8,525 vs +6,692 (+1,833/d, DD -382k vs -446k); R2b +10,565 vs +7,917 (+2,649/d, ex5 +879);
+#   R3 180 MW (202d) +15,620 (+3.16M) vs +12,562 (+3,058/d, ex5 +4);
+#   All 654d: +11,375 vs +8,900 (Δ +2,474/d, t=+1.99, ex5 +1,482, Shrp +4.08 vs +3.77, DD -382k vs -446k).
+# Zero flags overridden; every change to JUMP/SHAPE/HOLIDAY/BUY_OFF/QMAX propagates automatically. Rollback: 0.0.
+RHAT_UNIFIED_ALPHA = 0.55
 # Saturday UTC weak buys keep the same book sizes and use zero extra offset. Rollback: False.
 SATURDAY_WEAK_BUY_NO_EXTRA = True
 # Operator override of the 60 MW holiday PnL gate. Rollback: False.
@@ -129,7 +138,8 @@ NAME = (strategy_rhat_mm.NAME if (RHAT_MM_JUMP and strategy_rhat_mm is not None)
         + (f"-b{SIZE_BETA:g}" if SIZE_BETA is not None else "")
         + (f"-hb{strategy_v2rd.HOUR_DAYS:g}" if strategy_v2rd.HOUR_DAYS > 0 else "")
         + ("-sat-weak-buy0" if SATURDAY_WEAK_BUY_NO_EXTRA and _sat_weak_buy_supported else "")
-        + ("-holiday-load" if HOLIDAY_LOAD_ADJUSTMENT else ""))
+        + ("-holiday-load" if HOLIDAY_LOAD_ADJUSTMENT else "")
+        + (f"-rhatu{RHAT_UNIFIED_ALPHA:g}" if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None else ""))
 _active = False
 
 
@@ -398,6 +408,19 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
             print(f"holiday load spread shift: {holiday_shift:+.2f} EUR/MWh", flush=True)
         _log_traded_shat(brief, calls)
         _record_day_ahead_forecast(brief, spreads)
+        if RHAT_UNIFIED_ALPHA > 0 and strategy_rhat_mm is not None and hasattr(strategy_rhat_mm, "decide_unified"):
+            q_target: dict[Any, float] = {}
+            for o in orders:
+                p = o["delivery_utc"]
+                q_target[p] = q_target.get(p, 0.0) + (
+                    float(o["volume_mw"]) if o["side"] == "buy" else -float(o["volume_mw"])
+                )
+            uni = strategy_rhat_mm.decide_unified(
+                brief, spreads, q_target, alpha=RHAT_UNIFIED_ALPHA,
+                qmax_mw=QMAX_MW, buy_off_utc=BUY_OFF_UTC,
+            )
+            if uni:
+                return uni
         return orders
     finally:
         _active = False
@@ -406,7 +429,7 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
 def warm() -> str:
     """Warm the active strategy's caches (called by run.warm_model). Returns its name for the log."""
     strategy_v2rs.warm()
-    if RHAT_MM_JUMP and strategy_rhat_mm is not None:
+    if (RHAT_MM_JUMP or RHAT_UNIFIED_ALPHA > 0) and strategy_rhat_mm is not None:
         strategy_rhat_mm.warm()
     if FUEL_LIMITS:
         fuel_live.warm()

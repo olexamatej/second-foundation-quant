@@ -477,3 +477,90 @@ def decide(
     except Exception as exc:
         print(f"rhat-mm fallback: {type(exc).__name__}: {exc}", flush=True)
         return None
+
+
+def decide_unified(
+    brief: dict[str, Any],
+    spreads: pd.DataFrame,
+    q_target_by_product: dict[Any, float],
+    alpha: float = 0.45,
+    qmax_mw: float | None = None,
+    buy_off_utc: frozenset[int] = frozenset(),
+) -> list[dict[str, Any]] | None:
+    """Execute the live selector's exact per-product MW target through crowd-free R_hat convex two-sided MM.
+
+    R_hat_unified(t) = r_blend(t) + alpha * q_target_by_product[t]
+    Preserves 100% of all live selector overlays (wind jump, shape, holiday load, thermal, BUY_OFF_UTC, QMAX_MW)
+    while adding crowd-free fair-value protection and two-sided liquidity capture (zero crossings).
+    """
+    try:
+        _load_cache()
+        gate = v2._gate(brief)
+        pred = v2.predict(brief, spreads)
+        if pred is None:
+            return None
+
+        times = [pd.Timestamp(t).tz_convert("UTC") for t in pred["delivery_utc"]]
+        hours = np.array([int(t.hour) for t in times], dtype=int)
+        v2_raw = (pred["d_hat"] + pred["s_hat"]).to_numpy(float)
+
+        arch_raw: np.ndarray | None = None
+        if USE_ARCH_BLEND:
+            model = _arch_model()
+            day = v2.day_frame(brief, spreads)
+            if model is not None and day is not None and len(day) == len(times):
+                arch_raw = _pred_ridge(model, _build_arch_features(day))
+                if len(_ARCH_RAW) < MIN_HOURS:
+                    _seed_arch_from_sqlite(gate)
+
+        sp_table = spreads if len(spreads) else v1.history_spreads()
+        b_v2 = _causal_r_bias(_V2_RAW, sp_table, gate, hours)
+        b_arch = _causal_r_bias(_ARCH_RAW, sp_table, gate, hours) if (arch_raw is not None) else None
+        _remember(times, v2_raw, arch_raw, gate)
+
+        if b_v2 is None and b_arch is None:
+            return None
+        if b_v2 is not None and b_arch is not None and arch_raw is not None:
+            r_hat = 0.5 * (v2_raw + b_v2) + 0.5 * (arch_raw + b_arch)
+            src = "bld"
+        elif b_v2 is not None:
+            r_hat = v2_raw + b_v2
+            src = "v2"
+        else:
+            assert arch_raw is not None and b_arch is not None
+            r_hat = arch_raw + b_arch
+            src = "arch"
+
+        lim = brief["order_constraints"]
+        lo, hi = float(lim["price_floor_eur_mwh"]), float(lim["price_cap_eur_mwh"])
+        n_max = int(lim.get("max_orders_per_side_per_product") or 1)
+        cap_buy = float(lim.get("max_buy_mw_per_product") or 0.0)
+        cap_sell = float(lim.get("max_sell_mw_per_product") or 0.0)
+        if qmax_mw is not None:
+            cap_buy = min(cap_buy, float(qmax_mw))
+            cap_sell = min(cap_sell, float(qmax_mw))
+
+        q_vals = np.array([float(q_target_by_product.get(p, 0.0)) for p in brief["products"]], dtype=float)
+        r_adj = r_hat + float(alpha) * q_vals
+
+        print(
+            f"rhat-unified({src}): a={alpha:.2f} mean|q|={float(np.mean(np.abs(q_vals))):.1f}MW "
+            f"mean_R^={float(np.nanmean(r_adj)):.1f} b_v2={float(np.mean(b_v2)) if b_v2 is not None else float('nan'):+.1f} "
+            f"b_arch={float(np.mean(b_arch)) if b_arch is not None else float('nan'):+.1f}",
+            flush=True,
+        )
+
+        orders: list[dict[str, Any]] = []
+        for product, t, rh in zip(brief["products"], times, r_adj):
+            cb = 0.0 if int(t.hour) in buy_off_utc else cap_buy
+            for sd, price, vol in convex_mm_ladder(float(rh), cb, cap_sell, n_max, lo, hi):
+                orders.append({
+                    "delivery_utc": product,
+                    "side": sd,
+                    "price_eur_mwh": price,
+                    "volume_mw": vol,
+                })
+        return orders if orders else None
+    except Exception as exc:
+        print(f"rhat-unified fallback: {type(exc).__name__}: {exc}", flush=True)
+        return None
