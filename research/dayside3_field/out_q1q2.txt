@@ -1,0 +1,67 @@
+== Q1 day level (06–23 mean): R_res and y on field crowd (MW) and Ŝ
+ era 20 all      n 104  corr(crowd,rr) -0.75  corr(crowd,s) +0.71  sd crowd 215 MW
+   rr ~ s          : s -0.332 (t -6.9)  R² 0.31
+   rr ~ crowd      : crowd/100 -3.641 (t -16.0)  R² 0.57
+   rr ~ s + crowd  : s -0.025 (t -0.5) crowd/100 -3.501 (t -11.5)  R² 0.57
+   y  ~ s + crowd  : s +0.282 (t +0.8) crowd/100 +1.005 (t +0.4)  R² 0.02
+ era 20 pre-hold n 104  corr(crowd,rr) -0.75  corr(crowd,s) +0.71  sd crowd 215 MW
+   rr ~ s          : s -0.332 (t -6.9)  R² 0.31
+   rr ~ crowd      : crowd/100 -3.641 (t -16.0)  R² 0.57
+   rr ~ s + crowd  : s -0.025 (t -0.5) crowd/100 -3.501 (t -11.5)  R² 0.57
+   y  ~ s + crowd  : s +0.282 (t +0.8) crowd/100 +1.005 (t +0.4)  R² 0.02
+ era 60 all      n 400  corr(crowd,rr) -0.87  corr(crowd,s) +0.77  sd crowd 375 MW
+   rr ~ s          : s -0.642 (t -18.1)  R² 0.47
+   rr ~ crowd      : crowd/100 -3.758 (t -31.7)  R² 0.76
+   rr ~ s + crowd  : s -0.052 (t -1.6) crowd/100 -3.576 (t -21.9)  R² 0.76
+   y  ~ s + crowd  : s +0.312 (t +1.7) crowd/100 +0.039 (t +0.0)  R² 0.02
+ era 60 pre-hold n 354  corr(crowd,rr) -0.86  corr(crowd,s) +0.78  sd crowd 378 MW
+   rr ~ s          : s -0.642 (t -17.8)  R² 0.49
+   rr ~ crowd      : crowd/100 -3.696 (t -29.4)  R² 0.74
+   rr ~ s + crowd  : s -0.056 (t -1.6) crowd/100 -3.491 (t -19.0)  R² 0.74
+   y  ~ s + crowd  : s +0.385 (t +1.8) crowd/100 -0.287 (t -0.3)  R² 0.02
+ era 60 hold     n  46  corr(crowd,rr) -0.95  corr(crowd,s) +0.63  sd crowd 336 MW
+   rr ~ s          : s -0.633 (t -5.8)  R² 0.46
+   rr ~ crowd      : crowd/100 -4.081 (t -27.0)  R² 0.90
+   rr ~ s + crowd  : s -0.124 (t -2.2) crowd/100 -3.720 (t -20.0)  R² 0.91
+   y  ~ s + crowd  : s +0.133 (t +0.4) crowd/100 -0.170 (t -0.1)  R² 0.00
+
+== Q1 hourly within day (demeaned by day): rr_h ~ crowd_h
+ era 20 n 1872  rr_w ~ s_w + crowd_w: s_w -0.129 (t -3.4) crowd_w/100 -2.123 (t -9.5)  R² 0.10
+ era 60 n 7200  rr_w ~ s_w + crowd_w: s_w -0.351 (t -18.8) crowd_w/100 -1.676 (t -21.8)  R² 0.24
+
+== Q2 predictability of day crowd at gate
+ era 20 n 102 corr(crowd, crowd_l1) +0.54 corr(crowd, s) +0.70
+   crowd ~ s               : s +8.745 (t +7.8)  R² 0.50
+   crowd ~ s + crowd_l1    : s +7.430 (t +8.8) crowd_l1 +0.365 (t +3.3)  R² 0.62
+   crowd⊥s persistence corr(cres, cres_l1) +0.45
+   rr ~ s + cres           : s -0.331 (t -10.0) cres/100 -3.496 (t -11.3)  R² 0.57
+   rr ~ s + cres_l1 (gate) : s -0.311 (t -7.9) cres_l1/100 -2.408 (t -5.0)  R² 0.42
+ era 60 n 398 corr(crowd, crowd_l1) +0.45 corr(crowd, s) +0.77
+   crowd ~ s               : s +16.559 (t +20.8)  R² 0.59
+   crowd ~ s + crowd_l1    : s +14.953 (t +20.3) crowd_l1 +0.235 (t +7.0)  R² 0.64
+   crowd⊥s persistence corr(cres, cres_l1) +0.27
+   rr ~ s + cres           : s -0.644 (t -27.0) cres/100 -3.571 (t -21.6)  R² 0.76
+   rr ~ s + cres_l1 (gate) : s -0.633 (t -19.3) cres_l1/100 -1.105 (t -3.5)  R² 0.50
+
+== Q1/Q2 decomposition: R_res = impact, fund = y − R_res = field's information; and gate-legal crowd_l1 on y
+ era 20 n 103
+   fund ~ s + crowd    : s +0.303 (t +0.8) crowd/100 +4.424 (t +1.9)  R² 0.09
+   y    ~ s            : s +0.359 (t +1.4)  R² 0.02
+   y    ~ s + crowd_l1 : s +0.305 (t +1.0) crowd_l1/100 +1.491 (t +0.6)  R² 0.02
+ era 60 n 399
+   fund ~ s + crowd    : s +0.371 (t +1.9) crowd/100 +3.577 (t +3.6)  R² 0.14
+   y    ~ s            : s +0.319 (t +2.8)  R² 0.02
+   y    ~ s + crowd_l1 : s +0.302 (t +2.4) crowd_l1/100 +0.254 (t +0.4)  R² 0.02
+
+== krejzac implied field position (all days incl. 2025-01..05 without curves)
+ era 20 n 200  corr(imp, decoded crowd) +0.80 (n 90)  corr(imp,s) +0.59
+   rr ~ s + imp        : s -0.060 (t -1.5) imp/100 -1.604 (t -5.8)  R² 0.28
+   fund ~ s + imp      : s +0.628 (t +3.3) imp/100 +3.325 (t +2.6)  R² 0.14
+   y ~ s + imp_l2 (gate): s +0.700 (t +3.7) imp_l2/100 -2.005 (t -1.6)  R² 0.08
+ era 60 n 341  corr(imp, decoded crowd) +0.82 (n 329)  corr(imp,s) +0.66
+   rr ~ s + imp        : s -0.327 (t -6.5) imp/100 -1.538 (t -8.1)  R² 0.60
+   fund ~ s + imp      : s +0.604 (t +3.3) imp/100 +2.239 (t +3.9)  R² 0.14
+   y ~ s + imp_l2 (gate): s +0.342 (t +2.1) imp_l2/100 +0.524 (t +1.0)  R² 0.02
+
+== top-6 teams' lag-2 implied sides, 60 MW, n 341
+   y ~ s + top6 : s +0.359 (t +2.5) Els Qu +9.954 (t +1.0) Gaians -8.370 (t -1.0) nahé o +0.404 (t +0.1) fritez +2.962 (t +0.3) aLLMig +6.494 (t +1.0) gex -3.001 (t -0.4)  R² 0.04

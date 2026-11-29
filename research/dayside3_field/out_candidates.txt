@@ -1,0 +1,33 @@
+re-clear hours 6972, with Ĉ 6438 (364 days)
+ Ĉ hist: corr(Ĉ,crowd) +0.76  corr(Ĉ⊥, crowd−bŜ) +0.30  mean κ_wf 0.0019
+ Ĉ hold: corr(Ĉ,crowd) +0.67  corr(Ĉ⊥, crowd−bŜ) +0.29  mean κ_wf 0.0000
+
+cap 180 baseline: hist +4060 €/d, hold +3325 €/d
+ A full κ20                   hist   -2792 (t -2.00, ex5 -1327k, halves -0.5/-2.1, +----+-------) | hold     +61 (t +0.02, ex5 -223k) z -1.39
+ B perp κ20                   hist    -128 (t -0.33, ex5 -141k, halves -0.0/-0.5, +-+--+-+-+---) | hold     -51 (t -0.06, ex5 -50k) z -0.28
+ C level κ20                  hist   -1910 (t -1.42, ex5 -1035k, halves -0.5/-1.3, +--+-+-------) | hold   +2067 (t +0.90, ex5 -127k) z -0.36
+ D perp κ_wf                  hist     -20 (t -0.39, ex5 -20k, halves -0.2/-1.9, -----------+-) | hold      +0 (t +nan, ex5 +0k) z +nan
+ E uncrowded q×1.4/0.7        hist     +53 (t +0.09, ex5 -156k, halves +0.2/-0.0, +-+--+++-+-+-) | hold     -72 (t -0.06, ex5 -64k) z +0.03
+ fixA/2 full κ20/2            hist   -1293 (t -1.74, ex5 -650k, halves -0.4/-1.8, +--+-+-------) | hold    +152 (t +0.12, ex5 -109k) z -1.15
+ fixB/2 perp κ20/2            hist     -49 (t -0.27, ex5 -63k, halves +0.1/-0.6, +-+--+-+-+-+-) | hold    -108 (t -0.25, ex5 -27k) z -0.36
+ fixB lag-only perp κ20       hist    -146 (t -0.20, ex5 -232k, halves +0.0/-0.3, +-+--+-+-+---) | hold     -70 (t -0.04, ex5 -99k) z -0.17
+ fixC/2 level κ20/2           hist    -789 (t -1.12, ex5 -476k, halves -0.3/-1.1, +--+-+-------) | hold   +1114 (t +0.95, ex5 -63k) z -0.12
+ fixE shape-only q×1.4/0.7    hist    +509 (t +1.21, ex5 +2k, halves -1.2/+2.5, +----+++-++++) | hold    -204 (t -0.31, ex5 -57k) z +0.64
+ fixE mild q×1.2/0.85         hist    +118 (t +0.39, ex5 -66k, halves +0.5/+0.1, +++--+++-+-+-) | hold      +9 (t +0.01, ex5 -30k) z +0.29
+
+cap 60 baseline: hist +2430 €/d, hold +1468 €/d
+ A full κ20                   hist   -1375 (t -1.48, ex5 -762k, halves -0.2/-1.6, +-+--+-+-+---) | hold   +1800 (t +0.83, ex5 -125k) z -0.46
+ B perp κ20                   hist    -190 (t -0.64, ex5 -148k, halves -0.2/-0.8, +-+--+-+-----) | hold    +146 (t +0.22, ex5 -38k) z -0.30
+ C level κ20                  hist    -930 (t -1.02, ex5 -626k, halves -0.5/-0.9, +----+++-+---) | hold   +2944 (t +1.38, ex5 -69k) z +0.26
+ D perp κ_wf                  hist     -26 (t -0.65, ex5 -19k, halves -0.4/-2.4, -----------+-) | hold      +0 (t +nan, ex5 +0k) z +nan
+ E uncrowded q×1.4/0.7        hist    -133 (t -0.65, ex5 -119k, halves +0.1/-0.9, +-+--+++-----) | hold    +571 (t +0.93, ex5 -19k) z +0.20
+ fixA/2 full κ20/2            hist    -337 (t -0.79, ex5 -263k, halves -0.0/-0.9, +---++-+-+---) | hold   +1092 (t +1.05, ex5 -49k) z +0.18
+ fixB/2 perp κ20/2            hist     -80 (t -0.57, ex5 -70k, halves +0.1/-0.9, +-+-++-+-+---) | hold     -28 (t -0.08, ex5 -21k) z -0.46
+ fixB lag-only perp κ20       hist    -282 (t -0.55, ex5 -252k, halves -0.2/-0.6, +-+--+-+--+--) | hold    +550 (t +0.46, ex5 -67k) z -0.06
+ fixC/2 level κ20/2           hist    -172 (t -0.41, ex5 -211k, halves -0.1/-0.4, +--+-+++-+---) | hold   +1435 (t +1.40, ex5 -33k) z +0.70
+ fixE shape-only q×1.4/0.7    hist    +180 (t +1.24, ex5 +14k, halves +0.2/+1.5, +-+-++++---++) | hold    -188 (t -0.60, ex5 -30k) z +0.45
+ fixE mild q×1.2/0.85         hist     -48 (t -0.47, ex5 -52k, halves +0.3/-0.9, +-+--+++-----) | hold    +305 (t +0.98, ex5 -8k) z +0.36
+
+== edge y·sign(Ŝ) €/MWh by Ĉ⊥ agreement (gate-legal), 60 MW re-clear hours
+ hist: Q1 against +4.15±1.65  Q2 +0.09±1.65  Q3 +6.29±1.65  Q4 with +2.31±1.43
+ hold: Q1 against -2.49±4.59  Q2 +11.16±4.15  Q3 -3.99±3.70  Q4 with -3.75±4.34
