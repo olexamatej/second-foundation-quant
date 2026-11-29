@@ -84,8 +84,11 @@ SHAPE_MW_PER_EUR = 2.0
 # 2026-11-29 05h: 40/20 -> 60/30. Δ vs 40/20 (data to 2027-03-31, impact 0.0105; 0.0195 within 0.2k): R2a +0.5k/day
 # (t 1.3), R2b +1.7 (2.6), R2c +0.7 (1.5), R3a +1.6 (0.7), R3b +4.6 (3.2), R3 +3.9 (3.2); worst day Δ -28k.
 # /tmp/sf_lufy/njump_scale.py. Rollback: 40.0 and 20.0.
-JUMP_MW_PER_Z = 60.0
-NIGHT_JUMP_MW_PER_Z = 30.0
+# 2026-11-29 04:3x: 60/30 -> 80/40. Curve re-clear (released curves, all 24 h, /tmp/sf_lufy/h2h2.py) vs 60/30 at k 0.02:
+# 180 MW +2.65k/day (t 2.14, 4/4 months +, ex5 +0.9k), 60 MW 2026 +0.4k (t 1.5); proxy njump_scale.py also + in all periods.
+# Rollback: 60.0 and 30.0.
+JUMP_MW_PER_Z = 80.0
+NIGHT_JUMP_MW_PER_Z = 40.0
 JUMP_MU, JUMP_SD = 300.0, 2300.0
 # Crowd-free Realised-Price (R_hat) + Midnight Wind-Jump Convex Two-Sided MM (bot/strategy_rhat_mm.py).
 # Verified 1:1 live curve re-clear vs e2fc631 (602 live days, k=0.02):
