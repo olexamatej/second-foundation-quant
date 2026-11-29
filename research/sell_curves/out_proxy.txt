@@ -1,0 +1,197 @@
+hours 41328, days 1722 2023-01-02..2027-09-21
+
+===== K 0.0195
+--- cheap0 c20 06-23
+  arch23               n 335   +1839 t+2.50 worst  -34356 q05 -17444 ex5   +967 m+8/-4 | SELL days n99  +4722
+  arch24               n 365   +3321 t+4.26 worst  -55532 q05 -15512 ex5  +2434 m+11/-1 | SELL days n99  +7056
+  r1 (05-16..)         n  46   +2285 t+0.79 worst  -67457 q05 -18422 ex5  -1254 m+1/-1 | SELL days n17  +5070
+  r2                   n 476   +1985 t+2.77 worst  -61380 q05 -20477 ex5  +1263 m+9/-8 | SELL days n87  +4581
+  HIST arch+r1+r2      n1222   +2355 t+5.49 worst  -67457 q05 -18378 ex5  +1980 m+29/-13 | SELL days n302  +5466
+  r3 ..04-04           n 133   +1771 t+1.33 worst  -42350 q05 -19908 ex5    +97 m+3/-3 | SELL days n26  +8445
+  r3 04-05..06-30      n  87   -3034 t-1.78 worst  -57952 q05 -32705 ex5  -4816 m+0/-3 | SELL days n17  -4827
+  r3 May-Jun           n  61   -2686 t-1.21 worst  -57952 q05 -35717 ex5  -5264 m+0/-2 | SELL days n13   -925
+  r3 OOS 07-01..07-30  n  30    -570 t-0.24 worst  -31550 q05 -16977 ex5  -4657 m+0/-1 | SELL days n5  +7973
+  r3 07-31..latest     n  33   +4497 t+1.96 worst  -16022 q05 -12801 ex5   +152 m+2/-1 | SELL days n4  +8308
+  R3 all               n 283    +364 t+0.40 worst  -57952 q05 -23604 ex5   -472 m+4/-7 | SELL days n52  +4050
+--- cheap0 c40 06-23
+  arch23               n 335   +3430 t+2.34 worst  -68932 q05 -35215 ex5  +1697 m+8/-4 | SELL days n99  +9107
+  arch24               n 365   +6321 t+4.09 worst -111832 q05 -31227 ex5  +4586 m+11/-1 | SELL days n99 +13634
+  r1 (05-16..)         n  46   +4299 t+0.75 worst -136037 q05 -37815 ex5  -2752 m+1/-1 | SELL days n17  +9873
+  r2                   n 476   +3612 t+2.54 worst -123882 q05 -41415 ex5  +2181 m+9/-8 | SELL days n87  +8686
+  HIST arch+r1+r2      n1222   +4397 t+5.15 worst -136037 q05 -36850 ex5  +3651 m+29/-13 | SELL days n302 +10513
+  r3 ..04-04           n 133   +3038 t+1.16 worst  -80576 q05 -40077 ex5   -258 m+3/-3 | SELL days n26 +15872
+  r3 04-05..06-30      n  87   -6345 t-1.86 worst -117026 q05 -65920 ex5  -9877 m+0/-3 | SELL days n17  -9769
+  r3 May-Jun           n  61   -5684 t-1.28 worst -117026 q05 -71744 ex5 -10795 m+0/-2 | SELL days n13  -1968
+  r3 OOS 07-01..07-30  n  30   -1500 t-0.32 worst  -63330 q05 -34333 ex5  -9643 m+0/-1 | SELL days n5 +15545
+  r3 07-31..latest     n  33   +8650 t+1.90 worst  -30997 q05 -26343 ex5    +57 m+2/-1 | SELL days n4 +16003
+  R3 all               n 283    +326 t+0.18 worst -117026 q05 -47404 ex5  -1321 m+4/-7 | SELL days n52  +7468
+--- cheap0 c20 24h
+  arch23               n 335   +2831 t+3.28 worst  -40531 q05 -16774 ex5  +1785 m+8/-4 | SELL days n99  +6247
+  arch24               n 365   +4156 t+4.63 worst  -68383 q05 -17515 ex5  +3120 m+11/-1 | SELL days n99  +8796
+  r1 (05-16..)         n  46   +3367 t+1.10 worst  -65420 q05 -21221 ex5   -654 m+1/-1 | SELL days n17  +6156
+  r2                   n 476   +2434 t+3.00 worst  -58842 q05 -22901 ex5  +1590 m+13/-4 | SELL days n87  +5966
+  HIST arch+r1+r2      n1222   +3092 t+6.30 worst  -68383 q05 -19152 ex5  +2658 m+33/-9 | SELL days n302  +6996
+  r3 ..04-04           n 133   +2490 t+1.58 worst  -56437 q05 -22151 ex5   +492 m+3/-3 | SELL days n26 +10371
+  r3 04-05..06-30      n  87   -2764 t-1.50 worst  -61913 q05 -35107 ex5  -4643 m+0/-3 | SELL days n17  -4692
+  r3 May-Jun           n  61   -2100 t-0.90 worst  -61913 q05 -36642 ex5  -4793 m+0/-2 | SELL days n13   -241
+  r3 OOS 07-01..07-30  n  30   +1122 t+0.38 worst  -32651 q05 -18254 ex5  -4356 m+1/-0 | SELL days n5 +13533
+  r3 07-31..latest     n  33   +4856 t+2.01 worst  -21373 q05 -14789 ex5   +295 m+2/-1 | SELL days n4 +11860
+  R3 all               n 283   +1006 t+0.98 worst  -61913 q05 -24309 ex5    +48 m+5/-6 | SELL days n52  +5865
+--- cheap0 raw-z c20 06-23
+  arch23               n 364   +1473 t+2.30 worst  -32497 q05 -17176 ex5   +828 m+9/-3 | SELL days n106  -5707
+  arch24               n 365   +2507 t+3.84 worst  -45196 q05 -16167 ex5  +1857 m+10/-2 | SELL days n99   +699
+  r1 (05-16..)         n  75    +813 t+0.46 worst  -67457 q05 -17673 ex5  -1201 m+1/-2 | SELL days n22  +8482
+  r2                   n 476   +1728 t+2.45 worst  -67279 q05 -18105 ex5  +1000 m+9/-8 | SELL days n87  +9175
+  HIST arch+r1+r2      n1280   +1824 t+4.76 worst  -67457 q05 -17683 ex5  +1522 m+29/-14 | SELL days n314  +1430
+  r3 ..04-04           n 133    +459 t+0.40 worst  -43427 q05 -19889 ex5   -944 m+2/-4 | SELL days n26  +1041
+  r3 04-05..06-30      n  87   -2802 t-1.42 worst  -77927 q05 -34605 ex5  -5032 m+1/-2 | SELL days n17 +12391
+  r3 May-Jun           n  61   -2944 t-1.09 worst  -77927 q05 -40553 ex5  -6223 m+1/-1 | SELL days n13 +16374
+  r3 OOS 07-01..07-30  n  30   -1357 t-0.36 worst  -62027 q05 -33105 ex5  -7046 m+0/-1 | SELL days n5 +27086
+  r3 07-31..latest     n  33    -428 t-0.12 worst  -54431 q05 -33966 ex5  -6111 m+1/-2 | SELL days n4 +33136
+  R3 all               n 283    -839 t-0.84 worst  -77927 q05 -25587 ex5  -1781 m+3/-8 | SELL days n52  +9725
+--- cheap0 change c20 06-23
+  arch23               n 334   +1049 t+1.40 worst  -77921 q05 -19339 ex5   +282 m+6/-5 | SELL days n99  +2639
+  arch24               n 365   +1012 t+1.23 worst  -53580 q05 -26612 ex5   +276 m+8/-4 | SELL days n99  +2895
+  r1 (05-16..)         n  45   +1186 t+0.45 worst  -67457 q05 -26553 ex5  -2374 m+1/-1 | SELL days n16  +4345
+  r2                   n 475   +1246 t+1.58 worst  -65018 q05 -23411 ex5   +524 m+10/-7 | SELL days n86  +3956
+  HIST arch+r1+r2      n1219   +1120 t+2.47 worst  -77921 q05 -24055 ex5   +813 m+24/-17 | SELL days n300  +3192
+  r3 ..04-04           n 133   +3156 t+1.77 worst  -60456 q05 -28068 ex5   +855 m+4/-2 | SELL days n26  +5403
+  r3 04-05..06-30      n  87     +36 t+0.02 worst  -77350 q05 -37812 ex5  -2536 m+1/-2 | SELL days n17   -113
+  r3 May-Jun           n  61    +474 t+0.16 worst  -77350 q05 -42068 ex5  -3245 m+1/-1 | SELL days n13  +1216
+  r3 OOS 07-01..07-30  n  30    -304 t-0.13 worst  -25335 q05 -21771 ex5  -4073 m+0/-1 | SELL days n5 +13778
+  r3 07-31..latest     n  33   +3838 t+1.09 worst  -39582 q05 -29631 ex5  -2241 m+2/-1 | SELL days n4  +1941
+  R3 all               n 283   +1909 t+1.61 worst  -77350 q05 -29833 ex5   +749 m+6/-5 | SELL days n52  +4139
+--- sl500 c20 06-23 (July-only signal)
+  arch23               n 335   -1262 t-2.22 worst  -42615 q05 -17938 ex5  -1691 m+2/-10 | SELL days n99   -346
+  arch24               n 365    +611 t+0.76 worst  -52602 q05 -21394 ex5   -290 m+7/-5 | SELL days n99  +4479
+  r1 (05-16..)         n  46   -1884 t-0.77 worst  -56826 q05 -28532 ex5  -5098 m+0/-2 | SELL days n17  -4084
+  r2                   n 476    -217 t-0.38 worst  -50337 q05 -18272 ex5   -647 m+8/-9 | SELL days n87  +4096
+  HIST arch+r1+r2      n1222    -319 t-0.85 worst  -56826 q05 -19890 ex5   -589 m+16/-26 | SELL days n302  +2305
+  r3 ..04-04           n 133   +1585 t+0.98 worst  -52692 q05 -23341 ex5   -723 m+3/-3 | SELL days n26   -376
+  r3 04-05..06-30      n  87    -886 t-0.56 worst  -56021 q05 -19989 ex5  -2989 m+2/-1 | SELL days n17  +7606
+  r3 May-Jun           n  61   -2116 t-1.05 worst  -56021 q05 -22177 ex5  -4704 m+1/-1 | SELL days n13  +7227
+  r3 OOS 07-01..07-30  n  30     +33 t+0.01 worst  -32592 q05 -21924 ex5  -4441 m+1/-0 | SELL days n5 +19717
+  r3 07-31..latest     n  33   +8508 t+2.33 worst  -23663 q05  -6455 ex5  +2267 m+2/-1 | SELL days n4 +13858
+  R3 all               n 283   +1468 t+1.41 worst  -56021 q05 -22092 ex5   +126 m+7/-4 | SELL days n52  +5260
+--- cp c20 06-23
+  arch23               n 335   +1956 t+2.68 worst  -41404 q05 -16805 ex5  +1152 m+9/-3 | SELL days n99  +5407
+  arch24               n 365   +2547 t+3.08 worst  -57547 q05 -17595 ex5  +1646 m+10/-2 | SELL days n99  +8800
+  r1 (05-16..)         n  46   -1673 t-0.61 worst  -67174 q05 -35218 ex5  -4715 m+1/-1 | SELL days n17  -5906
+  r2                   n 476   +1274 t+1.89 worst  -54682 q05 -21546 ex5   +670 m+11/-6 | SELL days n87  +6093
+  HIST arch+r1+r2      n1222   +1730 t+4.07 worst  -67174 q05 -19035 ex5  +1403 m+31/-11 | SELL days n302  +6080
+  r3 ..04-04           n 133    +512 t+0.33 worst  -63874 q05 -34445 ex5  -1395 m+3/-3 | SELL days n26   -980
+  r3 04-05..06-30      n  87   -2754 t-1.72 worst  -56852 q05 -23801 ex5  -4273 m+0/-3 | SELL days n17  +5353
+  r3 May-Jun           n  61   -2787 t-1.33 worst  -56852 q05 -26664 ex5  -5014 m+0/-2 | SELL days n13 +10012
+  r3 OOS 07-01..07-30  n  30    +471 t+0.17 worst  -33586 q05 -26220 ex5  -4155 m+1/-0 | SELL days n5 +14472
+  r3 07-31..latest     n  33   +3823 t+1.33 worst  -31710 q05 -14336 ex5  -1436 m+2/-1 | SELL days n4  +4527
+  R3 all               n 283    -110 t-0.11 worst  -63874 q05 -26503 ex5  -1086 m+5/-6 | SELL days n52  +3000
+--- asym500 c20 06-23
+  arch23               n 335    -340 t-0.54 worst  -62078 q05 -16008 ex5   -895 m+5/-7 | SELL days n99  -2237
+  arch24               n 365    +633 t+0.91 worst  -50672 q05 -19793 ex5     +6 m+8/-4 | SELL days n99   +142
+  r1 (05-16..)         n  46   +2111 t+0.87 worst  -43955 q05 -19450 ex5  -1838 m+2/-0 | SELL days n17  +2256
+  r2                   n 476    +913 t+1.44 worst  -56846 q05 -17259 ex5   +271 m+11/-6 | SELL days n87  +3498
+  HIST arch+r1+r2      n1222    +531 t+1.41 worst  -62078 q05 -18840 ex5   +262 m+25/-17 | SELL days n302   +448
+  r3 ..04-04           n 133    -250 t-0.15 worst  -68731 q05 -33931 ex5  -2168 m+3/-3 | SELL days n26  +2551
+  r3 04-05..06-30      n  87    -717 t-0.53 worst  -37862 q05 -17116 ex5  -2592 m+0/-3 | SELL days n17   +860
+  r3 May-Jun           n  61    -843 t-0.51 worst  -36815 q05 -17247 ex5  -3384 m+0/-2 | SELL days n13  -2361
+  r3 OOS 07-01..07-30  n  30    +510 t+0.30 worst  -24112 q05 -10783 ex5  -2346 m+1/-0 | SELL days n5  -4842
+  r3 07-31..latest     n  33   +4635 t+1.22 worst  -29153 q05 -20526 ex5  -2520 m+3/-0 | SELL days n4 +22876
+  R3 all               n 283    +257 t+0.26 worst  -68731 q05 -26000 ex5   -860 m+6/-5 | SELL days n52  +2851
+
+===== K 0.03
+--- cheap0 c20 06-23
+  arch23               n 335   +1738 t+2.37 worst  -34301 q05 -17626 ex5   +873 m+8/-4 | SELL days n99  +4628
+  arch24               n 365   +3207 t+4.13 worst  -55811 q05 -15492 ex5  +2326 m+11/-1 | SELL days n99  +6916
+  r1 (05-16..)         n  46   +2219 t+0.77 worst  -67115 q05 -18628 ex5  -1331 m+1/-1 | SELL days n17  +5059
+  r2                   n 476   +1912 t+2.68 worst  -61129 q05 -20412 ex5  +1193 m+9/-8 | SELL days n87  +4500
+  HIST arch+r1+r2      n1222   +2263 t+5.29 worst  -67115 q05 -18589 ex5  +1890 m+29/-13 | SELL days n302  +5365
+  r3 ..04-04           n 133   +1620 t+1.22 worst  -43421 q05 -20063 ex5    -47 m+3/-3 | SELL days n26  +8244
+  r3 04-05..06-30      n  87   -3127 t-1.84 worst  -57780 q05 -32673 ex5  -4900 m+0/-3 | SELL days n17  -4915
+  r3 May-Jun           n  61   -2792 t-1.26 worst  -57780 q05 -35674 ex5  -5358 m+0/-2 | SELL days n13  -1023
+  r3 OOS 07-01..07-30  n  30    -645 t-0.27 worst  -32155 q05 -17261 ex5  -4727 m+0/-1 | SELL days n5  +7880
+  r3 07-31..latest     n  33   +4454 t+1.93 worst  -15862 q05 -12900 ex5    +94 m+2/-1 | SELL days n4  +8205
+  R3 all               n 283    +251 t+0.28 worst  -57780 q05 -23712 ex5   -584 m+4/-7 | SELL days n52  +3904
+--- cheap0 c40 06-23
+  arch23               n 335   +3099 t+2.13 worst  -68941 q05 -36369 ex5  +1386 m+8/-4 | SELL days n99  +8790
+  arch24               n 365   +5967 t+3.88 worst -112801 q05 -31324 ex5  +4249 m+11/-1 | SELL days n99 +13228
+  r1 (05-16..)         n  46   +4028 t+0.70 worst -135958 q05 -38751 ex5  -3029 m+1/-1 | SELL days n17  +9709
+  r2                   n 476   +3343 t+2.36 worst -123986 q05 -41533 ex5  +1922 m+9/-8 | SELL days n87  +8409
+  HIST arch+r1+r2      n1222   +4086 t+4.81 worst -135958 q05 -37414 ex5  +3348 m+29/-13 | SELL days n302 +10187
+  r3 ..04-04           n 133   +2639 t+1.01 worst  -80831 q05 -40559 ex5   -640 m+3/-3 | SELL days n26 +15396
+  r3 04-05..06-30      n  87   -6689 t-1.96 worst -117288 q05 -66130 ex5 -10188 m+0/-3 | SELL days n17 -10075
+  r3 May-Jun           n  61   -6075 t-1.37 worst -117288 q05 -71825 ex5 -11143 m+0/-2 | SELL days n13  -2319
+  r3 OOS 07-01..07-30  n  30   -1759 t-0.37 worst  -64797 q05 -35105 ex5  -9879 m+0/-1 | SELL days n5 +15168
+  r3 07-31..latest     n  33   +8429 t+1.84 worst  -30891 q05 -26870 ex5   -165 m+2/-1 | SELL days n4 +15700
+  R3 all               n 283     -20 t-0.01 worst -117288 q05 -48220 ex5  -1664 m+4/-7 | SELL days n52  +7070
+--- cheap0 c20 24h
+  arch23               n 335   +2698 t+3.14 worst  -40456 q05 -17053 ex5  +1665 m+8/-4 | SELL days n99  +6124
+  arch24               n 365   +4010 t+4.49 worst  -68838 q05 -18229 ex5  +2982 m+10/-2 | SELL days n99  +8613
+  r1 (05-16..)         n  46   +3283 t+1.07 worst  -64864 q05 -21424 ex5   -751 m+1/-1 | SELL days n17  +6149
+  r2                   n 476   +2335 t+2.89 worst  -58050 q05 -22730 ex5  +1499 m+12/-5 | SELL days n87  +5852
+  HIST arch+r1+r2      n1222   +2970 t+6.08 worst  -68838 q05 -19306 ex5  +2540 m+31/-11 | SELL days n302  +6863
+  r3 ..04-04           n 133   +2270 t+1.45 worst  -58083 q05 -22615 ex5   +282 m+3/-3 | SELL days n26 +10068
+  r3 04-05..06-30      n  87   -2887 t-1.57 worst  -62114 q05 -35392 ex5  -4754 m+0/-3 | SELL days n17  -4808
+  r3 May-Jun           n  61   -2242 t-0.96 worst  -62114 q05 -36686 ex5  -4917 m+0/-2 | SELL days n13   -373
+  r3 OOS 07-01..07-30  n  30   +1012 t+0.34 worst  -33512 q05 -18254 ex5  -4418 m+1/-0 | SELL days n5 +13382
+  r3 07-31..latest     n  33   +4790 t+1.98 worst  -21420 q05 -14709 ex5   +226 m+2/-1 | SELL days n4 +11629
+  R3 all               n 283    +845 t+0.82 worst  -62114 q05 -24355 ex5   -109 m+5/-6 | SELL days n52  +5644
+--- cheap0 raw-z c20 06-23
+  arch23               n 364   +1382 t+2.17 worst  -32796 q05 -17269 ex5   +742 m+9/-3 | SELL days n106  -5774
+  arch24               n 365   +2423 t+3.72 worst  -45392 q05 -16167 ex5  +1775 m+10/-2 | SELL days n99   +610
+  r1 (05-16..)         n  75    +763 t+0.43 worst  -67115 q05 -18058 ex5  -1260 m+1/-2 | SELL days n22  +8485
+  r2                   n 476   +1669 t+2.37 worst  -66453 q05 -17941 ex5   +943 m+9/-8 | SELL days n87  +9073
+  HIST arch+r1+r2      n1280   +1749 t+4.57 worst  -67115 q05 -17558 ex5  +1448 m+29/-14 | SELL days n314  +1351
+  r3 ..04-04           n 133    +339 t+0.29 worst  -43361 q05 -20175 ex5  -1053 m+2/-4 | SELL days n26   +915
+  r3 04-05..06-30      n  87   -2908 t-1.47 worst  -78201 q05 -35176 ex5  -5134 m+0/-3 | SELL days n17 +12328
+  r3 May-Jun           n  61   -3064 t-1.13 worst  -78201 q05 -40528 ex5  -6339 m+0/-2 | SELL days n13 +16283
+  r3 OOS 07-01..07-30  n  30   -1531 t-0.41 worst  -61676 q05 -33838 ex5  -7225 m+0/-1 | SELL days n5 +26940
+  r3 07-31..latest     n  33    -503 t-0.13 worst  -54603 q05 -34079 ex5  -6203 m+1/-2 | SELL days n4 +33080
+  R3 all               n 283    -955 t-0.95 worst  -78201 q05 -25614 ex5  -1897 m+2/-9 | SELL days n52  +9623
+--- cheap0 change c20 06-23
+  arch23               n 334    +936 t+1.25 worst  -77965 q05 -19405 ex5   +176 m+6/-5 | SELL days n99  +2528
+  arch24               n 365    +889 t+1.08 worst  -53531 q05 -26445 ex5   +157 m+8/-4 | SELL days n99  +2777
+  r1 (05-16..)         n  45   +1102 t+0.42 worst  -67115 q05 -27064 ex5  -2453 m+1/-1 | SELL days n16  +4285
+  r2                   n 475   +1129 t+1.44 worst  -64649 q05 -23544 ex5   +411 m+9/-8 | SELL days n86  +3808
+  HIST arch+r1+r2      n1219   +1003 t+2.21 worst  -77965 q05 -23855 ex5   +698 m+23/-18 | SELL days n300  +3071
+  r3 ..04-04           n 133   +2983 t+1.68 worst  -60718 q05 -28285 ex5   +699 m+4/-2 | SELL days n26  +5245
+  r3 04-05..06-30      n  87     -84 t-0.04 worst  -77620 q05 -38046 ex5  -2643 m+1/-2 | SELL days n17   -276
+  r3 May-Jun           n  61    +331 t+0.11 worst  -77620 q05 -42357 ex5  -3372 m+1/-1 | SELL days n13  +1091
+  r3 OOS 07-01..07-30  n  30    -386 t-0.17 worst  -25793 q05 -22029 ex5  -4158 m+0/-1 | SELL days n5 +13706
+  r3 07-31..latest     n  33   +3791 t+1.08 worst  -40304 q05 -29698 ex5  -2320 m+2/-1 | SELL days n4  +1794
+  R3 all               n 283   +1777 t+1.50 worst  -77620 q05 -29908 ex5   +620 m+6/-5 | SELL days n52  +3988
+--- sl500 c20 06-23 (July-only signal)
+  arch23               n 335   -1323 t-2.33 worst  -42933 q05 -18016 ex5  -1751 m+2/-10 | SELL days n99   -384
+  arch24               n 365    +557 t+0.69 worst  -52781 q05 -21515 ex5   -341 m+7/-5 | SELL days n99  +4433
+  r1 (05-16..)         n  46   -1951 t-0.79 worst  -56498 q05 -28718 ex5  -5170 m+0/-2 | SELL days n17  -4142
+  r2                   n 476    -282 t-0.49 worst  -50239 q05 -18487 ex5   -714 m+8/-9 | SELL days n87  +4050
+  HIST arch+r1+r2      n1222    -380 t-1.01 worst  -56498 q05 -20135 ex5   -649 m+16/-26 | SELL days n302  +2261
+  r3 ..04-04           n 133   +1477 t+0.92 worst  -52901 q05 -23275 ex5   -803 m+3/-3 | SELL days n26   -442
+  r3 04-05..06-30      n  87    -958 t-0.60 worst  -56030 q05 -19999 ex5  -3046 m+2/-1 | SELL days n17  +7560
+  r3 May-Jun           n  61   -2168 t-1.07 worst  -56030 q05 -21862 ex5  -4750 m+1/-1 | SELL days n13  +7188
+  r3 OOS 07-01..07-30  n  30     -12 t-0.00 worst  -33222 q05 -21842 ex5  -4499 m+0/-1 | SELL days n5 +19712
+  r3 07-31..latest     n  33   +8497 t+2.32 worst  -23500 q05  -6516 ex5  +2238 m+2/-1 | SELL days n4 +13811
+  R3 all               n 283   +1389 t+1.34 worst  -56030 q05 -21815 ex5    +57 m+6/-5 | SELL days n52  +5208
+--- cp c20 06-23
+  arch23               n 335   +1856 t+2.55 worst  -41571 q05 -16906 ex5  +1057 m+9/-3 | SELL days n99  +5325
+  arch24               n 365   +2445 t+2.97 worst  -57843 q05 -17791 ex5  +1549 m+10/-2 | SELL days n99  +8659
+  r1 (05-16..)         n  46   -1773 t-0.65 worst  -66832 q05 -35517 ex5  -4821 m+1/-1 | SELL days n17  -5972
+  r2                   n 476   +1211 t+1.80 worst  -54704 q05 -21699 ex5   +611 m+11/-6 | SELL days n87  +6040
+  HIST arch+r1+r2      n1222   +1644 t+3.88 worst  -66832 q05 -19106 ex5  +1320 m+31/-11 | SELL days n302  +5988
+  r3 ..04-04           n 133    +371 t+0.24 worst  -64163 q05 -35058 ex5  -1515 m+3/-3 | SELL days n26  -1106
+  r3 04-05..06-30      n  87   -2839 t-1.78 worst  -56992 q05 -23879 ex5  -4355 m+0/-3 | SELL days n17  +5314
+  r3 May-Jun           n  61   -2862 t-1.37 worst  -56992 q05 -26667 ex5  -5083 m+0/-2 | SELL days n13  +9960
+  r3 OOS 07-01..07-30  n  30    +391 t+0.14 worst  -33353 q05 -26574 ex5  -4226 m+1/-0 | SELL days n5 +14417
+  r3 07-31..latest     n  33   +3795 t+1.32 worst  -31778 q05 -14239 ex5  -1478 m+2/-1 | SELL days n4  +4424
+  R3 all               n 283    -214 t-0.22 worst  -64163 q05 -26517 ex5  -1186 m+5/-6 | SELL days n52  +2911
+--- asym500 c20 06-23
+  arch23               n 335    -392 t-0.62 worst  -62172 q05 -16214 ex5   -945 m+5/-7 | SELL days n99  -2283
+  arch24               n 365    +567 t+0.82 worst  -50271 q05 -19429 ex5    -56 m+8/-4 | SELL days n99   +100
+  r1 (05-16..)         n  46   +2031 t+0.83 worst  -44669 q05 -19710 ex5  -1925 m+2/-0 | SELL days n17  +2170
+  r2                   n 476    +873 t+1.38 worst  -57482 q05 -17495 ex5   +232 m+11/-6 | SELL days n87  +3449
+  HIST arch+r1+r2      n1222    +478 t+1.27 worst  -62172 q05 -18998 ex5   +211 m+25/-17 | SELL days n302   +400
+  r3 ..04-04           n 133    -357 t-0.22 worst  -69254 q05 -33933 ex5  -2270 m+3/-3 | SELL days n26  +2377
+  r3 04-05..06-30      n  87    -745 t-0.55 worst  -37795 q05 -17219 ex5  -2612 m+0/-3 | SELL days n17   +862
+  r3 May-Jun           n  61    -878 t-0.54 worst  -36865 q05 -17341 ex5  -3403 m+0/-2 | SELL days n13  -2360
+  r3 OOS 07-01..07-30  n  30    +458 t+0.27 worst  -24382 q05 -10802 ex5  -2398 m+1/-0 | SELL days n5  -4935
+  r3 07-31..latest     n  33   +4517 t+1.19 worst  -29614 q05 -20702 ex5  -2677 m+3/-0 | SELL days n4 +22947
+  R3 all               n 283    +178 t+0.18 worst  -69254 q05 -25968 ex5   -936 m+6/-5 | SELL days n52  +2761

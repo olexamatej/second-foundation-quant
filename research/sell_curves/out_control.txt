@@ -1,0 +1,27 @@
+== hist 23-07..24
+  n 549 shm +12.1 (t +7.2)  cheap0_d_z_l1  -5.1 (t -3.1)
+  n 549 shm +12.6 (t +6.8)  ren_D  +1.9 (t +1.0)  ren_D1  -5.3 (t -3.0)
+  n 549 shm +12.6 (t +6.8)  cheap0_d_z_l1  -4.2 (t -1.0)  ren_D  +1.6 (t +0.8)  ren_D1  -1.4 (t -0.3)
+  n 549 shm +12.4 (t +6.6)  cheap0_d_z_l1  -4.0 (t -0.8)  wsh_D  +1.7 (t +0.8)  ssh_D  -1.9 (t -0.5)  wsh_D1  -2.3 (t -0.5)  ssh_D1  +1.6 (t +0.4)  thm_D  +1.3 (t +0.7)
+== r2 (from 07-31)
+  n 476 shm  +3.7 (t +1.9)  cheap0_d_z_l1  -5.6 (t -2.8)
+  n 479 shm  +2.9 (t +1.4)  ren_D  -2.7 (t -1.2)  ren_D1  -5.1 (t -2.5)
+  n 475 shm  +2.6 (t +1.2)  cheap0_d_z_l1  -3.4 (t -0.8)  ren_D  -3.3 (t -1.4)  ren_D1  -2.0 (t -0.4)
+  n 475 shm  +2.6 (t +1.2)  cheap0_d_z_l1  -5.5 (t -0.8)  wsh_D  -0.7 (t -0.3)  ssh_D  -6.8 (t -1.9)  wsh_D1  -0.9 (t -0.1)  ssh_D1  +3.6 (t +0.7)  thm_D  -1.2 (t -0.6)
+== r3
+  n 283 shm  +2.1 (t +0.7)  cheap0_d_z_l1  -2.3 (t -0.8)
+  n 297 shm  +3.0 (t +1.0)  ren_D  +2.4 (t +0.7)  ren_D1  -1.5 (t -0.5)
+  n 283 shm  +2.2 (t +0.7)  cheap0_d_z_l1  -4.7 (t -0.9)  ren_D  +1.6 (t +0.4)  ren_D1  +2.8 (t +0.5)
+  n 283 shm  +2.4 (t +0.8)  cheap0_d_z_l1  -5.9 (t -0.8)  wsh_D  +3.7 (t +1.1)  ssh_D  -4.7 (t -0.6)  wsh_D1  +1.5 (t +0.2)  ssh_D1 +10.0 (t +1.1)  thm_D  -1.4 (t -0.4)
+== r3 04-05..06-30
+  n  87 shm  -3.5 (t -0.7)  cheap0_d_z_l1  +7.1 (t +1.3)
+  n  87 shm  -4.3 (t -0.8)  ren_D  -6.3 (t -1.1)  ren_D1  +7.5 (t +1.4)
+  n  87 shm  -4.7 (t -0.9)  cheap0_d_z_l1 +11.4 (t +0.7)  ren_D  -5.8 (t -1.0)  ren_D1  -3.4 (t -0.2)
+  n  87 shm  -3.9 (t -0.7)  cheap0_d_z_l1  +6.2 (t +0.4)  wsh_D  +3.8 (t +0.7)  ssh_D  -9.3 (t -1.2)  wsh_D1  +3.2 (t +0.3)  ssh_D1  +3.2 (t +0.3)  thm_D  -2.8 (t -0.4)
+== r3 07-01..
+  n  63 shm  +3.5 (t +0.6)  cheap0_d_z_l1  -7.2 (t -1.2)
+  n  77 shm  +6.1 (t +1.0)  ren_D  +0.6 (t +0.1)  ren_D1  -3.6 (t -0.6)
+  n  63 shm  +2.5 (t +0.4)  cheap0_d_z_l1 +15.8 (t +0.3)  ren_D  -2.5 (t -0.4)  ren_D1 -22.7 (t -0.5)
+  n  63 shm  +1.7 (t +0.3)  cheap0_d_z_l1 +41.5 (t +0.8)  wsh_D  -3.5 (t -0.5)  ssh_D  +0.7 (t +0.1)  wsh_D1 -26.7 (t -0.7)  ssh_D1 -35.0 (t -1.3)  thm_D  +1.9 (t +0.3)
+
+corr(cheap0_d_l1, ren_D1) by era: {'hist 23-07..24': np.float64(0.98), 'r2 (from 07-31)': np.float64(1.0), 'r3': np.float64(1.0), 'r3 04-05..06-30': np.float64(0.99), 'r3 07-01..': np.float64(1.0)}
