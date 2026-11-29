@@ -1,0 +1,22 @@
+== sell days, re-clear k .02, EUR/day by month (OWN = what traded; O = alpha .55 master; N = HEAD 2a9c2b4)
+         OWN|pnl    O|pnl    N|pnl  n
+            mean     mean     mean   
+day                                  
+2027-04  -4437.0 -16407.0 -41934.0  4
+2027-05   1836.0  11709.0   3389.0  4
+2027-06 -18874.0  -8541.0   7592.0  9
+2027-07  21119.0  17158.0  27081.0  5
+2027-08 -16369.0  -8383.0 -32968.0  4
+2027-09 -24736.0 -26800.0   7772.0  3
+
+== oracle: long cut applied on exactly the sell days (EUR/day over all days in window; n days)
+  Ob05: 04-05..  +3815/d  May-Jun  +4203/d  per sell day +20655
+  Ob0: 04-05..  +7504/d  May-Jun  +8310/d  per sell day +40628
+  Oq05: 04-05..  +3236/d  May-Jun  +2790/d  per sell day +17520
+  Oq0: 04-05..  +5776/d  May-Jun  +6195/d  per sell day +31272
+  Ob05 per buy day -19847, per mixed day   +977
+  Nb05: 04-05..  +5443/d  May-Jun  +5441/d  per sell day +29468
+  Nb0: 04-05.. +10596/d  May-Jun +10568/d  per sell day +57363
+  Nq05: 04-05..  +4118/d  May-Jun  +3145/d  per sell day +22292
+  Nq0: 04-05..  +8924/d  May-Jun  +7010/d  per sell day +48312
+  Nb05 per buy day -33656, per mixed day  +1621

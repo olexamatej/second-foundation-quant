@@ -1,0 +1,59 @@
+== 1. linear leg PnL q_leg*y (EUR/day, unclipped, no impact) and mean MW by period x label
+   periods: arch 2023-24 (S from 2023-07), r1, r2, r3a 11-23..04-04, r3b 04-05..latest
+            days  qS_eur  qS_mw  qSh_eur  qSh_mw   qJ_eur  qJ_mw   us_eur  us_mw
+per  lab                                                                        
+arch buy     152  4612.8    2.9   3570.4     1.5  -2358.5   -1.0      NaN    NaN
+     mixed   427  1102.8    0.1    705.8     1.6   -436.3   -2.3      NaN    NaN
+     sell    151  4584.0   -2.6  -1855.5     1.4   6722.4   -5.2      NaN    NaN
+r1   buy      37  3801.3    2.5   4864.2     1.1  15932.2    4.4   2079.7    1.9
+     mixed   121  3002.7   -0.2    340.5     0.9  -1967.8    0.1   3483.1   -0.7
+     sell     53  5135.4   -3.3   1840.7     1.0   5083.9   -3.4   7593.2   -4.9
+r2   buy     102  1570.6    1.4   4868.6     1.4  17619.9    9.7  -1815.6    2.1
+     mixed   290  1311.5    0.7   -362.6     1.5    660.5   -0.6   2591.2    0.6
+     sell     88  1751.2   -0.3  -1337.3     1.0  19387.7  -12.2   7393.4   -0.9
+r3a  buy      32  3384.0    0.7   -220.5    -0.7  25014.1   14.1   4985.7    3.0
+     mixed    75  1131.6    0.4   3022.5    -0.3   3845.5   -8.9   1182.1    1.0
+     sell     26 -1994.9    1.0   4554.5    -2.4  39952.7  -23.2 -10185.7    5.6
+r3b  buy      31   486.9    0.6   8407.0     2.0  15169.3    5.9  25060.4   11.5
+     mixed   109   868.1    0.3    656.9     1.6    420.1   -5.1   -277.7   -0.9
+     sell     31  -247.5   -0.1  -6097.8     1.7  -3471.1    2.6   3202.0   -8.8
+
+== 2. why the legs are long on sell days: gate inputs by label (means), all periods pooled and r3
+         shm     jz  fd_wind  fd_solar  fd_net  wind_lvl  solar_lvl  nl_lvl      th    dth     da1  da_tr     y2    sh2  sd_wind
+lab                                                                                                                             
+buy    4.836  0.115    0.026    -0.006  -0.020     3.680      2.761  11.687  31.910 -0.015  86.812  3.160  3.869  0.077    0.802
+mixed  0.664 -0.058    0.098    -0.005  -0.092     3.826      3.042  11.087  31.784  0.006  80.843 -0.187 -1.043 -0.005    0.814
+sell  -3.894 -0.183    0.100    -0.004  -0.096     4.052      3.018  10.926  32.004 -0.002  80.834 -4.198 -4.273 -0.081    0.846
+r3:
+         shm     jz  fd_wind  fd_solar  fd_net  wind_lvl  solar_lvl  nl_lvl      th    dth     da1  da_tr     y2    sh2  sd_wind
+lab                                                                                                                             
+buy    1.445  0.251    0.058    -0.010  -0.048     4.402      3.770  10.268  31.597  0.047  56.782  4.647  3.528 -0.005    0.968
+mixed  0.731 -0.166    0.111    -0.027  -0.084     4.246      4.155   9.632  31.404 -0.065  49.606 -1.281  0.060 -0.003    0.891
+sell   0.817 -0.229    0.100     0.010  -0.110     4.436      3.976   9.928  32.012  0.113  49.372 -2.198 -5.691 -0.087    0.947
+
+shape leg: mean shape14 (EUR) by hour block & label (r3) vs realised (y - day mean)
+        sh              ydm                 y            
+lab    buy mixed sell   buy mixed  sell   buy mixed  sell
+blk                                                      
+06-09  0.0  -0.3 -0.9  -3.6  -1.7   6.2  61.2  -3.3 -60.2
+10-15 -0.1   0.8 -0.2  13.1  -1.7 -11.1  77.8  -3.3 -77.5
+16-20  1.4   2.0  1.0  -2.0   3.6   0.0  62.8   1.9 -66.3
+21-23  0.2  -1.2 -0.6 -18.0  -0.3  13.9  46.8  -1.9 -52.4
+
+== 3. realised spread components, day mean EUR/MWh (krejzac, r1..r3) by label
+           wind  solar  load  thermal  residual
+per lab                                        
+r1  buy    26.1    7.5   7.3      9.0       3.5
+    mixed  -8.4   -0.4  -3.2      7.8       2.1
+    sell  -39.4   -7.5 -10.5      6.1       1.9
+r2  buy    21.2   12.2   8.6      9.4      -1.4
+    mixed -13.0    2.2   1.6      8.6       0.7
+    sell  -48.8   -7.6  -5.5      7.4       4.4
+r3  buy    21.9   14.2   8.6     10.8       0.9
+    mixed -10.3   -0.2  -2.3      8.6       2.2
+    sell  -48.0  -16.0  -5.2      8.0       3.4
+dominant negative component on sell days: {'wind': 0.7, 'solar': 0.17, 'load': 0.09, 'residual': 0.05}
+r3 only: {'wind': 0.59, 'solar': 0.25, 'residual': 0.09, 'load': 0.07}
+  r1: corr(R_wind, fd_wind) -0.21  corr(R_solar, fd_solar) -0.02  corr(R_thermal, dth) +0.33  corr(R_res, shm) -0.32  corr(R_wind, jz) +0.13
+  r2: corr(R_wind, fd_wind) -0.24  corr(R_solar, fd_solar) +0.01  corr(R_thermal, dth) +0.32  corr(R_res, shm) -0.68  corr(R_wind, jz) +0.11
+  r3: corr(R_wind, fd_wind) -0.36  corr(R_solar, fd_solar) -0.02  corr(R_thermal, dth) +0.17  corr(R_res, shm) -0.55  corr(R_wind, jz) +0.13

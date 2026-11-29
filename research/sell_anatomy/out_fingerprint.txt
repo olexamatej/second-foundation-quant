@@ -1,0 +1,82 @@
+== univariate AUC for sell-day (>0.5 = higher value -> more sell), arch 2023-24 / r1 / r2 / r3
+             arch     r1     r2     r3    all  consistent
+feat                                                     
+shm         0.338  0.374  0.456  0.501  0.409       False
+jz          0.463  0.459  0.388  0.448  0.441        True
+wind_lvl    0.601  0.531  0.514  0.548  0.554        True
+fd_wind     0.532  0.511  0.529  0.496  0.520       False
+sd_wind     0.584  0.522  0.511  0.540  0.543        True
+solar_lvl   0.517  0.596  0.518  0.488  0.508       False
+fd_solar    0.492  0.467  0.494  0.549  0.501       False
+sd_solar    0.536  0.522  0.475  0.475  0.501       False
+load_lvl    0.528  0.422  0.462  0.520  0.496       False
+sd_load     0.565  0.471  0.495  0.445  0.516       False
+fd_net      0.480  0.504  0.482  0.481  0.484       False
+nl_lvl      0.461  0.403  0.468  0.518  0.474       False
+th          0.557  0.510  0.505  0.604  0.538        True
+dth         0.470  0.512  0.502  0.544  0.498       False
+dnl         0.505  0.514  0.497  0.505  0.505       False
+da1         0.478  0.448  0.475  0.469  0.484        True
+da_tr       0.420  0.417  0.458  0.440  0.433        True
+da1_rng     0.493  0.546  0.488  0.426  0.491       False
+y2          0.459  0.450  0.475  0.452  0.460        True
+sh2         0.461  0.460  0.463  0.466  0.460        True
+sell2       0.524  0.486  0.520  0.512  0.517       False
+sellrate28  0.533  0.515  0.510  0.438  0.519       False
+wkend       0.495  0.524  0.567  0.488  0.517       False
+mon         0.505  0.493  0.497  0.476  0.496       False
+sdoy        0.584  0.528  0.595  0.476  0.567       False
+cdoy        0.515  0.413  0.508  0.535  0.501       False
+y1m         0.383  0.447  0.497  0.552  0.451       False
+
+r3 sell days AUC, pre 04-05 vs 04-05..:
+  shm         0.528 0.475
+  jz          0.363 0.529
+  wind_lvl    0.456 0.609
+  fd_wind     0.509 0.489
+  sd_wind     0.454 0.603
+  solar_lvl   0.396 0.560
+  fd_solar    0.536 0.552
+  sd_solar    0.423 0.536
+  load_lvl    0.533 0.490
+  sd_load     0.342 0.503
+  fd_net      0.483 0.477
+  nl_lvl      0.590 0.422
+  th          0.479 0.696
+  dth         0.472 0.604
+  dnl         0.600 0.418
+  da1         0.450 0.452
+  da_tr       0.456 0.420
+  da1_rng     0.388 0.471
+  y2          0.384 0.521
+  sh2         0.389 0.538
+  sell2       0.517 0.507
+  sellrate28  0.482 0.388
+  wkend       0.538 0.447
+  mon         0.483 0.470
+  sdoy        0.424 0.503
+  cdoy        0.629 0.494
+  y1m         0.496 0.600
+
+== walk-forward logistic (monthly refit, train < month start - 1d), OOS AUC by period; base rate in brackets
+  gate_all_noshm  arch 0.564 r1 0.575 r2 0.601 r3 0.523 | r3 04-05.. 0.541 | OOS 07-01.. 0.570
+  gate_all        arch 0.627 r1 0.598 r2 0.598 r3 0.521 | r3 04-05.. 0.513 | OOS 07-01.. 0.599
+  gate_all+lag1   arch 0.621 r1 0.586 r2 0.598 r3 0.514 | r3 04-05.. 0.490 | OOS 07-01.. 0.576
+  shm_only        arch 0.652 r1 0.625 r2 0.541 r3 0.495 | r3 04-05.. 0.516 | OOS 07-01.. 0.636
+  fund            arch 0.543 r1 0.583 r2 0.596 r3 0.539 | r3 04-05.. 0.515 | OOS 07-01.. 0.592
+  price_regime    arch 0.545 r1 0.552 r2 0.536 r3 0.521 | r3 04-05.. 0.478 | OOS 07-01.. 0.560
+  disagree        arch 0.590 r1 0.485 r2 0.487 r3 0.488 | r3 04-05.. 0.567 | OOS 07-01.. 0.613
+  calendar        arch 0.546 r1 0.489 r2 0.584 r3 0.467 | r3 04-05.. 0.470 | OOS 07-01.. 0.418
+  top-tercile flag arch: P(sell|flag) 0.246 vs base 0.205, P(buy|flag) 0.148
+  top-tercile flag r1: P(sell|flag) 0.324 vs base 0.251, P(buy|flag) 0.099
+  top-tercile flag r2: P(sell|flag) 0.263 vs base 0.183, P(buy|flag) 0.144
+  top-tercile flag r3: P(sell|flag) 0.206 vs base 0.188, P(buy|flag) 0.186
+
+== hist-consistent set: ['jz', 'wind_lvl', 'fd_wind', 'sd_wind', 'solar_lvl', 'fd_solar', 'nl_lvl', 'th', 'da1', 'da_tr', 'y2', 'sh2', 'sellrate28', 'sdoy']
+  cons arch: AUC 0.544  P(sell|top3) 0.230 base 0.205  P(buy|top3) 0.164 base 0.205
+  cons r1: AUC 0.601  P(sell|top3) 0.296 base 0.251  P(buy|top3) 0.099 base 0.175
+  cons r2: AUC 0.618  P(sell|top3) 0.269 base 0.183  P(buy|top3) 0.138 base 0.212
+  cons r3: AUC 0.540  P(sell|top3) 0.216 base 0.188  P(buy|top3) 0.147 base 0.207
+  cons 2027-04-05..9999: AUC 0.557 n 171 sells 31
+  cons 2027-07-01..9999: AUC 0.588 n 84 sells 14
+  cons 2027-05-01..2027-07-01: AUC 0.527 n 61 sells 13
