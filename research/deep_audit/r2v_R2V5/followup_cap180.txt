@@ -1,0 +1,12 @@
+cap 180; agree share (hours) 0.58
+b3 ref: x0.5 if crowd_dm1 agrees                +1837/d t +1.56 tot  +465k ex5  +162k pos 0.48 | Aug-Oct  +2220 Nov-Jan  +1210 Feb-Apr  +2064 | K.0087 +1285 t +1.09 K.028 +2271 t +1.93
+b3n x0.75 if agrees                              +418/d t +0.85 tot  +106k ex5    -9k pos 0.47 | Aug-Oct   +902 Nov-Jan   +307 Feb-Apr    -27 | K.0087 +198 t +0.40 K.028 +591 t +1.20
+b3n x0 (skip) if agrees                          +473/d t +0.11 tot  +120k ex5 -1094k pos 0.45 | Aug-Oct   -822 Nov-Jan  +3484 Feb-Apr  -1258 | K.0087 -1094 t -0.24 K.028 +1707 t +0.38
+b3n hour-level crowd_l1 agrees                  +1372/d t +1.23 tot  +347k ex5   +49k pos 0.51 | Aug-Oct  +1168 Nov-Jan   +874 Feb-Apr  +2146 | K.0087 +790 t +0.70 K.028 +1830 t +1.64
+b3n net_dm1 (incl us) agrees                    +1867/d t +1.53 tot  +472k ex5  +159k pos 0.48 | Aug-Oct  +2741 Nov-Jan   +564 Feb-Apr  +2249 | K.0087 +1304 t +1.07 K.028 +2309 t +1.89
+b3n x0.5 if |crowd_dm1|>median & agrees          +945/d t +1.13 tot  +239k ex5   -52k pos 0.25 | Aug-Oct   +732 Nov-Jan   +817 Feb-Apr  +1331 | K.0087 +659 t +0.79 K.028 +1171 t +1.39
+CTL x0.5 if crowd DISagrees                      -753/d t -0.76 tot  -190k ex5  -452k pos 0.36 | Aug-Oct  -1990 Nov-Jan   +663 Feb-Apr   -834 | K.0087 -1156 t -1.16 K.028 -436 t -0.44
+CTL x0.5 all hours                              +1084/d t +0.94 tot  +274k ex5   -23k pos 0.51 | Aug-Oct   +230 Nov-Jan  +1873 Feb-Apr  +1230 | K.0087 +129 t +0.11 K.028 +1835 t +1.59
+CTL random-days x0.5 (share 0.58) seed0          +842/d t +0.90 tot  +213k ex5   -56k pos 0.30 | Aug-Oct   +105 Nov-Jan  +1321 Feb-Apr  +1185 | K.0087 +300 t +0.32 K.028 +1268 t +1.35
+CTL random-days x0.5 (share 0.58) seed1           -57/d t -0.07 tot   -14k ex5  -240k pos 0.29 | Aug-Oct   +524 Nov-Jan   +608 Feb-Apr  -1451 | K.0087 -597 t -0.72 K.028 +369 t +0.45
+CTL random-days x0.5 (share 0.58) seed2          +438/d t +0.46 tot  +111k ex5  -116k pos 0.30 | Aug-Oct   +391 Nov-Jan  +1310 Feb-Apr   -445 | K.0087 -119 t -0.12 K.028 +876 t +0.92

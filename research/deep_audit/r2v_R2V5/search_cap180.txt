@@ -1,0 +1,57 @@
+coverage 4484 h, 253 d, 2025-07-31..2026-04-25 | cap 180
+NaN share: {'ry12': 0.004, 'sp_l2': 0.008, 'net_l1': 0.0, 'drl': 0.0, 'lead_d2': 0.552}
+    fit ['s_final', 'ry12'] @2025-09-01: [1.0689e+01 3.7900e-01 1.0000e-02]
+    fit ['s_final', 'ry12'] @2026-01-01: [5.207e+00 2.480e-01 1.000e-03]
+    fit ['s_final', 'ry12'] @2026-04-01: [ 2.934  0.32  -0.087]
+    fit ['s_final', 'lead_d2'] @2025-09-01: [ 4.086  0.088 -0.006]
+    fit ['s_final', 'lead_d2'] @2026-01-01: [ 1.629  0.283 -0.127]
+    fit ['s_final', 'lead_d2'] @2026-04-01: [-2.856  0.225  0.155]
+    fit ['s_final', 'net_l1', 'net_dm1'] @2025-09-01: [ 8.19e+00  5.80e-01 -7.00e-03 -1.50e-02]
+    fit ['s_final', 'net_l1', 'net_dm1'] @2026-01-01: [ 5.166e+00  2.640e-01 -3.000e-03  1.000e-03]
+    fit ['s_final', 'net_l1', 'net_dm1'] @2026-04-01: [ 2.144e+00  2.970e-01 -2.000e-03 -5.000e-03]
+    fit ['s_final', 'crowd_dm1'] @2025-09-01: [ 8.007  0.547 -0.022]
+    fit ['s_final', 'crowd_dm1'] @2026-01-01: [ 5.116e+00  2.540e-01 -1.000e-03]
+    fit ['s_final', 'crowd_dm1'] @2026-04-01: [ 2.021  0.289 -0.008]
+    fit ['s_final', 'kcrowd_d2'] @2025-09-01: [ 6.82   0.202 -0.286]
+    fit ['s_final', 'kcrowd_d2'] @2026-01-01: [ 0.632  0.297 -0.138]
+    fit ['s_final', 'kcrowd_d2'] @2026-04-01: [-2.345  0.218  0.224]
+    fit ['s_v2r', 'drift', 'thermal'] @2025-09-01: [14.076  0.307 -4.574  3.852]
+    fit ['s_v2r', 'drift', 'thermal'] @2026-01-01: [ 6.025  0.23  -2.695  1.927]
+    fit ['s_v2r', 'drift', 'thermal'] @2026-04-01: [ 3.093  0.268 -1.272  1.24 ]
+    fit ['s_v2', 's_v2r', 'drift', 'thermal'] @2025-09-01: [14.202  0.305  0.027 -4.657  3.975]
+    fit ['s_v2', 's_v2r', 'drift', 'thermal'] @2026-01-01: [ 6.034  0.069  0.169 -2.702  1.929]
+    fit ['s_v2', 's_v2r', 'drift', 'thermal'] @2026-04-01: [ 3.109  0.597 -0.25  -1.338  1.158]
+    fit ['s_v2r', 'drift', 'thermal'] @2025-09-01: [ 0.502 -2.523  4.633]
+    fit ['s_v2r', 'drift', 'thermal'] @2026-01-01: [ 0.276 -1.927  2.571]
+    fit ['s_v2r', 'drift', 'thermal'] @2026-04-01: [ 0.277 -1.091  1.662]
+    fit ['s_final', 'drl'] @2025-09-01: [10.941  0.377  3.362]
+    fit ['s_final', 'drl'] @2026-01-01: [5.458 0.196 1.899]
+    fit ['s_final', 'drl'] @2026-04-01: [3.019 0.247 0.206]
+    fit ['drl'] @2025-09-01: [14.588  3.388]
+    fit ['drl'] @2026-01-01: [6.772 2.054]
+    fit ['drl'] @2026-04-01: [3.992 0.427]
+    fit ['s_final', 'drl_dm', 'ry12'] @2025-09-01: [10.227  0.407  5.169  0.068]
+    fit ['s_final', 'drl_dm', 'ry12'] @2026-01-01: [5.228 0.212 3.025 0.012]
+    fit ['s_final', 'drl_dm', 'ry12'] @2026-04-01: [ 2.964  0.314  0.497 -0.091]
+    fit ['s_v2r', 'drift', 'thermal', 'ry12', 'net_dm1', 'drl', 'lead_d2'] @2025-09-01: [-4.007  0.547 -2.783  0.    -0.161 -0.072 -1.034  0.793]
+    fit ['s_v2r', 'drift', 'thermal', 'ry12', 'net_dm1', 'drl', 'lead_d2'] @2026-01-01: [ 6.168  0.076 -2.459  0.97   0.065  0.016  2.807 -0.157]
+    fit ['s_v2r', 'drift', 'thermal', 'ry12', 'net_dm1', 'drl', 'lead_d2'] @2026-04-01: [-5.508  0.449  0.039  0.81  -0.174 -0.014 -0.486  0.225]
+baseline H13 re-cleared @180: K0.0087 +6685/d | K0.0195 +4117/d | K0.028 +2095/d
+a1 sign(ry12)·|Ŝ|                              fl 0.35 | -14976/d t -2.14 tot  -3789k ex5  -5114k pos 0.36 | Aug-Oct  -2052 Nov-Jan -23366 Feb-Apr -21021 | K.0087 t -2.02 K.028 t -2.24
+a2 Ŝ := ry12 (raw)                             fl 0.35 | -17552/d t -2.27 tot  -4441k ex5  -5836k pos 0.47 | Aug-Oct  -3374 Nov-Jan -30090 Feb-Apr -20589 | K.0087 t -2.02 K.028 t -2.46
+a3 WF spread~Ŝ+ry12                            fl 0.28 |   -894/d t -0.20 tot   -226k ex5  -1427k pos 0.43 | Aug-Oct   +200 Nov-Jan   +119 Feb-Apr  -3262 | K.0087 t -0.33 K.028 t -0.10
+a4 sign(lead_d2)·|Ŝ|                           fl 0.20 |  -1041/d t -0.19 tot   -263k ex5  -1813k pos 0.18 | Aug-Oct   +109 Nov-Jan  -1541 Feb-Apr  -1846 | K.0087 t -0.09 K.028 t -0.26
+a5 WF spread~Ŝ+lead_d2                         fl 0.29 |  -3539/d t -0.81 tot   -895k ex5  -2021k pos 0.42 | Aug-Oct  +1549 Nov-Jan -10162 Feb-Apr  -2344 | K.0087 t -1.09 K.028 t -0.58
+a6 agree-gate: Ŝ if sign(Ŝ)=sign(ry12) else Ŝ/2 fl 0.00 |   -394/d t -0.39 tot   -100k ex5   -322k pos 0.36 | Aug-Oct  +1607 Nov-Jan  -1711 Feb-Apr  -1311 | K.0087 t -0.74 K.028 t -0.11
+b1 WF spread~Ŝ+net_l1+net_dm1                  fl 0.26 |   -511/d t -0.12 tot   -129k ex5  -1300k pos 0.47 | Aug-Oct   -571 Nov-Jan  +2517 Feb-Apr  -3702 | K.0087 t -0.24 K.028 t -0.02
+b2 WF spread~Ŝ+crowd_dm1                       fl 0.26 |   -400/d t -0.09 tot   -101k ex5  -1267k pos 0.45 | Aug-Oct   -786 Nov-Jan  +3502 Feb-Apr  -4154 | K.0087 t -0.21 K.028 t +0.01
+b3 fade: Ŝ/2 if crowd_dm1 agrees w/ Ŝ          fl 0.00 |  +1837/d t +1.56 tot   +465k ex5   +162k pos 0.48 | Aug-Oct  +2220 Nov-Jan  +1210 Feb-Apr  +2064 | K.0087 t +1.09 K.028 t +1.93
+b4 WF spread~Ŝ+kcrowd_d2                       fl 0.29 |  -2504/d t -0.58 tot   -634k ex5  -1768k pos 0.43 | Aug-Oct  +1421 Nov-Jan  -8061 Feb-Apr  -1099 | K.0087 t -0.88 K.028 t -0.35
+c1 WF spread~s_v2r+drift+thermal               fl 0.33 |  +1492/d t +0.26 tot   +377k ex5  -1036k pos 0.43 | Aug-Oct  +1380 Nov-Jan  +7630 Feb-Apr  -4989 | K.0087 t +0.30 K.028 t +0.22
+c2 WF spread~s_v2+s_v2r+drift+thermal          fl 0.33 |   -129/d t -0.02 tot    -33k ex5  -1515k pos 0.42 | Aug-Oct   +854 Nov-Jan  +4673 Feb-Apr  -6449 | K.0087 t +0.03 K.028 t -0.06
+c3 WF c1 no intercept                          fl 0.25 |  +1845/d t +0.46 tot   +467k ex5   -429k pos 0.43 | Aug-Oct   -119 Nov-Jan  +7507 Feb-Apr  -1963 | K.0087 t +0.32 K.028 t +0.58
+d1 WF spread~Ŝ+drl                             fl 0.24 |  -1584/d t -0.37 tot   -401k ex5  -1477k pos 0.45 | Aug-Oct   +256 Nov-Jan  -3096 Feb-Apr  -2101 | K.0087 t -0.45 K.028 t -0.31
+d2 WF spread~drl (alone)                       fl 0.41 |  -6529/d t -1.01 tot  -1652k ex5  -3288k pos 0.43 | Aug-Oct  -3626 Nov-Jan  -4170 Feb-Apr -12456 | K.0087 t -1.00 K.028 t -1.02
+d3 WF spread~Ŝ+drl_dm+ry12                     fl 0.28 |  -4994/d t -1.00 tot  -1264k ex5  -2414k pos 0.40 | Aug-Oct  +2234 Nov-Jan  -8569 Feb-Apr  -9577 | K.0087 t -1.02 K.028 t -0.99
+e1 WF all (Ŝ comps+ry12+net_l1+drl+lead)       fl 0.41 | -15233/d t -2.48 tot  -3854k ex5  -5237k pos 0.36 | Aug-Oct  -5251 Nov-Jan -33074 Feb-Apr  -7666 | K.0087 t -2.37 K.028 t -2.56
+variants: 17

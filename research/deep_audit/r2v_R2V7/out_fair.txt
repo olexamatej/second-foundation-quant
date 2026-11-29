@@ -1,0 +1,15 @@
+== crowd×1.5 on the predictable tax only: base180 -10254/d t -2.03
+cap180 crowd×1.5fair vs cap60(×1)          Δ  -13714/d HAC t -4.23 tot  -3470k ex5  -4120k pos 0.41 blocks −−− (-973/-1436/-1060) | base +3460/d
+1 5 buckets cap180 crowd×1.5fair           Δ   +7794/d HAC t +2.04 tot  +1972k ex5   +837k pos 0.51 blocks +++ (+528/+877/+567) | base -10254/d
+   share sized 0.27
+1 5 buckets cap60 crowd×1.5fair            Δ    +951/d HAC t +0.87 tot   +241k ex5    -96k pos 0.49 blocks +−+ (+105/-2/+138) | base -1482/d
+cap90 flat crowd×1.5fair vs cap180         Δ   +7206/d HAC t +2.97 tot  +1823k ex5  +1105k pos 0.58 blocks +++ (+474/+786/+562) | base -10254/d
+cap60 flat crowd×1.5fair vs cap180         Δ   +8773/d HAC t +2.68 tot  +2219k ex5  +1263k pos 0.57 blocks +++ (+565/+967/+687) | base -10254/d
+
+== crowd×3.0 on the predictable tax only: base180 -53366/d t -10.86
+cap180 crowd×3.0fair vs cap60(×1)          Δ  -56826/d HAC t -17.17 tot -14377k ex5 -14756k pos 0.14 blocks −−− (-4505/-5561/-4312) | base +3460/d
+1 5 buckets cap180 crowd×3.0fair           Δ  +50552/d HAC t +10.09 tot +12790k ex5 +11030k pos 0.68 blocks +++ (+3502/+5270/+4017) | base -53366/d
+   share sized 0.16
+1 5 buckets cap60 crowd×3.0fair            Δ  +15328/d HAC t +9.08 tot  +3878k ex5  +3298k pos 0.66 blocks +++ (+1083/+1598/+1196) | base -16305/d
+cap90 flat crowd×3.0fair vs cap180         Δ  +28204/d HAC t +11.84 tot  +7136k ex5  +6247k pos 0.75 blocks +++ (+2181/+2810/+2145) | base -53366/d
+cap60 flat crowd×3.0fair vs cap180         Δ  +37061/d HAC t +11.56 tot  +9377k ex5  +8196k pos 0.74 blocks +++ (+2872/+3684/+2821) | base -53366/d

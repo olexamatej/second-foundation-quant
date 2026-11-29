@@ -1,0 +1,89 @@
+REPLAY 4484 hours, 253 days 2025-07-31..2026-04-25, K 0.0195
+  base60: +3460/d HAC t +1.88
+  base180: +4117/d HAC t +0.79
+  base180 crowd×3: -52023/d HAC t -8.17
+  180 vs 60 (no crowd scale):
+cap180 vs cap60                            Δ    +657/d HAC t +0.20 tot   +166k ex5   -586k pos 0.50 blocks +−+ (+204/-61/+24) | base +3460/d
+cap180 crowd×3 vs cap60                    Δ  -55483/d HAC t -11.29 tot -14037k ex5 -14876k pos 0.20 blocks −−− (-4319/-5366/-4353) | base +3460/d
+/home/dev/projects/personal/second-foundation-quant/research/deep_audit/r2v_R2V7/analyse.py:90: Pandas4Warning: Setting a new column on a DataFrame with a MultiIndex using a key that is not a full-length tuple is deprecated and will raise in a future version. DataFrame.assign cannot take a tuple key; use df[('n', '')] = ... instead.
+  "p180c": base180c, "b": bb}).groupby("b", observed=True).agg(["mean"]).round(1).assign(
+
+[desc] per |Ŝ| bucket, per hour: sign·fund, sign·residual, base PnL €/h at 60/180/180c
+                      fund   res    sp    p60    p180   p180c     n
+                      mean  mean  mean   mean    mean    mean      
+b                                                                  
+[0.0, 2.3)             0.8  -0.2   0.5    9.3     9.3     8.6   356
+[2.3, 5.0)             6.9  -1.9   5.1   59.1    27.2    52.0   477
+[5.0, 15.0)           11.2  -7.9   3.3  104.5     1.0 -1711.5  1583
+[15.0, 30.0)          18.5 -16.0   2.4  142.4   -34.5 -4874.1  1431
+[30.0, 1000000000.0)  33.7 -20.8  12.9  745.1  1684.5 -5503.4   637
+
+[1] bucket gating (WF, zero size where trailing bucket mean PnL ≤ 0)
+1 5 buckets cap60                          Δ    -538/d HAC t -1.50 tot   -136k ex5   -250k pos 0.24 blocks −−− (-49/-45/-41) | base +3460/d
+1 5 buckets cap180 (vs base180)            Δ   -1752/d HAC t -1.00 tot   -443k ex5   -968k pos 0.42 blocks +−− (+58/-34/-467) | base +4117/d
+1 5 buckets cap180 crowd×3 (vs base180c)   Δ  +50784/d HAC t +8.67 tot +12848k ex5 +10909k pos 0.70 blocks +++ (+3736/+5114/+3999) | base -52023/d
+   share of hours sized (60/180/180c): 0.86/0.58/0.21
+1 6 buckets cap60                          Δ    -864/d HAC t -2.44 tot   -219k ex5   -326k pos 0.19 blocks −−− (-64/-75/-80) | base +3460/d
+1 6 buckets cap180 (vs base180)            Δ   -1751/d HAC t -0.85 tot   -443k ex5  -1060k pos 0.43 blocks −−− (-73/-266/-105) | base +4117/d
+1 6 buckets cap180 crowd×3 (vs base180c)   Δ  +49959/d HAC t +8.50 tot +12640k ex5 +10700k pos 0.70 blocks +++ (+3512/+5131/+3996) | base -52023/d
+   share of hours sized (60/180/180c): 0.89/0.60/0.26
+
+[2] residual forecast (target sign(Ŝ)·residual; WF ridge on days < D)
+  abs_s only   OOS R² +0.130 corr +0.361 | net-edge corr +0.009 n 4055
+  all          OOS R² +0.130 corr +0.366 | net-edge corr +0.026 n 4055
+  lags only    OOS R² +0.016 corr +0.153 | net-edge corr -0.015 n 4055
+  incremental: corr(res − pred_|Ŝ|, pred_all − pred_|Ŝ|) +0.116
+    corr(res − pred_|Ŝ|, res_l2) +0.073
+    corr(res − pred_|Ŝ|, res_dm2) +0.059
+    corr(res − pred_|Ŝ|, net_l1) -0.146
+    corr(res − pred_|Ŝ|, crowd_l1) -0.149
+    corr(res − pred_|Ŝ|, load_fc) +0.068
+2a Ŝ_net[abs_s only] cap60                 Δ    -357/d HAC t -0.51 tot    -90k ex5   -296k pos 0.47 blocks −−− (-5/-39/-47) | base +3460/d
+2a Ŝ_net[abs_s only] cap180                Δ   +1337/d HAC t +0.58 tot   +338k ex5   -363k pos 0.47 blocks −++ (-9/+246/+101) | base +4117/d
+2a Ŝ_net[abs_s only] cap180 crowd×3        Δ  +25959/d HAC t +7.72 tot  +6568k ex5  +5570k pos 0.67 blocks +++ (+1474/+2457/+2636) | base -52023/d
+   [abs_s only] share hours net_edge ≤ 0 (contrarian set): 0.223
+2b gate net_edge>0 [abs_s only] cap60      Δ    -316/d HAC t -0.88 tot    -80k ex5   -183k pos 0.30 blocks −−− (-20/-42/-17) | base +3460/d
+2b gate net_edge>0 [abs_s only] cap180     Δ    -725/d HAC t -0.96 tot   -183k ex5   -393k pos 0.30 blocks −−− (-87/-73/-24) | base +4117/d
+2b gate net_edge>0 [abs_s only] cap180 crowd×3 Δ    +839/d HAC t +0.89 tot   +212k ex5    -48k pos 0.34 blocks +−+ (+187/-25/+50) | base -52023/d
+3 flip [abs_s only] cap60                  Δ    -817/d HAC t -1.46 tot   -207k ex5   -372k pos 0.33 blocks −−− (-48/-136/-23) | base +3460/d
+     flipped hours 904 (0.202); PnL on flipped hours alt -127k vs base +80k
+3 flip [abs_s only] cap180                 Δ   -2174/d HAC t -1.70 tot   -550k ex5   -915k pos 0.29 blocks −−− (-248/-254/-49) | base +4117/d
+     flipped hours 904 (0.202); PnL on flipped hours alt -367k vs base +183k
+3 flip [abs_s only] cap180 crowd×3         Δ   +2646/d HAC t +1.54 tot   +669k ex5   +169k pos 0.38 blocks +−+ (+631/-52/+90) | base -52023/d
+     flipped hours 904 (0.202); PnL on flipped hours alt +457k vs base -212k
+2a Ŝ_net[all] cap60                        Δ    -732/d HAC t -0.63 tot   -185k ex5   -510k pos 0.43 blocks +−− (+158/-200/-143) | base +3460/d
+2a Ŝ_net[all] cap180                       Δ     -42/d HAC t -0.01 tot    -11k ex5   -927k pos 0.44 blocks +−+ (+381/-511/+119) | base +4117/d
+2a Ŝ_net[all] cap180 crowd×3               Δ  +26462/d HAC t +6.23 tot  +6695k ex5  +5398k pos 0.60 blocks +++ (+2390/+1388/+2916) | base -52023/d
+   [all] share hours net_edge ≤ 0 (contrarian set): 0.265
+2b gate net_edge>0 [all] cap60             Δ     -32/d HAC t -0.06 tot     -8k ex5   -174k pos 0.39 blocks +−− (+108/-68/-49) | base +3460/d
+2b gate net_edge>0 [all] cap180            Δ    +801/d HAC t +0.58 tot   +203k ex5   -216k pos 0.40 blocks +−− (+363/-139/-21) | base +4117/d
+2b gate net_edge>0 [all] cap180 crowd×3    Δ   +9283/d HAC t +5.24 tot  +2349k ex5  +1765k pos 0.49 blocks +++ (+1153/+310/+886) | base -52023/d
+3 flip [all] cap60                         Δ    -906/d HAC t -0.87 tot   -229k ex5   -545k pos 0.38 blocks +−− (+170/-178/-221) | base +3460/d
+     flipped hours 1074 (0.240); PnL on flipped hours alt -221k vs base +8k
+3 flip [all] cap180                        Δ   -1962/d HAC t -0.71 tot   -496k ex5  -1331k pos 0.39 blocks +−− (+440/-462/-474) | base +4117/d
+     flipped hours 1074 (0.240); PnL on flipped hours alt -699k vs base -203k
+3 flip [all] cap180 crowd×3                Δ  +17437/d HAC t +5.07 tot  +4411k ex5  +3195k pos 0.49 blocks +++ (+2297/+687/+1427) | base -52023/d
+     flipped hours 1074 (0.240); PnL on flipped hours alt +2063k vs base -2349k
+
+[4] order shape (live FRAC 0.5, OFF 20; H13 WEAK_OFF 10 for |Ŝ|<13)
+4 FRAC 0.0 cap60                           Δ    -233/d HAC t -0.83 tot    -59k ex5   -118k pos 0.49 blocks +−− (+15/-22/-52) | base +3460/d
+4 FRAC 0.0 cap180                          Δ    -281/d HAC t -0.33 tot    -71k ex5   -281k pos 0.49 blocks +−− (+67/-28/-110) | base +4117/d
+4 FRAC 0.3 cap60                           Δ     -73/d HAC t -0.67 tot    -19k ex5    -42k pos 0.47 blocks +−− (+5/-5/-18) | base +3460/d
+4 FRAC 0.3 cap180                          Δ     +23/d HAC t +0.07 tot     +6k ex5    -74k pos 0.56 blocks +−− (+43/-3/-34) | base +4117/d
+4 FRAC 0.7 cap60                           Δ     +62/d HAC t +0.59 tot    +16k ex5    -14k pos 0.41 blocks −++ (-9/+9/+16) | base +3460/d
+4 FRAC 0.7 cap180                          Δ    -138/d HAC t -0.46 tot    -35k ex5   -121k pos 0.45 blocks −−+ (-56/-1/+22) | base +4117/d
+4 FRAC 1.0 cap60                           Δ    +180/d HAC t +0.71 tot    +46k ex5    -26k pos 0.41 blocks −++ (-13/+18/+41) | base +3460/d
+4 FRAC 1.0 cap180                          Δ    -460/d HAC t -0.70 tot   -117k ex5   -311k pos 0.38 blocks −−+ (-117/-43/+44) | base +4117/d
+4 OFF 10 cap60                             Δ      +8/d HAC t +0.10 tot     +2k ex5    -25k pos 0.17 blocks +−− (+9/-0/-7) | base +3460/d
+4 OFF 40 cap60                             Δ      -0/d HAC t -0.01 tot     -0k ex5    -21k pos 0.07 blocks −+− (-1/+1/-0) | base +3460/d
+   crowd-agree share (D−1 net, same hour): 0.61
+4 FRAC 0.0 if crowd agrees cap60           Δ    -202/d HAC t -0.84 tot    -51k ex5    -93k pos 0.38 blocks +−− (+11/-22/-40) | base +3460/d
+4 FRAC 0.0 if crowd disagrees cap60        Δ     -30/d HAC t -0.15 tot     -8k ex5    -61k pos 0.32 blocks ++− (+4/+1/-13) | base +3460/d
+4 FRAC 0.0 if crowd agrees cap180          Δ     +30/d HAC t +0.04 tot     +8k ex5   -167k pos 0.42 blocks +−− (+76/-11/-58) | base +4117/d
+4 FRAC 0.0 if crowd disagrees cap180       Δ    -311/d HAC t -0.50 tot    -79k ex5   -238k pos 0.33 blocks −−− (-9/-17/-53) | base +4117/d
+4 FRAC 0.3 if crowd agrees cap60           Δ     -67/d HAC t -0.71 tot    -17k ex5    -33k pos 0.38 blocks +−− (+4/-6/-15) | base +3460/d
+4 FRAC 0.3 if crowd disagrees cap60        Δ      -6/d HAC t -0.08 tot     -2k ex5    -23k pos 0.31 blocks ++− (+2/+0/-3) | base +3460/d
+4 FRAC 0.3 if crowd agrees cap180          Δ     +73/d HAC t +0.26 tot    +18k ex5    -50k pos 0.53 blocks ++− (+36/+4/-22) | base +4117/d
+4 FRAC 0.3 if crowd disagrees cap180       Δ     -50/d HAC t -0.22 tot    -13k ex5    -71k pos 0.42 blocks +−− (+7/-7/-12) | base +4117/d
+
+variants reported: 44

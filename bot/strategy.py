@@ -26,6 +26,10 @@ THERMAL_MERIT = True
 # months (full book - night off: about -2k EUR/day, t -2.2..-2.4) and the loss scales with the cap; the 550-day
 # history without a crowd says the opposite. Details: research/sf180_search/REPORT.md. Rollback: frozenset().
 NIGHT_OFF_UTC = frozenset(range(6))
+# Upper bound on q per product, applied under the game cap. At 180 MW the R2 re-clear (253 days, 07-31..04-25)
+# gives the full-cap book +0.6k EUR/day over 60 MW (t 0.18), ex-top-5 −596k, and −10k EUR/day vs −1.3k if the
+# crowd doubles; worst day about −400k vs −130k. Details: research/deep_audit/r2verify_R2V3.md. Rollback: None.
+QMAX_MW: float | None = 60.0
 # The old process can reload this selector while its imported modules await restart.
 _wind_active = WIND_LEVEL and hasattr(strategy_v2rb, "wind_level") and strategy_v2rb.K != 0.0
 _thermal_active = THERMAL_MERIT and hasattr(strategy_v2rb, "thermal_merit") and strategy_v2rb.K != 0.0
@@ -37,7 +41,8 @@ NAME = (("v2rs-fuel-trailing" if FUEL_LIMITS else "v2rs") + "-kguard"
         + ("-wind-level" if _wind_active else "")
         + ("-thermal-nuc" if _thermal_active else "")
         + (f"-h{strategy_v2rs.WEAK_S:g}" if strategy_v2rs.WEAK_S > 0 else "")
-        + ("-nonight" if NIGHT_OFF_UTC else ""))
+        + ("-nonight" if NIGHT_OFF_UTC else "")
+        + (f"-q{QMAX_MW:g}" if QMAX_MW is not None else ""))
 _active = False
 
 
@@ -104,6 +109,8 @@ def decide(brief: dict[str, Any], spreads: pd.DataFrame) -> list[dict[str, Any]]
         base_ladder = strategy_v2rs.ladder
 
         def recording_ladder(s_hat, d_hat, cap_mw, n, lo, hi):  # logs inputs only; the book is base_ladder's
+            if QMAX_MW is not None:
+                cap_mw = min(cap_mw, QMAX_MW)
             try:
                 if len(calls) >= len(brief.get("products") or []):  # a fallback re-run starts a fresh pass
                     calls.clear()
