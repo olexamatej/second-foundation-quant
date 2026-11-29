@@ -1,0 +1,55 @@
+/home/dev/projects/personal/second-foundation-quant/research/runaway_vol_size/step1.py:19: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  P['prov_all']=pv.sum(1)
+
+== pre(<05-15) 173
+            pnl_EQF  absim_EQF  absp_EQF  pnl_Meow  absim_Meow  absp_Meow  pnl_us  absim_us  absp_us
+da_lvl_l1     -0.00      -0.10      0.01      0.10       -0.05       0.09    0.03     -0.11    -0.02
+da_rng_l1      0.05       0.12      0.09      0.15        0.04      -0.03    0.12     -0.02    -0.08
+abs_s_tr       0.05      -0.10      0.02      0.07       -0.03      -0.05    0.04      0.00     0.03
+prov_wind      0.00      -0.07      0.01      0.02        0.01       0.08    0.03     -0.03     0.03
+prov_solar    -0.02       0.09      0.10      0.00       -0.09      -0.11   -0.04     -0.21    -0.12
+prov_load      0.05      -0.16     -0.16      0.11        0.26       0.15   -0.02      0.06    -0.04
+prov_all      -0.01      -0.06     -0.03      0.04        0.07       0.03   -0.03     -0.06    -0.05
+solar_lvl      0.04       0.17      0.17      0.01       -0.18      -0.17    0.01     -0.26    -0.21
+summer        -0.09       0.14      0.04     -0.06       -0.04      -0.09   -0.06     -0.12    -0.11
+oracle_abs    -0.05      -0.13      0.39      0.11       -0.04       0.40   -0.01     -0.14     0.38
+
+== runaway(>=05-15) 127
+            pnl_EQF  absim_EQF  absp_EQF  pnl_Meow  absim_Meow  absp_Meow  pnl_us  absim_us  absp_us
+da_lvl_l1      0.06      -0.00      0.01     -0.05        0.05       0.03   -0.15     -0.03     0.02
+da_rng_l1     -0.12       0.04      0.02     -0.15        0.06       0.05   -0.07     -0.00     0.04
+abs_s_tr       0.08       0.23     -0.00      0.08       -0.23      -0.14    0.09      0.14     0.08
+prov_wind      0.15      -0.20      0.16      0.01       -0.04       0.05   -0.01     -0.01    -0.00
+prov_solar    -0.06      -0.09      0.04     -0.09       -0.04       0.03    0.07      0.23    -0.00
+prov_load      0.11      -0.04     -0.05      0.02        0.16       0.06   -0.11     -0.07    -0.13
+prov_all       0.08      -0.21      0.09     -0.06        0.06       0.09    0.04      0.11    -0.01
+solar_lvl      0.02       0.02     -0.04      0.03       -0.23      -0.11   -0.06     -0.24    -0.18
+summer         0.24      -0.02      0.07      0.12        0.15       0.15    0.03     -0.41    -0.28
+oracle_abs     0.21      -0.23      0.52      0.25       -0.00       0.44    0.11     -0.01     0.30
+
+== size proxy |pnl|/(24*mean|s|) spearman, all days / runaway
+2026-11-23             sz_EQF  sz_Meow  sz_us
+da_lvl_l1    -0.08    -0.14  -0.26
+da_rng_l1     0.04    -0.04  -0.11
+abs_s_tr      0.00    -0.11  -0.02
+prov_wind    -0.02    -0.09  -0.12
+prov_solar    0.14     0.08   0.14
+prov_load    -0.18    -0.01  -0.27
+prov_all      0.00     0.02  -0.07
+solar_lvl     0.14     0.07   0.12
+summer        0.12     0.19   0.16
+oracle_abs    0.11    -0.01   0.03
+2027-05-15             sz_EQF  sz_Meow  sz_us
+da_lvl_l1    -0.02    -0.00  -0.01
+da_rng_l1     0.02     0.09   0.04
+abs_s_tr      0.05    -0.10   0.13
+prov_wind     0.08    -0.09  -0.08
+prov_solar    0.09     0.12   0.03
+prov_load    -0.04     0.09  -0.14
+prov_all      0.08     0.07  -0.04
+solar_lvl    -0.09    -0.11  -0.18
+summer        0.08     0.09  -0.33
+oracle_abs    0.12     0.01   0.01
+EQF: WF OOS R2 vs expanding mean -0.086; runaway-window R2 vs window mean -0.036; corr(pred,y) runaway +0.10
+Meow: WF OOS R2 vs expanding mean -0.053; runaway-window R2 vs window mean -0.040; corr(pred,y) runaway +0.06
+us: WF OOS R2 vs expanding mean -0.040; runaway-window R2 vs window mean -0.032; corr(pred,y) runaway -0.09
