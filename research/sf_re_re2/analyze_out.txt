@@ -1,0 +1,115 @@
+## regime composition
+         size       mean      
+src      hist live  hist  live
+day_type                      
+mixed     344  154  1.34  1.38
+trend     387  198 -3.59 -1.62
+          size        mean       
+src       hist live   hist   live
+trend_dir                        
+long       191   91  38.14  45.18
+none       344  154   1.34   1.38
+short      196  107 -44.25 -41.42
+            size        mean       
+src         hist live   hist   live
+midday_sign                        
+-1.0         360  175 -25.34 -26.73
+ 1.0         371  176  22.08  26.26
+       size        mean      
+src    hist live   hist  live
+driver                       
+load    123   44  13.53  7.92
+solar   105   75  12.88  3.16
+wind    503  166  -7.84 -6.91
+      size        mean       
+src   hist live   hist   live
+level                        
+flat   161   63  -0.27   0.93
+long   275  148  16.95  16.35
+short  295  141 -18.80 -18.35
+       size        mean       
+src    hist live   hist   live
+season                        
+DJF     181   87   2.47   8.93
+JJA     184   92  -1.08   0.32
+MAM     184   92 -13.29 -12.23
+SON     182   81   6.97   2.61
+        size       mean      
+src     hist live  hist  live
+weekend                      
+False    522  251 -1.72  1.57
+True     209  101 -0.14 -4.97
+## persistence: daily mean autocorr lag1/2/7
+hist [np.float64(0.324), np.float64(0.129), np.float64(0.069), np.float64(0.039)] midday [np.float64(0.186), np.float64(0.06), np.float64(0.001)]
+live [np.float64(0.181), np.float64(0.067), np.float64(0.12), np.float64(0.065)] midday [np.float64(0.136), np.float64(0.058), np.float64(0.038)]
+## run lengths (days)
+hist trend_dir
+       count  mean  median  max
+first                          
+long     118  1.62     1.0    6
+none     169  2.04     1.0   12
+short    114  1.72     1.0    7
+hist midday_sign
+       count  mean  median  max
+first                          
+-1.0     165  2.18     1.0   13
+ 1.0     165  2.25     2.0    9
+hist level
+       count   mean  median  max
+first                           
+flat      18   8.94     7.0   21
+long      23  11.96     7.0   35
+short     27  10.93     7.0   28
+live trend_dir
+       count  mean  median  max
+first                          
+long      56  1.62     1.0    7
+none      83  1.86     1.0    6
+short     67  1.60     1.0    5
+live midday_sign
+       count  mean  median  max
+first                          
+-1.0      74  2.36     2.0   15
+ 1.0      75  2.35     2.0    8
+live level
+       count   mean  median  max
+first                           
+flat       9   7.00     7.0    7
+long      15   9.87     7.0   26
+short     14  10.07     7.0   35
+## transition matrix trend_dir (row=today, col=tomorrow)
+hist
+trend_dir  long  none  short
+trend_dir                   
+long       0.38  0.44   0.18
+none       0.26  0.51   0.23
+short      0.15  0.43   0.42
+live
+trend_dir  long  none  short
+trend_dir                   
+long       0.38  0.38   0.23
+none       0.24  0.46   0.29
+short      0.18  0.45   0.37
+## monthly mean spread (live) and midday
+         mean  midday  morning  evening  night
+day                                           
+2025-01  16.4    18.5     15.2     24.1   13.5
+2025-02   0.0    14.6     12.5    -16.3   -6.1
+2025-03 -14.2   -21.6    -11.3    -12.3  -11.4
+2025-04 -11.8   -15.6    -16.8     -5.8  -11.0
+2025-05 -10.7    -7.4    -10.9    -11.1  -13.3
+2025-06  -8.9   -19.2      0.2     -6.6   -8.7
+2025-07  -1.0     7.0      8.3    -10.4   -5.6
+2025-08  10.5    23.1     13.2      8.2   -1.7
+2025-09   3.2     6.9      6.7     -0.4    0.7
+2025-10  -0.2    -8.6      4.0     -1.6    6.2
+2025-11   5.6     2.2     13.7      1.9    6.4
+2025-12   9.6    11.7      4.3     13.4    5.4
+day     2023-01  2023-02  2023-03  2023-04  2023-05  2023-06  2023-07  2023-08  2023-09  2023-10  2023-11  2023-12  2024-01  2024-02  2024-03  2024-04  2024-05  2024-06  2024-07  2024-08  2024-09  2024-10  2024-11  2024-12
+mean       10.9     -4.0    -13.5    -17.3     -1.5     -5.8      4.6      4.4      3.8     -7.8      6.8      3.7      7.0     -2.7     -9.1     -8.5    -29.8      7.7     -4.8    -12.4      2.0     16.1     21.1     -1.1
+midday     18.4      1.8    -19.4    -12.4     -2.4     -2.9      7.6      6.0      5.5     -5.9     12.7      3.9      8.2     -4.8    -14.4     -2.9    -36.1     26.7      0.2    -20.4      2.4     21.7     23.0     -2.1
+## predictability of day sign / midday sign / trend_dir from gate features
+hist m_gate n 730 day sign hit 0.571 midday hit 0.551 corr mean 0.234 corr midday 0.179 trend-day dir hit 0.62 P(trend)|top-tercile |f| 0.568 base 0.53
+hist x_gate n 730 day sign hit 0.56 midday hit 0.551 corr mean 0.2 corr midday 0.141 trend-day dir hit 0.589 P(trend)|top-tercile |f| 0.539 base 0.53
+live m_gate n 349 day sign hit 0.576 midday hit 0.536 corr mean 0.1 corr midday 0.082 trend-day dir hit 0.574 P(trend)|top-tercile |f| 0.612 base 0.564
+live x_gate n 349 day sign hit 0.576 midday hit 0.576 corr mean 0.115 corr midday 0.113 trend-day dir hit 0.594 P(trend)|top-tercile |f| 0.569 base 0.564
