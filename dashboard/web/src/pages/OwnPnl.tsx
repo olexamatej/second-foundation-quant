@@ -1,15 +1,42 @@
-import { useContext } from "react";
-import { ThemeContext } from "@/lib/app-state";
+import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/lib/app-state";
 
-// Our team's PnL through the scoreboard freeze. The page itself is public/pnl.html (data from
-// api/own-pnl); here it is embedded so the tab follows the dashboard theme.
+// The standalone results page follows the dashboard theme when embedded here.
 export function OwnPnlPage() {
-  const theme = useContext(ThemeContext);
+  const theme = useTheme();
+  const iframe = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState<number>();
+
+  useEffect(() => {
+    const frame = iframe.current;
+    if (!frame) return;
+    let observer: ResizeObserver | undefined;
+
+    function observeContent() {
+      observer?.disconnect();
+      const content = frame?.contentDocument?.querySelector("main");
+      if (!content) return;
+      const measure = () => setHeight(content.offsetHeight + 2); // Include the iframe border.
+      measure();
+      observer = new ResizeObserver(measure);
+      observer.observe(content);
+    }
+
+    frame.addEventListener("load", observeContent);
+    observeContent();
+    return () => {
+      frame.removeEventListener("load", observeContent);
+      observer?.disconnect();
+    };
+  }, []);
+
   return (
     <iframe
-      title="Naše PnL"
-      src={`pnl.html?embed=1&theme=${theme}`}
-      className="h-[calc(100vh-8rem)] min-h-[720px] w-full rounded-lg border"
+      ref={iframe}
+      title="Výsledek a PnL týmu Bahňáci.cz"
+      src={`pnl.html?theme=${theme}`}
+      className="block h-[720px] w-full rounded-lg border"
+      style={{ height }}
     />
   );
 }

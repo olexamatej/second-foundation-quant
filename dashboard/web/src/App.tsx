@@ -70,7 +70,7 @@ function RunsPage({ route }: { route: Route }) {
 
 function NavLink({ to, active, children }: { to: string; active: boolean; children: React.ReactNode }) {
   return (
-    <a href={to} className={cn("rounded-md px-2.5 py-1.5 transition-colors", active ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground")}>
+    <a href={to} aria-current={active ? "page" : undefined} className={cn("rounded-md px-2.5 py-1.5 transition-colors", active ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground")}>
       {children}
     </a>
   );

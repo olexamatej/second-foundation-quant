@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naše PnL</title>
+  <title>Bahňáci.cz · Výsledek a PnL</title>
 <!-- Our team's PnL through the scoreboard freeze. Data: GET api/own-pnl (dashboard/server.py own_pnl),
      written by scripts/own_pnl_log.py. Refreshes every 4 s. -->
 <style>
@@ -13,7 +13,25 @@
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui, -apple-system, sans-serif; }
   main { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
-  h1 { font-size:20px; margin:0 0 16px; font-weight:600; }
+  h2 { font-size:20px; margin:24px 0 12px; font-weight:600; }
+  .result {
+    display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center;
+    gap:clamp(16px, 4vw, 40px); padding:clamp(20px, 5vw, 44px);
+    border:1px solid #3c5167; border-radius:14px; color:#f3f7fc; background:
+      radial-gradient(ellipse at 100% 0%, #324e67, transparent 70%),
+      linear-gradient(120deg, #0c1521, #192e3e);
+  }
+  .result p { margin:0; }
+  .result h1 { margin:6px 0 14px; font-size:clamp(30px, 7vw, 58px); line-height:1; letter-spacing:-.045em; }
+  .result .event, .result .event-date { color:#b9c9d8; font-size:14px; }
+  .result .placement {
+    display:grid; justify-items:center; gap:4px; padding:16px clamp(16px, 4vw, 36px);
+    border-radius:10px; border:1px solid #607c94; background:#0d192795; white-space:nowrap;
+  }
+  .placement strong { font-size:clamp(48px, 10vw, 80px); line-height:.95; letter-spacing:-.06em; }
+  .placement span { color:#cfdeed; font-size:14px; }
+  @media (max-width:480px) { .result { grid-template-columns:1fr; } .result .placement { justify-self:start; } }
+  [hidden] { display:none !important; }
   .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-bottom:16px; }
   .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
   .stat .v { font-size:24px; font-weight:600; font-variant-numeric:tabular-nums; }
@@ -84,8 +102,17 @@
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <main>
-  <h1>Naše PnL</h1>
-  <div class="stats">
+  <section class="result" aria-labelledby="team-name">
+    <div>
+      <p class="event">Second Foundation Quant Hackathon 2026</p>
+      <h1 id="team-name">Bahňáci.cz</h1>
+      <p class="event-date">Praha · 28.–29. listopadu 2026</p>
+    </div>
+    <p class="placement"><strong>2.</strong><span>místo celkově</span></p>
+  </section>
+  <h2>Naše PnL</h2>
+  <p class="muted" id="pnl-status" role="status">Načítám historii PnL…</p>
+  <div class="stats" data-pnl hidden>
     <div class="stat"><div class="v" id="total">…</div><div class="k">celkem</div></div>
     <div class="stat"><div class="v" id="since">…</div><div class="k">od zamrznutí tabulky</div></div>
     <div class="stat"><div class="v" id="last">…</div><div class="k" id="lastk">poslední kolo</div></div>
@@ -153,16 +180,16 @@
       <g class="notes"><text x="900" y="300">♪</text><text x="960" y="360">♫</text><text x="860" y="380">♪</text></g>
     </svg>
     <div class="bird-side">
-      <div class="v" id="mood">…</div>
+      <div class="v" id="mood" data-pnl hidden></div>
       <button id="sound" aria-pressed="false">Zvuk</button>
     </div>
   </div>
-  <div class="card">
+  <div class="card" data-pnl hidden>
     <div class="range" id="range">
       <button data-n="freeze">Od zamrznutí</button><button data-n="30">30 kol</button><button data-n="120">120 kol</button><button data-n="365">365 kol</button><button data-n="all">Vše</button>
     </div>
     <svg id="chart" role="img" aria-label="Kumulativní PnL podle simulovaného dne"></svg></div>
-  <div class="card">
+  <div class="card" data-pnl hidden>
     <table>
       <thead><tr><th>Den</th><th>PnL</th><th>Změna</th><th>Čas (UTC)</th></tr></thead>
       <tbody id="rows"></tbody>
@@ -170,10 +197,9 @@
   </div>
 </main>
 <script>
-// ?theme=dark|light follows the dashboard toggle; ?embed=1 hides the title inside the dashboard tab.
+// ?theme=dark|light follows the dashboard toggle.
 const qs = new URLSearchParams(location.search);
 if (qs.get("theme") === "dark" || qs.get("theme") === "light") document.documentElement.dataset.theme = qs.get("theme");
-if (qs.get("embed")) document.querySelector("h1").remove();
 const eur = (v) => (v / 1e6).toFixed(3) + " M €";
 const k = (v) => (v >= 0 ? "+" : "") + (v / 1e3).toFixed(1) + " k €";
 const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "muted");
@@ -197,6 +223,8 @@ function windowed(points) {
   return points.slice(-Number(range));
 }
 let lastData = null;
+const pnlStatus = document.getElementById("pnl-status");
+const pnlDetails = document.querySelectorAll("[data-pnl]");
 document.getElementById("range").addEventListener("click", (e) => {
   const n = e.target.dataset && e.target.dataset.n;
   if (!n) return;
@@ -345,10 +373,17 @@ function setMood(day, delta) {
 
 async function refresh() {
   try {
-    const data = await (await fetch("api/own-pnl", { cache: "no-store" })).json();
-    lastData = data;
+    const response = await fetch("api/own-pnl", { cache: "no-store" });
+    if (!response.ok) throw new Error("PnL API unavailable");
+    const data = await response.json();
     const pts = series(data);
-    if (!pts.length) return;
+    if (!pts.length) {
+      if (!lastData) pnlStatus.textContent = "V této instanci nejsou uložená data PnL.";
+      return;
+    }
+    lastData = data;
+    pnlStatus.hidden = true;
+    for (const detail of pnlDetails) detail.hidden = false;
     const now = pts.at(-1), prev = pts.at(-2);
     const frozen = data.board.length ? data.board.at(-1).pnl : pts[0].pnl;
     document.getElementById("total").textContent = eur(now.pnl);
@@ -366,7 +401,9 @@ async function refresh() {
       return `<tr><td>${p.day}</td><td>${eur(p.pnl)}</td><td class="${cls(dd)}">${k(dd)}</td><td class="muted">${p.utc ? p.utc.slice(11, 19) : "tabulka"}</td></tr>`;
     });
     document.getElementById("rows").innerHTML = rows.join("");
-  } catch (e) { /* keep the last good view */ }
+  } catch {
+    if (!lastData) pnlStatus.textContent = "Historii PnL se nepodařilo načíst.";
+  }
 }
 let lastUtc = null;
 // Seconds since the logger last saw a new round; ticks every second between fetches.
