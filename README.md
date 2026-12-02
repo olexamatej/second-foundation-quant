@@ -4,7 +4,7 @@
 
 We built an automated trader for a simulated electricity market. Our bot forecast the difference between the day-ahead auction price and the realised price, then placed hourly limit orders. The competition ranked teams by cumulative trading PnL in EUR.
 
-[Strategy Lab dashboard](https://sf.krejzac.cz/#/pnl) · [Screenshots](#dashboard-gallery) · [Run it locally](#run-strategy-lab-locally) · [Official event](https://quant.hackathon.hiring.second-foundation.eu/) · [Competition kit](kit/02_game-description.md) · [Research log](FINDINGS.md)
+[Strategy Lab dashboard](https://sf.krejzac.cz/#/pnl) · [Screenshots](#dashboard-gallery) · [Run it locally](#run-strategy-lab-locally) · [Official event](https://quant.hackathon.hiring.second-foundation.eu/) · [Competition kit](kit/02_game-description.md) · [Research log](FINDINGS.md) · [Contributors](#contributors)
 
 [![Strategy Lab results tab showing Bahňáci.cz in second place](docs/strategy-lab.webp)](#strategy-lab)
 
@@ -144,3 +144,7 @@ uv run python -m bot.nuclear_day_ahead --archive-day 2024-06-01
 With the archive under `data/history`, this prints hourly baseline prices, nuclear-aware prices and announced available nuclear MW. For a captured brief, use `--brief opening-brief.json --spreads settled-spreads.csv`. The brief's `_notices` contains gate-time outage notices and the CSV accepts `delivery_utc` and `spread` columns. The forecast uses spreads that settled by the brief's gate.
 
 </details>
+
+## Contributors
+
+[@TheRamsay](https://github.com/TheRamsay) · [@LufyCZ](https://github.com/LufyCZ) · [@olexamatej](https://github.com/olexamatej) · [@Padi142](https://github.com/Padi142)
